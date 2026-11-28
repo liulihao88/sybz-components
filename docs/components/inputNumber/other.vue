@@ -6,6 +6,7 @@ const otherParams = ref({
   topTitle: '数量',
   title: '',
   disabled: false,
+  quickPosition: 'before',
 })
 const topTitleOptions = [
   { label: '不设置', value: '' },
@@ -39,6 +40,12 @@ const validateRequiredInputNumber = () => {
       variant="button"
       title="disabled"
     />
+    <s-radio
+      v-model="otherParams.quickPosition"
+      :options="['before', 'after']"
+      variant="button"
+      title="quickPosition"
+    />
   </s-flex>
   <s-input-number
     v-model="value"
@@ -46,9 +53,11 @@ const validateRequiredInputNumber = () => {
     :title="otherParams.title"
     :disabled="otherParams.disabled"
     content="数量范围为 0-99"
-    width="260"
-    mb
+    width="580"
+    :quick-values="[1, 2, 3, 4, 5, 10, 20, { label: '82139', value: 89 }]"
+    :quick-position="otherParams.quickPosition"
     :min="0"
+    mb
     :max="99"
   />
   <s-flex gap="small">

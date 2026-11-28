@@ -3,7 +3,9 @@ import type {
   SFieldErrorMode,
   SFieldTipContentAttrs,
   SFormRule,
+  SInputNumberEmits,
   SInputNumberSelfProps,
+  SQuickFillValue,
   SybzComponentSize,
   SybzComponentTheme,
   SybzRecord,
@@ -15,7 +17,7 @@ type ElInputNumberInstance = InstanceType<typeof ElInputNumber>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/inputNumber/home.html | 查看文档}
  *
- * s-input-number 数字输入框组件，支持上边框嵌入标题和右侧说明提示图标。
+ * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标和 quickValues 快速填充值。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus InputNumber 的公开属性。
  */
@@ -42,6 +44,14 @@ export type SInputNumberComponent = {
       rules?: SFormRule | SFormRule[]
       /** 错误显示方式，默认 inline；toast 使用顶部 $toast，且只在手动 validate() 时提示 */
       errorMode?: SFieldErrorMode
+      /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
+      quickValues?: SQuickFillValue[]
+      /** 快速填充组位于控件前方或后方，默认 before */
+      quickPosition?: 'before' | 'after'
+      /** 透传给快速填充按钮组的属性 */
+      quickAttrs?: SybzRecord
+      /** 绑定值 */
+      modelValue?: number
       title?: string
       /** 嵌在输入框上边框的标题，与左侧前缀 title 区分；默认空字符串 */
       topTitle?: string
@@ -55,6 +65,10 @@ export type SInputNumberComponent = {
       | 'contentAttrs'
       | 'rules'
       | 'errorMode'
+      | 'quickValues'
+      | 'quickPosition'
+      | 'quickAttrs'
+      | 'modelValue'
       | 'title'
       | 'topTitle'
       | 'compTitleStyle'
@@ -69,7 +83,8 @@ export type SInputNumberComponent = {
       SybzStyleProps &
       SybzDimensionProps<SInputNumberSelfProps> &
       SybzThemeProps<SInputNumberSelfProps>
-    $emit: ElInputNumberInstance['$emit']
+    $emit: ElInputNumberInstance['$emit'] &
+      (<Event extends keyof SInputNumberEmits>(event: Event, ...args: SInputNumberEmits[Event]) => void)
     $slots: ElInputNumberInstance['$slots'] & Record<string, (...args: any[]) => any>
     validate: (options?: { showMessage?: boolean }) => Promise<boolean>
     clearValidate: () => void

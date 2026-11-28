@@ -5,6 +5,17 @@
     :style="[inputNumberStyle, attrs.style as any, style]"
     :class="inputNumberClass"
   >
+    <span v-if="quickBefore" class="s-input-number__quick is-before">
+      <QuickFill
+        :model-value="fieldValue"
+        :options="quickOptions"
+        :size="(mergedProps.size as 'small' | 'default' | 'large') || undefined"
+        :disabled="isDisabled"
+        :quick-attrs="mergedProps.quickAttrs"
+        @update:model-value="handleQuickUpdate"
+        @select="handleQuickSelect"
+      />
+    </span>
     <s-comp-title v-if="mergedProps.title" v-bind="compTitleProps" />
     <div class="s-input-number__main">
       <TopTitleOutline
@@ -12,12 +23,30 @@
         :title="mergedProps.topTitle"
         :square-left="Boolean(mergedProps.title)"
       />
-      <el-input-number class="s-input-number__inner" v-bind="mergedAttrs" @blur="handleBlur" @change="handleChange">
+      <el-input-number
+        class="s-input-number__inner"
+        v-bind="mergedAttrs"
+        :model-value="fieldValue"
+        @update:model-value="handleModelUpdate"
+        @blur="handleBlur"
+        @change="handleChange"
+      >
         <template v-for="(_, name) in $slots" #[name]="slotProps">
           <slot :name="name" v-bind="slotProps || {}" />
         </template>
       </el-input-number>
     </div>
+    <span v-if="quickAfter" class="s-input-number__quick is-after">
+      <QuickFill
+        :model-value="fieldValue"
+        :options="quickOptions"
+        :size="(mergedProps.size as 'small' | 'default' | 'large') || undefined"
+        :disabled="isDisabled"
+        :quick-attrs="mergedProps.quickAttrs"
+        @update:model-value="handleQuickUpdate"
+        @select="handleQuickSelect"
+      />
+    </span>
     <span v-if="mergedProps.content" class="s-input-number__tip">
       <FieldTip
         :content="mergedProps.content"
@@ -39,7 +68,14 @@
 </template>
 
 <script setup lang="ts">
-import type { SFieldTipProps, SFormRule, SybzComponentTheme } from '../../../types/component-props'
+import type {
+  SFieldTipProps,
+  SFormRule,
+  SQuickFillOption,
+  SQuickFillProps,
+  SQuickFillValue,
+  SybzComponentTheme,
+} from '../../../types/component-props'
 import { computed, ref, useAttrs } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import { useFormSize } from 'element-plus'
@@ -49,6 +85,7 @@ import { useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
 import FieldValidator from '../../common/FieldValidator.vue'
 import FieldTip from '../../common/FieldTip.vue'
+import QuickFill from '../../common/QuickFill.vue'
 
 defineOptions({
   name: 'SInputNumber',
@@ -57,7 +94,8 @@ defineOptions({
 
 const attrs = useAttrs()
 
-interface InputNumberProps extends SFieldTipProps {
+interface InputNumberProps extends SFieldTipProps, SQuickFillProps {
+  modelValue?: number
   title?: string
   /** 嵌在输入框上边框的标题，与左侧前缀 title 区分 */
   topTitle?: string
@@ -87,12 +125,20 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
   content: '',
   contentAttrs: () => ({}),
   dangerouslyUseHTMLString: true,
+  modelValue: undefined,
+  quickValues: () => [],
+  quickPosition: 'before',
+  quickAttrs: () => ({}),
   rules: () => [],
   errorMode: 'inline',
 })
 const mergedProps = useGlobalComponentConfig('inputNumber', props)
 const { style } = useStyleProps()
-const fieldValue = computed(() => attrs.modelValue ?? attrs['model-value'])
+const fieldValue = computed(() => mergedProps.value.modelValue)
+const emits = defineEmits<{
+  'update:modelValue': [value: number | undefined]
+  'quick-select': [value: number, option: SQuickFillOption, index: number]
+}>()
 const fieldValidatorRef = ref<InstanceType<typeof FieldValidator>>()
 const {
   standalone,
@@ -113,6 +159,66 @@ const {
 })
 const effectiveSize = useFormSize(computed(() => mergedProps.value.size || undefined))
 const isDisabled = computed(() => (attrs.disabled ?? mergedProps.value.disabled) === true || attrs.disabled === '')
+
+const readBound = (key: 'min' | 'max') => {
+  const raw = attrs[key]
+  if (raw === undefined || raw === null || raw === '') return undefined
+  const value = Number(raw)
+  return Number.isFinite(value) ? value : undefined
+}
+
+const quickOptions = computed<SQuickFillOption[]>(() => {
+  const min = readBound('min')
+  const max = readBound('max')
+
+  return (mergedProps.value.quickValues ?? [])
+    .map((item: SQuickFillValue): SQuickFillOption | null => {
+      const config = typeof item === 'object' && item !== null ? item : undefined
+      const rawValue = config ? config.value : item
+      const value = Number(rawValue)
+
+      if (!Number.isFinite(value)) return null
+
+      const outOfRange = (min !== undefined && value < min) || (max !== undefined && value > max)
+
+      return {
+        label: config?.label ?? String(rawValue),
+        value,
+        disabled: Boolean(config?.disabled || outOfRange),
+      }
+    })
+    .filter((option): option is SQuickFillOption => option !== null)
+})
+
+const quickBefore = computed(() => quickOptions.value.length > 0 && mergedProps.value.quickPosition !== 'after')
+const quickAfter = computed(() => quickOptions.value.length > 0 && mergedProps.value.quickPosition === 'after')
+
+const callChangeListener = (value: number, oldValue: number | undefined) => {
+  const listener = attrs.onChange
+
+  if (typeof listener === 'function') {
+    listener(value, oldValue)
+  } else if (Array.isArray(listener)) {
+    listener.forEach((handler) => typeof handler === 'function' && handler(value, oldValue))
+  }
+}
+
+const handleModelUpdate = (value: number | undefined) => {
+  emits('update:modelValue', value)
+}
+
+const handleQuickUpdate = (value: number) => {
+  emits('update:modelValue', value)
+}
+
+const handleQuickSelect = (value: number, option: SQuickFillOption | undefined, index: number) => {
+  const oldValue = fieldValue.value
+  const selectedOption = option ?? { label: String(value), value }
+
+  emits('quick-select', value, selectedOption, index)
+  handleChange()
+  callChangeListener(value, oldValue)
+}
 
 const compTitleProps = computed(() => {
   const titleProps: Record<string, any> = {
@@ -211,6 +317,21 @@ defineExpose({
     flex: 1 1 auto;
     min-width: 0;
     height: 100%;
+  }
+
+  .s-input-number__quick {
+    display: inline-flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 60%;
+  }
+
+  .s-input-number__quick.is-before {
+    margin-right: 8px;
+  }
+
+  .s-input-number__quick.is-after {
+    margin-left: 8px;
   }
 
   .s-input-number__tip {

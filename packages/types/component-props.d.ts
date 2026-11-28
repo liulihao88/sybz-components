@@ -438,7 +438,28 @@ export interface SInputEmits {
 
 export type SInputProps = SInputSelfProps & Partial<Omit<InputPropsPublic, keyof SInputSelfProps>>
 
-export interface SInputNumberSelfProps extends SFieldTipProps, SFieldValidateProps {
+/** 快速填充值配置 */
+export interface SQuickFillOption {
+  /** 展示文案，默认使用 value 的字符串形式 */
+  label?: string | number
+  value: any
+  disabled?: boolean
+}
+
+export type SQuickFillValue = string | number | SQuickFillOption
+
+export interface SQuickFillProps {
+  /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
+  quickValues?: SQuickFillValue[]
+  /** 快速填充组位于控件前方或后方，默认 before */
+  quickPosition?: 'before' | 'after'
+  /** 透传给快速填充按钮组的属性 */
+  quickAttrs?: SybzRecord
+}
+
+export interface SInputNumberSelfProps extends SFieldTipProps, SFieldValidateProps, SQuickFillProps {
+  /** 绑定值 */
+  modelValue?: number
   title?: string
   /** 嵌在输入框上边框的标题，与左侧前缀 title 区分；默认空字符串 */
   topTitle?: string
@@ -454,6 +475,11 @@ export interface SInputNumberSelfProps extends SFieldTipProps, SFieldValidatePro
 
 export type SInputNumberProps = SInputNumberSelfProps &
   Partial<Omit<InputNumberPropsPublic, keyof SInputNumberSelfProps>>
+
+export interface SInputNumberEmits {
+  'update:modelValue': [value: number | undefined]
+  'quick-select': [value: number, option: SQuickFillOption, index: number]
+}
 
 export interface SCheckboxOptionContext<Option = SybzRecord> {
   option: Option

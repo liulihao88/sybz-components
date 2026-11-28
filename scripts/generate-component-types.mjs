@@ -678,7 +678,9 @@ const TYPED_COMPONENT_PROPS = new Map([
       useDefaultExportForGlobal: true,
       explicitComponentType: 'inputNumber',
       allowAnySlots: true,
-      description: 's-input-number 数字输入框组件，支持上边框嵌入标题和右侧说明提示图标。',
+      description: 's-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标和 quickValues 快速填充值。',
+      emitsMember:
+        "ElInputNumberInstance['$emit'] & (<Event extends keyof SInputNumberEmits>(event: Event, ...args: SInputNumberEmits[Event]) => void)",
       instanceMembers: [
         'validate: (options?: { showMessage?: boolean }) => Promise<boolean>',
         'clearValidate: () => void',
@@ -687,7 +689,9 @@ const TYPED_COMPONENT_PROPS = new Map([
         'SFieldErrorMode',
         'SFieldTipContentAttrs',
         'SFormRule',
+        'SInputNumberEmits',
         'SInputNumberSelfProps',
+        'SQuickFillValue',
         'SybzComponentSize',
         'SybzComponentTheme',
         'SybzRecord',
