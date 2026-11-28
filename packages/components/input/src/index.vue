@@ -507,6 +507,10 @@ const mergedAttrs = computed(() => {
   delete merged.search
   delete merged.debounce
   delete merged.topTitle
+  // 右侧说明图标相关属性只由 s-input 消费，避免作为原生属性落到 input 上。
+  delete merged.content
+  delete merged.iconAttrs
+  delete merged.dangerouslyUseHTMLString
   // 校验相关属性由组件自行处理，避免透传成原生属性。
   delete merged.rules
   delete merged.errorMode
