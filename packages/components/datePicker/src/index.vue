@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SFormRule, SybzComponentTheme } from '../../../types/component-props'
+import type { SFieldTipProps, SFormRule, SybzComponentTheme } from '../../../types/component-props'
 import { computed, ref, useAttrs } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import SCompTitle from '@/components/compTitle'
@@ -8,6 +8,7 @@ import useFieldValidate from '@/hooks/useFieldValidate'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
 import FieldValidator from '../../common/FieldValidator.vue'
+import FieldTip from '../../common/FieldTip.vue'
 
 defineOptions({
   name: 'SDatePicker',
@@ -15,7 +16,7 @@ defineOptions({
 })
 const attrs = useAttrs()
 const datePickerRef = ref()
-interface DatePickerProps {
+interface DatePickerProps extends SFieldTipProps {
   title?: string
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
@@ -43,6 +44,10 @@ const props = withDefaults(defineProps<DatePickerProps>(), {
   height: '',
   futureOnly: false,
   compTitleStyle: undefined,
+  content: '',
+  iconAttrs: () => ({}),
+  tooltipAttrs: () => ({}),
+  dangerouslyUseHTMLString: true,
   theme: 'default',
   size: '',
   rules: () => [],
@@ -641,6 +646,14 @@ defineExpose({
         </template>
       </el-date-picker>
     </div>
+    <span v-if="mergedProps.content" class="s-date-picker__tip">
+      <FieldTip
+        :content="mergedProps.content"
+        :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
+        :icon-attrs="mergedProps.iconAttrs"
+        :tooltip-attrs="mergedProps.tooltipAttrs"
+      />
+    </span>
     <FieldValidator
       v-if="standalone && normalizedRules.length"
       ref="fieldValidatorRef"
@@ -677,6 +690,12 @@ defineExpose({
     flex: 1 1 auto;
     min-width: 0;
     height: 100%;
+  }
+
+  .s-date-picker__tip {
+    display: inline-flex;
+    flex: none;
+    margin-left: 8px;
   }
 
   :deep(.el-date-editor) {

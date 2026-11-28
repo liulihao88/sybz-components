@@ -287,7 +287,7 @@ export type SButtonEmits = {
   click: (evt: MouseEvent) => boolean
 }
 
-export interface SDatePickerSelfProps extends SFieldValidateProps {
+export interface SDatePickerSelfProps extends SFieldTipProps, SFieldValidateProps {
   title?: string
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean

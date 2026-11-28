@@ -44,5 +44,13 @@ withDefaults(defineProps<SFieldTipProps>(), {
   align-self: center;
   line-height: 1;
   vertical-align: middle;
+
+  // s-tooltip 的触发器默认按文字行高撑开，图标会比行盒高 1-2px，需要显式居中。
+  :deep(.s-tooltip-box__text),
+  :deep(.s-tooltip-box__content) {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+  }
 }
 </style>

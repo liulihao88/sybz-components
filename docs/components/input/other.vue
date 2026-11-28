@@ -21,18 +21,17 @@
       show-password
     />
     <s-input v-model="input" width="240" height="48" title="height: 48" :required="required" placeholder="height: 48" />
-    <div>rules（写法同 s-form，required: true 显示星号；trigger 默认 ['blur', 'change']）：</div>
-    <s-flex gap="small">
+    <s-flex gap="small" mb="16">
       <s-input
         ref="requiredInputRef"
         v-model="requiredInput"
         :rules="requiredRules"
         width="240"
         placeholder="请输入名称"
+        content="rules（写法同 s-form，required: true 显示星号；trigger 默认 ['blur', 'change']）："
       />
       <s-button size="small" @click="validateRequiredInput">校验</s-button>
     </s-flex>
-    <div>error-mode（inline 默认 / toast），rules 的 trigger: [] 表示只在点击校验时提示：</div>
     <s-flex gap="small">
       <s-input
         ref="toastInputRef"
@@ -40,6 +39,7 @@
         :rules="manualRules"
         error-mode="toast"
         width="240"
+        content="error-mode（inline 默认 / toast），rules 的 trigger: [] 表示只在点击校验时提示："
         placeholder="toast 模式"
       />
       <s-button size="small" @click="validateToastInput">校验</s-button>

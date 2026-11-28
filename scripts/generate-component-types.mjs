@@ -340,14 +340,14 @@ const TYPED_COMPONENT_PROPS = new Map([
       explicitComponentType: 'datePicker',
       allowAnySlots: true,
       description:
-        's-date-picker 日期选择组件，required 仅在左侧显示必填星号、不触发校验；支持标题、宽高、主题、内置快捷项，以及通过 futureOnly 限制只能选择当前日期或周期之后的值。',
+        's-date-picker 日期选择组件，required 仅在左侧显示必填星号、不触发校验；支持标题、宽高、主题、内置快捷项、右侧说明提示图标，以及通过 futureOnly 限制只能选择当前日期或周期之后的值。',
       instanceMembers: [
         'validate: (options?: { showMessage?: boolean }) => Promise<boolean>',
         'clearValidate: () => void',
       ],
       hoverProps: componentHoverProps(
         'SDatePickerSelfProps',
-        ['SDatePickerSelfProps', 'SFieldErrorMode', 'SFormRule', 'SybzComponentTheme', 'SybzRecord'],
+        ['SDatePickerSelfProps', 'SFieldErrorMode', 'SFormRule', 'SIconProps', 'SybzComponentTheme', 'SybzRecord'],
         ["import type { DatePickerPropsPublic } from 'element-plus/es/components/date-picker/src/props'"],
       ),
     },

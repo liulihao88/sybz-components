@@ -47,6 +47,7 @@ const validateRequiredDate = () => {
         :required="otherParams.required"
         :top-title="otherParams.topTitle"
         :disabled="otherParams.disabled"
+        content="选择审核周期"
         type="daterange"
         width="560"
         start-placeholder="开始"
