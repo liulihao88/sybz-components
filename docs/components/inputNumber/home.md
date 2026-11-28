@@ -27,6 +27,12 @@
 inputNumber/base
 :::
 
+### other
+
+:::demo
+inputNumber/other
+:::
+
 ### 主题（theme 默认值：default）
 
 :::demo
@@ -51,30 +57,26 @@ inputNumber/size
 inputNumber/usually
 :::
 
-### 上边框标题 `top-title`（默认值：空字符串）
-
-使用 `top-title` 将标题嵌入输入框上边框，边框会为文字留出缺口，禁用、悬停和聚焦状态同步变化；原有 `title` 仍显示在左侧前缀。基础写法：`<s-input-number v-model="value" top-title="数量" width="260" :min="0" />`。
-
-:::demo 属性：`top-title` 类型 `string`，默认值 `''`；`title` 类型 `string`，默认值 `''`；`disabled` 类型 `boolean`，默认值 `false`；`width` 类型 `string / number`，默认值 `''`；`rules` 写法同 s-form，`required: true` 时显示红色星号。
-inputNumber/other
-:::
-
 ### 属性
 
-|       属性名        | 说明                                                                         | 类型                                            | 默认值     |
-| :-----------------: | ---------------------------------------------------------------------------- | ----------------------------------------------- | ---------- |
-|    `modelValue`     | 绑定值                                                                       | any                                             | -          |
-|       `title`       | 左侧标题前缀文案                                                             | string                                          | `''`       |
-|     `topTitle`      | 嵌在输入框上边框的标题，模板中写作 `top-title`                               | string                                          | `''`       |
-|  `compTitleStyle`   | 标题前缀组件样式                                                             | object                                          | `{}`       |
-|       `width`       | 组件总宽度                                                                   | string / number                                 | `''`       |
-|      `height`       | 组件总高度                                                                   | string / number                                 | `''`       |
-|       `theme`       | 主题样式                                                                     | `default` / `chenghua` / `shijingshan` / `sybz` | `default`  |
-|       `size`        | 输入框尺寸                                                                   | `''` / `large` / `default` / `small`            | `''`       |
-| `controls-position` | 控制按钮位置                                                                 | `''` / `right`                                  | `right`    |
-|     `subAttrs`      | 外层容器额外属性                                                             | object                                          | `{}`       |
-|       `rules`       | 校验规则，写法同 s-form；`required: true` 显示星号，`trigger: []` 只手动校验 | array / object                                  | `[]`       |
-|     `errorMode`     | 错误显示方式；`toast` 用顶部 `$toast`，只在手动校验时提示                    | `'inline' / 'toast'`                            | `'inline'` |
+|           属性名           | 说明                                                                         | 类型                                            | 默认值     |
+| :------------------------: | ---------------------------------------------------------------------------- | ----------------------------------------------- | ---------- |
+|        `modelValue`        | 绑定值                                                                       | any                                             | -          |
+|          `title`           | 左侧标题前缀文案                                                             | string                                          | `''`       |
+|         `topTitle`         | 嵌在输入框上边框的标题，模板中写作 `top-title`                               | string                                          | `''`       |
+|      `compTitleStyle`      | 标题前缀组件样式                                                             | object                                          | `{}`       |
+|         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                         | string                                          | `''`       |
+|        `iconAttrs`         | 透传给说明图标的属性，可覆盖默认的 warning 图标、颜色和大小                  | object                                          | `{}`       |
+|       `tooltipAttrs`       | 透传给说明提示 tooltip 的属性，例如 `placement`、`effect`、`width`           | object                                          | `{}`       |
+| `dangerouslyUseHTMLString` | 是否将说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本      | boolean                                         | `true`     |
+|          `width`           | 组件总宽度                                                                   | string / number                                 | `''`       |
+|          `height`          | 组件总高度                                                                   | string / number                                 | `''`       |
+|          `theme`           | 主题样式                                                                     | `default` / `chenghua` / `shijingshan` / `sybz` | `default`  |
+|           `size`           | 输入框尺寸                                                                   | `''` / `large` / `default` / `small`            | `''`       |
+|    `controls-position`     | 控制按钮位置                                                                 | `''` / `right`                                  | `right`    |
+|         `subAttrs`         | 外层容器额外属性                                                             | object                                          | `{}`       |
+|          `rules`           | 校验规则，写法同 s-form；`required: true` 显示星号，`trigger: []` 只手动校验 | array / object                                  | `[]`       |
+|        `errorMode`         | 错误显示方式；`toast` 用顶部 `$toast`，只在手动校验时提示                    | `'inline' / 'toast'`                            | `'inline'` |
 
 ### 插槽
 

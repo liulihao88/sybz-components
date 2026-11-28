@@ -16,7 +16,7 @@
 checkbox/base
 :::
 
-### 其他用法（required 默认 false）
+### other
 
 ::: other
 checkbox/other
@@ -60,23 +60,27 @@ checkbox/customGap
 
 ### 属性
 
-|     属性名     | 说明                                                 | 类型                                            | 默认值    |
-| :------------: | ---------------------------------------------------- | ----------------------------------------------- | --------- |
-|      type      | options参数的类型, 可以设置为simple                  | string                                          | -         |
-|     title      | 左侧文字标题，普通和 button 模式样式一致             | string                                          | -         |
-|    required    | 标题左侧显示红色必填星号                             | boolean                                         | `false`   |
-| compTitleStyle | 标题文字的自定义样式                                 | object                                          | -         |
-|    options     | checkbox的选项                                       | object                                          | {}        |
-|    variant     | 展示形式，可选 `checkbox` / `button`                 | string                                          | checkbox  |
-|     label      | 显示的文本对应的字段                                 | string                                          | label     |
-|     value      | 后台的值需要的字段                                   | string                                          | value     |
-|    showAll     | 是否显示全选                                         | boolean                                         | true      |
-|     attrs      | 控制el-checkbox组件的参数                            | object                                          | {}        |
-| customDisabled | 自定义禁用，参数为 `{ option, index, value }`        | `(context) => boolean`                          | -         |
-|  customLabel   | 自定义 label，参数为 `{ option, index, value }`      | function                                        | -         |
-|      gap       | 单值控制水平间距；数组按 `[x, y]` 控制水平和垂直间距 | boolean / string / number / 二元数组            | -         |
-|     theme      | 主题样式                                             | `default` / `chenghua` / `shijingshan` / `sybz` | `default` |
-|      size      | 多选尺寸，支持顶层传入和全局默认配置                 | `''` / `large` / `default` / `small`            | `''`      |
+|          属性名          | 说明                                                                    | 类型                                            | 默认值    |
+| :----------------------: | ----------------------------------------------------------------------- | ----------------------------------------------- | --------- |
+|           type           | options参数的类型, 可以设置为simple                                     | string                                          | -         |
+|          title           | 左侧文字标题，普通和 button 模式样式一致                                | string                                          | -         |
+|         required         | 标题左侧显示红色必填星号                                                | boolean                                         | `false`   |
+|      compTitleStyle      | 标题文字的自定义样式                                                    | object                                          | -         |
+|         content          | 鼠标移入标题右侧说明图标时显示的提示内容                                | string                                          | `''`      |
+|        iconAttrs         | 透传给说明图标的属性，可覆盖默认的 warning 图标、颜色和大小             | object                                          | `{}`      |
+|       tooltipAttrs       | 透传给说明提示 tooltip 的属性，例如 `placement`、`effect`、`width`      | object                                          | `{}`      |
+| dangerouslyUseHTMLString | 是否将说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本 | boolean                                         | `true`    |
+|         options          | checkbox的选项                                                          | object                                          | {}        |
+|         variant          | 展示形式，可选 `checkbox` / `button`                                    | string                                          | checkbox  |
+|          label           | 显示的文本对应的字段                                                    | string                                          | label     |
+|          value           | 后台的值需要的字段                                                      | string                                          | value     |
+|         showAll          | 是否显示全选                                                            | boolean                                         | true      |
+|          attrs           | 控制el-checkbox组件的参数                                               | object                                          | {}        |
+|      customDisabled      | 自定义禁用，参数为 `{ option, index, value }`                           | `(context) => boolean`                          | -         |
+|       customLabel        | 自定义 label，参数为 `{ option, index, value }`                         | function                                        | -         |
+|           gap            | 单值控制水平间距；数组按 `[x, y]` 控制水平和垂直间距                    | boolean / string / number / 二元数组            | -         |
+|          theme           | 主题样式                                                                | `default` / `chenghua` / `shijingshan` / `sybz` | `default` |
+|           size           | 多选尺寸，支持顶层传入和全局默认配置                                    | `''` / `large` / `default` / `small`            | `''`      |
 
 ### 方法
 

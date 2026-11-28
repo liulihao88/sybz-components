@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 const value = ref(['选项一'])
-const checkboxProps = ref({ title: '可选项', required: false })
+const checkboxProps = ref({ title: '可选项', required: false, content: '可以选择多个选项' })
 </script>
 
 <template>

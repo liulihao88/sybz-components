@@ -224,6 +224,19 @@ export interface SFieldValidateProps {
   errorMode?: SFieldErrorMode
 }
 
+/**
+ * 表单控件旁的说明提示图标：设置 content 后显示图标，鼠标移入显示提示。
+ * 提示内容默认按白名单 HTML 渲染。
+ */
+export interface SFieldTipProps extends SHtmlStringProps {
+  /** 鼠标移入说明图标时显示的提示内容；默认空字符串，不显示图标 */
+  content?: string
+  /** 透传给说明图标的属性；可覆盖默认的 warning 图标、颜色和大小 */
+  iconAttrs?: SIconProps & SybzRecord
+  /** 透传给说明提示 tooltip 的属性，例如 placement、effect、width */
+  tooltipAttrs?: SybzRecord
+}
+
 /** 组件通用外观属性，由 useCommonProps 统一转换为样式和交互类名 */
 export interface SCommonProps extends SWidthHeightProps {
   color?: string
@@ -381,7 +394,7 @@ export type SDialogPanelProps = Partial<Omit<DialogPropsPublic & DrawerPropsPubl
 
 export type SDialogProps = SDialogSelfProps & SDialogPanelProps
 
-export interface SInputSelfProps extends SHtmlStringProps, SFieldValidateProps {
+export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps {
   modelValue: any
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
@@ -397,11 +410,10 @@ export interface SInputSelfProps extends SHtmlStringProps, SFieldValidateProps {
   block?: boolean
   disPlaceholder?: string
   subAttrs?: SybzRecord
-  tooltipAttrs?: SybzRecord
-  iconAttrs?: SybzRecord
+  /** 输入内容溢出提示的 tooltip 属性 */
+  overflowTooltipAttrs?: SybzRecord
   hideTooltip?: boolean
   options?: any[]
-  content?: string
   /** 是否在清空图标右侧显示搜索按钮；点击或按 Enter 时触发 search 事件，默认 false */
   search?: boolean
   /** debounced-input 事件的防抖时间；true 为 500ms，false 或 0 为立即触发；v-model 始终立即更新 */
@@ -420,7 +432,7 @@ export interface SInputEmits {
 
 export type SInputProps = SInputSelfProps & Partial<Omit<InputPropsPublic, keyof SInputSelfProps>>
 
-export interface SInputNumberSelfProps extends SFieldValidateProps {
+export interface SInputNumberSelfProps extends SFieldTipProps, SFieldValidateProps {
   title?: string
   /** 嵌在输入框上边框的标题，与左侧前缀 title 区分；默认空字符串 */
   topTitle?: string
@@ -443,7 +455,7 @@ export interface SCheckboxOptionContext<Option = SybzRecord> {
   value: unknown
 }
 
-export interface SCheckboxSelfProps<Option = SybzRecord> {
+export interface SCheckboxSelfProps<Option = SybzRecord> extends SFieldTipProps {
   /** 左侧标题；button 模式显示为紧凑文字标签 */
   title?: string
   /** 左侧标题前显示必填星号；默认 false */
@@ -938,7 +950,7 @@ export interface SRadioOptionContext<Option = SRadioItem> {
   value: unknown
 }
 
-export interface SRadioSelfProps<Option = SRadioItem> {
+export interface SRadioSelfProps<Option = SRadioItem> extends SFieldTipProps {
   title?: string
   /** 左侧标题前显示必填星号；默认 false */
   required?: boolean
@@ -971,7 +983,7 @@ export interface SSelectChangeContext<Option = SybzRecord, Value = unknown, Labe
   index: number | number[] | undefined
 }
 
-export interface SSelectSelfProps<Option = SybzRecord> extends SHtmlStringProps, SFieldValidateProps {
+export interface SSelectSelfProps<Option = SybzRecord> extends SFieldTipProps, SFieldValidateProps {
   modelValue?: any[] | string | number
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
@@ -1010,7 +1022,8 @@ export interface SSelectSelfProps<Option = SybzRecord> extends SHtmlStringProps,
   optionsExpression?: string
   emptyColor?: boolean
   showTooltip?: boolean
-  tooltipAttrs?: SybzRecord
+  /** 选中项溢出提示的 tooltip 属性 */
+  overflowTooltipAttrs?: SybzRecord
 }
 
 export type SSelectProps = SSelectSelfProps & Partial<Omit<SelectPropsPublic, keyof SSelectSelfProps>>

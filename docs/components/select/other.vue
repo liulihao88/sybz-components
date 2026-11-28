@@ -21,30 +21,34 @@ const validateRequiredSelect = () => {
     <s-radio v-model="required" :options="[true, false]" simple title="required" variant="button" size="small" />
     <s-radio
       v-model="multiple"
+      title="是否多选"
+      variant="button"
       :options="[
-        { label: 'false（默认）', value: false },
+        { label: 'false', value: false },
         { label: 'true', value: true },
       ]"
     />
-    <s-radio v-model="loading" title="loading（true / false，默认 false）" type="boolean" />
+    <s-radio v-model="loading" title="loading" type="boolean" variant="button" />
     <s-select
       v-if="multiple"
       v-model="multipleValue"
       simple
       multiple
+      content="选择主要城市"
       :loading="loading"
       :required="required"
       :options="options"
-      title="simple=true（默认 false），multiple=true（默认 false）"
+      title="多选"
     />
     <s-select
       v-else
       v-model="singleValue"
       simple
+      content="选择主要城市"
       :loading="loading"
       :required="required"
       :options="options"
-      title="simple=true（默认 false），multiple=false（默认 false）"
+      title="单选"
     />
     <s-flex gap="small">
       <s-select

@@ -16,7 +16,7 @@
 radio/base
 :::
 
-### 其他用法（required 默认 false）
+### other
 
 ::: other
 radio/other
@@ -72,22 +72,26 @@ radio/gap
 
 ### 属性
 
-|      属性名      | 说明                                                               | 类型                                          | 默认值                             |
-| :--------------: | ------------------------------------------------------------------ | --------------------------------------------- | ---------------------------------- |
-|     `title`      | 左侧文字标题，普通和 button 模式样式一致                           | string                                        | -                                  |
-|    `required`    | 标题左侧显示红色必填星号                                           | boolean                                       | `false`                            |
-| `compTitleStyle` | 标题文字的自定义样式                                               | object                                        | `{}`                               |
-|      `type`      | 数据类型，支持 `''` / `simple` / `boolean`                         | string                                        | `''`                               |
-|     `theme`      | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`     | string                                        | `default`                          |
-|    `variant`     | 展示形式，支持 `radio` / `button`                                  | string                                        | `radio`                            |
-|    `options`     | 单选项列表，支持对象数组或基础值数组                               | RadioItem[] / string[] / number[] / boolean[] | `[]`                               |
-|     `border`     | 是否显示边框                                                       | boolean                                       | `false`                            |
-|      `gap`       | 普通 radio 单值控制双向间距，数组按 `[x, y]` 分别控制；button 忽略 | string / number / 二元数组                    | 普通 radio：`16px`；button：不生效 |
-|      `size`      | 单选尺寸，支持顶层传入和全局默认配置                               | `''` / `large` / `default` / `small`          | `''`                               |
-|     `value`      | 选项值字段名                                                       | string / number / boolean                     | `value`                            |
-|     `label`      | 选项展示字段名                                                     | string / number / boolean                     | `label`                            |
-|  `customLabel`   | 自定义显示内容，参数为 `{ option, index, value }`                  | `(context) => any`                            | -                                  |
-| `customDisabled` | 自定义禁用，参数为 `{ option, index, value }`                      | `(context) => boolean`                        | -                                  |
+|           属性名           | 说明                                                                    | 类型                                          | 默认值                             |
+| :------------------------: | ----------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------- |
+|          `title`           | 左侧文字标题，普通和 button 模式样式一致                                | string                                        | -                                  |
+|         `required`         | 标题左侧显示红色必填星号                                                | boolean                                       | `false`                            |
+|      `compTitleStyle`      | 标题文字的自定义样式                                                    | object                                        | `{}`                               |
+|         `content`          | 鼠标移入标题右侧说明图标时显示的提示内容                                | string                                        | `''`                               |
+|        `iconAttrs`         | 透传给说明图标的属性，可覆盖默认的 warning 图标、颜色和大小             | object                                        | `{}`                               |
+|       `tooltipAttrs`       | 透传给说明提示 tooltip 的属性，例如 `placement`、`effect`、`width`      | object                                        | `{}`                               |
+| `dangerouslyUseHTMLString` | 是否将说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本 | boolean                                       | `true`                             |
+|           `type`           | 数据类型，支持 `''` / `simple` / `boolean`                              | string                                        | `''`                               |
+|          `theme`           | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`          | string                                        | `default`                          |
+|         `variant`          | 展示形式，支持 `radio` / `button`                                       | string                                        | `radio`                            |
+|         `options`          | 单选项列表，支持对象数组或基础值数组                                    | RadioItem[] / string[] / number[] / boolean[] | `[]`                               |
+|          `border`          | 是否显示边框                                                            | boolean                                       | `false`                            |
+|           `gap`            | 普通 radio 单值控制双向间距，数组按 `[x, y]` 分别控制；button 忽略      | string / number / 二元数组                    | 普通 radio：`16px`；button：不生效 |
+|           `size`           | 单选尺寸，支持顶层传入和全局默认配置                                    | `''` / `large` / `default` / `small`          | `''`                               |
+|          `value`           | 选项值字段名                                                            | string / number / boolean                     | `value`                            |
+|          `label`           | 选项展示字段名                                                          | string / number / boolean                     | `label`                            |
+|       `customLabel`        | 自定义显示内容，参数为 `{ option, index, value }`                       | `(context) => any`                            | -                                  |
+|      `customDisabled`      | 自定义禁用，参数为 `{ option, index, value }`                           | `(context) => boolean`                        | -                                  |
 
 ### 说明
 

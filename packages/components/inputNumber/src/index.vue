@@ -18,6 +18,14 @@
         </template>
       </el-input-number>
     </div>
+    <span v-if="mergedProps.content" class="s-input-number__tip">
+      <FieldTip
+        :content="mergedProps.content"
+        :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
+        :icon-attrs="mergedProps.iconAttrs"
+        :tooltip-attrs="mergedProps.tooltipAttrs"
+      />
+    </span>
     <FieldValidator
       v-if="standalone && normalizedRules.length"
       ref="fieldValidatorRef"
@@ -31,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import type { SFormRule, SybzComponentTheme } from '../../../types/component-props'
+import type { SFieldTipProps, SFormRule, SybzComponentTheme } from '../../../types/component-props'
 import { computed, ref, useAttrs } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import { useFormSize } from 'element-plus'
@@ -40,6 +48,7 @@ import useFieldValidate from '@/hooks/useFieldValidate'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
 import FieldValidator from '../../common/FieldValidator.vue'
+import FieldTip from '../../common/FieldTip.vue'
 
 defineOptions({
   name: 'SInputNumber',
@@ -48,7 +57,7 @@ defineOptions({
 
 const attrs = useAttrs()
 
-interface InputNumberProps {
+interface InputNumberProps extends SFieldTipProps {
   title?: string
   /** 嵌在输入框上边框的标题，与左侧前缀 title 区分 */
   topTitle?: string
@@ -75,6 +84,10 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
   theme: 'default',
   size: '',
   subAttrs: () => ({}),
+  content: '',
+  iconAttrs: () => ({}),
+  tooltipAttrs: () => ({}),
+  dangerouslyUseHTMLString: true,
   rules: () => [],
   errorMode: 'inline',
 })
@@ -199,6 +212,12 @@ defineExpose({
     flex: 1 1 auto;
     min-width: 0;
     height: 100%;
+  }
+
+  .s-input-number__tip {
+    display: inline-flex;
+    flex: none;
+    margin-left: 8px;
   }
 
   .s-input-number__inner {

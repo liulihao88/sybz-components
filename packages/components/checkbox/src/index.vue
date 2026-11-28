@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SybzComponentTheme } from '../../../types/component-props'
+import type { SFieldTipProps, SybzComponentTheme } from '../../../types/component-props'
 /** @使用方式
 <s-checkbox
   v-model="formData.categoryIds"
@@ -17,6 +17,7 @@ import SCompTitle from '@/components/compTitle/src/index.vue'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import { parseGap, type Gap } from '@/hooks/parseGap'
+import FieldTip from '../../common/FieldTip.vue'
 
 defineOptions({
   name: 'SCheckbox',
@@ -27,7 +28,7 @@ interface CheckboxOptionContext<Option = Record<string, any>> {
   index: number
   value: unknown
 }
-interface CheckboxProps {
+interface CheckboxProps extends SFieldTipProps {
   title?: string
   required?: boolean
   compTitleStyle?: Record<string, any>
@@ -53,6 +54,10 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
   type: '',
   options: () => [],
   variant: 'checkbox',
+  content: '',
+  iconAttrs: () => ({}),
+  tooltipAttrs: () => ({}),
+  dangerouslyUseHTMLString: true,
   modelValue: () => [],
   label: 'label',
   value: 'value',
@@ -183,12 +188,21 @@ const checkboxClass = computed(() => ({
     :class="checkboxClass"
     :style="[style, hasGap ? { '--s-checkbox-gap-x': gapValues.x, '--s-checkbox-gap-y': gapValues.y } : undefined]"
   >
-    <SCompTitle
-      :title="mergedProps.title"
-      type="label"
-      :required="mergedProps.required"
-      :comp-title-style="mergedProps.compTitleStyle"
-    />
+    <span v-if="mergedProps.title || mergedProps.content" class="s-checkbox__title">
+      <SCompTitle
+        :title="mergedProps.title"
+        type="label"
+        :required="mergedProps.required"
+        :comp-title-style="mergedProps.compTitleStyle"
+      />
+      <FieldTip
+        v-if="mergedProps.content"
+        :content="mergedProps.content"
+        :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
+        :icon-attrs="mergedProps.iconAttrs"
+        :tooltip-attrs="mergedProps.tooltipAttrs"
+      />
+    </span>
     <div class="s-checkbox__content">
       <component
         :is="checkType"
@@ -239,6 +253,19 @@ const checkboxClass = computed(() => ({
 .s-checkbox {
   display: flex;
   align-items: flex-start;
+
+  .s-checkbox__title {
+    display: inline-flex;
+    flex: none;
+    align-self: center;
+    align-items: center;
+    gap: 4px;
+    margin-right: 12px;
+
+    :deep(.s-comp-title) {
+      margin-right: 0;
+    }
+  }
 
   .s-checkbox__content {
     display: contents;

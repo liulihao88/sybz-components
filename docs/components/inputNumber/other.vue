@@ -8,12 +8,12 @@ const otherParams = ref({
   disabled: false,
 })
 const topTitleOptions = [
-  { label: "不设置（默认值：''）", value: '' },
+  { label: '不设置', value: '' },
   { label: '数量', value: '数量' },
   { label: '库存上限', value: '库存上限' },
 ]
 const titleOptions = [
-  { label: "不设置（默认值：''）", value: '' },
+  { label: '不设置', value: '' },
   { label: '左侧标题：数量', value: '数量' },
 ]
 const requiredValue = ref<number | undefined>()
@@ -33,7 +33,7 @@ const validateRequiredInputNumber = () => {
     <s-radio
       v-model="otherParams.disabled"
       :options="[
-        { label: 'false（默认值）', value: false },
+        { label: 'false', value: false },
         { label: 'true', value: true },
       ]"
       variant="button"
@@ -45,7 +45,9 @@ const validateRequiredInputNumber = () => {
     :top-title="otherParams.topTitle"
     :title="otherParams.title"
     :disabled="otherParams.disabled"
+    content="数量范围为 0-99"
     width="260"
+    mb
     :min="0"
     :max="99"
   />
@@ -57,6 +59,7 @@ const validateRequiredInputNumber = () => {
       title="数量"
       width="260"
       :min="0"
+      content="数量"
       :max="99"
     />
     <s-button size="small" @click="validateRequiredInputNumber">校验</s-button>

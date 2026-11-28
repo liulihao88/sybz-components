@@ -112,6 +112,14 @@
         <s-icon icon="ArrowDown" :size="quickIconSize" :disabled="quickDisabled" @click="quickSelect(true)" />
       </span>
     </span>
+    <span v-if="mergedProps.content" class="s-select__tip">
+      <FieldTip
+        :content="mergedProps.content"
+        :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
+        :icon-attrs="mergedProps.iconAttrs"
+        :tooltip-attrs="mergedProps.tooltipAttrs"
+      />
+    </span>
     <FieldValidator
       v-if="standalone && normalizedRules.length"
       ref="fieldValidatorRef"
@@ -125,7 +133,7 @@
 </template>
 
 <script setup lang="ts">
-import type { SFormRule, SybzComponentTheme } from '../../../types/component-props'
+import type { SFieldTipProps, SFormRule, SybzComponentTheme } from '../../../types/component-props'
 import { ref, getCurrentInstance, useAttrs, watch, useSlots, computed, nextTick } from 'vue'
 import { processWidth, isEmpty } from '@sybz-components/utils'
 import { ElSelect, useFormSize } from 'element-plus'
@@ -135,6 +143,7 @@ import useFieldValidate from '@/hooks/useFieldValidate'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
 import FieldValidator from '../../common/FieldValidator.vue'
+import FieldTip from '../../common/FieldTip.vue'
 
 defineOptions({
   name: 'SSelect',
@@ -167,7 +176,7 @@ const noDefaultSlots = computed<Record<string, any>>(() => {
   return copySlots
 })
 
-interface SelectProps {
+interface SelectProps extends SFieldTipProps {
   modelValue?: any[] | string | number
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
@@ -203,8 +212,8 @@ interface SelectProps {
   optionsExpression?: string
   emptyColor?: boolean
   showTooltip?: boolean
-  tooltipAttrs?: Record<string, any>
-  dangerouslyUseHTMLString?: boolean
+  /** 选中项溢出提示的 tooltip 属性 */
+  overflowTooltipAttrs?: Record<string, any>
   loading?: boolean
   /** 校验规则，写法同 s-form / el-form-item 的 rules；required: true 时显示红色星号 */
   rules?: SFormRule | SFormRule[]
@@ -245,7 +254,10 @@ const props = withDefaults(defineProps<SelectProps>(), {
   optionsExpression: '',
   emptyColor: false,
   showTooltip: true,
+  overflowTooltipAttrs: () => ({}),
+  iconAttrs: () => ({}),
   tooltipAttrs: () => ({}),
+  content: '',
   dangerouslyUseHTMLString: true,
   loading: false,
   rules: () => [],
@@ -304,12 +316,12 @@ const mergedTooltipAttrs = computed(() => {
     dangerouslyUseHTMLString,
     rawContent,
     'raw-content': rawContentKebab,
-    ...tooltipAttrs
-  } = mergedProps.value.tooltipAttrs ?? {}
+    ...overflowAttrs
+  } = mergedProps.value.overflowTooltipAttrs ?? {}
   const htmlStringEnabled = mergedProps.value.dangerouslyUseHTMLString ?? dangerouslyUseHTMLString
 
   return {
-    ...tooltipAttrs,
+    ...overflowAttrs,
     rawContent: Boolean(htmlStringEnabled || rawContent || rawContentKebab),
   }
 })
@@ -793,6 +805,12 @@ defineExpose({
     flex: 1;
     height: 100%;
     min-width: 0;
+  }
+
+  .s-select__tip {
+    display: inline-flex;
+    flex: none;
+    margin-left: 8px;
   }
   .s-select__loading {
     position: absolute;

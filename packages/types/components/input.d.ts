@@ -2,6 +2,7 @@ import { ElInput } from 'element-plus'
 import type {
   SFieldErrorMode,
   SFormRule,
+  SIconProps,
   SInputEmits,
   SInputSelfProps,
   SybzComponentSize,
@@ -15,7 +16,7 @@ type ElInputInstance = InstanceType<typeof ElInput>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/input/home.html | 查看文档}
  *
- * s-input 输入框组件，required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件和快捷搜索按钮；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
+ * s-input 输入框组件，required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Input 的公开属性。
  */
@@ -30,6 +31,12 @@ export type SInputComponent = {
     $props: {
       /** 是否按 HTML 字符串渲染，默认 true，推荐使用 Element Plus 同名写法 */
       dangerouslyUseHTMLString?: boolean
+      /** 鼠标移入说明图标时显示的提示内容；默认空字符串，不显示图标 */
+      content?: string
+      /** 透传给说明图标的属性；可覆盖默认的 warning 图标、颜色和大小 */
+      iconAttrs?: SIconProps & SybzRecord
+      /** 透传给说明提示 tooltip 的属性，例如 placement、effect、width */
+      tooltipAttrs?: SybzRecord
       /**
        * 校验规则，写法同 s-form / el-form-item 的 rules；规则带 required: true 时显示红色星号。
        * trigger 默认 ['blur', 'change']，传 [] 表示只在手动 validate() 时校验。
@@ -51,11 +58,10 @@ export type SInputComponent = {
       block?: boolean
       disPlaceholder?: string
       subAttrs?: SybzRecord
-      tooltipAttrs?: SybzRecord
-      iconAttrs?: SybzRecord
+      /** 输入内容溢出提示的 tooltip 属性 */
+      overflowTooltipAttrs?: SybzRecord
       hideTooltip?: boolean
       options?: any[]
-      content?: string
       /** 是否在清空图标右侧显示搜索按钮；点击或按 Enter 时触发 search 事件，默认 false */
       search?: boolean
       /** debounced-input 事件的防抖时间；true 为 500ms，false 或 0 为立即触发；v-model 始终立即更新 */
@@ -63,6 +69,9 @@ export type SInputComponent = {
     } & Omit<
       ElInputInstance['$props'],
       | 'dangerouslyUseHTMLString'
+      | 'content'
+      | 'iconAttrs'
+      | 'tooltipAttrs'
       | 'rules'
       | 'errorMode'
       | 'modelValue'
@@ -78,11 +87,9 @@ export type SInputComponent = {
       | 'block'
       | 'disPlaceholder'
       | 'subAttrs'
-      | 'tooltipAttrs'
-      | 'iconAttrs'
+      | 'overflowTooltipAttrs'
       | 'hideTooltip'
       | 'options'
-      | 'content'
       | 'search'
       | 'debounce'
     > &

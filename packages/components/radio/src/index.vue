@@ -1,11 +1,20 @@
 <template>
   <div class="s-radio-box" :class="radioClass" :style="style">
-    <SCompTitle
-      :title="mergedProps.title"
-      type="label"
-      :required="mergedProps.required"
-      :comp-title-style="mergedProps.compTitleStyle"
-    />
+    <span v-if="mergedProps.title || mergedProps.content" class="s-radio-box__title">
+      <SCompTitle
+        :title="mergedProps.title"
+        type="label"
+        :required="mergedProps.required"
+        :comp-title-style="mergedProps.compTitleStyle"
+      />
+      <FieldTip
+        v-if="mergedProps.content"
+        :content="mergedProps.content"
+        :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
+        :icon-attrs="mergedProps.iconAttrs"
+        :tooltip-attrs="mergedProps.tooltipAttrs"
+      />
+    </span>
     <el-radio-group v-bind="groupAttrs" :class="{ 's-radio-group--custom-gap': hasCustomGap }" :style="groupStyle">
       <slot>
         <component
@@ -31,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import type { SybzComponentTheme } from '../../../types/component-props'
+import type { SFieldTipProps, SybzComponentTheme } from '../../../types/component-props'
 import { computed, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
 import { processWidth } from '@sybz-components/utils'
@@ -40,12 +49,13 @@ import { parseGap, type GapValue } from '@/hooks/parseGap'
 import type { RadioItem, RadioOption, RadioOptionValue } from './radio'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
+import FieldTip from '../../common/FieldTip.vue'
 
 defineOptions({
   name: 'SRadio',
   inheritAttrs: false,
 })
-interface RadioProps {
+interface RadioProps extends SFieldTipProps {
   title?: string
   required?: boolean
   compTitleStyle?: Record<string, any>
@@ -86,6 +96,10 @@ const props = withDefaults(defineProps<RadioProps>(), {
   variant: 'radio',
   options: () => [],
   border: false,
+  content: '',
+  iconAttrs: () => ({}),
+  tooltipAttrs: () => ({}),
+  dangerouslyUseHTMLString: true,
   value: 'value',
   label: 'label',
 })
@@ -246,6 +260,18 @@ const radioClass = computed(() => {
 <style lang="scss" scoped>
 .s-radio-box {
   display: flex;
+
+  .s-radio-box__title {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    margin-right: 12px;
+
+    :deep(.s-comp-title) {
+      margin-right: 0;
+    }
+  }
 }
 
 .s-radio-box--button {
