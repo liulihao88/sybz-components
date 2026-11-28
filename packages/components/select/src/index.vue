@@ -824,7 +824,12 @@ defineExpose({
   }
 
   &.is-loading :deep(.el-select__suffix) {
+    // 下拉箭头带有 0.3s transition，只改 visibility 会延迟隐藏，loading 图标会与箭头短暂重叠。
     visibility: hidden;
+  }
+
+  &.is-loading :deep(.el-select__caret) {
+    transition: none;
   }
   :deep(.el-select) {
     flex: 1;
