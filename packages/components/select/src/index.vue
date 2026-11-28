@@ -116,8 +116,8 @@
       <FieldTip
         :content="mergedProps.content"
         :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
-        :icon-attrs="mergedProps.iconAttrs"
-        :tooltip-attrs="mergedProps.tooltipAttrs"
+        :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
+        :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
       />
     </span>
     <FieldValidator
@@ -213,7 +213,7 @@ interface SelectProps extends SFieldTipProps {
   emptyColor?: boolean
   showTooltip?: boolean
   /** 选中项溢出提示的 tooltip 属性 */
-  overflowTooltipAttrs?: Record<string, any>
+  tooltipAttrs?: Record<string, any>
   loading?: boolean
   /** 校验规则，写法同 s-form / el-form-item 的 rules；required: true 时显示红色星号 */
   rules?: SFormRule | SFormRule[]
@@ -254,9 +254,8 @@ const props = withDefaults(defineProps<SelectProps>(), {
   optionsExpression: '',
   emptyColor: false,
   showTooltip: true,
-  overflowTooltipAttrs: () => ({}),
-  iconAttrs: () => ({}),
   tooltipAttrs: () => ({}),
+  contentAttrs: () => ({}),
   content: '',
   dangerouslyUseHTMLString: true,
   loading: false,
@@ -317,7 +316,7 @@ const mergedTooltipAttrs = computed(() => {
     rawContent,
     'raw-content': rawContentKebab,
     ...overflowAttrs
-  } = mergedProps.value.overflowTooltipAttrs ?? {}
+  } = mergedProps.value.tooltipAttrs ?? {}
   const htmlStringEnabled = mergedProps.value.dangerouslyUseHTMLString ?? dangerouslyUseHTMLString
 
   return {

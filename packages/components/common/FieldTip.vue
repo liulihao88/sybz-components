@@ -21,13 +21,20 @@
 import STooltip from '@/components/tooltip/src/index.vue'
 import SIcon from '@/components/icon/src/index.vue'
 import SafeHtml from '@/components/utils/SafeHtml.vue'
-import type { SFieldTipProps } from '../../types/component-props'
+import type { SIconProps, SybzRecord } from '../../types/component-props'
 
 defineOptions({
   name: 'SFieldTip',
 })
 
-withDefaults(defineProps<SFieldTipProps>(), {
+interface FieldTipProps {
+  content?: string
+  dangerouslyUseHTMLString?: boolean
+  iconAttrs?: SIconProps & SybzRecord
+  tooltipAttrs?: SybzRecord
+}
+
+withDefaults(defineProps<FieldTipProps>(), {
   content: '',
   dangerouslyUseHTMLString: true,
   iconAttrs: () => ({}),

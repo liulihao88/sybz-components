@@ -67,8 +67,7 @@ checkbox/customGap
 |         required         | 标题左侧显示红色必填星号                                                | boolean                                         | `false`   |
 |      compTitleStyle      | 标题文字的自定义样式                                                    | object                                          | -         |
 |         content          | 鼠标移入标题右侧说明图标时显示的提示内容                                | string                                          | `''`      |
-|        iconAttrs         | 透传给说明图标的属性，可覆盖默认的 warning 图标、颜色和大小             | object                                          | `{}`      |
-|       tooltipAttrs       | 透传给说明提示 tooltip 的属性，例如 `placement`、`effect`、`width`      | object                                          | `{}`      |
+|      `contentAttrs`      | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`       | object                                          | `{}`      |
 | dangerouslyUseHTMLString | 是否将说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本 | boolean                                         | `true`    |
 |         options          | checkbox的选项                                                          | object                                          | {}        |
 |         variant          | 展示形式，可选 `checkbox` / `button`                                    | string                                          | checkbox  |

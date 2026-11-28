@@ -59,6 +59,13 @@
                 />
               </slot>
             </component>
+            <FieldTip
+              v-if="mergedProps.content"
+              :content="mergedProps.content"
+              :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
+              :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
+              :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
+            />
             <span
               v-if="$slots.append || mergedProps.append"
               class="s-title__append"
@@ -102,7 +109,7 @@
 
 <script setup lang="ts">
 import { isSybzTheme } from '../../../utils/src/theme'
-import type { SIconProps, SIconValue, SybzComponentTheme } from '../../../types/component-props'
+import type { SFieldTipContentProps, SIconProps, SIconValue, SybzComponentTheme } from '../../../types/component-props'
 import { computed, type CSSProperties, useSlots } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
@@ -110,6 +117,7 @@ import { useStyleProps } from '@/hooks/useStyleProps'
 import SIcon from '@/components/icon/src/index.vue'
 import STooltip from '@/components/tooltip/src/index.vue'
 import SafeHtml from '@/components/utils/SafeHtml.vue'
+import FieldTip from '../../common/FieldTip.vue'
 
 defineOptions({
   name: 'STitle',
@@ -124,7 +132,7 @@ defineSlots<{
 type TitleSize = 'small' | 'default' | 'large'
 type TitleType = '' | 'simple' | 'icon' | 'form'
 type TitleTag = 'div' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
-interface TitleProps {
+interface TitleProps extends SFieldTipContentProps {
   title?: string
   icon?: SIconValue
   iconAttrs?: SIconProps & Record<string, any>
@@ -136,6 +144,7 @@ interface TitleProps {
   subTitle?: string
   subTitleAttrs?: Record<string, any>
   showTooltip?: boolean
+  /** 标题溢出提示的 tooltip 属性 */
   tooltipAttrs?: Record<string, any>
   dangerouslyUseHTMLString?: boolean
   inner?: boolean
@@ -190,6 +199,8 @@ const props = withDefaults(defineProps<TitleProps>(), {
   subTitleAttrs: () => ({}),
   showTooltip: true,
   tooltipAttrs: () => ({}),
+  content: '',
+  contentAttrs: () => ({}),
   dangerouslyUseHTMLString: true,
   inner: false,
   gap: '',

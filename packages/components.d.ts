@@ -533,13 +533,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/title/home.html | 查看文档}
      *
-     * s-title 标题组件，title、append 和 subTitle 默认解析白名单 HTML（dangerouslyUseHTMLString 默认 true），支持任意已全局注册的组件标签（如 s-text、s-tag、s-button、el-button）和白名单 HTML（如 code、mark）；设为 false 时按纯文本渲染。支持通过 fs 设置标题字号和左侧竖线高度，icon 属性或插槽设置图标；标题可显示纯文本 tooltip。
+     * s-title 标题组件，title、append 和 subTitle 默认解析白名单 HTML（dangerouslyUseHTMLString 默认 true），支持任意已全局注册的组件标签（如 s-text、s-tag、s-button、el-button）和白名单 HTML（如 code、mark）；设为 false 时按纯文本渲染。支持通过 fs 设置标题字号和左侧竖线高度，icon 属性或插槽设置图标；标题可显示纯文本 tooltip，右侧支持说明提示图标。
      */
     STitle: (typeof import('./types/components/title'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/title/home.html | 查看文档}
      *
-     * s-title 标题组件，title、append 和 subTitle 默认解析白名单 HTML（dangerouslyUseHTMLString 默认 true），支持任意已全局注册的组件标签（如 s-text、s-tag、s-button、el-button）和白名单 HTML（如 code、mark）；设为 false 时按纯文本渲染。支持通过 fs 设置标题字号和左侧竖线高度，icon 属性或插槽设置图标；标题可显示纯文本 tooltip。
+     * s-title 标题组件，title、append 和 subTitle 默认解析白名单 HTML（dangerouslyUseHTMLString 默认 true），支持任意已全局注册的组件标签（如 s-text、s-tag、s-button、el-button）和白名单 HTML（如 code、mark）；设为 false 时按纯文本渲染。支持通过 fs 设置标题字号和左侧竖线高度，icon 属性或插槽设置图标；标题可显示纯文本 tooltip，右侧支持说明提示图标。
      */
     's-title': (typeof import('./types/components/title'))['default']
     /**

@@ -1,6 +1,6 @@
 import { ElRadioGroup } from 'element-plus'
 import type {
-  SIconProps,
+  SFieldTipContentAttrs,
   SRadioItem,
   SRadioOption,
   SRadioOptionContext,
@@ -33,10 +33,8 @@ export type SRadioComponent = {
       dangerouslyUseHTMLString?: boolean
       /** 鼠标移入说明图标时显示的提示内容；默认空字符串，不显示图标 */
       content?: string
-      /** 透传给说明图标的属性；可覆盖默认的 warning 图标、颜色和大小 */
-      iconAttrs?: SIconProps & SybzRecord
-      /** 透传给说明提示 tooltip 的属性，例如 placement、effect、width */
-      tooltipAttrs?: SybzRecord
+      /** 说明提示的图标和 tooltip 配置 */
+      contentAttrs?: SFieldTipContentAttrs
       title?: string
       /** 左侧标题前显示必填星号；默认 false */
       required?: boolean
@@ -55,8 +53,7 @@ export type SRadioComponent = {
       ElRadioGroupInstance['$props'],
       | 'dangerouslyUseHTMLString'
       | 'content'
-      | 'iconAttrs'
-      | 'tooltipAttrs'
+      | 'contentAttrs'
       | 'title'
       | 'required'
       | 'compTitleStyle'

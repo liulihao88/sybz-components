@@ -45,8 +45,7 @@ const props = withDefaults(defineProps<DatePickerProps>(), {
   futureOnly: false,
   compTitleStyle: undefined,
   content: '',
-  iconAttrs: () => ({}),
-  tooltipAttrs: () => ({}),
+  contentAttrs: () => ({}),
   dangerouslyUseHTMLString: true,
   theme: 'default',
   size: '',
@@ -650,8 +649,8 @@ defineExpose({
       <FieldTip
         :content="mergedProps.content"
         :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
-        :icon-attrs="mergedProps.iconAttrs"
-        :tooltip-attrs="mergedProps.tooltipAttrs"
+        :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
+        :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
       />
     </span>
     <FieldValidator

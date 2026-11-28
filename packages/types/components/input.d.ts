@@ -2,7 +2,7 @@ import { ElInput } from 'element-plus'
 import type {
   SFieldErrorMode,
   SFormRule,
-  SIconProps,
+  SFieldTipContentAttrs,
   SInputEmits,
   SInputSelfProps,
   SybzComponentSize,
@@ -33,10 +33,8 @@ export type SInputComponent = {
       dangerouslyUseHTMLString?: boolean
       /** 鼠标移入说明图标时显示的提示内容；默认空字符串，不显示图标 */
       content?: string
-      /** 透传给说明图标的属性；可覆盖默认的 warning 图标、颜色和大小 */
-      iconAttrs?: SIconProps & SybzRecord
-      /** 透传给说明提示 tooltip 的属性，例如 placement、effect、width */
-      tooltipAttrs?: SybzRecord
+      /** 说明提示的图标和 tooltip 配置 */
+      contentAttrs?: SFieldTipContentAttrs
       /**
        * 校验规则，写法同 s-form / el-form-item 的 rules；规则带 required: true 时显示红色星号。
        * trigger 默认 ['blur', 'change']，传 [] 表示只在手动 validate() 时校验。
@@ -59,7 +57,7 @@ export type SInputComponent = {
       disPlaceholder?: string
       subAttrs?: SybzRecord
       /** 输入内容溢出提示的 tooltip 属性 */
-      overflowTooltipAttrs?: SybzRecord
+      tooltipAttrs?: SybzRecord
       hideTooltip?: boolean
       options?: any[]
       /** 是否在清空图标右侧显示搜索按钮；点击或按 Enter 时触发 search 事件，默认 false */
@@ -70,8 +68,7 @@ export type SInputComponent = {
       ElInputInstance['$props'],
       | 'dangerouslyUseHTMLString'
       | 'content'
-      | 'iconAttrs'
-      | 'tooltipAttrs'
+      | 'contentAttrs'
       | 'rules'
       | 'errorMode'
       | 'modelValue'
@@ -87,7 +84,7 @@ export type SInputComponent = {
       | 'block'
       | 'disPlaceholder'
       | 'subAttrs'
-      | 'overflowTooltipAttrs'
+      | 'tooltipAttrs'
       | 'hideTooltip'
       | 'options'
       | 'search'

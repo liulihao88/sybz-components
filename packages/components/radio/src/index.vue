@@ -11,8 +11,8 @@
         v-if="mergedProps.content"
         :content="mergedProps.content"
         :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
-        :icon-attrs="mergedProps.iconAttrs"
-        :tooltip-attrs="mergedProps.tooltipAttrs"
+        :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
+        :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
       />
     </span>
     <el-radio-group v-bind="groupAttrs" :class="{ 's-radio-group--custom-gap': hasCustomGap }" :style="groupStyle">
@@ -97,8 +97,7 @@ const props = withDefaults(defineProps<RadioProps>(), {
   options: () => [],
   border: false,
   content: '',
-  iconAttrs: () => ({}),
-  tooltipAttrs: () => ({}),
+  contentAttrs: () => ({}),
   dangerouslyUseHTMLString: true,
   value: 'value',
   label: 'label',

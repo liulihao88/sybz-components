@@ -112,9 +112,8 @@ input/top-title
 |          `block`           | 是否按块级宽度展示                                                           | boolean                   | `false`         |
 |      `disPlaceholder`      | 禁用态下显示的占位文案                                                       | string                    | `''`            |
 |         `subAttrs`         | 外层容器额外属性                                                             | object                    | `{}`            |
-|   `overflowTooltipAttrs`   | 输入内容溢出提示 tooltip 额外属性                                            | object                    | `{}`            |
-|        `iconAttrs`         | 透传给右侧说明图标的属性，可覆盖默认的 warning 图标、颜色和大小              | object                    | `{}`            |
-|       `tooltipAttrs`       | 透传给右侧说明提示 tooltip 的属性，例如 `placement`、`effect`、`width`       | object                    | `{}`            |
+|       `tooltipAttrs`       | 输入内容溢出提示 tooltip 额外属性                                            | object                    | `{}`            |
+|       `contentAttrs`       | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`            | object                    | `{}`            |
 |       `hideTooltip`        | 是否关闭溢出提示                                                             | boolean                   | `false`         |
 |         `options`          | 自动补全候选项，存在时渲染为 `el-autocomplete`                               | array                     | -               |
 |         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                         | string                    | `''`            |

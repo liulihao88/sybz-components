@@ -12,7 +12,7 @@
         :visible="inputTooltipVisible"
         :persistent="false"
         transition="s-input-tooltip-no-transition"
-        v-bind="mergedProps.overflowTooltipAttrs"
+        v-bind="mergedProps.tooltipAttrs"
       >
         <div ref="inputMainRef" class="s-input__main" @mouseleave="hideInputTooltip">
           <TopTitleOutline
@@ -114,8 +114,8 @@
         v-if="mergedProps.content"
         :content="mergedProps.content"
         :dangerouslyUseHTMLString="htmlStringEnabled"
-        :icon-attrs="mergedProps.iconAttrs"
-        :tooltip-attrs="mergedProps.tooltipAttrs"
+        :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
+        :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
       />
     </div>
 
@@ -179,7 +179,7 @@ interface SInputProps extends SFieldTipProps {
   block?: boolean
   disPlaceholder?: string
   subAttrs?: Record<string, any>
-  overflowTooltipAttrs?: Record<string, any>
+  tooltipAttrs?: Record<string, any>
   hideTooltip?: boolean
   options?: any[]
   /** 在清空图标右侧显示搜索按钮，支持点击和 Enter 搜索 */
@@ -206,9 +206,8 @@ const props = withDefaults(defineProps<SInputProps>(), {
   // placeholder在disabled的情况下是不显示的. 如果想要在这种情况下显示placeholder, 那么就用这个属性
   disPlaceholder: '',
   subAttrs: () => ({}),
-  overflowTooltipAttrs: () => ({}),
-  iconAttrs: () => ({}),
   tooltipAttrs: () => ({}),
+  contentAttrs: () => ({}),
   hideTooltip: false,
   // 适用于el-autocomplete
   options: undefined,
@@ -502,11 +501,10 @@ const mergedAttrs = computed(() => {
   delete merged.search
   delete merged.debounce
   delete merged.topTitle
-  // 右侧说明图标相关属性只由 s-input 消费，避免作为原生属性落到 input 上。
+  // 组件自有属性只由 s-input 消费，避免作为原生属性落到 input 上。
   delete merged.content
-  delete merged.iconAttrs
+  delete merged.contentAttrs
   delete merged.tooltipAttrs
-  delete merged.overflowTooltipAttrs
   delete merged.dangerouslyUseHTMLString
   // 校验相关属性由组件自行处理，避免透传成原生属性。
   delete merged.rules

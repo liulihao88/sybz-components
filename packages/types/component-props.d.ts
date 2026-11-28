@@ -224,18 +224,24 @@ export interface SFieldValidateProps {
   errorMode?: SFieldErrorMode
 }
 
-/**
- * 表单控件旁的说明提示图标：设置 content 后显示图标，鼠标移入显示提示。
- * 提示内容默认按白名单 HTML 渲染。
- */
-export interface SFieldTipProps extends SHtmlStringProps {
-  /** 鼠标移入说明图标时显示的提示内容；默认空字符串，不显示图标 */
-  content?: string
+/** 说明提示图标及其 tooltip 的配置 */
+export interface SFieldTipContentAttrs {
   /** 透传给说明图标的属性；可覆盖默认的 warning 图标、颜色和大小 */
   iconAttrs?: SIconProps & SybzRecord
   /** 透传给说明提示 tooltip 的属性，例如 placement、effect、width */
   tooltipAttrs?: SybzRecord
 }
+
+/** 说明提示的公共配置：content 控制文案，contentAttrs 控制图标和 tooltip */
+export interface SFieldTipContentProps {
+  /** 鼠标移入说明图标时显示的提示内容；默认空字符串，不显示图标 */
+  content?: string
+  /** 说明提示的图标和 tooltip 配置 */
+  contentAttrs?: SFieldTipContentAttrs
+}
+
+/** 表单控件旁的说明提示图标，提示内容默认按白名单 HTML 渲染 */
+export interface SFieldTipProps extends SHtmlStringProps, SFieldTipContentProps {}
 
 /** 组件通用外观属性，由 useCommonProps 统一转换为样式和交互类名 */
 export interface SCommonProps extends SWidthHeightProps {
@@ -411,7 +417,7 @@ export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps {
   disPlaceholder?: string
   subAttrs?: SybzRecord
   /** 输入内容溢出提示的 tooltip 属性 */
-  overflowTooltipAttrs?: SybzRecord
+  tooltipAttrs?: SybzRecord
   hideTooltip?: boolean
   options?: any[]
   /** 是否在清空图标右侧显示搜索按钮；点击或按 Enter 时触发 search 事件，默认 false */
@@ -1023,7 +1029,7 @@ export interface SSelectSelfProps<Option = SybzRecord> extends SFieldTipProps, S
   emptyColor?: boolean
   showTooltip?: boolean
   /** 选中项溢出提示的 tooltip 属性 */
-  overflowTooltipAttrs?: SybzRecord
+  tooltipAttrs?: SybzRecord
 }
 
 export type SSelectProps = SSelectSelfProps & Partial<Omit<SelectPropsPublic, keyof SSelectSelfProps>>
@@ -1277,7 +1283,7 @@ export interface STestProps {
   prefix?: string
 }
 
-export interface STitleProps {
+export interface STitleProps extends SFieldTipContentProps {
   /** 主标题文本；默认解析白名单 HTML 和任意已全局注册的组件（dangerouslyUseHTMLString 默认 true），title 插槽优先 */
   title?: string
   /** 左侧图标，写法与 s-icon 的 icon 属性一致；设置后自动隐藏左侧竖条 */
@@ -1296,6 +1302,7 @@ export interface STitleProps {
   /** 副标题 DOM 属性；fontSize 可直接传数字或 CSS 长度，亦支持 style */
   subTitleAttrs?: SybzRecord & { fontSize?: string | number }
   showTooltip?: boolean
+  /** 标题溢出提示的 tooltip 属性 */
   tooltipAttrs?: SybzRecord
   /** 是否把 title / append / subTitle 中的字符串作为富文本渲染（含白名单 HTML 和任意已全局注册的组件）；默认 true，设为 false 时按纯文本输出 */
   dangerouslyUseHTMLString?: boolean

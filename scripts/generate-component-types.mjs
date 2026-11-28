@@ -300,7 +300,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       explicitComponentType: 'checkbox',
       allowAnySlots: true,
       hoverProps: componentHoverProps('SCheckboxSelfProps', [
-        'SIconProps',
+        'SFieldTipContentAttrs',
         'SCheckboxOptionContext',
         'SCheckboxSelfProps',
         'SFlexGap',
@@ -347,7 +347,14 @@ const TYPED_COMPONENT_PROPS = new Map([
       ],
       hoverProps: componentHoverProps(
         'SDatePickerSelfProps',
-        ['SDatePickerSelfProps', 'SFieldErrorMode', 'SFormRule', 'SIconProps', 'SybzComponentTheme', 'SybzRecord'],
+        [
+          'SDatePickerSelfProps',
+          'SFieldErrorMode',
+          'SFormRule',
+          'SFieldTipContentAttrs',
+          'SybzComponentTheme',
+          'SybzRecord',
+        ],
         ["import type { DatePickerPropsPublic } from 'element-plus/es/components/date-picker/src/props'"],
       ),
     },
@@ -630,7 +637,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       hoverProps: componentHoverProps('SInputSelfProps', [
         'SFieldErrorMode',
         'SFormRule',
-        'SIconProps',
+        'SFieldTipContentAttrs',
         'SInputEmits',
         'SInputSelfProps',
         'SybzComponentSize',
@@ -678,7 +685,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       ],
       hoverProps: componentHoverProps('SInputNumberSelfProps', [
         'SFieldErrorMode',
-        'SIconProps',
+        'SFieldTipContentAttrs',
         'SFormRule',
         'SInputNumberSelfProps',
         'SybzComponentSize',
@@ -785,7 +792,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       explicitComponentType: 'radio',
       allowAnySlots: true,
       hoverProps: componentHoverProps('SRadioSelfProps', [
-        'SIconProps',
+        'SFieldTipContentAttrs',
         'SRadioItem',
         'SRadioOption',
         'SRadioOptionContext',
@@ -831,7 +838,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       ],
       hoverProps: componentHoverProps('SSelectSelfProps', [
         'SFieldErrorMode',
-        'SIconProps',
+        'SFieldTipContentAttrs',
         'SFormRule',
         'SSelectChangeContext',
         'SSelectOptionContext',
@@ -1000,9 +1007,10 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'STitleProps',
       description:
-        's-title 标题组件，title、append 和 subTitle 默认解析白名单 HTML（dangerouslyUseHTMLString 默认 true），支持任意已全局注册的组件标签（如 s-text、s-tag、s-button、el-button）和白名单 HTML（如 code、mark）；设为 false 时按纯文本渲染。支持通过 fs 设置标题字号和左侧竖线高度，icon 属性或插槽设置图标；标题可显示纯文本 tooltip。',
+        's-title 标题组件，title、append 和 subTitle 默认解析白名单 HTML（dangerouslyUseHTMLString 默认 true），支持任意已全局注册的组件标签（如 s-text、s-tag、s-button、el-button）和白名单 HTML（如 code、mark）；设为 false 时按纯文本渲染。支持通过 fs 设置标题字号和左侧竖线高度，icon 属性或插槽设置图标；标题可显示纯文本 tooltip，右侧支持说明提示图标。',
       slots: ['default', 'title', 'icon', 'append', 'extra'],
       hoverProps: componentHoverProps('STitleProps', [
+        'SFieldTipContentAttrs',
         'SIconValue',
         'SIconProps',
         'SybzComponentTheme',

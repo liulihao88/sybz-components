@@ -55,8 +55,7 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
   options: () => [],
   variant: 'checkbox',
   content: '',
-  iconAttrs: () => ({}),
-  tooltipAttrs: () => ({}),
+  contentAttrs: () => ({}),
   dangerouslyUseHTMLString: true,
   modelValue: () => [],
   label: 'label',
@@ -199,8 +198,8 @@ const checkboxClass = computed(() => ({
         v-if="mergedProps.content"
         :content="mergedProps.content"
         :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
-        :icon-attrs="mergedProps.iconAttrs"
-        :tooltip-attrs="mergedProps.tooltipAttrs"
+        :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
+        :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
       />
     </span>
     <div class="s-checkbox__content">
