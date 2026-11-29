@@ -680,6 +680,7 @@ defineExpose({
     gap: 8px;
     width: 100%;
     min-width: 0;
+    height: 100%;
   }
 
   &.s-input--textarea .s-input__row {

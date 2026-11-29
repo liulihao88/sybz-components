@@ -17,7 +17,7 @@
   <s-radio
     v-model="grow"
     :options="[
-      { label: 'false（默认）', value: false },
+      { label: 'false', value: false },
       { label: 'true', value: true },
     ]"
     type="simple"
