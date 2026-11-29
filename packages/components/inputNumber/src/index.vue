@@ -5,56 +5,48 @@
     :style="[inputNumberStyle, attrs.style as any, style]"
     :class="inputNumberClass"
   >
-    <span v-if="quickBefore" class="s-input-number__quick is-before">
-      <QuickFill
-        :model-value="fieldValue"
-        :options="quickOptions"
-        :size="(mergedProps.size as 'small' | 'default' | 'large') || undefined"
-        :disabled="isDisabled"
-        :quick-attrs="mergedProps.quickAttrs"
-        @update:model-value="handleQuickUpdate"
-        @select="handleQuickSelect"
-      />
-    </span>
-    <s-comp-title v-if="mergedProps.title" v-bind="compTitleProps" />
-    <div class="s-input-number__main">
-      <TopTitleOutline
-        v-if="mergedProps.topTitle"
-        :title="mergedProps.topTitle"
-        :square-left="Boolean(mergedProps.title)"
-      />
-      <el-input-number
-        class="s-input-number__inner"
-        v-bind="mergedAttrs"
-        :model-value="fieldValue"
-        @update:model-value="handleModelUpdate"
-        @blur="handleBlur"
-        @change="handleChange"
-      >
-        <template v-for="(_, name) in $slots" #[name]="slotProps">
-          <slot :name="name" v-bind="slotProps || {}" />
-        </template>
-      </el-input-number>
+    <div v-if="quickTop" class="s-input-number__quick is-top">
+      <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
     </div>
-    <span v-if="quickAfter" class="s-input-number__quick is-after">
-      <QuickFill
-        :model-value="fieldValue"
-        :options="quickOptions"
-        :size="(mergedProps.size as 'small' | 'default' | 'large') || undefined"
-        :disabled="isDisabled"
-        :quick-attrs="mergedProps.quickAttrs"
-        @update:model-value="handleQuickUpdate"
-        @select="handleQuickSelect"
-      />
-    </span>
-    <span v-if="mergedProps.content" class="s-input-number__tip">
-      <FieldTip
-        :content="mergedProps.content"
-        :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
-        :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
-        :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
-      />
-    </span>
+    <div class="s-input-number__row">
+      <span v-if="quickBefore" class="s-input-number__quick is-before">
+        <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
+      </span>
+      <s-comp-title v-if="mergedProps.title" v-bind="compTitleProps" />
+      <div class="s-input-number__main">
+        <TopTitleOutline
+          v-if="mergedProps.topTitle"
+          :title="mergedProps.topTitle"
+          :square-left="Boolean(mergedProps.title)"
+        />
+        <el-input-number
+          class="s-input-number__inner"
+          v-bind="mergedAttrs"
+          :model-value="fieldValue"
+          @update:model-value="handleModelUpdate"
+          @blur="handleBlur"
+          @change="handleChange"
+        >
+          <template v-for="(_, name) in $slots" #[name]="slotProps">
+            <slot :name="name" v-bind="slotProps || {}" />
+          </template>
+        </el-input-number>
+      </div>
+      <span v-if="quickAfter" class="s-input-number__quick is-after">
+        <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
+      </span>
+      <span v-if="mergedProps.content" class="s-input-number__tip">
+        <FieldTip
+          :content="mergedProps.content"
+          :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
+          :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
+          :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
+        />
+      </span>
+    </div>
+    <div v-if="quickBottom" class="s-input-number__quick is-bottom">
+      <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
+    </div>
     <FieldValidator
       v-if="standalone && normalizedRules.length"
       ref="fieldValidatorRef"
@@ -126,7 +118,7 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
   contentAttrs: () => ({}),
   dangerouslyUseHTMLString: true,
   modelValue: undefined,
-  quickValues: () => [],
+  quickOptions: () => [],
   quickPosition: 'before',
   quickAttrs: () => ({}),
   rules: () => [],
@@ -171,7 +163,7 @@ const quickOptions = computed<SQuickFillOption[]>(() => {
   const min = readBound('min')
   const max = readBound('max')
 
-  return (mergedProps.value.quickValues ?? [])
+  return (mergedProps.value.quickOptions ?? [])
     .map((item: SQuickFillValue): SQuickFillOption | null => {
       const config = typeof item === 'object' && item !== null ? item : undefined
       const rawValue = config ? config.value : item
@@ -190,8 +182,19 @@ const quickOptions = computed<SQuickFillOption[]>(() => {
     .filter((option): option is SQuickFillOption => option !== null)
 })
 
-const quickBefore = computed(() => quickOptions.value.length > 0 && mergedProps.value.quickPosition !== 'after')
-const quickAfter = computed(() => quickOptions.value.length > 0 && mergedProps.value.quickPosition === 'after')
+const quickPosition = computed(() => mergedProps.value.quickPosition ?? 'before')
+const quickBefore = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'before')
+const quickAfter = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'after')
+const quickTop = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'top')
+const quickBottom = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'bottom')
+
+const quickFillProps = computed(() => ({
+  modelValue: fieldValue.value,
+  options: quickOptions.value,
+  size: (mergedProps.value.size as 'small' | 'default' | 'large') || undefined,
+  disabled: isDisabled.value,
+  quickAttrs: mergedProps.value.quickAttrs,
+}))
 
 const callChangeListener = (value: number, oldValue: number | undefined) => {
   const listener = attrs.onChange
@@ -237,6 +240,8 @@ const compTitleProps = computed(() => {
 const inputNumberClass = computed(() => [
   attrs.class,
   {
+    'has-quick-top': quickTop.value,
+    'has-quick-bottom': quickBottom.value,
     's-input-number--chenghua': mergedProps.value.theme === 'chenghua',
     's-input-number--shijingshan': mergedProps.value.theme === 'shijingshan',
     's-input-number--sybz': mergedProps.value.theme === 'sybz',
@@ -279,7 +284,10 @@ const inputNumberStyle = computed(() => {
 
   if (mergedProps.value.height) {
     const inputNumberHeight = processWidth(mergedProps.value.height, true)
-    style.height = inputNumberHeight
+    style['--s-input-number-control-height'] = inputNumberHeight
+    if (!quickTop.value && !quickBottom.value) {
+      style.height = inputNumberHeight
+    }
     style['--s-input-number-height'] = inputNumberHeight
     style['--el-input-height'] = inputNumberHeight
   }
@@ -298,8 +306,17 @@ defineExpose({
 
 .s-input-number {
   display: inline-flex;
+  flex-direction: column;
   align-items: stretch;
   vertical-align: middle;
+
+  .s-input-number__row {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    height: var(--s-input-number-control-height, 100%);
+  }
 
   @include field.s-field-required;
 
@@ -332,6 +349,42 @@ defineExpose({
 
   .s-input-number__quick.is-after {
     margin-left: 8px;
+  }
+
+  .s-input-number__quick.is-top,
+  .s-input-number__quick.is-bottom {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .s-input-number__quick.is-top {
+    margin-bottom: 8px;
+  }
+
+  .s-input-number__quick.is-bottom {
+    margin-top: 8px;
+  }
+
+  &.has-quick-top,
+  &.has-quick-bottom {
+    &.is-required {
+      padding-left: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &.is-required .s-input-number__row {
+      position: relative;
+      box-sizing: border-box;
+      padding-left: 10px;
+
+      &::before {
+        @include field.s-field-star;
+      }
+    }
   }
 
   .s-input-number__tip {

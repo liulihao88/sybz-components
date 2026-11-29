@@ -106,6 +106,24 @@ interface FormValidateTarget {
   validate: (callback: (valid: boolean, status: StorageMap) => void) => void
 }
 
+interface FieldValidateTarget {
+  /**
+   * 组件暴露的校验方法，`s-input` / `s-select` / `s-input-number` / `s-date-picker` 等默认提供。
+   */
+  validate?: (options?: { showMessage?: boolean }) => Promise<boolean> | boolean
+}
+
+export interface ValidateFieldsOptions {
+  /**
+   * 校验失败时的自定义提示文案；不传时使用默认文案，传空字符串可关闭提示。
+   */
+  message?: string
+  /**
+   * 是否显示错误提示，默认 `true`。
+   */
+  showMessage?: boolean
+}
+
 interface MockValueOptions {
   /**
    * `email` 模式下的邮箱后缀，默认 `@qq.com`。
@@ -622,31 +640,97 @@ export function validateForm(
       } else {
         if (showMessage) {
           const fieldNames = Object.keys(status ?? {})
-          const errors = fieldNames.flatMap((field) => {
-            const fieldErrors = status[field]
-            return Array.isArray(fieldErrors) ? fieldErrors : [fieldErrors]
-          })
-          const errorMessages = errors
-            .map((error) => error?.message)
-            .filter((errorMessage): errorMessage is string => typeof errorMessage === 'string' && !!errorMessage.trim())
-          const nonRequiredMessage = errors.find((error) => {
-            const errorMessage = error?.message
-            if (typeof errorMessage !== 'string' || !errorMessage.trim()) return false
-            if ('fieldValue' in Object(error) && !isEmpty(error.fieldValue)) return true
-            return (
-              !/^(请输入|请选择|请填写|请上传|请勾选|不能为空)/.test(errorMessage) ||
-              /^请输入(?:正确|非负|正|整数|数字|\d|至少|最多|不超过)/.test(errorMessage)
-            )
-          })?.message
-          const defaultMessage =
-            nonRequiredMessage ?? (errorMessages.length ? '存在必填项未填写，请补充完整' : '表单校验未通过，请检查输入')
-          const toastMessage = message === undefined ? defaultMessage : message
+          const toastMessage = message === undefined ? getValidateStatusMessage(status) : message
           if (toastMessage) $toast(detail ? toastMessage + fieldNames.join(',') : toastMessage, 'e')
         }
         reject(status)
       }
     })
   })
+}
+
+/**
+ * 根据 Element Plus 表单校验失败状态选择提示文案。
+ *
+ * 规则与 `validateForm`、`s-form` 一致：优先取第一条格式/长度等非必填错误的文案；
+ * 只有必填错误时提示“存在必填项未填写，请补充完整”；拿不到任何文案时提示“表单校验未通过，请检查输入”。
+ *
+ * @param status Element Plus `validate` 回调返回的失败状态对象，形如 `{ 字段名: [{ message }] }`。
+ * @returns 适合直接用于 `$toast` 的提示文案。
+ *
+ * @example
+ * getValidateStatusMessage({ name: [{ message: '请输入姓名' }] })
+ * // => '存在必填项未填写，请补充完整'
+ */
+export function getValidateStatusMessage(status: StorageMap): string {
+  const errors = Object.values(status ?? {}).flatMap((fieldErrors) =>
+    Array.isArray(fieldErrors) ? fieldErrors : [fieldErrors],
+  )
+  const errorMessages = errors
+    .map((error) => error?.message)
+    .filter((errorMessage): errorMessage is string => typeof errorMessage === 'string' && !!errorMessage.trim())
+
+  if (!errorMessages.length) {
+    return '表单校验未通过，请检查输入'
+  }
+
+  const nonRequiredMessage = errors.find((error) => {
+    const errorMessage = error?.message
+    if (typeof errorMessage !== 'string' || !errorMessage.trim()) return false
+    if ('fieldValue' in Object(error) && !isEmpty(error.fieldValue)) return true
+    return (
+      !/^(请输入|请选择|请填写|请上传|请勾选|不能为空)/.test(errorMessage) ||
+      /^请输入(?:正确|非负|正|整数|数字|\d|至少|最多|不超过)/.test(errorMessage)
+    )
+  })?.message
+
+  return nonRequiredMessage ?? '存在必填项未填写，请补充完整'
+}
+
+/**
+ * 一次校验多个独立使用的表单控件。
+ *
+ * 用于 `s-input` / `s-select` / `s-input-number` / `s-date-picker` 等未包在 `s-form`
+ * 内、各自声明 `rules` 的场景：把所有控件的 `ref` 传进来即可，内部会并发调用每个控件的
+ * `validate()`，所有字段都通过时返回 `true`。
+ *
+ * 字段自身的错误文案（inline 模式）仍由控件展示；本方法只在校验失败时额外提示一次，
+ * 不会逐字段重复弹 `toast`。
+ *
+ * @param fields 表单控件实例或其 `ref` 组成的数组，空值会自动跳过。
+ * @param options 校验失败时的提示配置。
+ * @returns 全部通过返回 `true`，任一字段失败返回 `false`。
+ *
+ * @example
+ * const valid = await validateFields([nameRef, cityRef])
+ *
+ * @example
+ * const valid = await validateFields([nameRef, cityRef], { message: '请先完善信息' })
+ */
+export async function validateFields(
+  fields: Array<MaybeRef<FieldValidateTarget | null | undefined> | null | undefined>,
+  { message, showMessage = true }: ValidateFieldsOptions = {},
+): Promise<boolean> {
+  const targets = fields
+    .map((field) => unref(field))
+    .filter((field): field is FieldValidateTarget => typeof field?.validate === 'function')
+
+  const results = await Promise.all(
+    targets.map((field) =>
+      Promise.resolve(field.validate!({ showMessage: false })).then(
+        (result) => result !== false,
+        () => false,
+      ),
+    ),
+  )
+  const valid = results.every(Boolean)
+
+  if (!valid && showMessage) {
+    const toastMessage = message === undefined ? '表单校验未通过，请检查输入' : message
+    if (toastMessage) $toast(toastMessage, 'e')
+  }
+
+  return valid
 }
 
 function isPlainObject(data: any): boolean {

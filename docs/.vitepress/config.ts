@@ -252,6 +252,10 @@ export default defineConfig({
               text: sybzMark('validateForm 表单校验封装'),
               link: '/components/utils/validateForm/home.md',
             },
+            {
+              text: sybzMark('validateFields 多字段校验'),
+              link: '/components/utils/validateFields/home.md',
+            },
           ],
         },
         {
@@ -445,6 +449,10 @@ export default defineConfig({
             {
               text: sybzMark('form组件'),
               link: '/components/form/home.md',
+            },
+            {
+              text: 'fieldGroup字段分组组件',
+              link: '/components/fieldGroup/home.md',
             },
             {
               text: sybzMark('table组件'),

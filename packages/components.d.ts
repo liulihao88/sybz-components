@@ -203,6 +203,18 @@ declare module 'vue' {
      */
     's-empty': (typeof import('./types/components/empty'))['default']
     /**
+     * {@link https://liulihao88.github.io/sybz-components/components/fieldGroup/home.html | 查看文档}
+     *
+     * s-field-group 字段分组组件，把独立使用的 s-input / s-select 等字段控件包在一起，用组件的 ref 一次校验、清除组内所有字段；字段注册到最近的 s-field-group，支持嵌套汇总。
+     */
+    SFieldGroup: import('./types/components/fieldGroup').SFieldGroupComponent
+    /**
+     * {@link https://liulihao88.github.io/sybz-components/components/fieldGroup/home.html | 查看文档}
+     *
+     * s-field-group 字段分组组件，把独立使用的 s-input / s-select 等字段控件包在一起，用组件的 ref 一次校验、清除组内所有字段；字段注册到最近的 s-field-group，支持嵌套汇总。
+     */
+    's-field-group': import('./types/components/fieldGroup').SFieldGroupComponent
+    /**
      * {@link https://liulihao88.github.io/sybz-components/components/flex/home.html | 查看文档}
      *
      * s-flex 弹性布局组件，支持方向及 column 垂直排列简写、换行、多行对齐、gap 单值或 [水平, 垂直] 数组、inline-flex 及容器伸缩和尺寸。
@@ -261,25 +273,25 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/input/home.html | 查看文档}
      *
-     * s-input 输入框组件，required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
+     * s-input 输入框组件，required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
      */
     SInput: (typeof import('./types/components/input'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/input/home.html | 查看文档}
      *
-     * s-input 输入框组件，required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
+     * s-input 输入框组件，required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
      */
     's-input': (typeof import('./types/components/input'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/inputNumber/home.html | 查看文档}
      *
-     * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标和 quickValues 快速填充值。
+     * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标和 quickOptions 快速填充值。
      */
     SInputNumber: (typeof import('./types/components/inputNumber'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/inputNumber/home.html | 查看文档}
      *
-     * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标和 quickValues 快速填充值。
+     * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标和 quickOptions 快速填充值。
      */
     's-input-number': (typeof import('./types/components/inputNumber'))['default']
     /**
@@ -429,13 +441,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/select/home.html | 查看文档}
      *
-     * s-select 下拉选择组件，required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持右侧说明提示图标。
+     * s-select 下拉选择组件，required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持 quickOptions 快速填充（多选时暂不显示）和右侧说明提示图标。
      */
     SSelect: (typeof import('./types/components/select'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/select/home.html | 查看文档}
      *
-     * s-select 下拉选择组件，required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持右侧说明提示图标。
+     * s-select 下拉选择组件，required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持 quickOptions 快速填充（多选时暂不显示）和右侧说明提示图标。
      */
     's-select': (typeof import('./types/components/select'))['default']
     /**
@@ -653,6 +665,10 @@ export type SEmptyComponent = import('./types/components/empty').SEmptyComponent
 export type SEmptyInstance = ComponentInstance<SEmptyComponent>
 export type SEmptyPublicProps = import('./types/components/empty').SEmptyPublicProps
 
+export type SFieldGroupComponent = import('./types/components/fieldGroup').SFieldGroupComponent
+export type SFieldGroupInstance = ComponentInstance<SFieldGroupComponent>
+export type SFieldGroupPublicProps = SFieldGroupInstance['$props']
+
 export type SFlexComponent = (typeof import('./types/components/flex'))['default']
 export type SFlexInstance = ComponentInstance<SFlexComponent>
 export type SFlexPublicProps = SFlexInstance['$props']
@@ -812,6 +828,7 @@ declare global {
       's-document-preview': JSXComponentProps<SDocumentPreviewPublicProps>
       's-drawer': JSXComponentProps<SDrawerPublicProps>
       's-empty': JSXComponentProps<SEmptyPublicProps>
+      's-field-group': JSXComponentProps<SFieldGroupPublicProps>
       's-flex': JSXComponentProps<SFlexPublicProps>
       's-form': JSXComponentProps<SFormPublicProps>
       's-function-source-code': JSXComponentProps<SFunctionSourceCodePublicProps>

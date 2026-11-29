@@ -66,6 +66,7 @@ const users = await http.get('/users')
 - [tryCatch](/components/utils/tryCatch/home.md)
 - [mockValue](/components/utils/mockValue/home.md)
 - [validateForm](/components/utils/validateForm/home.md)
+- [validateFields](/components/utils/validateFields/home.md)
 - [validate](/components/utils/validate/home.md)
 
 ## 函数方法（A-Z）
@@ -227,6 +228,16 @@ const draft = getStorage('formDraft', true)
 getType([]) // array
 getType(new Date()) // date
 getType(null) // null
+```
+
+### getValidateStatusMessage
+
+根据 Element Plus 表单校验失败状态选择提示文案，规则与 `s-form` / `validateForm` 一致。
+
+```ts
+getValidateStatusMessage({ name: [{ message: '请输入姓名' }] }) // 存在必填项未填写，请补充完整
+getValidateStatusMessage({ code: [{ message: '编号最多输入 6 个字符' }] }) // 编号最多输入 6 个字符
+getValidateStatusMessage({}) // 表单校验未通过，请检查输入
 ```
 
 ### getVariable
@@ -611,4 +622,14 @@ await validateForm(formRef, {
   message: '请先完善表单信息',
   detail: true,
 })
+```
+
+### validateFields
+
+一次校验多个独立使用的表单控件，内部并发执行，任意一个失败即返回 `false`。
+
+```ts
+const valid = await validateFields([nameRef, cityRef])
+await validateFields([nameRef, cityRef], { message: '请先补全信息' })
+await validateFields([nameRef, cityRef], { showMessage: false })
 ```

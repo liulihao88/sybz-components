@@ -42,7 +42,7 @@ const validateRequiredInputNumber = () => {
     />
     <s-radio
       v-model="otherParams.quickPosition"
-      :options="['before', 'after']"
+      :options="['before', 'after', 'top', 'bottom']"
       variant="button"
       title="quickPosition"
     />
@@ -54,7 +54,7 @@ const validateRequiredInputNumber = () => {
     :disabled="otherParams.disabled"
     content="数量范围为 0-99"
     width="580"
-    :quick-values="[1, 2, 3, 4, 5, 10, 20, { label: '82139', value: 89 }]"
+    :quick-options="[1, 2, 3, 4, 5, 10, 20, { label: '82139', value: 89 }]"
     :quick-position="otherParams.quickPosition"
     :min="0"
     mb

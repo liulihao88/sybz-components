@@ -72,8 +72,8 @@ inputNumber/usually
 |          `height`          | 组件总高度                                                                   | string / number                                 | `''`       |
 |          `theme`           | 主题样式                                                                     | `default` / `chenghua` / `shijingshan` / `sybz` | `default`  |
 |           `size`           | 输入框尺寸                                                                   | `''` / `large` / `default` / `small`            | `''`       |
-|       `quickValues`        | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                                           | `[]`       |
-|      `quickPosition`       | 快速填充组位置，`before` / `after`                                           | string                                          | `before`   |
+|       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                                           | `[]`       |
+|      `quickPosition`       | 快速填充组位置，`before` / `after` / `top` / `bottom`                        | string                                          | `before`   |
 |        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                                          | `{}`       |
 |    `controls-position`     | 控制按钮位置                                                                 | `''` / `right`                                  | `right`    |
 |         `subAttrs`         | 外层容器额外属性                                                             | object                                          | `{}`       |
@@ -108,7 +108,7 @@ inputNumber/usually
 - 传入 `title` 后会在左侧渲染 `s-comp-title`，用于和其他表单组件保持一致。
 - 传入 `top-title` 后标题会嵌入输入框上边框，可与左侧 `title` 同时使用。
 - 支持透传 `el-input-number` 的命名插槽。
-- `quickValues` 使用 `s-radio` 的 button 模式渲染，默认尺寸为 `small`，输入框显式设置 `size` 时跟随；超出 `min` / `max` 的值会自动禁用，数量过多时横向滚动。
+- `quickOptions` 使用 `s-radio` 的 button 模式渲染，默认尺寸为 `small`，输入框显式设置 `size` 时跟随；超出 `min` / `max` 的值会自动禁用，数量过多时横向滚动。
 - 在 `s-form` 内请使用字段的 `required` / `rules`，星号和错误由 `el-form-item` 渲染。
 
 ### 宽高布尔写法

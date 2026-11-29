@@ -1,7 +1,9 @@
-import { computed, nextTick, ref } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, ref } from 'vue'
 import type { ComputedRef, Ref } from 'vue'
 import { $toast } from '@sybz-components/utils'
 import { useFormItem } from 'element-plus'
+import { S_FIELD_GROUP_KEY } from './useFieldGroup'
+import type { SFieldGroupFieldApi } from './useFieldGroup'
 import type { SFieldErrorMode, SFieldValidateResult, SFormRule } from '../types/component-props'
 
 export interface UseFieldValidateOptions {
@@ -104,24 +106,28 @@ export default function useFieldValidate(options: UseFieldValidateOptions): UseF
     return result
   }
 
-  const validate = async (validateOptions: { showMessage?: boolean } = {}) => {
+  const validateResult = async (): Promise<SFieldValidateResult> => {
     if (formItem?.prop) {
       try {
         const valid = await formItem.validate('')
-        return valid !== false
+        return { valid: valid !== false, message: '' }
       } catch {
-        return false
+        return { valid: false, message: '' }
       }
     }
 
     if (!normalizedRules.value.length) {
       errorMessage.value = ''
-      return true
+      return { valid: true, message: '' }
     }
 
-    const result = await runValidate('')
+    return runValidate('')
+  }
 
-    if (!result.valid && errorMode.value === 'toast' && validateOptions.showMessage !== false) {
+  const validate = async (validateOptions: { showMessage?: boolean } = {}) => {
+    const result = await validateResult()
+
+    if (standalone && !result.valid && errorMode.value === 'toast' && validateOptions.showMessage !== false) {
       $toast.error(result.message || defaultMessage.value)
     }
 
@@ -154,6 +160,21 @@ export default function useFieldValidate(options: UseFieldValidateOptions): UseF
     'is-required': isRequired.value,
     'is-error': isError.value,
   }))
+
+  // 包在 s-field-group 内时注册到分组，由分组统一校验；s-form 内的字段仍由 el-form-item 接管。
+  const fieldGroup = inject(S_FIELD_GROUP_KEY, null)
+
+  if (fieldGroup && standalone) {
+    const fieldApi: SFieldGroupFieldApi = {
+      validate: (validateOptions) => validate(validateOptions),
+      validateResult,
+      label: () => options.label?.(),
+      clearValidate,
+    }
+
+    fieldGroup.register(fieldApi)
+    onBeforeUnmount(() => fieldGroup.unregister(fieldApi))
+  }
 
   return {
     standalone,

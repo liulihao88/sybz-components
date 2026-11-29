@@ -9,6 +9,9 @@ export type { UseCommonPropsReturn } from './useCommonProps'
 export { default as useFieldValidate } from './useFieldValidate'
 export type { UseFieldValidateOptions, UseFieldValidateReturn } from './useFieldValidate'
 
+export { S_FIELD_GROUP_KEY } from './useFieldGroup'
+export type { SFieldGroupContext, SFieldGroupFieldApi } from './useFieldGroup'
+
 export { default as useFlexFillSize } from './useFlexFillSize'
 export type { UseFlexFillSizeOptions } from './useFlexFillSize'
 

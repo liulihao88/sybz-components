@@ -3,9 +3,22 @@
     class="s-input"
     v-bind="mergedProps.subAttrs"
     :style="[mergedStyle, style]"
-    :class="[inputClass, fieldClass, { 'is-required': mergedProps.required }]"
+    :class="[
+      inputClass,
+      fieldClass,
+      { 'is-required': mergedProps.required, 'has-quick-top': quickTop, 'has-quick-bottom': quickBottom },
+    ]"
   >
+    <div v-if="quickTop" class="s-input__quick is-top">
+      <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
+    </div>
     <div class="s-input__row">
+      <QuickFill
+        v-if="quickBefore"
+        v-bind="quickFillProps"
+        @update:model-value="handleQuickUpdate"
+        @select="handleQuickSelect"
+      />
       <el-tooltip
         :content="inputTooltipContent"
         :disabled="inputTooltipDisabled"
@@ -110,6 +123,12 @@
           <s-icon v-if="showTextareaClear" icon="circle-close" class="s-input__clear" @click="clearTextareaValue" />
         </div>
       </el-tooltip>
+      <QuickFill
+        v-if="quickAfter"
+        v-bind="quickFillProps"
+        @update:model-value="handleQuickUpdate"
+        @select="handleQuickSelect"
+      />
       <FieldTip
         v-if="mergedProps.content"
         :content="mergedProps.content"
@@ -117,6 +136,9 @@
         :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
         :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
       />
+    </div>
+    <div v-if="quickBottom" class="s-input__quick is-bottom">
+      <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
     </div>
 
     <FieldValidator
@@ -132,7 +154,14 @@
 </template>
 
 <script setup lang="ts">
-import type { SFieldTipProps, SFormRule, SybzComponentTheme } from '../../../types/component-props'
+import type {
+  SFieldTipProps,
+  SFormRule,
+  SQuickFillOption,
+  SQuickFillProps,
+  SQuickFillValue,
+  SybzComponentTheme,
+} from '../../../types/component-props'
 import { ref, computed, useAttrs, useSlots, watch, nextTick, getCurrentInstance, onBeforeUnmount } from 'vue'
 import { useVModel } from '@vueuse/core'
 import { processWidth, getType, $toast } from '@sybz-components/utils'
@@ -144,6 +173,7 @@ import { useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
 import FieldValidator from '../../common/FieldValidator.vue'
 import FieldTip from '../../common/FieldTip.vue'
+import QuickFill from '../../common/QuickFill.vue'
 const attrs = useAttrs()
 const slots = useSlots()
 const instance = getCurrentInstance()
@@ -163,7 +193,7 @@ const normalizeInputSize = (size: unknown): InputSize | undefined => {
   return size ? (size as InputSize) : undefined
 }
 
-interface SInputProps extends SFieldTipProps {
+interface SInputProps extends SFieldTipProps, SQuickFillProps {
   modelValue: any
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
@@ -209,6 +239,9 @@ const props = withDefaults(defineProps<SInputProps>(), {
   tooltipAttrs: () => ({}),
   contentAttrs: () => ({}),
   hideTooltip: false,
+  quickOptions: () => [],
+  quickPosition: 'before',
+  quickAttrs: () => ({}),
   // 适用于el-autocomplete
   options: undefined,
   content: '',
@@ -223,6 +256,7 @@ const emits = defineEmits<{
   'debounced-input': [value: any]
   search: [value: any, event?: MouseEvent | KeyboardEvent]
   clear: []
+  'quick-select': [value: any, option: SQuickFillOption, index: number]
 }>()
 const mergedProps = useGlobalComponentConfig('input', props)
 const { style } = useStyleProps()
@@ -269,6 +303,47 @@ const showTextareaClear = computed(
   () => attrs.type === 'textarea' && isClearable.value && Boolean(data.value) && !isDisabled.value,
 )
 const showSearchButton = computed(() => mergedProps.value.search && attrs.type !== 'textarea')
+
+const quickOptions = computed<SQuickFillOption[]>(() =>
+  (mergedProps.value.quickOptions ?? []).map((item: SQuickFillValue) => {
+    const config = typeof item === 'object' && item !== null ? item : undefined
+    const rawValue = config ? config.value : item
+
+    return {
+      label: config?.label ?? String(rawValue),
+      value: rawValue,
+      disabled: Boolean(config?.disabled),
+    }
+  }),
+)
+
+const quickPosition = computed(() => mergedProps.value.quickPosition ?? 'before')
+const quickBefore = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'before')
+const quickAfter = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'after')
+const quickTop = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'top')
+const quickBottom = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'bottom')
+
+const quickFillProps = computed(() => ({
+  modelValue: data.value,
+  options: quickOptions.value,
+  size: (mergedProps.value.size as 'small' | 'default' | 'large') || undefined,
+  disabled: isDisabled.value,
+  quickAttrs: mergedProps.value.quickAttrs,
+}))
+
+const handleQuickUpdate = (value: any) => {
+  data.value = value
+  handleChange()
+  emitDebouncedInput(value, true)
+
+  if (value === '' || value === null || value === undefined) {
+    hideInputTooltip()
+  }
+}
+
+const handleQuickSelect = (value: any, option: SQuickFillOption | undefined, index: number) => {
+  emits('quick-select', value, option ?? { label: String(value), value }, index)
+}
 
 // `max-length` 未声明为 props 时会保留在 attrs 中；实例显式传入的值应覆盖全局配置。
 const effectiveMaxLength = computed(
@@ -506,6 +581,9 @@ const mergedAttrs = computed(() => {
   delete merged.contentAttrs
   delete merged.tooltipAttrs
   delete merged.dangerouslyUseHTMLString
+  delete merged.quickOptions
+  delete merged.quickPosition
+  delete merged.quickAttrs
   // 校验相关属性由组件自行处理，避免透传成原生属性。
   delete merged.rules
   delete merged.errorMode
@@ -559,6 +637,40 @@ defineExpose({
     :deep(.el-textarea__inner:hover),
     :deep(.el-textarea__inner.is-focus) {
       box-shadow: 0 0 0 1px var(--el-color-danger) inset;
+    }
+  }
+
+  .s-input__quick {
+    display: flex;
+    width: 100%;
+  }
+
+  .s-input__quick.is-top {
+    margin-bottom: 8px;
+  }
+
+  .s-input__quick.is-bottom {
+    margin-top: 8px;
+  }
+
+  &.has-quick-top,
+  &.has-quick-bottom {
+    &.is-required {
+      padding-left: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &.is-required .s-input__row {
+      position: relative;
+      box-sizing: border-box;
+      padding-left: 10px;
+
+      &::before {
+        @include field.s-field-star;
+      }
     }
   }
 

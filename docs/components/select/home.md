@@ -176,6 +176,9 @@ select/top-title
 |    `optionsExpression`     | 远程结果取值表达式                                                           | string                               | `''`                    |
 |        `emptyColor`        | 选项为空时是否高亮边框                                                       | boolean                              | `false`                 |
 |       `showTooltip`        | 选中项文本溢出时是否显示 tooltip                                             | boolean                              | `true`                  |
+|       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                                | `[]`                    |
+|      `quickPosition`       | 快速填充组位置，`before` / `after` / `top` / `bottom`                        | string                               | `before`                |
+|        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                               | `{}`                    |
 |       `tooltipAttrs`       | 选中项溢出提示 tooltip 额外属性                                              | object                               | `{}`                    |
 |         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                         | string                               | `''`                    |
 |       `contentAttrs`       | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`            | object                               | `{}`                    |
@@ -190,6 +193,7 @@ select/top-title
 | `update:modelValue` | 选中值变化时触发                                                                                           |
 |      `change`       | 值变化时触发                                                                                               |
 |   `changeSelect`    | 组件内部切换选项时触发，参数为 `{ value, label, option, index }`；多选时各字段为数组，清空时为 `undefined` |
+|   `quick-select`    | 点击快速填充值时触发，参数为 `(value, option, index)`                                                      |
 
 命名事件函数需要显式标注类型，TypeScript 无法从模板事件反向推断脚本区函数参数。组件库已导出 `SSelectChangeContext`：
 
@@ -213,6 +217,7 @@ function changeSelect({ value, label, option, index }: SSelectChangeContext) {
 - 组件基于 `el-select` 封装，绝大多数原生属性都可以直接透传。
 - 多选模式下支持全选、反选和上下快速切换；全选栏中除反选按钮外的任意位置均可切换全选状态。在 `s-form` 中，多选框与快速切换按钮会随标签换行一起增高。
 - 默认推荐使用 `options` 配置；未传 `options` 时，也支持在默认插槽中直接书写 `el-option`。
+- `quickOptions` 目前在单选模式显示，多选模式下隐藏，避免把单个值误写进多选数组。
 - 在 `s-form` 内请使用字段的 `required` / `rules`，星号和错误由 `el-form-item` 渲染。
 
 ### 问题

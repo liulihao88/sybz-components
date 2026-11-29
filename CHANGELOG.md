@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-11-29 09:35:00 新增 `s-field-group` 字段分组组件，以及 `@sybz-components/utils` 的 `validateFields` 和 `getValidateStatusMessage`：独立使用的 `s-input` / `s-select` / `s-input-number` / `s-date-picker` 包进分组后直接 `groupRef.validate()` / `clearValidate()` 一次处理组内全部字段；字段按 provide/inject 自动注册、卸载自动移除，嵌套分组向上汇总；`validate()` 的 Promise 行为、提示文案选择和 `message` / `detail` / `showMessage` 参数与 `s-form` 保持一致（失败 reject 错误状态对象），校验失败只提示一次
 - 2026-11-28 11:13:00 `s-menu` 新增 `expandOnHover`（默认 true）：收起后鼠标移入临时展开为完整菜单，展开宽度用等量负外边距抵消、始终按 64px 占位，投影悬浮在页面内容上方而不挤占布局；移出后恢复收起。设为 false 时保留收起态原有的菜单项 hover 高亮
 - 2026-11-27 16:20:00 `inputLabel` 重命名为 `inputTag`（`SInputTag` / `s-input-tag`）：新增可配置分隔符正则 `splitRegExp`（默认按中英文逗号、顿号、分号、空白切分）、`allowDuplicate`、`maxCount`、`placeholder`、`singleLine`（默认 true 单行左右滚动，false 时自动换行、高度随标签数变化）、`disabled`、`clearable`、退格删除、粘贴即分割，新增 `change` / `add` / `remove` / `clear` 事件、`tag` 插槽和 `tagAttrs`（标签改用 `s-tag` 渲染，可透传 type / effect / size / round / theme 等），并重写样式（单行模式下标签超出时在控件内左右滚动，聚焦边框保持 1px；禁用时不再渲染输入框，重复项只提示、不清空输入；标签文字可选中复制，标签关闭按钮与整体清空按钮仅鼠标移入时显示，关闭按钮改为浮层定位在标签右上角、图标水平垂直居中且完全不参与布局，避免换行边缘 hover 时上下抖动，清空按钮垂直居中）
 - 2026-11-27 14:20:00 `@sybz-components/utils` 修复 `validate`：`decimal`/`port` 正则补上边界、`between`/`same` 不再重复回调、非必填空值不再被格式校验拦截、`pureValid` 对所有内置类型都返回布尔值（`same` 纯校验用 `compare`），缺少 `reg` 的 `custom` 降级为必填校验

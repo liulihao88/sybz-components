@@ -13,6 +13,12 @@
     <div>v-model（即时）：{{ keyword }}</div>
     <div>debounced-input（用于请求）：{{ requestedKeyword }}</div>
     <s-input
+      v-model="quickInput"
+      width="320"
+      :quick-options="['全部', '待处理', '已完成']"
+      placeholder="quickOptions"
+    />
+    <s-input
       v-model="input"
       title="密码框"
       style="width: 240px"
@@ -52,6 +58,7 @@ import { ref } from 'vue'
 
 const required = ref(false)
 const input = ref('')
+const quickInput = ref('')
 const keyword = ref('')
 const requestedKeyword = ref('')
 const debounce = ref<boolean | number>(0)

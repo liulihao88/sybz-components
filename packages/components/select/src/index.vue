@@ -17,109 +17,125 @@
         'has-custom-height': mergedProps.height,
         's-select--top-title': !!mergedProps.topTitle,
         's-select--empty-highlighted': isEmpty(sOptions, true) && mergedProps.emptyColor,
+        'has-quick-top': quickTop,
+        'has-quick-bottom': quickBottom,
       },
     ]"
   >
-    <s-comp-title v-bind="compTitleProps" />
-    <el-tooltip
-      v-bind="mergedTooltipAttrs"
-      :content="selectTooltipContent"
-      :disabled="!mergedProps.showTooltip || selectTooltipDisabled"
-      :visible="selectTooltipVisible"
-      :persistent="false"
-      transition="s-select-tooltip-no-transition"
-    >
-      <div class="s-select__tooltip-trigger" @mouseleave="hideSelectTooltip" @mouseover="updateSelectTooltip">
-        <TopTitleOutline
-          v-if="mergedProps.topTitle"
-          :title="mergedProps.topTitle"
-          :square-left="Boolean(mergedProps.title)"
-          :square-right="mergedProps.showQuick"
-        />
-        <el-select
-          ref="selectRef"
-          v-model="childSelectedValue"
-          class="s-select__select"
-          :class="isEmpty(sOptions, true) && emptyColor ? 's-select__empty' : ''"
-          :placeholder="selectPlaceholder"
-          :popper-class="selectPopperClass"
-          :multiple="multiple"
-          :loading="isLoading"
-          v-bind="selectAttrs"
-          @blur="handleBlur"
-          @clear="hideSelectTooltip"
-          @change="changeHandler"
-        >
-          <template v-if="mergedProps.showPrefix" #prefix>
-            <slot name="prefix">
-              <span v-if="Array.isArray(childSelectedValue)" class="s-select__fraction">
-                <span class="s-select__fraction-text">{{ childSelectedValue.length }}</span>
-                <span class="s-select__fraction-line"></span>
-                <span class="s-select__fraction-text">{{ sOptions.length }}</span>
-              </span>
-              <span v-else class="s-select__fraction-text s-select__fraction-text--absolute">
-                {{ sOptions.length }}
-              </span>
-            </slot>
-          </template>
-          <template v-if="$slots.label" #label="arg">
-            <slot name="label" v-bind="arg" />
-          </template>
-          <template v-if="$slots.header || (multiple && mergedProps.showAll && sOptions.length > 0)" #header>
-            <div v-if="$slots.header" class="s-select__custom-header"><slot name="header" /></div>
-            <div
-              v-if="multiple && mergedProps.showAll && sOptions.length > 0"
-              class="s-select__bulk-actions"
-              @click="selectAll(!selectChecked)"
-            >
-              <el-checkbox
-                v-model="selectChecked"
-                :indeterminate="indeterminate"
-                class="s-select__all-select"
-                @click.stop
-                @change="selectAll"
-              >
-                全选
-              </el-checkbox>
-              <s-button type="text" size="small" class="reverse-select" h @click.stop="reverseSelect">反选</s-button>
-            </div>
-          </template>
-          <template v-for="(arg, name, index) in noDefaultSlots" #[name]>
-            <slot :name="name" v-bind="arg" :index="index" />
-          </template>
-
-          <slot v-if="sOptions.length === 0" :options="sOptions" :item="{}" />
-          <template v-else>
-            <el-option
-              v-for="(item, index) in sOptions"
-              :key="getOptionKey(item, index)"
-              :label="getOptionLabel(item, index)"
-              :value="getOptionValue(item)"
-              :disabled="getOptionDisabled(item, index)"
-            >
-              <slot :options="sOptions" :item="item" />
-            </el-option>
-          </template>
-        </el-select>
-        <el-icon v-if="isLoading" class="s-select__loading" aria-label="加载中"><Loading /></el-icon>
-      </div>
-    </el-tooltip>
-
-    <span v-if="mergedProps.showQuick" class="s-select__select-box" @mousedown.prevent>
-      <span class="s-select__select-box__inner">
-        <s-icon icon="ArrowUp" :size="quickIconSize" :disabled="quickDisabled" @click="quickSelect(false)" />
-        <div class="s-select__divider" />
-        <s-icon icon="ArrowDown" :size="quickIconSize" :disabled="quickDisabled" @click="quickSelect(true)" />
+    <div v-if="quickTop" class="s-select__quick is-top">
+      <QuickFill v-bind="quickFillProps" @select="handleQuickSelect" />
+    </div>
+    <div class="s-select__row">
+      <span v-if="quickBefore" class="s-select__quick is-before">
+        <QuickFill v-bind="quickFillProps" @select="handleQuickSelect" />
       </span>
-    </span>
-    <span v-if="mergedProps.content" class="s-select__tip">
-      <FieldTip
-        :content="mergedProps.content"
-        :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
-        :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
-        :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
-      />
-    </span>
+      <s-comp-title v-bind="compTitleProps" />
+      <el-tooltip
+        v-bind="mergedTooltipAttrs"
+        :content="selectTooltipContent"
+        :disabled="!mergedProps.showTooltip || selectTooltipDisabled"
+        :visible="selectTooltipVisible"
+        :persistent="false"
+        transition="s-select-tooltip-no-transition"
+      >
+        <div class="s-select__tooltip-trigger" @mouseleave="hideSelectTooltip" @mouseover="updateSelectTooltip">
+          <TopTitleOutline
+            v-if="mergedProps.topTitle"
+            :title="mergedProps.topTitle"
+            :square-left="Boolean(mergedProps.title)"
+            :square-right="mergedProps.showQuick"
+          />
+          <el-select
+            ref="selectRef"
+            v-model="childSelectedValue"
+            class="s-select__select"
+            :class="isEmpty(sOptions, true) && emptyColor ? 's-select__empty' : ''"
+            :placeholder="selectPlaceholder"
+            :popper-class="selectPopperClass"
+            :multiple="multiple"
+            :loading="isLoading"
+            v-bind="selectAttrs"
+            @blur="handleBlur"
+            @clear="hideSelectTooltip"
+            @change="changeHandler"
+          >
+            <template v-if="mergedProps.showPrefix" #prefix>
+              <slot name="prefix">
+                <span v-if="Array.isArray(childSelectedValue)" class="s-select__fraction">
+                  <span class="s-select__fraction-text">{{ childSelectedValue.length }}</span>
+                  <span class="s-select__fraction-line"></span>
+                  <span class="s-select__fraction-text">{{ sOptions.length }}</span>
+                </span>
+                <span v-else class="s-select__fraction-text s-select__fraction-text--absolute">
+                  {{ sOptions.length }}
+                </span>
+              </slot>
+            </template>
+            <template v-if="$slots.label" #label="arg">
+              <slot name="label" v-bind="arg" />
+            </template>
+            <template v-if="$slots.header || (multiple && mergedProps.showAll && sOptions.length > 0)" #header>
+              <div v-if="$slots.header" class="s-select__custom-header"><slot name="header" /></div>
+              <div
+                v-if="multiple && mergedProps.showAll && sOptions.length > 0"
+                class="s-select__bulk-actions"
+                @click="selectAll(!selectChecked)"
+              >
+                <el-checkbox
+                  v-model="selectChecked"
+                  :indeterminate="indeterminate"
+                  class="s-select__all-select"
+                  @click.stop
+                  @change="selectAll"
+                >
+                  全选
+                </el-checkbox>
+                <s-button type="text" size="small" class="reverse-select" h @click.stop="reverseSelect">反选</s-button>
+              </div>
+            </template>
+            <template v-for="(arg, name, index) in noDefaultSlots" #[name]>
+              <slot :name="name" v-bind="arg" :index="index" />
+            </template>
+
+            <slot v-if="sOptions.length === 0" :options="sOptions" :item="{}" />
+            <template v-else>
+              <el-option
+                v-for="(item, index) in sOptions"
+                :key="getOptionKey(item, index)"
+                :label="getOptionLabel(item, index)"
+                :value="getOptionValue(item)"
+                :disabled="getOptionDisabled(item, index)"
+              >
+                <slot :options="sOptions" :item="item" />
+              </el-option>
+            </template>
+          </el-select>
+          <el-icon v-if="isLoading" class="s-select__loading" aria-label="加载中"><Loading /></el-icon>
+        </div>
+      </el-tooltip>
+
+      <span v-if="mergedProps.showQuick" class="s-select__select-box" @mousedown.prevent>
+        <span class="s-select__select-box__inner">
+          <s-icon icon="ArrowUp" :size="quickIconSize" :disabled="quickDisabled" @click="quickSelect(false)" />
+          <div class="s-select__divider" />
+          <s-icon icon="ArrowDown" :size="quickIconSize" :disabled="quickDisabled" @click="quickSelect(true)" />
+        </span>
+      </span>
+      <span v-if="quickAfter" class="s-select__quick is-after">
+        <QuickFill v-bind="quickFillProps" @select="handleQuickSelect" />
+      </span>
+      <span v-if="mergedProps.content" class="s-select__tip">
+        <FieldTip
+          :content="mergedProps.content"
+          :dangerouslyUseHTMLString="mergedProps.dangerouslyUseHTMLString"
+          :icon-attrs="mergedProps.contentAttrs?.iconAttrs"
+          :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
+        />
+      </span>
+    </div>
+    <div v-if="quickBottom" class="s-select__quick is-bottom">
+      <QuickFill v-bind="quickFillProps" @select="handleQuickSelect" />
+    </div>
     <FieldValidator
       v-if="standalone && normalizedRules.length"
       ref="fieldValidatorRef"
@@ -133,7 +149,14 @@
 </template>
 
 <script setup lang="ts">
-import type { SFieldTipProps, SFormRule, SybzComponentTheme } from '../../../types/component-props'
+import type {
+  SFieldTipProps,
+  SFormRule,
+  SQuickFillOption,
+  SQuickFillProps,
+  SQuickFillValue,
+  SybzComponentTheme,
+} from '../../../types/component-props'
 import { ref, getCurrentInstance, useAttrs, watch, useSlots, computed, nextTick } from 'vue'
 import { processWidth, isEmpty } from '@sybz-components/utils'
 import { ElSelect, useFormSize } from 'element-plus'
@@ -144,6 +167,7 @@ import { useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
 import FieldValidator from '../../common/FieldValidator.vue'
 import FieldTip from '../../common/FieldTip.vue'
+import QuickFill from '../../common/QuickFill.vue'
 
 defineOptions({
   name: 'SSelect',
@@ -166,6 +190,7 @@ const emits = defineEmits<{
   changeSelect: [context: SSelectChangeContext]
   'update:modelValue': [value: unknown]
   change: [value: unknown]
+  'quick-select': [value: unknown, option: SQuickFillOption, index: number]
 }>()
 const slots = useSlots()
 const noDefaultSlots = computed<Record<string, any>>(() => {
@@ -176,7 +201,7 @@ const noDefaultSlots = computed<Record<string, any>>(() => {
   return copySlots
 })
 
-interface SelectProps extends SFieldTipProps {
+interface SelectProps extends SFieldTipProps, SQuickFillProps {
   modelValue?: any[] | string | number
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
@@ -265,6 +290,41 @@ const props = withDefaults(defineProps<SelectProps>(), {
 const mergedProps = useGlobalComponentConfig('select', props)
 const isLoading = computed(() => mergedProps.value.loading === true)
 const isSimple = computed(() => props.simple || props.type === 'simple')
+
+const quickOptions = computed<SQuickFillOption[]>(() =>
+  (mergedProps.value.quickOptions ?? []).map((item: SQuickFillValue) => {
+    const config = typeof item === 'object' && item !== null ? item : undefined
+    const rawValue = config ? config.value : item
+
+    return {
+      label: config?.label ?? String(rawValue),
+      value: rawValue,
+      disabled: Boolean(config?.disabled),
+    }
+  }),
+)
+
+const quickPosition = computed(() => mergedProps.value.quickPosition ?? 'before')
+const hasQuick = computed(() => !mergedProps.value.multiple && quickOptions.value.length > 0)
+const quickBefore = computed(() => hasQuick.value && quickPosition.value === 'before')
+const quickAfter = computed(() => hasQuick.value && quickPosition.value === 'after')
+const quickTop = computed(() => hasQuick.value && quickPosition.value === 'top')
+const quickBottom = computed(() => hasQuick.value && quickPosition.value === 'bottom')
+
+const quickFillProps = computed(() => ({
+  modelValue: childSelectedValue.value,
+  options: quickOptions.value,
+  size: (mergedProps.value.size as 'small' | 'default' | 'large') || undefined,
+  disabled: parseDisabled.value || isLoading.value,
+  quickAttrs: mergedProps.value.quickAttrs,
+}))
+
+const handleQuickSelect = (value: unknown, option: SQuickFillOption | undefined, index: number) => {
+  if (mergedProps.value.multiple) return
+
+  changeHandler(value)
+  emits('quick-select', value, option ?? { label: String(value), value }, index)
+}
 const { style } = useStyleProps()
 const compTitleProps = computed(() => {
   const titleProps: Record<string, any> = {
@@ -547,7 +607,10 @@ const selectStyle = computed(() => {
 
   if (mergedProps.value.height) {
     const selectHeight = processWidth(mergedProps.value.height, true)
-    style.height = selectHeight
+    style['--s-select-control-height'] = selectHeight
+    if (!quickTop.value && !quickBottom.value) {
+      style.height = selectHeight
+    }
     // 百分比只用于外层高度，避免内部最小高度重复解析及字号使用百分比计算。
     const isPercentageHeight = selectHeight.includes('%')
     const minHeight = isPercentageHeight ? '0px' : selectHeight
@@ -742,10 +805,20 @@ defineExpose({
   --s-select-quick-width: 24px;
   --s-select-loading-color: var(--s-sybz-primary);
   display: inline-flex;
+  flex-direction: column;
   width: 316px;
   min-height: var(--s-select-min-height);
   align-items: stretch;
   vertical-align: bottom;
+
+  .s-select__row {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--s-select-min-height);
+    height: var(--s-select-control-height, 100%);
+  }
 
   @include field.s-field-required;
 
@@ -810,6 +883,57 @@ defineExpose({
     display: inline-flex;
     flex: none;
     margin-left: 8px;
+  }
+
+  .s-select__quick {
+    display: inline-flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 60%;
+  }
+
+  .s-select__quick.is-before {
+    margin-right: 8px;
+  }
+
+  .s-select__quick.is-after {
+    margin-left: 8px;
+  }
+
+  .s-select__quick.is-top,
+  .s-select__quick.is-bottom {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .s-select__quick.is-top {
+    margin-bottom: 8px;
+  }
+
+  .s-select__quick.is-bottom {
+    margin-top: 8px;
+  }
+
+  &.has-quick-top,
+  &.has-quick-bottom {
+    &.is-required {
+      padding-left: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &.is-required .s-select__row {
+      position: relative;
+      box-sizing: border-box;
+      padding-left: 10px;
+
+      &::before {
+        @include field.s-field-star;
+      }
+    }
   }
   .s-select__loading {
     position: absolute;

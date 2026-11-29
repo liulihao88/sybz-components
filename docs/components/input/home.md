@@ -20,7 +20,7 @@ input/base
 
 基础写法：`<s-input v-model="keyword" debounce @debounced-input="loadDocuments" />`。`debounce` 为 `true` 时使用 500 毫秒防抖，也可写 `:debounce="300"` 指定毫秒数。`v-model` 每次输入都立即更新；停止输入后触发一次 `debounced-input(value)`，可在事件处理函数中请求接口。清空时立即触发。若请求可能交错返回，业务层仍需取消旧请求或忽略过期响应。示例同时演示 `rules` 校验：写法与 s-form 一致，`required: true` 时显示红色星号，`trigger: []` 时只在 `ref.validate()` 时校验；`error-mode` 默认 `inline`（底部文案 + 红框），设为 `toast` 时改用顶部 `$toast` 且只在手动校验时提示。
 
-:::demo 展示输入防抖及 Element Plus Input 属性透传。属性：`debounce` 类型 `boolean / number`，可选 `false / true / 毫秒数`，`true` 对应 500ms，`false` 和 `0` 表示立即触发，默认值 `0`；`type`、`show-password` 等继承 `el-input`。
+:::demo 展示输入防抖及 Element Plus Input 属性透传。属性：`debounce` 类型 `boolean / number`，可选 `false / true / 毫秒数`，`true` 对应 500ms，`false` 和 `0` 表示立即触发，默认值 `0`；`type`、`show-password` 等继承 `el-input`；`quickOptions` 类型 `array`，默认值 `[]`，快速按钮组默认 `small`。
 input/other
 :::
 
@@ -109,6 +109,9 @@ input/top-title
 |           `size`           | 输入框尺寸                                                                   | string                    | `''`            |
 |          `theme`           | 输入框主题                                                                   | string                    | `default`       |
 |      `showWordLimit`       | 是否显示字数统计                                                             | boolean / string          | `false`         |
+|       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                     | `[]`            |
+|      `quickPosition`       | 快速填充组位置，`before` / `after` / `top` / `bottom`                        | string                    | `before`        |
+|        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                    | `{}`            |
 |          `block`           | 是否按块级宽度展示                                                           | boolean                   | `false`         |
 |      `disPlaceholder`      | 禁用态下显示的占位文案                                                       | string                    | `''`            |
 |         `subAttrs`         | 外层容器额外属性                                                             | object                    | `{}`            |
@@ -130,6 +133,7 @@ input/top-title
 | `search`          | 点击搜索按钮、按 Enter 或在启用搜索时清空输入框 | `(value, event?: MouseEvent / KeyboardEvent)` |
 | `debounced-input` | 停止输入后触发，清空时立即触发                  | `(value: any)`                                |
 | `clear`           | Element Plus 清空事件，覆盖默认空值搜索         | `()`                                          |
+| `quick-select`    | 点击快速填充值时触发                            | `(value, option, index)`                      |
 
 ### 方法
 

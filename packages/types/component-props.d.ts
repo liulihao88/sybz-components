@@ -211,6 +211,19 @@ export interface SFieldValidateResult {
 }
 
 /**
+ * s-field-group 字段分组：把独立使用的表单控件包在一起，用组件的 ref 一次校验、
+ * 清除组内所有字段的校验状态，校验逻辑与 s-form 保持一致。
+ */
+export interface SFieldGroupProps {
+  /** 组内字段校验失败时的提示文案；不传时按失败类型自动选择，传空字符串可关闭提示 */
+  message?: string
+  /** 是否在提示文案后追加失败字段标题，默认 false */
+  detail?: boolean
+  /** 校验失败时是否显示 $toast 提示，默认 true */
+  showMessage?: boolean
+}
+
+/**
  * 表单控件的独立校验能力，规则写法与 s-form / el-form-item 的 rules 一致。
  * 在 s-form 内由 el-form-item 接管，组件自身不重复渲染星号和错误。
  */
@@ -400,7 +413,7 @@ export type SDialogPanelProps = Partial<Omit<DialogPropsPublic & DrawerPropsPubl
 
 export type SDialogProps = SDialogSelfProps & SDialogPanelProps
 
-export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps {
+export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps, SQuickFillProps {
   modelValue: any
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
@@ -434,6 +447,8 @@ export interface SInputEmits {
   search: [value: any, event?: MouseEvent | KeyboardEvent]
   /** Element Plus 清空事件；设置后覆盖默认的空值搜索 */
   clear: []
+  /** 点击快速填充值时触发 */
+  'quick-select': [value: any, option: SQuickFillOption, index: number]
 }
 
 export type SInputProps = SInputSelfProps & Partial<Omit<InputPropsPublic, keyof SInputSelfProps>>
@@ -450,9 +465,9 @@ export type SQuickFillValue = string | number | SQuickFillOption
 
 export interface SQuickFillProps {
   /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
-  quickValues?: SQuickFillValue[]
-  /** 快速填充组位于控件前方或后方，默认 before */
-  quickPosition?: 'before' | 'after'
+  quickOptions?: SQuickFillValue[]
+  /** 快速填充组位置，默认 before */
+  quickPosition?: 'before' | 'after' | 'top' | 'bottom'
   /** 透传给快速填充按钮组的属性 */
   quickAttrs?: SybzRecord
 }
@@ -1015,7 +1030,7 @@ export interface SSelectChangeContext<Option = SybzRecord, Value = unknown, Labe
   index: number | number[] | undefined
 }
 
-export interface SSelectSelfProps<Option = SybzRecord> extends SFieldTipProps, SFieldValidateProps {
+export interface SSelectSelfProps<Option = SybzRecord> extends SFieldTipProps, SFieldValidateProps, SQuickFillProps {
   modelValue?: any[] | string | number
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
@@ -1059,6 +1074,13 @@ export interface SSelectSelfProps<Option = SybzRecord> extends SFieldTipProps, S
 }
 
 export type SSelectProps = SSelectSelfProps & Partial<Omit<SelectPropsPublic, keyof SSelectSelfProps>>
+
+export interface SSelectEmits {
+  'update:modelValue': [value: unknown]
+  change: [value: unknown]
+  changeSelect: [context: SSelectChangeContext]
+  'quick-select': [value: unknown, option: SQuickFillOption, index: number]
+}
 
 export interface SSwitchSelfProps {
   /** 开关左侧标题，默认无标题 */

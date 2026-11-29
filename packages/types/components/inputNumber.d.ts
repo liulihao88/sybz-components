@@ -17,7 +17,7 @@ type ElInputNumberInstance = InstanceType<typeof ElInputNumber>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/inputNumber/home.html | 查看文档}
  *
- * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标和 quickValues 快速填充值。
+ * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标和 quickOptions 快速填充值。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus InputNumber 的公开属性。
  */
@@ -45,9 +45,9 @@ export type SInputNumberComponent = {
       /** 错误显示方式，默认 inline；toast 使用顶部 $toast，且只在手动 validate() 时提示 */
       errorMode?: SFieldErrorMode
       /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
-      quickValues?: SQuickFillValue[]
-      /** 快速填充组位于控件前方或后方，默认 before */
-      quickPosition?: 'before' | 'after'
+      quickOptions?: SQuickFillValue[]
+      /** 快速填充组位置，默认 before */
+      quickPosition?: 'before' | 'after' | 'top' | 'bottom'
       /** 透传给快速填充按钮组的属性 */
       quickAttrs?: SybzRecord
       /** 绑定值 */
@@ -65,7 +65,7 @@ export type SInputNumberComponent = {
       | 'contentAttrs'
       | 'rules'
       | 'errorMode'
-      | 'quickValues'
+      | 'quickOptions'
       | 'quickPosition'
       | 'quickAttrs'
       | 'modelValue'

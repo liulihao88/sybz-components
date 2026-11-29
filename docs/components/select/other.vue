@@ -45,6 +45,7 @@ const validateRequiredSelect = () => {
       v-model="singleValue"
       simple
       content="选择主要城市"
+      :quick-options="['北京', '上海', '广州']"
       :loading="loading"
       :required="required"
       :options="options"
