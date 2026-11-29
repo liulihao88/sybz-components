@@ -81,7 +81,7 @@ onMounted(loadTableData)
       <s-button size="small" type="primary" :loading="loading" @click="loadTableData">刷新数据</s-button>
     </div>
 
-    <s-table :columns="columns" :data="data" :loading="loading" :show-page="false" height="200" :sortable="true">
+    <s-table :columns="columns" :data="data" :loading="loading" :show-page="false" :sortable="true">
       <template #status="{ row }">
         <s-tag
           :type="row.status === '进行中' ? 'primary' : row.status === '已完成' ? 'success' : 'info'"
