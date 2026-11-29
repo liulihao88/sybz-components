@@ -7,7 +7,7 @@ import type {
   TableRow,
   TableSelectionType,
 } from '../table'
-import type { SybzThemeProps, SybzStyleProps } from '../component-props'
+import type { SybzDimensionProps, SybzThemeProps, SybzStyleProps } from '../component-props'
 
 type ElTableInstance = InstanceType<typeof ElTable>
 
@@ -67,6 +67,7 @@ export type STableComponent = {
       | 'sortable'
       | 'size'
       | 'theme'
+      | 'height'
       | 'background'
       | 'simple'
       | 'border'
@@ -84,6 +85,7 @@ export type STableComponent = {
       | 'selectionAttrs'
     > &
       SybzStyleProps &
+      SybzDimensionProps<STableProps> &
       SybzThemeProps<STableProps>
     $emit: ElTableInstance['$emit']
     $slots: ElTableInstance['$slots'] & {

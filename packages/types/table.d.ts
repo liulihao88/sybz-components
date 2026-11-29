@@ -154,6 +154,8 @@ export interface STableProps<Row extends TableRow = TableRow> {
   sortable?: boolean
   size?: string
   theme?: SybzComponentTheme
+  /** 表格高度；百分比 / vh / calc 时撑满父级并把分页固定在底部，其余值透传给 el-table */
+  height?: string | number
   /** 表格自身及表体背景色，支持 CSS 颜色值 */
   background?: string
   /** 是否使用简洁表格样式，去除单元格左右边框，默认 true */
