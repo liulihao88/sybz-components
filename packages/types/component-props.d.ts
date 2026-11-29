@@ -1071,6 +1071,8 @@ export interface SSelectSelfProps<Option = SybzRecord> extends SFieldTipProps, S
   showTooltip?: boolean
   /** 选中项溢出提示的 tooltip 属性 */
   tooltipAttrs?: SybzRecord
+  /** 下拉展开触发方式：click 点击展开，hover 鼠标移入展开、移出收起，focus 聚焦时展开；默认 click */
+  trigger?: 'click' | 'hover' | 'focus'
 }
 
 export type SSelectProps = SSelectSelfProps & Partial<Omit<SelectPropsPublic, keyof SSelectSelfProps>>

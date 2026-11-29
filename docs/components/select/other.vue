@@ -4,6 +4,7 @@ import { ref } from 'vue'
 const multiple = ref(false)
 const loading = ref(false)
 const required = ref(false)
+const trigger = ref<'click' | 'hover' | 'focus'>('click')
 const singleValue = ref('北京')
 const multipleValue = ref<string[]>(['北京', '上海'])
 const requiredValue = ref('')
@@ -29,6 +30,14 @@ const validateRequiredSelect = () => {
       ]"
     />
     <s-radio v-model="loading" title="loading" type="boolean" variant="button" />
+    <s-radio
+      v-model="trigger"
+      :options="['click', 'hover', 'focus']"
+      simple
+      title="trigger"
+      variant="button"
+      size="small"
+    />
     <s-select
       v-if="multiple"
       v-model="multipleValue"
@@ -37,6 +46,7 @@ const validateRequiredSelect = () => {
       content="选择主要城市"
       :loading="loading"
       :required="required"
+      :trigger="trigger"
       :options="options"
       title="多选"
     />
@@ -48,6 +58,7 @@ const validateRequiredSelect = () => {
       :quick-options="['北京', '上海', '广州']"
       :loading="loading"
       :required="required"
+      :trigger="trigger"
       :options="options"
       title="单选"
     />

@@ -38,7 +38,12 @@
         :persistent="false"
         transition="s-select-tooltip-no-transition"
       >
-        <div class="s-select__tooltip-trigger" @mouseleave="hideSelectTooltip" @mouseover="updateSelectTooltip">
+        <div
+          class="s-select__tooltip-trigger"
+          @mouseenter="handleHoverEnter"
+          @mouseleave="handleTriggerMouseLeave"
+          @mouseover="updateSelectTooltip"
+        >
           <TopTitleOutline
             v-if="mergedProps.topTitle"
             :title="mergedProps.topTitle"
@@ -58,6 +63,7 @@
             @blur="handleBlur"
             @clear="hideSelectTooltip"
             @change="changeHandler"
+            @visible-change="handleSelectVisibleChange"
           >
             <template v-if="mergedProps.showPrefix" #prefix>
               <slot name="prefix">
@@ -157,7 +163,7 @@ import type {
   SQuickFillValue,
   SybzComponentTheme,
 } from '../../../types/component-props'
-import { ref, getCurrentInstance, useAttrs, watch, useSlots, computed, nextTick } from 'vue'
+import { ref, getCurrentInstance, useAttrs, watch, useSlots, computed, nextTick, onBeforeUnmount } from 'vue'
 import { processWidth, isEmpty } from '@sybz-components/utils'
 import { ElSelect, useFormSize } from 'element-plus'
 import { Loading } from '@element-plus/icons-vue'
@@ -239,6 +245,8 @@ interface SelectProps extends SFieldTipProps, SQuickFillProps {
   showTooltip?: boolean
   /** 选中项溢出提示的 tooltip 属性 */
   tooltipAttrs?: Record<string, any>
+  /** 下拉展开触发方式：click 点击展开，hover 鼠标移入展开、移出收起，focus 聚焦时展开；默认 click */
+  trigger?: 'click' | 'hover' | 'focus'
   loading?: boolean
   /** 校验规则，写法同 s-form / el-form-item 的 rules；required: true 时显示红色星号 */
   rules?: SFormRule | SFormRule[]
@@ -280,6 +288,7 @@ const props = withDefaults(defineProps<SelectProps>(), {
   emptyColor: false,
   showTooltip: true,
   tooltipAttrs: () => ({}),
+  trigger: 'click',
   contentAttrs: () => ({}),
   content: '',
   dangerouslyUseHTMLString: true,
@@ -351,6 +360,9 @@ type SelectRef = {
   $el?: HTMLElement
   $emit?: (...args: any[]) => void
   optionsArray?: InlineOption[] | { value?: InlineOption[] }
+  toggleMenu?: () => void
+  dropdownMenuVisible?: boolean
+  popperRef?: HTMLElement | { value?: HTMLElement }
 }
 
 const sOptions = ref<SelectOption[]>(props.options)
@@ -409,12 +421,19 @@ const selectAttrs = computed<Record<string, any>>(() => {
     if (mergedProps.value[key] !== undefined) nextAttrs[key] = mergedProps.value[key]
   })
 
+  const focusTrigger = mergedProps.value.trigger === 'focus'
+  if (focusTrigger) {
+    delete nextAttrs['automatic-dropdown']
+    delete nextAttrs.automaticDropdown
+  }
+
   return {
     clearable: mergedProps.value.clearable ?? true,
     disabled: mergedProps.value.disabled,
     filterable: true,
     size: mergedProps.value.size || undefined,
     ...nextAttrs,
+    ...(focusTrigger ? { automaticDropdown: true } : {}),
     ...(mergedProps.value.topTitle && !nextAttrs['aria-label'] ? { 'aria-label': mergedProps.value.topTitle } : {}),
   }
 })
@@ -534,6 +553,102 @@ const parseDisabled = computed(() => {
   return directDisabled || ancestorDisabled
 })
 const quickDisabled = computed(() => parseDisabled.value || isLoading.value)
+
+// hover 展开：移出选择框和下拉层后延迟收起，避免鼠标从选择框移入下拉层时被立即关闭
+const HOVER_CLOSE_DELAY = 120
+let hoverCloseTimer: ReturnType<typeof setTimeout> | undefined
+let hoverPopperEl: HTMLElement | null = null
+
+const isHoverTrigger = computed(() => mergedProps.value.trigger === 'hover')
+
+const getSelectInstance = () => selectRef.value
+
+const resolvePopperElement = (): HTMLElement | null => {
+  const popper = getSelectInstance()?.popperRef
+  if (popper instanceof HTMLElement) return popper
+  return (popper?.value as HTMLElement | undefined) ?? null
+}
+
+const clearHoverClose = () => {
+  if (!hoverCloseTimer) return
+  clearTimeout(hoverCloseTimer)
+  hoverCloseTimer = undefined
+}
+
+const openSelectMenu = () => {
+  const select = getSelectInstance()
+  if (!select || select.dropdownMenuVisible) return
+  select.toggleMenu?.()
+}
+
+const closeSelectMenu = () => {
+  const select = getSelectInstance()
+  if (!select?.dropdownMenuVisible) return
+  select.toggleMenu?.()
+}
+
+function handlePopperEnter() {
+  clearHoverClose()
+}
+
+function handleHoverLeave() {
+  if (!isHoverTrigger.value) return
+  clearHoverClose()
+  hoverCloseTimer = setTimeout(() => {
+    hoverCloseTimer = undefined
+    if (hoverPopperEl?.matches(':hover')) return
+    closeSelectMenu()
+  }, HOVER_CLOSE_DELAY)
+}
+
+function detachPopperHover() {
+  if (!hoverPopperEl) return
+  hoverPopperEl.removeEventListener('mouseenter', handlePopperEnter)
+  hoverPopperEl.removeEventListener('mouseleave', handleHoverLeave)
+  hoverPopperEl = null
+}
+
+async function attachPopperHover() {
+  if (!isHoverTrigger.value) return
+  await nextTick()
+  const popper = resolvePopperElement()
+  if (!popper || popper === hoverPopperEl) return
+  detachPopperHover()
+  hoverPopperEl = popper
+  popper.addEventListener('mouseenter', handlePopperEnter)
+  popper.addEventListener('mouseleave', handleHoverLeave)
+}
+
+function handleHoverEnter() {
+  if (!isHoverTrigger.value || parseDisabled.value || isLoading.value) return
+  clearHoverClose()
+  openSelectMenu()
+}
+
+function handleTriggerMouseLeave() {
+  hideSelectTooltip()
+  handleHoverLeave()
+}
+
+function handleSelectVisibleChange(visible: boolean) {
+  if (!isHoverTrigger.value) return
+  if (visible) void attachPopperHover()
+  else detachPopperHover()
+}
+
+watch(isHoverTrigger, (isHover) => {
+  if (isHover) {
+    if (getSelectInstance()?.dropdownMenuVisible) void attachPopperHover()
+    return
+  }
+  clearHoverClose()
+  detachPopperHover()
+})
+
+onBeforeUnmount(() => {
+  clearHoverClose()
+  detachPopperHover()
+})
 
 // 设置半选
 const indeterminate = computed({

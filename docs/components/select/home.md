@@ -18,7 +18,7 @@ select/base
 
 ### other
 
-:::demo
+:::demo 展示常用属性。基础写法：`trigger="hover"` 鼠标移入展开、移出收起；`trigger="focus"` 聚焦时展开。属性：`trigger` 可选 `click / hover / focus`，默认值 `click`。
 select/other
 :::
 
@@ -180,6 +180,7 @@ select/top-title
 |      `quickPosition`       | 快速填充组位置，`before` / `after` / `top` / `bottom`                        | string                               | `before`                |
 |        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                               | `{}`                    |
 |       `tooltipAttrs`       | 选中项溢出提示 tooltip 额外属性                                              | object                               | `{}`                    |
+|         `trigger`          | 下拉展开触发方式；`hover` 移入展开、移出收起，`focus` 聚焦展开               | `'click' / 'hover' / 'focus'`        | `'click'`               |
 |         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                         | string                               | `''`                    |
 |       `contentAttrs`       | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`            | object                               | `{}`                    |
 | `dangerouslyUseHTMLString` | 是否将溢出提示和说明提示的内容按白名单 HTML 字符串渲染，`false` 时按纯文本   | boolean                              | `true`                  |
