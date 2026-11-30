@@ -27,9 +27,9 @@
 inputNumber/base
 :::
 
-### other
+### 其他用法（loop：false / true，默认 false）
 
-:::demo
+::: other
 inputNumber/other
 :::
 
@@ -62,6 +62,7 @@ inputNumber/usually
 |           属性名           | 说明                                                                         | 类型                                            | 默认值     |
 | :------------------------: | ---------------------------------------------------------------------------- | ----------------------------------------------- | ---------- |
 |        `modelValue`        | 绑定值                                                                       | any                                             | -          |
+|           `loop`           | 到达 min / max 后点击控制按钮或按上下方向键时循环                            | boolean                                         | `false`    |
 |          `title`           | 左侧标题前缀文案                                                             | string                                          | `''`       |
 |         `topTitle`         | 嵌在输入框上边框的标题，模板中写作 `top-title`                               | string                                          | `''`       |
 |      `compTitleStyle`      | 标题前缀组件样式                                                             | object                                          | `{}`       |
@@ -101,16 +102,3 @@ inputNumber/usually
 | --------------- | ------------------------------------------------------------------------------------------ | ---- |
 | `validate`      | 触发必填校验并返回是否通过；toast 模式失败时弹顶部提示，传 `{ showMessage: false }` 可静默 | -    |
 | `clearValidate` | 清除错误态和错误文案                                                                       | -    |
-
-### 说明
-
-- 默认基于 `el-input-number` 二次封装，并透传绝大多数 `el-input-number` 属性。
-- 传入 `title` 后会在左侧渲染 `s-comp-title`，用于和其他表单组件保持一致。
-- 传入 `top-title` 后标题会嵌入输入框上边框，可与左侧 `title` 同时使用。
-- 支持透传 `el-input-number` 的命名插槽。
-- `quickOptions` 使用 `s-radio` 的 button 模式渲染，默认尺寸为 `small`，输入框显式设置 `size` 时跟随；超出 `min` / `max` 的值会自动禁用，数量过多时横向滚动。
-- 在 `s-form` 内请使用字段的 `required` / `rules`，星号和错误由 `el-form-item` 渲染。
-
-### 宽高布尔写法
-
-`w` / `width` 裸写或传入 `true` 表示宽度 `100%`；`h` / `height` 裸写或传入 `true` 表示高度 `100%`。传入 `false` 表示不设置该尺寸；也可传数字或 CSS 长度。未传时沿用组件属性表中的默认值。百分比高度需要父容器有明确高度。

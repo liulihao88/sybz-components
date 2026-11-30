@@ -17,7 +17,7 @@ type ElInputNumberInstance = InstanceType<typeof ElInputNumber>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/inputNumber/home.html | 查看文档}
  *
- * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标和 quickOptions 快速填充值。
+ * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值和 loop 边界循环。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus InputNumber 的公开属性。
  */
@@ -52,6 +52,8 @@ export type SInputNumberComponent = {
       quickAttrs?: SybzRecord
       /** 绑定值 */
       modelValue?: number
+      /** 到达 min / max 后点击控制按钮时从另一端继续，默认 false */
+      loop?: boolean
       title?: string
       /** 嵌在输入框上边框的标题，与左侧前缀 title 区分；默认空字符串 */
       topTitle?: string
@@ -69,6 +71,7 @@ export type SInputNumberComponent = {
       | 'quickPosition'
       | 'quickAttrs'
       | 'modelValue'
+      | 'loop'
       | 'title'
       | 'topTitle'
       | 'compTitleStyle'

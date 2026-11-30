@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 const value = ref(12)
+const angle = ref(0)
 const otherParams = ref({
   topTitle: '数量',
   title: '',
@@ -73,4 +74,5 @@ const validateRequiredInputNumber = () => {
     />
     <s-button size="small" @click="validateRequiredInputNumber">校验</s-button>
   </s-flex>
+  <s-input-number v-model="angle" title="角度" :min="0" :max="359" loop />
 </template>

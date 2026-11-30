@@ -26,6 +26,8 @@
           @update:model-value="handleModelUpdate"
           @blur="handleBlur"
           @change="handleChange"
+          @click.capture="handleLoopClick"
+          @keydown.capture="handleLoopKeydown"
         >
           <template v-for="(_, name) in $slots" #[name]="slotProps">
             <slot :name="name" v-bind="slotProps || {}" />
@@ -98,6 +100,8 @@ interface InputNumberProps extends SFieldTipProps, SQuickFillProps {
   h?: string | number | boolean
   theme?: SybzComponentTheme
   size?: '' | 'large' | 'default' | 'small'
+  /** 到达 min / max 后点击控制按钮时从另一端继续，默认 false */
+  loop?: boolean
   subAttrs?: Record<string, any>
   /** 校验规则，写法同 s-form / el-form-item 的 rules；required: true 时显示红色星号 */
   rules?: SFormRule | SFormRule[]
@@ -113,6 +117,7 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
   height: '',
   theme: 'default',
   size: '',
+  loop: false,
   subAttrs: () => ({}),
   content: '',
   contentAttrs: () => ({}),
@@ -158,6 +163,11 @@ const readBound = (key: 'min' | 'max') => {
   const value = Number(raw)
   return Number.isFinite(value) ? value : undefined
 }
+const canLoop = computed(() => {
+  const min = readBound('min')
+  const max = readBound('max')
+  return mergedProps.value.loop && min !== undefined && max !== undefined && min < max
+})
 
 const quickOptions = computed<SQuickFillOption[]>(() => {
   const min = readBound('min')
@@ -210,6 +220,45 @@ const handleModelUpdate = (value: number | undefined) => {
   emits('update:modelValue', value)
 }
 
+const loopTo = (direction: 'increase' | 'decrease', event: Event) => {
+  if (
+    !canLoop.value ||
+    isDisabled.value ||
+    attrs.readonly === true ||
+    attrs.readonly === '' ||
+    attrs.controls === false
+  )
+    return
+  const min = readBound('min')
+  const max = readBound('max')
+  const value = fieldValue.value
+  if (min === undefined || max === undefined || value === undefined) return
+  const next =
+    direction === 'decrease' && value <= min ? max : direction === 'increase' && value >= max ? min : undefined
+  if (next === undefined) return
+  event.preventDefault()
+  event.stopPropagation()
+  emits('update:modelValue', next)
+  handleChange()
+  callChangeListener(next, value)
+}
+
+const handleLoopClick = (event: MouseEvent) => {
+  const target = event.target
+  if (!(target instanceof Element)) return
+  if (target.closest('.el-input-number__decrease')) loopTo('decrease', event)
+  else if (target.closest('.el-input-number__increase')) loopTo('increase', event)
+}
+
+const handleLoopKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'ArrowDown') loopTo('decrease', event)
+  else if (event.key === 'ArrowUp') loopTo('increase', event)
+  else if (event.key === 'Enter' && event.target instanceof Element) {
+    if (event.target.closest('.el-input-number__decrease')) loopTo('decrease', event)
+    else if (event.target.closest('.el-input-number__increase')) loopTo('increase', event)
+  }
+}
+
 const handleQuickUpdate = (value: number) => {
   emits('update:modelValue', value)
 }
@@ -248,6 +297,7 @@ const inputNumberClass = computed(() => [
     's-input-number--top-title': Boolean(mergedProps.value.topTitle),
     'has-title': !!mergedProps.value.title,
     'is-disabled': isDisabled.value,
+    'is-loop': canLoop.value,
     ...fieldClass.value,
   },
 ])
@@ -397,6 +447,12 @@ defineExpose({
     flex: 1 1 auto;
     min-width: 0;
     height: 100%;
+  }
+
+  &.is-loop :deep(.el-input-number__decrease.is-disabled),
+  &.is-loop :deep(.el-input-number__increase.is-disabled) {
+    color: inherit;
+    cursor: pointer;
   }
 
   :deep(.el-input-number .el-input),
