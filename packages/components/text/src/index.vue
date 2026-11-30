@@ -180,7 +180,8 @@ const textStyle = computed(() => {
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: s-text-loading-shimmer 1.8s linear infinite;
+  /* 默认 4s 扫过一遍，节奏放缓避免闪烁感；可用变量单独调节 */
+  animation: s-text-loading-shimmer var(--s-text-loading-duration, 4s) linear infinite;
 }
 
 /* -webkit-text-fill-color 会继承，子组件（如 s-button）的文字需恢复自身颜色 */
