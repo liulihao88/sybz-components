@@ -39,7 +39,7 @@ empty/slot
 |   属性名    | 说明                                                           | 类型            | 默认值       |
 | :---------: | -------------------------------------------------------------- | --------------- | ------------ |
 |   `title`   | 空状态主标题                                                   | string          | `暂无数据`   |
-| `sub-title` | 空状态副标题                                                   | string          | -            |
+| `sub-title` | 空状态副标题，使用 SafeHtml 渲染，支持白名单 HTML 与组件标签   | string          | -            |
 |   `theme`   | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz` | string          | `default`    |
 |   `width`   | 图片宽度                                                       | string / number | `60`         |
 |  `height`   | 图片高度                                                       | string / number | -            |

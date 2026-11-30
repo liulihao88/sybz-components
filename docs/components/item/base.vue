@@ -9,6 +9,10 @@ import { $toast } from '@sybz-components/utils'
     </SItem>
 
     <SItem title="插槽用法" sub-title="标题、前缀、右侧操作和正文均可替换">
+      <template #sub-title>
+        <s-tag type="success">在线</s-tag>
+        可立即发起对话
+      </template>
       <template #img>
         <span class="avatar">AI</span>
       </template>

@@ -25,7 +25,10 @@ const append = ref('')
       type="simple"
       title="append（默认空字符串；可传任意字符串）"
     ></s-radio>
-    <SCard title="服务概览" sub-title="实时数据" :append="append" extra="查看详情">卡片内容</SCard>
+    <SCard title="服务概览" sub-title="实时数据" :append="append" extra="查看详情">
+      <template #sub-title><s-tag type="success">实时数据</s-tag></template>
+      卡片内容
+    </SCard>
   </div>
 </template>
 

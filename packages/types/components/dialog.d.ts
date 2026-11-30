@@ -16,7 +16,7 @@ type ElDrawerInstance = InstanceType<typeof ElDrawer>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/dialog/home.html | 查看文档}
  *
- * s-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性，以及 title 后的 append 文本（append 插槽优先）、height、内容区 bodyStyle 和 loading、maximizeHeight 等 sybz 扩展属性。
+ * s-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性；subTitle 使用 SafeHtml 渲染且 sub-title 插槽优先；并支持 append、height、bodyStyle、loading 和 maximizeHeight 等扩展属性。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Dialog/Drawer 的公开属性。
  */
@@ -123,6 +123,7 @@ export type SDialogComponent = {
       header?: () => any
       headerIcon?: () => any
       append?: () => any
+      'sub-title'?: () => any
       footer?: () => any
       target?: () => any
     }

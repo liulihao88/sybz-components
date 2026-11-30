@@ -5,6 +5,7 @@ import { processWidth } from '@sybz-components/utils'
 import group_null from '@/assets/images/group_null.png'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
+import SafeHtml from '@/components/utils/SafeHtml.vue'
 
 defineOptions({
   name: 'SEmpty',
@@ -81,7 +82,7 @@ const emptyClass = computed(() => ({
           <slot name="title">{{ mergedProps.title }}</slot>
         </div>
         <div v-if="$slots['sub-title'] || mergedProps.subTitle" class="s-empty__sub-title">
-          <slot name="sub-title">{{ mergedProps.subTitle }}</slot>
+          <slot name="sub-title"><SafeHtml :html="mergedProps.subTitle" :theme="mergedProps.theme" /></slot>
         </div>
         <div v-if="$slots.default" class="s-empty__default">
           <slot></slot>

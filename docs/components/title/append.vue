@@ -23,6 +23,10 @@ const appendAttrs = computed(() => (appendFontSize.value === '默认' ? {} : { f
     />
     <s-title title="审核任务" append="此文本由插槽覆盖" :append-attrs="appendAttrs" sub-title="副标题始终显示在下一行">
       <template #append>待处理</template>
+      <template #sub-title>
+        <s-tag type="warning">待审核</s-tag>
+        请及时处理
+      </template>
       <template #extra><s-button size="small">查看</s-button></template>
     </s-title>
   </s-flex>

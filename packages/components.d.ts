@@ -85,13 +85,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/card/home.html | 查看文档}
      *
-     * s-card 卡片组件，title、subTitle、append 和 extra 支持直接传入字符串；append 显示在主标题右侧，并支持区块合并、展开收起、阴影、透明背景和主题样式。
+     * s-card 卡片组件，title、subTitle、append 和 extra 支持直接传入字符串；subTitle 经 s-title 的 SafeHtml 渲染并支持 sub-title 插槽；append 显示在主标题右侧，并支持区块合并、展开收起、阴影、透明背景和主题样式。
      */
     SCard: (typeof import('./types/components/card'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/card/home.html | 查看文档}
      *
-     * s-card 卡片组件，title、subTitle、append 和 extra 支持直接传入字符串；append 显示在主标题右侧，并支持区块合并、展开收起、阴影、透明背景和主题样式。
+     * s-card 卡片组件，title、subTitle、append 和 extra 支持直接传入字符串；subTitle 经 s-title 的 SafeHtml 渲染并支持 sub-title 插槽；append 显示在主标题右侧，并支持区块合并、展开收起、阴影、透明背景和主题样式。
      */
     's-card': (typeof import('./types/components/card'))['default']
     /**
@@ -165,13 +165,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/dialog/home.html | 查看文档}
      *
-     * s-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性，以及 title 后的 append 文本（append 插槽优先）、height、内容区 bodyStyle 和 loading、maximizeHeight 等 sybz 扩展属性。
+     * s-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性；subTitle 使用 SafeHtml 渲染且 sub-title 插槽优先；并支持 append、height、bodyStyle、loading 和 maximizeHeight 等扩展属性。
      */
     SDialog: (typeof import('./types/components/dialog'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/dialog/home.html | 查看文档}
      *
-     * s-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性，以及 title 后的 append 文本（append 插槽优先）、height、内容区 bodyStyle 和 loading、maximizeHeight 等 sybz 扩展属性。
+     * s-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性；subTitle 使用 SafeHtml 渲染且 sub-title 插槽优先；并支持 append、height、bodyStyle、loading 和 maximizeHeight 等扩展属性。
      */
     's-dialog': (typeof import('./types/components/dialog'))['default']
     /**
@@ -196,10 +196,14 @@ declare module 'vue' {
     's-drawer': (typeof import('./types/components/drawer'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/empty/home.html | 查看文档}
+     *
+     * s-empty 空状态组件，subTitle 使用 SafeHtml 渲染，sub-title 插槽优先。
      */
     SEmpty: (typeof import('./types/components/empty'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/empty/home.html | 查看文档}
+     *
+     * s-empty 空状态组件，subTitle 使用 SafeHtml 渲染，sub-title 插槽优先。
      */
     's-empty': (typeof import('./types/components/empty'))['default']
     /**
@@ -309,13 +313,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/item/home.html | 查看文档}
      *
-     * 信息项，标题与副标题默认显示 1 行，通过 titleAttrs/subTitleAttrs 的 lineClamp 配置行数及 Tooltip 属性。
+     * 信息项，subTitle 使用 SafeHtml 渲染，sub-title 插槽优先；标题与副标题默认显示 1 行，可通过 titleAttrs/subTitleAttrs 配置行数及 Tooltip 属性。
      */
     SItem: (typeof import('./types/components/item'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/item/home.html | 查看文档}
      *
-     * 信息项，标题与副标题默认显示 1 行，通过 titleAttrs/subTitleAttrs 的 lineClamp 配置行数及 Tooltip 属性。
+     * 信息项，subTitle 使用 SafeHtml 渲染，sub-title 插槽优先；标题与副标题默认显示 1 行，可通过 titleAttrs/subTitleAttrs 配置行数及 Tooltip 属性。
      */
     's-item': (typeof import('./types/components/item'))['default']
     /**

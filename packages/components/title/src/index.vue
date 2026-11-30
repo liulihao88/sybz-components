@@ -3,7 +3,7 @@
     <div class="s-title__top" :class="parseClass">
       <div
         class="s-title__main"
-        :class="{ 's-title__main--has-sub-title': !!mergedProps.subTitle }"
+        :class="{ 's-title__main--has-sub-title': !!($slots['sub-title'] || mergedProps.subTitle) }"
         :style="{ marginLeft: mergedProps.inner ? '8px' : 0 }"
       >
         <span v-if="hasIcon" class="s-title__slot-icon-wrapper">
@@ -86,17 +86,19 @@
             </span>
           </div>
           <span
-            v-if="mergedProps.subTitle"
+            v-if="$slots['sub-title'] || mergedProps.subTitle"
             class="s-title__subTitle"
             v-bind="normalizedSubTitleAttrs"
             :style="subTitleStyle"
           >
-            <SafeHtml
-              v-if="mergedProps.dangerouslyUseHTMLString"
-              :html="mergedProps.subTitle"
-              :theme="mergedProps.theme"
-            />
-            <template v-else>{{ mergedProps.subTitle }}</template>
+            <slot name="sub-title">
+              <SafeHtml
+                v-if="mergedProps.dangerouslyUseHTMLString"
+                :html="mergedProps.subTitle"
+                :theme="mergedProps.theme"
+              />
+              <template v-else>{{ mergedProps.subTitle }}</template>
+            </slot>
           </span>
         </div>
       </div>
@@ -127,6 +129,7 @@ defineSlots<{
   title?: () => any
   icon?: () => any
   append?: () => any
+  'sub-title'?: () => any
   extra?: () => any
 }>()
 type TitleSize = 'small' | 'default' | 'large'

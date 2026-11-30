@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 const isShow = ref(false)
+const isSubTitleShow = ref(false)
 </script>
 
 <template>
@@ -20,6 +21,14 @@ const isShow = ref(false)
       我是内容
 
       <template #footer>这是footer插槽</template>
+    </s-dialog>
+    <s-button @click="isSubTitleShow = true">显示副标题插槽</s-button>
+    <s-dialog v-model="isSubTitleShow" title="副标题插槽" sub-title="属性内容 <s-tag type='success'>已完成</s-tag>">
+      <template #sub-title>
+        <s-tag type="success">已完成</s-tag>
+        可以查看详情
+      </template>
+      弹窗内容
     </s-dialog>
   </div>
 </template>

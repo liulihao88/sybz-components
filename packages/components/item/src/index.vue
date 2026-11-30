@@ -4,6 +4,7 @@ import { computed, useSlots } from 'vue'
 import type { CSSProperties } from 'vue'
 import useCommonProps from '@/hooks/useCommonProps'
 import { useStyleProps } from '@/hooks/useStyleProps'
+import SafeHtml from '@/components/utils/SafeHtml.vue'
 import type { SCommonProps, SItemTooltipAttrs } from '@/types/component-props'
 
 defineOptions({ name: 'SItem' })
@@ -84,6 +85,7 @@ defineSlots<{
   img?: () => any
   title?: () => any
   subTitle?: () => any
+  'sub-title'?: () => any
   extra?: () => any
   actions?: () => any
   default?: () => any
@@ -112,7 +114,7 @@ const normalizedTitleLines = computed(() => normalizeLines(props.titleAttrs?.lin
 const normalizedSubTitleLines = computed(() => normalizeLines(props.subTitleAttrs?.lineClamp ?? 1))
 const hasPrefix = computed(() => !!(slots.prefix || slots.img || props.src))
 const hasTitle = computed(() => !!slots.title || hasValue(props.title))
-const hasSubTitle = computed(() => !!slots.subTitle || hasValue(props.subTitle))
+const hasSubTitle = computed(() => !!slots['sub-title'] || !!slots.subTitle || hasValue(props.subTitle))
 const hasExtra = computed(() => !!slots.extra || !!slots.actions || hasValue(props.extra))
 const hasHeader = computed(() => hasTitle.value || (props.extraPlacement === 'header' && hasExtra.value))
 const hasMainContent = computed(
@@ -228,22 +230,27 @@ const handleKeydown = (event: KeyboardEvent) => {
           </div>
 
           <s-tooltip
-            v-if="hasValue(subTitle) && !$slots.subTitle && normalizedSubTitleLines > 0"
+            v-if="hasValue(subTitle) && !$slots['sub-title'] && !$slots.subTitle && normalizedSubTitleLines > 0"
             class="s-item__subtitle"
             :style="styles?.subTitle"
             :content="String(subTitle)"
+            :dangerouslyUseHTMLString="false"
             width="100%"
             placement="top-start"
             v-bind="subTitleAttrs"
             :line-clamp="normalizedSubTitleLines"
-          />
+          >
+            <SafeHtml :html="subTitle" :theme="theme" />
+          </s-tooltip>
           <div
-            v-else-if="$slots.subTitle || hasValue(subTitle)"
+            v-else-if="$slots['sub-title'] || $slots.subTitle || hasValue(subTitle)"
             class="s-item__subtitle"
             :class="{ 'is-clamped': normalizedSubTitleLines > 0 }"
             :style="[{ '--s-item-line-clamp': normalizedSubTitleLines } as any, styles?.subTitle]"
           >
-            <slot name="subTitle">{{ subTitle }}</slot>
+            <slot name="sub-title">
+              <slot name="subTitle"><SafeHtml :html="subTitle" :theme="theme" /></slot>
+            </slot>
           </div>
 
           <div v-if="$slots.default" class="s-item__body" :style="styles?.body">

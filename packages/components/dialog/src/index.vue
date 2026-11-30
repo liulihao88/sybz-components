@@ -47,8 +47,8 @@
                   <slot name="append">{{ mergedProps.append }}</slot>
                 </span>
               </span>
-              <span v-if="mergedProps.subTitle" class="s-dialog__header-sub-title">
-                {{ mergedProps.subTitle }}
+              <span v-if="$slots['sub-title'] || mergedProps.subTitle" class="s-dialog__header-sub-title">
+                <slot name="sub-title"><SafeHtml :html="mergedProps.subTitle" :theme="dialogButtonTheme" /></slot>
               </span>
             </slot>
           </span>
@@ -108,6 +108,7 @@ import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import SButton from '@/components/button/src/index.vue'
 import STag from '@/components/tag/src/index.vue'
+import SafeHtml from '@/components/utils/SafeHtml.vue'
 
 defineOptions({
   name: 'SDialog',

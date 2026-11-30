@@ -218,8 +218,8 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'SCardProps',
       description:
-        's-card 卡片组件，title、subTitle、append 和 extra 支持直接传入字符串；append 显示在主标题右侧，并支持区块合并、展开收起、阴影、透明背景和主题样式。',
-      slots: ['default', 'header', 'footer', 'icon'],
+        's-card 卡片组件，title、subTitle、append 和 extra 支持直接传入字符串；subTitle 经 s-title 的 SafeHtml 渲染并支持 sub-title 插槽；append 显示在主标题右侧，并支持区块合并、展开收起、阴影、透明背景和主题样式。',
+      slots: ['default', 'header', 'footer', 'icon', { name: "'sub-title'" }],
       hoverProps: componentHoverProps('SCardProps', [
         'SCardProps',
         'SybzComponentSize',
@@ -393,11 +393,11 @@ const TYPED_COMPONENT_PROPS = new Map([
       exportedComponentTypeName: 'SDialogComponent',
       tagName: 's-dialog',
       description:
-        's-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性，以及 title 后的 append 文本（append 插槽优先）、height、内容区 bodyStyle 和 loading、maximizeHeight 等 sybz 扩展属性。',
+        's-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性；subTitle 使用 SafeHtml 渲染且 sub-title 插槽优先；并支持 append、height、bodyStyle、loading 和 maximizeHeight 等扩展属性。',
       publicPropsTypeName: 'SDialogPublicProps',
       useDefaultExportForGlobal: true,
       explicitComponentType: 'dialog',
-      slots: ['default', 'header', 'headerIcon', 'append', 'footer', 'target'],
+      slots: ['default', 'header', 'headerIcon', 'append', { name: "'sub-title'" }, 'footer', 'target'],
       hoverProps: {
         sourcePath: componentPropsPath,
         interfaceName: 'SDialogSelfProps',
@@ -434,6 +434,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       publicPropsTypeName: 'SEmptyPublicProps',
       useDefaultExportForGlobal: true,
       explicitComponentType: 'empty',
+      description: 's-empty 空状态组件，subTitle 使用 SafeHtml 渲染，sub-title 插槽优先。',
       slots: ['default', 'image', 'title', { name: "'sub-title'" }],
       hoverProps: componentHoverProps('SEmptySelfProps', ['SEmptySelfProps', 'SybzComponentTheme', 'SybzRecord']),
     },
@@ -722,8 +723,8 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'SItemProps',
       description:
-        '信息项，标题与副标题默认显示 1 行，通过 titleAttrs/subTitleAttrs 的 lineClamp 配置行数及 Tooltip 属性。',
-      slots: ['prefix', 'img', 'title', 'subTitle', 'extra', 'actions', 'default'],
+        '信息项，subTitle 使用 SafeHtml 渲染，sub-title 插槽优先；标题与副标题默认显示 1 行，可通过 titleAttrs/subTitleAttrs 配置行数及 Tooltip 属性。',
+      slots: ['prefix', 'img', 'title', 'subTitle', { name: "'sub-title'" }, 'extra', 'actions', 'default'],
       hoverProps: componentHoverProps('SItemProps', [
         'SCommonProps',
         'SItemAlign',
@@ -1034,7 +1035,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       typeName: 'STitleProps',
       description:
         's-title 标题组件，title、append 和 subTitle 默认解析白名单 HTML（dangerouslyUseHTMLString 默认 true），支持任意已全局注册的组件标签（如 s-text、s-tag、s-button、el-button）和白名单 HTML（如 code、mark）；设为 false 时按纯文本渲染。支持通过 fs 设置标题字号和左侧竖线高度，icon 属性或插槽设置图标；标题可显示纯文本 tooltip，右侧支持说明提示图标。',
-      slots: ['default', 'title', 'icon', 'append', 'extra'],
+      slots: ['default', 'title', 'icon', 'append', { name: "'sub-title'" }, 'extra'],
       hoverProps: componentHoverProps('STitleProps', [
         'SFieldTipContentAttrs',
         'SIconValue',

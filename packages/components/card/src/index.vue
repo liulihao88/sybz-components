@@ -62,6 +62,7 @@ defineSlots<{
   header?: () => any
   footer?: () => any
   icon?: () => any
+  'sub-title'?: () => any
 }>()
 const mergedProps = useGlobalComponentConfig('card', props)
 const { style } = useStyleProps()
@@ -69,6 +70,7 @@ const { style } = useStyleProps()
 const hasHeader = computed(() =>
   Boolean(
     slots.header ||
+    slots['sub-title'] ||
     mergedProps.value.title ||
     mergedProps.value.subTitle ||
     mergedProps.value.append ||
@@ -289,7 +291,11 @@ const handleIconClick = (event) => {
             :extra="mergedProps.extra"
             :theme="mergedProps.theme"
             :style="{ ...mergedProps.headerStyle }"
-          ></s-title>
+          >
+            <template v-if="$slots['sub-title']" #sub-title>
+              <slot name="sub-title" />
+            </template>
+          </s-title>
         </slot>
       </div>
       <span

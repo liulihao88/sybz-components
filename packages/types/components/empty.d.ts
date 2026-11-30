@@ -7,6 +7,8 @@ type ElEmptyInstance = InstanceType<typeof ElEmpty>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/empty/home.html | 查看文档}
  *
+ * s-empty 空状态组件，subTitle 使用 SafeHtml 渲染，sub-title 插槽优先。
+ *
  * 先提示 sybz 自身属性，再提示 Element Plus Empty 的公开属性。
  */
 export type SEmptyPublicProps = SEmptySelfProps & Omit<ElEmptyInstance['$props'], keyof SEmptySelfProps | 'description'>

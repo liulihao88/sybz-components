@@ -58,6 +58,7 @@ export type STitleComponent = {
       title?: () => any
       icon?: () => any
       append?: () => any
+      'sub-title'?: () => any
       extra?: () => any
     }
   }

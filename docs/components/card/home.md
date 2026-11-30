@@ -86,7 +86,7 @@ card/other
 |          `size`          | 内边距尺寸，支持预设值或可被 `processWidth` 处理的 padding 值 | `small` / `default` / `large` / string / number | `default` |
 |         `height`         | 卡片外层高度；设置后内容区在固定高度内滚动                    | string / number                                 | `''`      |
 |         `title`          | 默认头部标题，传入后会使用 `s-title` 渲染                     | string                                          | `''`      |
-|        `subTitle`        | 默认头部副标题，传给 `s-title`                                | string                                          | `''`      |
+|        `subTitle`        | 默认头部副标题，传给 `s-title` 使用 SafeHtml 渲染             | string                                          | `''`      |
 |         `append`         | 主标题右侧的追加文本，样式与副标题一致                        | string                                          | `''`      |
 |         `extra`          | 默认头部右侧文字，传给 `s-title`                              | string                                          | `''`      |
 |     `hoverAnimation`     | 鼠标移入容器时是否启用轻微上浮动画                            | boolean                                         | `false`   |
@@ -112,12 +112,13 @@ card/other
 
 ### 插槽
 
-|  插槽名   | 说明                                                              |
-| :-------: | ----------------------------------------------------------------- |
-| `default` | 内容区域                                                          |
-| `header`  | 自定义头部，会覆盖默认的 `title`、`subTitle`、`append` 和 `extra` |
-|  `icon`   | 自定义折叠图标                                                    |
-| `footer`  | 底部区域                                                          |
+|   插槽名    | 说明                                                              |
+| :---------: | ----------------------------------------------------------------- |
+|  `default`  | 内容区域                                                          |
+|  `header`   | 自定义头部，会覆盖默认的 `title`、`subTitle`、`append` 和 `extra` |
+| `sub-title` | 自定义默认头部副标题，优先于 `subTitle` 属性；`header` 插槽优先   |
+|   `icon`    | 自定义折叠图标                                                    |
+|  `footer`   | 底部区域                                                          |
 
 ### 说明
 

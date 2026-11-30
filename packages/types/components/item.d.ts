@@ -15,7 +15,7 @@ import type { SybzDimensionProps, SybzThemeProps, SybzStyleProps } from '../comp
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/item/home.html | 查看文档}
  *
- * 信息项，标题与副标题默认显示 1 行，通过 titleAttrs/subTitleAttrs 的 lineClamp 配置行数及 Tooltip 属性。
+ * 信息项，subTitle 使用 SafeHtml 渲染，sub-title 插槽优先；标题与副标题默认显示 1 行，可通过 titleAttrs/subTitleAttrs 配置行数及 Tooltip 属性。
  *
  * 先提示 sybz 自身属性。
  */
@@ -73,6 +73,7 @@ export type SItemComponent = {
       img?: () => any
       title?: () => any
       subTitle?: () => any
+      'sub-title'?: () => any
       extra?: () => any
       actions?: () => any
       default?: () => any
