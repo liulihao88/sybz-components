@@ -241,6 +241,10 @@ export default defineConfig({
               link: '/components/utils/isEmpty/home.md',
             },
             {
+              text: 'omitEmpty 过滤空字段',
+              link: '/components/utils/omitEmpty/home.md',
+            },
+            {
               text: 'throttle 节流函数',
               link: '/components/utils/throttle/home.md',
             },

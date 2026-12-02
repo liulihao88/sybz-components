@@ -62,6 +62,7 @@ const users = await http.get('/users')
 - [getType](/components/utils/getType/home.md)
 - [gitCommitLog](/components/utils/gitCommitLog/home.md)
 - [isEmpty](/components/utils/isEmpty/home.md)
+- [omitEmpty](/components/utils/omitEmpty/home.md)
 - [sybzVitePlugins](/components/utils/sybzVitePlugins/home.md)
 - [delay](/components/utils/delay/home.md)
 - [throttle](/components/utils/throttle/home.md)
@@ -475,6 +476,15 @@ log('formData', formData)
 
 ```ts
 merge({ name: '', age: 18, city: 'beijing' }, { name: 'andy', age: 20, city: '' })
+```
+
+### omitEmpty
+
+浅层过滤 `null`、`undefined` 和 `''`，保留 `0`、`false`、空白字符串、空数组和空对象，并返回新对象。
+
+```ts
+omitEmpty({ name: '', age: 0, enabled: false, note: null })
+// { age: 0, enabled: false }
 ```
 
 ### objectToString
