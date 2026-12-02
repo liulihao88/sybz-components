@@ -71,6 +71,23 @@ const users = await http.get('/users')
 
 ## 函数方法（A-Z）
 
+### 十进制加减乘除
+
+`add`、`subtract`、`multiply`、`divide` 接受 `number` 或十进制数字字符串，返回 `number`。除法默认保留最多 12 位小数，第三个参数可指定 `0～100` 位，末位四舍五入；除数为 0 会抛出 `RangeError`。
+
+```ts
+import { add, subtract, multiply, divide } from '@sybz-components/utils'
+
+add(0.1, 0.2) // 0.3
+subtract(0.3, 0.1) // 0.2
+multiply(0.1, 0.2) // 0.02
+divide(0.3, 0.1) // 3
+divide(1, 3, 2) // 0.33
+```
+
+返回值仍是 JavaScript `number`；如果要保留超过 `number` 能表示的有效数字，应在业务中继续使用字符串或专门的高精度数值类型。
+运算内部使用 `BigInt`，运行环境需支持 ES2020 的 `BigInt`。
+
 ### $toast
 
 用于快速显示消息提示。
