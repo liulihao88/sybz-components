@@ -50,6 +50,7 @@ const users = await http.get('/users')
 - [$toast](/components/utils/$toast/home.md)
 - [clone](/components/utils/clone/home.md)
 - [confirm](/components/utils/confirm/home.md)
+- [copy](/components/utils/copy/home.md)
 - [debounce](/components/utils/debounce/home.md)
 - [formatBytes](/components/utils/formatBytes/home.md)
 - [formatBytesConvert](/components/utils/formatBytesConvert/home.md)
@@ -132,11 +133,11 @@ await confirm('确定删除当前记录吗？', {
 
 ### copy
 
-复制文本到剪贴板，并默认弹出成功提示。
+优先使用 Clipboard API，失败时回退到传统复制方式；成功后默认弹出提示，返回 `Promise<boolean>`。
 
 ```ts
-copy('sybz-components')
-copy('静默复制', { hideToast: true })
+await copy('sybz-components')
+const copied = await copy('静默复制', { hideToast: true })
 ```
 
 ### debounce

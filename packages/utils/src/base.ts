@@ -5,6 +5,7 @@ import type { Ref } from 'vue'
 import { consola } from 'consola'
 import { cloneDeep } from 'es-toolkit' // 这里不要lodash-es的原因是, 体积太大, 超过500kb无法打包
 import { formatTime } from './format'
+import { writeClipboardText } from './clipboard'
 import { resolveConfirmSemantic } from './confirmSemantic'
 import type { ConfirmTarget, ConfirmVariant } from './confirmSemantic'
 import { ElMessage, ElMessageBox, type ElMessageBoxOptions, type MessageOptions } from 'element-plus'
@@ -1438,27 +1439,21 @@ function normalizeValidateParams(
  *
  * @param text 需要复制的文本。
  * @param toastParams 提示配置；传 `hideToast: true` 时不显示成功提示。
- * @returns 是否复制成功。
+ * @returns 是否复制成功；返回 Promise<boolean>。
  *
  * @example
- * copy('这是要复制的文本')
+ * await copy('这是要复制的文本')
  *
  * @example
- * copy('静默复制', { hideToast: true })
+ * await copy('静默复制', { hideToast: true })
  */
-export const copy = (text: string, toastParams: CopyOptions = {}): boolean => {
-  const textarea = document.createElement('textarea')
-  textarea.value = text
-  textarea.style.position = 'fixed'
-  document.body.appendChild(textarea)
-  textarea.select()
-  document.execCommand('copy')
-  document.body.removeChild(textarea)
+export const copy = async (text: string, toastParams: CopyOptions = {}): Promise<boolean> => {
+  const copied = await writeClipboardText(text)
+  if (!copied) return false
   if (!toastParams.hideToast) {
     // 确保我们传递给$toast的是一个有效的ToastOptions对象
     const { hideToast: _hideToast, ...toastOptions } = toastParams
     $toast(text + '复制成功', toastOptions)
-    return true
   }
   return true
 }

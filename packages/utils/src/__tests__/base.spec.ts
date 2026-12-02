@@ -60,6 +60,7 @@ describe('base utils', () => {
   afterEach(() => {
     vi.useRealTimers()
     vi.restoreAllMocks()
+    vi.unstubAllGlobals()
   })
 
   it('sets, gets and clears browser storage', () => {
@@ -545,14 +546,15 @@ describe('base utils', () => {
     }
   })
 
-  it('copies text and optionally hides toast', () => {
-    const execCommand = vi.fn()
+  it('copies text and optionally hides toast', async () => {
+    vi.stubGlobal('navigator', {})
+    const execCommand = vi.fn().mockReturnValue(true)
     Object.defineProperty(document, 'execCommand', {
       value: execCommand,
       configurable: true,
     })
 
-    expect(copy('复制内容')).toBe(true)
+    expect(await copy('复制内容')).toBe(true)
     expect(execCommand).toHaveBeenCalledWith('copy')
     expect(elementPlusMocks.message).toHaveBeenLastCalledWith({
       message: '复制内容复制成功',
@@ -563,7 +565,7 @@ describe('base utils', () => {
     })
 
     elementPlusMocks.message.mockClear()
-    expect(copy('静默复制', { hideToast: true })).toBe(true)
+    expect(await copy('静默复制', { hideToast: true })).toBe(true)
     expect(elementPlusMocks.message).not.toHaveBeenCalled()
   })
 
