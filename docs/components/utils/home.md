@@ -56,6 +56,7 @@ const users = await http.get('/users')
 - [formatDurationTime](/components/utils/formatDurationTime/home.md)
 - [formatTextToHtml](/components/utils/formatTextToHtml/home.md)
 - [formatTime](/components/utils/formatTime/home.md)
+- [formatTimeAgo](/components/utils/formatTimeAgo/home.md)
 - [formatToFixed](/components/utils/formatToFixed/home.md)
 - [getType](/components/utils/getType/home.md)
 - [gitCommitLog](/components/utils/gitCommitLog/home.md)
@@ -214,6 +215,14 @@ formatThousands('1234567.89MB')
 ```ts
 formatTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}')
 formatTime(1713926400, '{y}/{m}/{d}')
+```
+
+### formatTimeAgo
+
+把时间转换为“刚刚”“5分钟前”“3天前”等相对时间；未来时间显示“后”。
+
+```ts
+formatTimeAgo(Date.now() - 5 * 60_000) // 5分钟前
 ```
 
 ### formatToFixed

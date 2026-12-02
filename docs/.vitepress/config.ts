@@ -221,6 +221,10 @@ export default defineConfig({
               link: '/components/utils/formatTime/home.md',
             },
             {
+              text: 'formatTimeAgo 相对时间',
+              link: '/components/utils/formatTimeAgo/home.md',
+            },
+            {
               text: 'formatToFixed 小数格式化',
               link: '/components/utils/formatToFixed/home.md',
             },

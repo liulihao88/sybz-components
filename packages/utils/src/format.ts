@@ -233,29 +233,8 @@ export function formatThousands(value: string | number): string | number {
   return `${numberWithSeparator}${decimalString}${unit}`
 }
 
-/**
- * 将时间值格式化为指定模板字符串。
- *
- * 支持 `Date`、毫秒时间戳、秒级时间戳、ISO 字符串和普通日期字符串。
- * 纯日期字符串（如 `2022-03-04`）会按本地时区的 `00:00:00` 解析。
- *
- * @param time 时间值，默认当前时间。
- * @param cFormat 格式模板，默认 `{y}-{m}-{d} {h}:{i}:{s}`。
- * @param fallback 非法日期时的兜底返回值，默认返回原始输入。
- * @returns 格式化后的时间字符串。
- *
- * @example
- * formatTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}')
- *
- * @example
- * formatTime(1713926400, '{y}/{m}/{d}')
- * // => '2024/04/24'
- */
-export function formatTime(
-  time: FormatTimeInput = new Date(),
-  cFormat = '{y}-{m}-{d} {h}:{i}:{s}',
-  fallback: FormatTimeFallback = (value) => String(value),
-): string {
+/** 将 Date、时间戳或日期字符串解析为 Date，供绝对和相对时间格式化共用。 */
+const parseFormatTime = (time: FormatTimeInput): Date => {
   let date: Date
   const timeStr = String(time)
 
@@ -279,6 +258,33 @@ export function formatTime(
     }
   }
 
+  return date
+}
+
+/**
+ * 将时间值格式化为指定模板字符串。
+ *
+ * 支持 `Date`、毫秒时间戳、秒级时间戳、ISO 字符串和普通日期字符串。
+ * 纯日期字符串（如 `2022-03-04`）会按本地时区的 `00:00:00` 解析。
+ *
+ * @param time 时间值，默认当前时间。
+ * @param cFormat 格式模板，默认 `{y}-{m}-{d} {h}:{i}:{s}`。
+ * @param fallback 非法日期时的兜底返回值，默认返回原始输入。
+ * @returns 格式化后的时间字符串。
+ *
+ * @example
+ * formatTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}')
+ *
+ * @example
+ * formatTime(1713926400, '{y}/{m}/{d}')
+ * // => '2024/04/24'
+ */
+export function formatTime(
+  time: FormatTimeInput = new Date(),
+  cFormat = '{y}-{m}-{d} {h}:{i}:{s}',
+  fallback: FormatTimeFallback = (value) => String(value),
+): string {
+  const date = parseFormatTime(time)
   if (isNaN(date.getTime())) {
     return typeof fallback === 'function' ? fallback(time) : fallback
   }
@@ -306,6 +312,31 @@ export function formatTime(
 
     return String(value)
   })
+}
+
+/**
+ * 将时间转换为“刚刚”“5分钟前”“3天前”等相对时间。
+ * 第二个参数可指定参照时间；未来时间使用“后”，非法日期原样返回。
+ */
+export function formatTimeAgo(time: FormatTimeInput, now: FormatTimeInput = new Date()): string {
+  const date = parseFormatTime(time)
+  const current = parseFormatTime(now)
+  if (isNaN(date.getTime())) return String(time)
+  if (isNaN(current.getTime())) return String(time)
+
+  const diff = current.getTime() - date.getTime()
+  const duration = Math.abs(diff)
+  if (duration < 60_000) return '刚刚'
+
+  const units = [
+    { ms: 365 * 24 * 60 * 60_000, label: '年' },
+    { ms: 30 * 24 * 60 * 60_000, label: '个月' },
+    { ms: 24 * 60 * 60_000, label: '天' },
+    { ms: 60 * 60_000, label: '小时' },
+    { ms: 60_000, label: '分钟' },
+  ]
+  const unit = units.find(({ ms }) => duration >= ms)!
+  return `${Math.floor(duration / unit.ms)}${unit.label}${diff >= 0 ? '前' : '后'}`
 }
 
 /**

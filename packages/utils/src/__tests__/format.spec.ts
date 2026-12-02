@@ -7,6 +7,7 @@ import {
   formatTextToHtml,
   formatThousands,
   formatTime,
+  formatTimeAgo,
   formatToFixed,
 } from '../format'
 
@@ -48,6 +49,15 @@ describe('format utils', () => {
     expect(formatTime('2026-01-02', '{y}-{m}-{d} {h}:{i}:{s}')).toBe('2026-01-02 00:00:00')
     expect(formatTime('2026-07-28T02:21:53.169Z', '{y}')).toBe('2026')
     expect(formatTime('not-date', '{y}-{m}-{d}', 'invalid')).toBe('invalid')
+  })
+
+  it('formats past and future relative time with fixed reference time', () => {
+    const now = new Date('2026-12-02T12:00:00Z')
+    expect(formatTimeAgo(new Date(now.getTime() - 30_000), now)).toBe('刚刚')
+    expect(formatTimeAgo(new Date(now.getTime() - 5 * 60_000), now)).toBe('5分钟前')
+    expect(formatTimeAgo(new Date(now.getTime() - 3 * 24 * 60 * 60_000), now)).toBe('3天前')
+    expect(formatTimeAgo(new Date(now.getTime() + 2 * 60 * 60_000), now)).toBe('2小时后')
+    expect(formatTimeAgo('invalid', now)).toBe('invalid')
   })
 
   it('formats duration with omitted zero-leading units', () => {
