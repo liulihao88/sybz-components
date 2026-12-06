@@ -280,6 +280,9 @@ const frameStyle = computed(() => ({
   padding: 0;
   background: transparent;
 }
+.s-document-preview__word :deep(.docx p span) {
+  line-height: 1.35;
+}
 .s-document-preview__fallback {
   display: flex;
   height: 100%;

@@ -547,6 +547,15 @@ onBeforeUnmount(() => {
   line-height: 1;
 }
 
+.s-markdown-editor :deep(.md-editor-preview h1),
+.s-markdown-editor :deep(.md-editor-preview h2),
+.s-markdown-editor :deep(.md-editor-preview h3),
+.s-markdown-editor :deep(.md-editor-preview h4),
+.s-markdown-editor :deep(.md-editor-preview h5),
+.s-markdown-editor :deep(.md-editor-preview h6) {
+  line-height: 1.4;
+}
+
 .s-markdown-editor.is-disabled :deep(.md-editor-toolbar-left) {
   pointer-events: none;
   opacity: 0.6;
@@ -571,7 +580,7 @@ onBeforeUnmount(() => {
   position: absolute;
   z-index: 10;
   inset: 0;
-  background-color: color-mix(in srgb, var(--el-disabled-bg-color) 72%, transparent);
+  background-color: color-mix(in srgb, var(--el-fill-color-light) 24%, transparent);
   pointer-events: none;
   content: '';
 }
