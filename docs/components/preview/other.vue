@@ -10,7 +10,7 @@ const files: Record<string, string> = {
   word: '/sybz-components/img/物业管理服务项目招标文件（[350105]FJCC[GK]202500220260104004）.docx',
   excel: '/sybz-components/img/test.xlsx',
   txt: 'data:text/plain;charset=utf-8,%E8%BF%99%E6%98%AF%20TXT%20%E6%96%87%E4%BB%B6%E9%A2%84%E8%A7%88',
-  md: 'data:text/markdown;charset=utf-8,%23%20Markdown%20%E9%A2%84%E8%A7%88%0A%0A-%20%E5%88%97%E8%A1%A8%E9%A1%B9',
+  md: '/sybz-components/img/语文一年级上册_单元课时知识点目录.md',
   csv: '/sybz-components/img/语文一年级上册_单元课时知识点目录.csv',
   tsv: '/sybz-components/img/语文一年级上册_单元课时知识点目录.tsv',
 }

@@ -18,11 +18,9 @@ icon/base
 
 ### 常用图标查找
 
-:::demo 基础写法：`<s-icon icon="delete" />`。`link` 可选 `true / false`，默认值 `false`；`icon` 类型 `string / Component`，默认值未设置。
+:::demo 基础写法：`<s-icon icon="delete" />`。`link` 可选 `true / false`，默认值 `false`；`href` 默认 `''`；`target` 可选 `_self / _blank / _parent / _top`，默认 `_self`。
 icon/other
 :::
-
-`icon` 也支持直接传入 Emoji 文本，例如 `<s-icon icon="❌" />`；`source="auto"` 下会按文本字形渲染，不会当作 Element Plus 图标名解析。
 
 ### 不同图标来源对比
 
@@ -296,6 +294,8 @@ icon/highlight
 |      `hoverAnimation`      | 鼠标移入时是否启用轻微上浮动画                                            | boolean         | `false`   |
 |        `highlight`         | 鼠标移入高亮：默认色图标线条变主题色，语义色图标同色系加深                | boolean         | `false`   |
 |           `link`           | 链接图标的鼠标移入配色，与 s-button link 一致                             | boolean         | `false`   |
+|           `href`           | 图标链接地址                                                              | string          | `''`      |
+|          `target`          | 链接打开方式，可选 `_self / _blank / _parent / _top`                      | string          | `_self`   |
 |          `shadow`          | 阴影显示时机，可选 `always / never / hover`                               | string          | `never`   |
 |          `rotate`          | 图标旋转角度，数字及数字字符串按 `deg` 处理                               | string / number | `''`      |
 |         `disabled`         | 是否禁用，禁用后不会触发点击                                              | boolean         | `false`   |

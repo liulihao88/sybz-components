@@ -811,6 +811,10 @@ export interface SIconProps extends SHtmlStringProps {
   highlight?: boolean
   /** 链接图标的鼠标移入配色，与 s-button link 一致；默认值：false */
   link?: boolean
+  /** 链接地址；设置后图标可直接跳转，默认值：'' */
+  href?: string
+  /** 链接打开方式，默认值：_self */
+  target?: '_blank' | '_parent' | '_self' | '_top'
   /** 阴影显示时机，语义同 s-card；默认值：never */
   shadow?: 'always' | 'never' | 'hover'
   /** 图标旋转角度，数字及数字字符串按 deg 处理 */

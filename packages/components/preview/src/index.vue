@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { Download } from '@element-plus/icons-vue'
+import { computed, createApp, h, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import useSizeAliases from '@/hooks/useSizeAliases'
@@ -27,6 +26,7 @@ const loading = ref(false)
 const error = ref('')
 const content = ref('')
 const contentType = ref('')
+const dialogPreviewRef = ref<HTMLElement>()
 let controller: AbortController | undefined
 const textLimit = 2 * 1024 * 1024
 const tableRowLimit = 1000
@@ -161,6 +161,89 @@ function open() {
 function close() {
   visible.value = false
 }
+function waitForDocumentPreview() {
+  const preview = dialogPreviewRef.value
+  const selector = resolvedType.value === 'word' ? '.s-document-preview__word' : '.s-document-preview__excel'
+  const container = preview?.querySelector(selector)
+  if (!container || container.childElementCount || preview?.querySelector('.s-document-preview__fallback'))
+    return Promise.resolve()
+  return new Promise<void>((resolve) => {
+    const observer = new MutationObserver(() => {
+      if (container.childElementCount || preview?.querySelector('.s-document-preview__fallback')) finish()
+    })
+    const timer = window.setTimeout(finish, 15000)
+    function finish() {
+      observer.disconnect()
+      window.clearTimeout(timer)
+      resolve()
+    }
+    observer.observe(preview!, { childList: true, subtree: true })
+  })
+}
+async function openInNewTab() {
+  if (resolvedType.value === 'pdf') return
+  const tab = window.open('', '_blank')
+  if (!tab) return
+  tab.opener = null
+  tab.document.title = props.title ?? displayName.value
+  tab.document.body.textContent = '正在加载预览…'
+  if (loading.value) {
+    await new Promise<void>((resolve) => {
+      const stop = watch(loading, (value) => {
+        if (!value) {
+          stop()
+          resolve()
+        }
+      })
+    })
+  }
+  await nextTick()
+  if (resolvedType.value === 'word' || resolvedType.value === 'excel') await waitForDocumentPreview()
+  const preview = dialogPreviewRef.value
+  if (!preview || tab.closed) return
+  const tabHead = tab.document.head
+  const base = tab.document.createElement('base')
+  base.href = document.baseURI
+  tabHead.append(base)
+  document.head
+    .querySelectorAll('style, link[rel="stylesheet"]')
+    .forEach((node) => tabHead.append(node.cloneNode(true)))
+  tab.document.documentElement.className = document.documentElement.className
+  tab.document.body.className = document.body.className
+  tab.document.body.style.cssText = 'margin: 0; min-height: 100vh;'
+  if (resolvedType.value === 'md' && !error.value) {
+    const mountPoint = tab.document.createElement('div')
+    const iconSymbol = document.querySelector('symbol[id^="md-editor-icon-"]')
+    const iconSprite = iconSymbol?.closest('svg')
+    tab.document.body.replaceChildren(...(iconSprite ? [iconSprite.cloneNode(true)] : []), mountPoint)
+    if (!iconSprite) {
+      const iconScript = document.querySelector<HTMLScriptElement>('script[id="md-editor-icon"][src]')
+      if (iconScript?.src) {
+        const script = tab.document.createElement('script')
+        script.src = iconScript.src
+        tab.document.head.append(script)
+      }
+    }
+    const app = createApp({
+      render: () =>
+        h(SMarkdown, {
+          source: content.value,
+          editable: true,
+          disabled: true,
+          allowHtml: false,
+          height: '100vh',
+          breaks: true,
+        }),
+    })
+    app.mount(mountPoint)
+    tab.addEventListener('pagehide', () => app.unmount(), { once: true })
+    return
+  }
+  const copy = preview.cloneNode(true) as HTMLElement
+  copy.style.width = '100%'
+  copy.style.height = '100vh'
+  tab.document.body.replaceChildren(copy)
+}
 function onFullscreenEscape(event: KeyboardEvent) {
   if (event.key !== 'Escape' || !visible.value || !fullscreenActive.value) return
   event.preventDefault()
@@ -218,18 +301,24 @@ onBeforeUnmount(() => {
     <template v-if="download || fullscreen" #append>
       <s-flex align="center" gap="8">
         <s-button v-if="download" :href="src" download type="primary" size="small">下载文件</s-button>
-        <s-button
-          v-if="fullscreen"
-          size="small"
-          type="primary"
-          content="ESC 退出全屏"
-          @click="fullscreenActive = !fullscreenActive"
-        >
-          {{ fullscreenActive ? '退出全屏' : '全屏显示' }}
-        </s-button>
+        <span v-if="fullscreen" class="s-preview__fullscreen-actions">
+          <s-button size="small" type="primary" content="ESC 退出全屏" @click="fullscreenActive = !fullscreenActive">
+            {{ fullscreenActive ? '退出全屏' : '全屏显示' }}
+          </s-button>
+
+          <s-icon
+            icon="top-right"
+            content="在新标签页打开"
+            :href="resolvedType === 'pdf' ? src : undefined"
+            target="_blank"
+            link
+            type="success"
+            @click="openInNewTab"
+          />
+        </span>
       </s-flex>
     </template>
-    <div class="s-preview s-preview--dialog" :style="[dialogFrameStyle, style]">
+    <div ref="dialogPreviewRef" class="s-preview s-preview--dialog" :style="[dialogFrameStyle, style]">
       <s-button
         v-if="fullscreenActive && resolvedType === 'pdf'"
         class="s-preview__exit-fullscreen"
@@ -389,5 +478,10 @@ onBeforeUnmount(() => {
 .s-preview__download:focus-visible {
   background: var(--el-color-primary-light-3);
   color: #fff;
+}
+.s-preview__fullscreen-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 </style>

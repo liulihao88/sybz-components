@@ -253,13 +253,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/icon/home.html | 查看文档}
      *
-     * Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；link 的鼠标移入配色与 s-button link 一致；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。
+     * Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；href 和 target 控制链接跳转，link 控制鼠标移入配色；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。
      */
     SIcon: (typeof import('./types/components/icon'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/icon/home.html | 查看文档}
      *
-     * Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；link 的鼠标移入配色与 s-button link 一致；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。
+     * Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；href 和 target 控制链接跳转，link 控制鼠标移入配色；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。
      */
     's-icon': (typeof import('./types/components/icon'))['default']
     /**
@@ -385,13 +385,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/preview/home.html | 查看文档}
      *
-     * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；弹窗模式可设置 title、fullscreen 并转发额外属性给 s-dialog。默认插件在首次渲染时加载此组件。
+     * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；弹窗模式可切换全屏或在新标签页打开文件，并转发额外属性给 s-dialog。默认插件在首次渲染时加载此组件。
      */
     SPreview: (typeof import('./types/components/preview'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/preview/home.html | 查看文档}
      *
-     * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；弹窗模式可设置 title、fullscreen 并转发额外属性给 s-dialog。默认插件在首次渲染时加载此组件。
+     * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；弹窗模式可切换全屏或在新标签页打开文件，并转发额外属性给 s-dialog。默认插件在首次渲染时加载此组件。
      */
     's-preview': (typeof import('./types/components/preview'))['default']
     /**

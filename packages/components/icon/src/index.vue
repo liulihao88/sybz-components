@@ -39,6 +39,8 @@ interface IconProps {
   hoverAnimation?: boolean
   highlight?: boolean
   link?: boolean
+  href?: string
+  target?: '_blank' | '_parent' | '_self' | '_top'
   shadow?: 'always' | 'never' | 'hover'
   disabled?: boolean
   theme?: SybzComponentTheme
@@ -60,6 +62,8 @@ const props = withDefaults(defineProps<IconProps>(), {
   hoverAnimation: false,
   highlight: false,
   link: false,
+  href: '',
+  target: '_self',
   shadow: 'never',
   disabled: false,
   theme: 'default',
@@ -180,61 +184,71 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
 </script>
 
 <template>
-  <el-icon
-    :color="parseColor"
-    props.disabled
-    :size="mergedProps.size"
-    :style="[
-      {
-        ...dimensionStyle,
-        cursor: mergedProps.disabled ? 'not-allowed' : mergedProps.cursor,
-        borderRadius: mergedProps.borderRadius ? processWidth(mergedProps.borderRadius, true) : undefined,
-        transform: parseRotate ? `rotate(${parseRotate})` : undefined,
-      },
-      style,
-    ]"
-    class="s-icon"
-    :class="iconClasses"
-    @click="handleClick"
+  <component
+    :is="mergedProps.href ? 'a' : 'span'"
+    class="s-icon__link-wrapper"
+    :href="mergedProps.href && !mergedProps.disabled ? mergedProps.href : undefined"
+    :target="mergedProps.href && !mergedProps.disabled ? mergedProps.target : undefined"
+    :rel="mergedProps.href && mergedProps.target === '_blank' ? 'noopener noreferrer' : undefined"
+    :aria-label="mergedProps.href ? String(tooltipAttrs.content || mergedProps.icon || '打开链接') : undefined"
+    :aria-disabled="mergedProps.href && mergedProps.disabled ? true : undefined"
   >
-    <el-tooltip :disabled="!tooltipAttrs.content" v-bind="tooltipAttrs">
-      <span ref="contentRef">
-        <slot v-if="$slots.default"></slot>
-        <!-- 仅在默认插槽为空时渲染图标 -->
-        <template v-else>
-          <img
-            v-if="isRemoteImage"
-            v-bind="mergedProps.attrs"
-            class="s-icon__image"
-            :src="String(mergedProps.icon)"
-            :alt="String(mergedProps.attrs.alt || '')"
-          />
-          <span v-else-if="isEmoji" v-bind="mergedProps.attrs" class="s-icon__emoji" aria-hidden="true">
-            {{ mergedProps.icon }}
-          </span>
-          <s-svg
-            v-else-if="mergedProps.source === 'svg' && typeof mergedProps.icon === 'string'"
-            v-bind="mergedProps.attrs"
-            :icon="mergedProps.icon"
-          ></s-svg>
-          <iconify-icon
-            v-else-if="isIconify"
-            v-bind="mergedProps.attrs"
-            :icon="String(mergedProps.icon)"
-            aria-hidden="true"
-          />
-          <!-- 未匹配到内置图标时，按 CSS 图标类名兜底，兼容 Font Awesome 等图标库。 -->
-          <i
-            v-else-if="isCssClass"
-            v-bind="mergedProps.attrs"
-            :class="[String(mergedProps.icon), mergedProps.attrs.class]"
-            aria-hidden="true"
-          ></i>
-          <component :is="resolvedIcon" v-else v-bind="mergedProps.attrs"></component>
-        </template>
-      </span>
-    </el-tooltip>
-  </el-icon>
+    <el-icon
+      :color="parseColor"
+      props.disabled
+      :size="mergedProps.size"
+      :style="[
+        {
+          ...dimensionStyle,
+          cursor: mergedProps.disabled ? 'not-allowed' : mergedProps.cursor,
+          borderRadius: mergedProps.borderRadius ? processWidth(mergedProps.borderRadius, true) : undefined,
+          transform: parseRotate ? `rotate(${parseRotate})` : undefined,
+        },
+        style,
+      ]"
+      class="s-icon"
+      :class="iconClasses"
+      @click="handleClick"
+    >
+      <el-tooltip :disabled="!tooltipAttrs.content" v-bind="tooltipAttrs">
+        <span ref="contentRef">
+          <slot v-if="$slots.default"></slot>
+          <!-- 仅在默认插槽为空时渲染图标 -->
+          <template v-else>
+            <img
+              v-if="isRemoteImage"
+              v-bind="mergedProps.attrs"
+              class="s-icon__image"
+              :src="String(mergedProps.icon)"
+              :alt="String(mergedProps.attrs.alt || '')"
+            />
+            <span v-else-if="isEmoji" v-bind="mergedProps.attrs" class="s-icon__emoji" aria-hidden="true">
+              {{ mergedProps.icon }}
+            </span>
+            <s-svg
+              v-else-if="mergedProps.source === 'svg' && typeof mergedProps.icon === 'string'"
+              v-bind="mergedProps.attrs"
+              :icon="mergedProps.icon"
+            ></s-svg>
+            <iconify-icon
+              v-else-if="isIconify"
+              v-bind="mergedProps.attrs"
+              :icon="String(mergedProps.icon)"
+              aria-hidden="true"
+            />
+            <!-- 未匹配到内置图标时，按 CSS 图标类名兜底，兼容 Font Awesome 等图标库。 -->
+            <i
+              v-else-if="isCssClass"
+              v-bind="mergedProps.attrs"
+              :class="[String(mergedProps.icon), mergedProps.attrs.class]"
+              aria-hidden="true"
+            ></i>
+            <component :is="resolvedIcon" v-else v-bind="mergedProps.attrs"></component>
+          </template>
+        </span>
+      </el-tooltip>
+    </el-icon>
+  </component>
 </template>
 
 <style scoped lang="scss">
@@ -351,7 +365,14 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
 .s-icon__not-allowed {
   cursor: not-allowed;
 }
-.s-icon + .s-icon {
+.s-icon__link-wrapper {
+  display: inline-flex;
+}
+a.s-icon__link-wrapper {
+  color: inherit;
+  text-decoration: none;
+}
+.s-icon__link-wrapper + .s-icon__link-wrapper {
   margin-left: 8px;
 }
 </style>

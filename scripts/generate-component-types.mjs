@@ -126,7 +126,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       typeName: 'PreviewProps',
       tagName: 's-preview',
       description:
-        's-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；弹窗模式可设置 title、fullscreen 并转发额外属性给 s-dialog。',
+        's-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；弹窗模式可切换全屏或在新标签页打开文件，并转发额外属性给 s-dialog。',
       slots: ['default', 'fallback'],
       instanceMembers: ['open: () => void', 'close: () => void'],
       hoverProps: {
@@ -601,7 +601,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'SIconProps',
       description:
-        'Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；link 的鼠标移入配色与 s-button link 一致；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。',
+        'Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；href 和 target 控制链接跳转，link 控制鼠标移入配色；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。',
       // 模板悬浮会展开构造签名而省略 JSDoc，把查询地址直接放进签名。
       hoverConstructorTypeParameters: "<Iconify图标查询 = 'https://icon-sets.iconify.design/'>",
       slots: ['default'],

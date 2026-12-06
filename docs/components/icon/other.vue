@@ -37,6 +37,12 @@ const link = ref(false)
       <s-icon icon="delete" :link="link" />
       <s-icon icon="delete" type="primary" :link="link" />
       <s-icon icon="delete" type="danger" :link="link" />
+      <s-icon
+        icon="top-right"
+        href="https://element-plus.org/zh-CN/component/icon.html"
+        target="_blank"
+        content="打开图标文档"
+      />
     </div>
     <sWrapper :column="3">
       <div v-for="(v, i) in lists" :key="i">
