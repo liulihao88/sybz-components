@@ -786,14 +786,14 @@ onBeforeUnmount(() => {
 
   .s-dialog__header-title-row {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     gap: 8px;
     min-width: 0;
   }
 
   .s-dialog__header-title {
     min-width: 0;
-    line-height: 22px;
+    line-height: 1.375;
     cursor: text;
     user-select: text;
   }
