@@ -77,7 +77,7 @@ const CHART_COMPONENT_PATHS = new Set([
   'company/quotaPie',
 ])
 // 默认插件异步注册的重功能组件，需与 packages/index.ts 的 loader 保持一致。
-const ASYNC_DEFAULT_COMPONENT_PATHS = new Set(['markdown', 'json', 'documentPreview', 'preview'])
+const ASYNC_DEFAULT_COMPONENT_PATHS = new Set(['markdown', 'json', 'doc', 'documentPreview', 'preview'])
 
 const componentHoverProps = (interfaceName, importTypeNames = [interfaceName], extraImportLines = []) => ({
   sourcePath: componentPropsPath,
@@ -103,6 +103,31 @@ const TYPED_COMPONENT_PROPS = new Map([
         sourcePath: resolve(rootDir, 'packages/components/backtop/src/types.ts'),
         interfaceName: 'SBacktopProps',
         importTypeNames: ['SBacktopEmits', 'SBacktopProps'],
+      },
+    },
+  ],
+  [
+    'SDoc',
+    {
+      importPath: resolve(rootDir, 'packages/components/doc/src/types.ts'),
+      typeName: 'DocProps',
+      tagName: 's-doc',
+      description:
+        's-doc 本地 DOCX 文字编辑组件，保留原文件 OOXML 结构并下载修改后的文档；可通过实例方法生成 Blob、读取文本和替换文字片段。',
+      instanceMembers: [
+        "download: DocExposed['download']",
+        "getBlob: DocExposed['getBlob']",
+        "getText: DocExposed['getText']",
+        "getParagraphs: DocExposed['getParagraphs']",
+        "setRunText: DocExposed['setRunText']",
+        "openFile: DocExposed['openFile']",
+        "reload: DocExposed['reload']",
+        '$emit: DocEmits',
+      ],
+      hoverProps: {
+        sourcePath: resolve(rootDir, 'packages/components/doc/src/types.ts'),
+        interfaceName: 'DocProps',
+        importTypeNames: ['DocEmits', 'DocExposed', 'DocProps'],
       },
     },
   ],

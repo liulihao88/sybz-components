@@ -482,6 +482,10 @@ export default defineConfig({
               text: sybzMark('documentPreview文档预览组件'),
               link: '/components/documentPreview/home.md',
             },
+            {
+              text: 's-doc',
+              link: '/components/doc/home.md',
+            },
           ],
         },
         {

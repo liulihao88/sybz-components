@@ -47,6 +47,9 @@ importers:
       docx-preview:
         specifier: ^0.4.0
         version: 0.4.0
+      jszip:
+        specifier: 3.10.2
+        version: 3.10.2
       md-editor-v3:
         specifier: ^4.21.3
         version: 4.21.3(vue@3.5.46(typescript@5.3.3))
@@ -11639,7 +11642,7 @@ snapshots:
     dependencies:
       bumpp: 8.2.1
       callsites: 4.1.0
-      inferred-types: 0.37.6(happy-dom@8.9.0)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
+      inferred-types: 0.37.6
       vitest: 0.25.8(happy-dom@8.9.0)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
     transitivePeerDependencies:
       - '@edge-runtime/vm'
@@ -13106,6 +13109,10 @@ snapshots:
       resolve-from: 4.0.0
 
   imurmurhash@0.1.4: {}
+
+  inferred-types@0.37.6:
+    dependencies:
+      brilliant-errors: 0.7.3(happy-dom@12.10.3)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
 
   inferred-types@0.37.6(happy-dom@12.10.3)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1):
     dependencies:

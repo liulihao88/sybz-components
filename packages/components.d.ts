@@ -175,6 +175,18 @@ declare module 'vue' {
      */
     's-dialog': (typeof import('./types/components/dialog'))['default']
     /**
+     * {@link https://liulihao88.github.io/sybz-components/components/doc/home.html | 查看文档}
+     *
+     * s-doc 本地 DOCX 文字编辑组件，保留原文件 OOXML 结构并下载修改后的文档；可通过实例方法生成 Blob、读取文本和替换文字片段。默认插件在首次渲染时加载此组件。
+     */
+    SDoc: (typeof import('./types/components/doc'))['default']
+    /**
+     * {@link https://liulihao88.github.io/sybz-components/components/doc/home.html | 查看文档}
+     *
+     * s-doc 本地 DOCX 文字编辑组件，保留原文件 OOXML 结构并下载修改后的文档；可通过实例方法生成 Blob、读取文本和替换文字片段。默认插件在首次渲染时加载此组件。
+     */
+    's-doc': (typeof import('./types/components/doc'))['default']
+    /**
      * {@link https://liulihao88.github.io/sybz-components/components/documentPreview/home.html | 查看文档}
      *
      * 文档预览组件，支持 PDF 原生预览和浏览器端 Word 预览，并提供下载兜底。默认插件在首次渲染时加载此组件。
@@ -657,6 +669,10 @@ export type SDialogComponent = import('./types/components/dialog').SDialogCompon
 export type SDialogInstance = ComponentInstance<SDialogComponent>
 export type SDialogPublicProps = import('./types/components/dialog').SDialogPublicProps
 
+export type SDocComponent = (typeof import('./types/components/doc'))['default']
+export type SDocInstance = ComponentInstance<SDocComponent>
+export type SDocPublicProps = SDocInstance['$props']
+
 export type SDocumentPreviewComponent = import('./types/components/documentPreview').SDocumentPreviewComponent
 export type SDocumentPreviewInstance = ComponentInstance<SDocumentPreviewComponent>
 export type SDocumentPreviewPublicProps = import('./types/components/documentPreview').SDocumentPreviewPublicProps
@@ -829,6 +845,7 @@ declare global {
       's-date-picker': JSXComponentProps<SDatePickerPublicProps>
       's-descriptions': JSXComponentProps<SDescriptionsPublicProps>
       's-dialog': JSXComponentProps<SDialogPublicProps>
+      's-doc': JSXComponentProps<SDocPublicProps>
       's-document-preview': JSXComponentProps<SDocumentPreviewPublicProps>
       's-drawer': JSXComponentProps<SDrawerPublicProps>
       's-empty': JSXComponentProps<SEmptyPublicProps>

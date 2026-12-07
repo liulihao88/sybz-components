@@ -37,6 +37,7 @@ const componentsWithoutCharts = import.meta.glob<InstallableComponent>(
     '!./components/markdown/index.ts',
     '!./components/json/index.ts',
     '!./components/documentPreview/index.ts',
+    '!./components/doc/index.ts',
     '!./components/preview/index.ts',
   ],
   {
@@ -50,6 +51,7 @@ const asyncComponentLoaders = import.meta.glob<{ default: InstallableComponent }
   './components/markdown/index.ts',
   './components/json/index.ts',
   './components/documentPreview/index.ts',
+  './components/doc/index.ts',
   './components/preview/index.ts',
 ])
 
@@ -58,6 +60,7 @@ const asyncComponents = Object.fromEntries(
     ['./components/markdown/index.ts', 'SMarkdown'],
     ['./components/json/index.ts', 'SJson'],
     ['./components/documentPreview/index.ts', 'SDocumentPreview'],
+    ['./components/doc/index.ts', 'SDoc'],
     ['./components/preview/index.ts', 'SPreview'],
   ].map(([path, name]) => {
     const loader = asyncComponentLoaders[path]
