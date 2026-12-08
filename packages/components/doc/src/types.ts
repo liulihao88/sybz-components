@@ -5,7 +5,7 @@ export interface DocProps {
   file?: File
   /** 下载文件名，默认使用原文件名 */
   name?: string
-  /** 是否允许修改现有文字片段，默认 true */
+  /** 是否允许编辑，默认 true */
   editable?: boolean
   width?: string | number | boolean
   w?: string | number | boolean
@@ -19,26 +19,13 @@ export interface DocEmits {
   (event: 'error', message: string): void
 }
 
-export interface DocParagraph {
-  /** 段落在文档中的序号，与预览节点一一对应 */
-  index: number
-  /** 段落内的文字片段 */
-  runs: string[]
-  /** 段落全文，等于 runs 拼接 */
-  text: string
-}
-
 export interface DocExposed {
   /** 触发浏览器下载当前文档，同时触发 download 事件 */
   download: () => Promise<void>
-  /** 生成当前修改后的 DOCX Blob，不触发下载 */
+  /** 导出当前编辑结果为 DOCX Blob，不触发下载 */
   getBlob: () => Promise<Blob | undefined>
-  /** 获取纯文本，段落之间用换行分隔 */
+  /** 获取当前文档的纯文本 */
   getText: () => string
-  /** 获取全部段落及文字片段，返回副本 */
-  getParagraphs: () => DocParagraph[]
-  /** 替换指定文字片段的文字，触发 change 并刷新预览；editable=false 时返回 false */
-  setRunText: (paragraphIndex: number, runIndex: number, text: string) => boolean
   /** 打开本地 DOCX 选择框 */
   openFile: () => void
   /** 重新加载当前 src / file，放弃未保存的修改 */

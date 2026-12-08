@@ -177,13 +177,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/doc/home.html | 查看文档}
      *
-     * s-doc 本地 DOCX 文字编辑组件，保留原文件 OOXML 结构并下载修改后的文档；可通过实例方法生成 Blob、读取文本和替换文字片段。默认插件在首次渲染时加载此组件。
+     * s-doc 基于 canvas-editor 的本地 DOCX 编辑组件，支持常用文字格式、段落样式、列表、表格和打印，可导入并重新导出 DOCX；可通过实例方法生成 Blob、读取文本。默认插件在首次渲染时加载此组件。
      */
     SDoc: (typeof import('./types/components/doc'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/doc/home.html | 查看文档}
      *
-     * s-doc 本地 DOCX 文字编辑组件，保留原文件 OOXML 结构并下载修改后的文档；可通过实例方法生成 Blob、读取文本和替换文字片段。默认插件在首次渲染时加载此组件。
+     * s-doc 基于 canvas-editor 的本地 DOCX 编辑组件，支持常用文字格式、段落样式、列表、表格和打印，可导入并重新导出 DOCX；可通过实例方法生成 Blob、读取文本。默认插件在首次渲染时加载此组件。
      */
     's-doc': (typeof import('./types/components/doc'))['default']
     /**
