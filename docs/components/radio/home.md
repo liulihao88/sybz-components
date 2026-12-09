@@ -22,12 +22,6 @@ radio/base
 radio/other
 :::
 
-### 主题（theme 默认值：default）
-
-:::demo
-radio/theme
-:::
-
 ### disabled
 
 :::demo 展示禁用状态。基础写法：`<s-radio v-model="value" :options="options" :customDisabled="customDisabled" />`。属性：`options` 类型 `array`，默认值 `[]`；`customDisabled` 类型 `({ option, index, value }) => boolean`，默认值 `undefined`。
@@ -70,10 +64,18 @@ radio/slot
 radio/gap
 :::
 
+### 主题（theme 默认值：default）
+
+:::demo
+radio/theme
+:::
+
 ### 属性
 
 |           属性名           | 说明                                                                    | 类型                                          | 默认值                             |
 | :------------------------: | ----------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------- |
+|        `clearable`         | 再次点击已选项取消选中，清空值由 `valueOnClear` 决定                    | boolean                                       | `false`                            |
+|       `valueOnClear`       | 清空时写入的值，函数则写入其返回值；`()` => `undefined` 可覆盖全局配置  | string / number / boolean / null / Function   | `undefined`                        |
 |          `title`           | 左侧文字标题，普通和 button 模式样式一致                                | string                                        | -                                  |
 |         `required`         | 标题左侧显示红色必填星号                                                | boolean                                       | `false`                            |
 |      `compTitleStyle`      | 标题文字的自定义样式                                                    | object                                        | `{}`                               |

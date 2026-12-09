@@ -15,7 +15,15 @@
         :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
       />
     </span>
-    <el-radio-group v-bind="groupAttrs" :class="{ 's-radio-group--custom-gap': hasCustomGap }" :style="groupStyle">
+    <el-radio-group
+      v-bind="groupAttrs"
+      :class="{ 's-radio-group--custom-gap': hasCustomGap }"
+      :style="groupStyle"
+      @click.capture="clearSelection"
+      @keydown.capture="clearSelection"
+      @update:model-value="emit('update:modelValue', $event)"
+      @change="emit('change', $event)"
+    >
       <slot>
         <component
           :is="radioType"
@@ -41,7 +49,7 @@
 
 <script setup lang="ts">
 import type { SFieldTipProps, SybzComponentTheme } from '../../../types/component-props'
-import { computed, useAttrs } from 'vue'
+import { computed, nextTick, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import SCompTitle from '@/components/compTitle/src/index.vue'
@@ -64,6 +72,10 @@ interface RadioProps extends SFieldTipProps {
   type?: 'boolean' | 'simple' | ''
   variant?: 'radio' | 'button'
   options?: RadioOption[]
+  /** 再次点击已选项取消选中，清空值为 undefined；默认 false */
+  clearable?: boolean
+  /** 清空时写入的值或返回该值的函数；默认 undefined */
+  valueOnClear?: string | number | boolean | null | (() => string | number | boolean | null | undefined)
   border?: boolean
   gap?: string | number | [GapValue, GapValue]
   value?: any
@@ -96,12 +108,38 @@ const props = withDefaults(defineProps<RadioProps>(), {
   variant: 'radio',
   options: () => [],
   border: false,
+  clearable: false,
+  valueOnClear: undefined,
   content: '',
   contentAttrs: () => ({}),
   dangerouslyUseHTMLString: true,
   value: 'value',
   label: 'label',
 })
+const emit = defineEmits<{
+  'update:modelValue': [value: string | number | boolean | null | undefined]
+  change: [value: string | number | boolean | null | undefined]
+}>()
+const clearSelection = (event: MouseEvent | KeyboardEvent) => {
+  if (!mergedProps.value.clearable) return
+  if (event instanceof KeyboardEvent && event.key !== ' ') return
+  if (!(event.target instanceof Element)) return
+  const option = event.target.closest('.el-radio, .el-radio-button')
+  const input = option?.querySelector<HTMLInputElement>('input[type="radio"]')
+  // 点击原生 radio 时，浏览器会在 click 捕获阶段前先把 checked 改为 true。
+  // 依据组件渲染的选中态判断，避免把本次正常选择误判成取消。
+  if (!input || input.disabled || !option?.matches('.is-checked, .is-active')) return
+  event.preventDefault()
+  event.stopPropagation()
+  const value = mergedProps.value.valueOnClear
+  const clearedValue = typeof value === 'function' ? value() : value
+  emit('update:modelValue', clearedValue)
+  emit('change', clearedValue)
+  // preventDefault 后浏览器可能恢复原生 checked；在受控值清空后同步它。
+  void nextTick(() => {
+    input.checked = Boolean(option?.matches('.is-checked, .is-active'))
+  })
+}
 const mergedProps = useGlobalComponentConfig('radio', props)
 const attrs = useAttrs()
 const { style } = useStyleProps()
@@ -295,6 +333,16 @@ const radioClass = computed(() => {
 
   :deep(.el-radio-button) {
     flex: none;
+  }
+
+  :deep(.el-radio-button:only-child .el-radio-button__inner) {
+    border-radius: var(--s-radio-scroll-radius, var(--el-border-radius-base));
+    outline: none;
+  }
+
+  :deep(.el-radio-button:only-child .el-radio-button__original-radio:focus-visible + .el-radio-button__inner) {
+    outline: 2px solid var(--s-radio-button-color, var(--el-color-primary));
+    outline-offset: -2px;
   }
 
   // 空字符串选项没有文本行盒，补一个零宽字符让按钮高度与其它按钮一致

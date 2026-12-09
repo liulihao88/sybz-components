@@ -1006,6 +1006,10 @@ export interface SRadioOptionContext<Option = SRadioItem> {
 }
 
 export interface SRadioSelfProps<Option = SRadioItem> extends SFieldTipProps {
+  /** 再次点击已选项取消选中，清空值为 undefined；默认 false */
+  clearable?: boolean
+  /** 清空时写入的值或返回该值的函数；默认 undefined */
+  valueOnClear?: string | number | boolean | null | (() => string | number | boolean | null | undefined)
   title?: string
   /** 左侧标题前显示必填星号；默认 false */
   required?: boolean
