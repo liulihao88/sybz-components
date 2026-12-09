@@ -1,1 +1,0 @@
-import{X as o}from"./index-CNpChZmW.32c53d50.js";import{$ as s}from"./sybz-components-es.948fa784.js";import"./framework.45c9cd44.js";import"./commonjsHelpers-eR_8d6KU.27fa749a.js";import"../app.e02737c6.js";import"./theme.101a58d0.js";import"./localFile.a1fb3808.js";const m=s(o);export{m as default};
