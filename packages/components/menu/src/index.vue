@@ -60,6 +60,7 @@ const isExpanding = ref(false)
 // isHoverExpanded 表示鼠标移入后临时展开；isHoverFloating 表示悬浮层样式，收起动画结束后才移除。
 const isHoverExpanded = ref(false)
 const isHoverFloating = ref(false)
+let hoverLeaveTimer: ReturnType<typeof setTimeout> | undefined
 let collapseTimer: ReturnType<typeof setTimeout> | undefined
 const menuViewportRef = ref<HTMLElement>()
 const menuRef = ref<any>()
@@ -218,6 +219,10 @@ const menuIconSize = computed(() =>
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const clearHoverLeaveTimer = () => {
+  clearTimeout(hoverLeaveTimer)
+  hoverLeaveTimer = undefined
+}
 const clearCollapseTimer = () => {
   if (!collapseTimer) return
   clearTimeout(collapseTimer)
@@ -229,6 +234,7 @@ const clearCollapseTimer = () => {
  * 等宽度展开完成后再淡入文字。这样不会出现整段菜单被替换或文字被挤压的跳变。
  */
 const setCollapsed = (value: boolean) => {
+  clearHoverLeaveTimer()
   if (value === isCollapsed.value) return
   clearCollapseTimer()
   if (!value) {
@@ -261,6 +267,7 @@ const setCollapsed = (value: boolean) => {
 }
 // 收起状态下移入：临时展开成完整菜单，并用负外边距抵消多出的宽度，不挤占布局。
 const handleMenuEnter = () => {
+  clearHoverLeaveTimer()
   if (!mergedProps.value.expandOnHover || !mergedProps.value.collapsible || !isCollapsed.value) return
   if (isHoverExpanded.value) return
   clearCollapseTimer()
@@ -278,7 +285,7 @@ const handleMenuEnter = () => {
     collapseTimer = undefined
   }, MENU_EXPAND_TEXT_DELAY)
 }
-const handleMenuLeave = () => {
+const closeHoverMenu = () => {
   if (!isHoverExpanded.value) return
   isHoverExpanded.value = false
   isExpanding.value = false
@@ -295,6 +302,15 @@ const handleMenuLeave = () => {
     isHoverFloating.value = false
     if (isCollapsed.value) epCollapsed.value = true
   }, MENU_MOTION_DURATION)
+}
+
+const handleMenuLeave = () => {
+  clearHoverLeaveTimer()
+  if (!isHoverExpanded.value) return
+  hoverLeaveTimer = setTimeout(() => {
+    hoverLeaveTimer = undefined
+    closeHoverMenu()
+  }, 300)
 }
 
 onMounted(() => {
@@ -314,6 +330,7 @@ onMounted(() => {
   nextTick(updateMenuScale)
 })
 onBeforeUnmount(() => {
+  clearHoverLeaveTimer()
   cancelAnimationFrame(resizeFrame)
   clearCollapseTimer()
   resizeObserver?.disconnect()
@@ -423,7 +440,7 @@ const handleSelect = (...args: any[]) => {
       :title="isCollapsed ? '展开菜单' : '收缩菜单'"
       @click="toggleCollapse"
     >
-      <SIcon :icon="iconProp(isCollapsed ? Expand : Fold)" />
+      <SIcon :icon="iconProp(isCollapsed ? Expand : Fold)" :size="22" />
     </button>
     <header v-if="$slots.header || $slots.append || resolvedHeader" class="s-menu__header">
       <slot name="header">
