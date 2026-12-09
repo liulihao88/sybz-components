@@ -113,7 +113,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       typeName: 'DocProps',
       tagName: 's-doc',
       description:
-        's-doc 基于 canvas-editor 的本地 DOCX 编辑组件，支持常用文字格式、段落样式、列表、表格和打印，可导入并重新导出 DOCX；可通过实例方法生成 Blob、读取文本。',
+        's-doc 基于本地 OnlyOffice Document Server 的 DOCX 编辑组件，直接使用 OnlyOffice 完整编辑器；可通过实例方法下载、生成 Blob、读取文本。',
       instanceMembers: [
         "download: DocExposed['download']",
         "getBlob: DocExposed['getBlob']",

@@ -39,3 +39,6 @@ dist.zip
 # Local component playground
 docs/components/test/local.vue
 docs/components/test/local.md
+
+# OnlyOffice local uploads/callbacks
+.onlyoffice-files/

@@ -1,6 +1,6 @@
 # doc 本地 Word 编辑组件
 
-`s-doc` 基于 canvas-editor 在浏览器本地导入、编辑和导出 DOCX，支持文字格式、段落样式、对齐、列表、表格、打印等常用能力，右侧目录可展开收起并点击跳转。导入和导出由编辑器模型重建，复杂的表格、页眉页脚、目录页码等版式不保证与原文件逐页完全一致。可通过组件实例调用 `getBlob()`、`getText()` 等方法读写内容。
+`s-doc` 通过本地 OnlyOffice Document Server 渲染和编辑 DOCX，使用 OnlyOffice 完整编辑器界面。需要本地启动 Document Server 和回调服务；`src` 中的 localhost 会被替换成 Document Server 可访问的宿主机地址。可通过组件实例调用 `getBlob()`、`getText()` 等方法读写内容。
 
 ## Hidden Title {.md-hidden}
 
@@ -12,20 +12,38 @@
 
 ### 基础用法（editable 默认 true、height 默认 700px、width 默认 100%）
 
-:::demo 使用上传的 DOCX 样例；选中文字可设置格式，顶部可打开本地文件并下载。
+:::demo 本地启动 OnlyOffice 后，直接使用完整的 OnlyOffice 编辑器。
 doc/base
+:::
+
+::: tip 本地依赖
+Document Server 默认 `http://localhost:38080`，JWT 密钥需与容器一致；保存回调和本地上传服务用 `pnpm onlyoffice:server` 启动（默认 3999）。Document Server 需允许私有 IP 才能拉取本地 DOCX：
+
+```sh
+docker exec onlyoffice_documentserver sed -i 's/"allowPrivateIPAddress": false/"allowPrivateIPAddress": true/' /etc/onlyoffice/documentserver/default.json
+docker exec onlyoffice_documentserver supervisorctl restart all
+```
+
 :::
 
 ### 属性
 
-| 属性           | 说明                       | 类型                     | 默认值   |
-| -------------- | -------------------------- | ------------------------ | -------- |
-| `src`          | DOCX 文件地址              | string                   | 未设置   |
-| `file`         | 本地 DOCX 文件，优先于 src | File                     | 未设置   |
-| `name`         | 下载文件名                 | string                   | 原文件名 |
-| `editable`     | 是否允许编辑               | boolean                  | `true`   |
-| `width` / `w`  | 宽度                       | CSS 长度 / 数字 / 布尔值 | `100%`   |
-| `height` / `h` | 高度                       | CSS 长度 / 数字 / 布尔值 | `700px`  |
+| 属性                | 说明                                 | 类型                     | 默认值                   |
+| ------------------- | ------------------------------------ | ------------------------ | ------------------------ |
+| `src`               | DOCX 文件地址                        | string                   | 未设置                   |
+| `file`              | 本地 DOCX 文件，优先于 src           | File                     | 未设置                   |
+| `name`              | 下载文件名                           | string                   | 原文件名                 |
+| `editable`          | 是否允许编辑                         | boolean                  | `true`                   |
+| `width` / `w`       | 宽度                                 | CSS 长度 / 数字 / 布尔值 | `100%`                   |
+| `height` / `h`      | 高度                                 | CSS 长度 / 数字 / 布尔值 | `700px`                  |
+| `documentServerUrl` | Document Server 地址                 | string                   | `http://localhost:38080` |
+| `jwtSecret`         | JWT 密钥，与 Document Server 一致    | string                   | 未设置                   |
+| `token`             | 已签发的 JWT，优先于 jwtSecret       | string                   | 未设置                   |
+| `callbackUrl`       | 保存回调地址，Document Server 可访问 | string                   | 未设置                   |
+| `uploadUrl`         | 本地文件上传地址                     | string                   | 未设置                   |
+| `proxyUrl`          | 下载代理地址，绕过跨域               | string                   | 未设置                   |
+| `serverHost`        | localhost 替换成的主机名             | string                   | `host.docker.internal`   |
+| `lang`              | 编辑器语言                           | string                   | `zh-CN`                  |
 
 ### 事件
 
@@ -42,6 +60,6 @@ doc/base
 | ---------- | ------------------------------------------ | ---- |
 | `download` | 触发下载当前文档，同时触发 `download` 事件 | —    |
 | `getBlob`  | 导出当前编辑结果为 DOCX Blob，不触发下载   | —    |
-| `getText`  | 获取当前文档的纯文本                       | —    |
+| `getText`  | 导出 DOCX 后提取纯文本                     | —    |
 | `openFile` | 打开本地 DOCX 选择框                       | —    |
 | `reload`   | 重新加载当前 `src` / `file`，放弃修改      | —    |
