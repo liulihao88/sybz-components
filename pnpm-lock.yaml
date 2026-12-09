@@ -33,8 +33,8 @@ importers:
         specifier: ^3.4.0
         version: 3.4.0
       '@sybz-components/utils':
-        specifier: ^1.0.25
-        version: 1.0.25(@vitejs/plugin-legacy@5.4.3(terser@5.31.1)(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)))(element-plus@2.14.8(vue@3.5.46(typescript@5.3.3)))(jiti@2.7.0)(typescript@5.3.3)(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1))(vue@3.5.46(typescript@5.3.3))
+        specifier: ^1.0.27
+        version: 1.0.27(@vitejs/plugin-legacy@5.4.3(terser@5.31.1)(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)))(element-plus@2.14.8(vue@3.5.46(typescript@5.3.3)))(jiti@2.7.0)(typescript@5.3.3)(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1))(vue@3.5.46(typescript@5.3.3))
       abortcontroller-polyfill:
         specifier: ^1.7.8
         version: 1.7.8
@@ -251,7 +251,7 @@ importers:
         version: 5.1.0(vue@3.5.46(typescript@5.3.3))
       vitepress:
         specifier: 1.0.0-rc.1
-        version: 1.0.0-rc.1(@algolia/client-search@4.22.1)(@types/node@20.11.16)(async-validator@4.2.5)(axios@1.21.1)(idb-keyval@6.3.0)(lightningcss@1.33.0)(sass@1.70.0)(search-insights@2.13.0)(terser@5.31.1)(typescript@5.3.3)
+        version: 1.0.0-rc.1(@algolia/client-search@4.22.1)(@types/node@20.11.16)(async-validator@4.2.5)(axios@1.22.0)(idb-keyval@6.3.0)(lightningcss@1.33.0)(sass@1.70.0)(search-insights@2.13.0)(terser@5.31.1)(typescript@5.3.3)
       vitest:
         specifier: ^1.6.1
         version: 1.6.1(@types/node@20.11.16)(happy-dom@12.10.3)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
@@ -2834,8 +2834,8 @@ packages:
   '@sxzz/popperjs-es@2.11.8':
     resolution: {integrity: sha512-wOwESXvvED3S8xBmcPWHs2dUuzrE4XiZeFu7e1hROIJkm02a49N120pmOXxY33sBb6hArItm5W5tcg1cBtV+HQ==}
 
-  '@sybz-components/utils@1.0.25':
-    resolution: {integrity: sha512-gf9k2K/ocAHmnjkwDUAveebZQ+5HJ98tl6TgnjKVNM0so3LJUpmrfd4GAjdFnJB16Y/Cz6jvgowagaXpRH8X2g==}
+  '@sybz-components/utils@1.0.27':
+    resolution: {integrity: sha512-8ufhDIKoZzTKLByKl5G93LLJlmJvGdRGLOsWErY05YtpPQmGPYRnrXaVMTRj5l7IXurmATl0jOkSnS+slZknDg==}
     hasBin: true
     peerDependencies:
       '@vitejs/plugin-legacy': '>=5'
@@ -3407,6 +3407,9 @@ packages:
   '@vue/reactivity@3.5.46':
     resolution: {integrity: sha512-+FHtYTvGxgFoX3oRs7soz6JHizGv50Q26WJN6PWtXuTLXRfkfUpDUTRuoTA/kiZVVt8NMeMpsPQLh9h++ReUjQ==}
 
+  '@vue/reactivity@3.5.47':
+    resolution: {integrity: sha512-6iuspHOyn9yenqhwELQiOeBa+JX3bpLVadwg8cwNkslqcOJZHuSUsbF7EUw92nV4ifKjZzF78EQnLThHwOnfAA==}
+
   '@vue/runtime-core@3.5.46':
     resolution: {integrity: sha512-eJUzKAUaHAmtnys/l9qduPzUnBrYMkmsCU7TN+vbSOSpm8kcETT7nacKxIO4MBej/XiOraVzq+lSeZv7o1//jQ==}
 
@@ -3433,6 +3436,9 @@ packages:
 
   '@vue/shared@3.5.46':
     resolution: {integrity: sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==}
+
+  '@vue/shared@3.5.47':
+    resolution: {integrity: sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q==}
 
   '@vueuse/core@10.9.0':
     resolution: {integrity: sha512-/1vjTol8SXnx6xewDEKfS0Ra//ncg4Hb0DaZiwKf7drgfMsKFExQ+FnnENcN6efPen+1kIzhLQoGSy0eDUVOMg==}
@@ -3660,8 +3666,8 @@ packages:
   axios@1.20.0:
     resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
 
-  axios@1.21.1:
-    resolution: {integrity: sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==}
+  axios@1.22.0:
+    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
   babel-plugin-polyfill-corejs2@0.4.17:
     resolution: {integrity: sha512-aTyf30K/rqAsNwN76zYrdtx8obu0E4KoUME29B1xj+B3WxgvWkp943vYQ+z8Mv3lw9xHXMHpvSPOBxzAkIa94w==}
@@ -4401,8 +4407,8 @@ packages:
     resolution: {integrity: sha512-L1l8TNvomm6UVW5B253AGxQagSQr+vGwhMlrrfRS2qmhx46AMpMVJKQYLvWYbysTMY8VoicOvzHzoHMbyzB+4A==}
     engines: {node: '>=10.13.0'}
 
-  enhanced-resolve@5.27.0:
-    resolution: {integrity: sha512-Do6BB2xzlcc/odFg+XEYyneAx4T/WfywO71yw9ePS2tVfRsf7JVR4mUeELadIeHzixkzbG5DpluiEFPi2WGfYQ==}
+  enhanced-resolve@5.27.2:
+    resolution: {integrity: sha512-Cpp3nuaI7ZdgEsvVP6zzk08uxrfGTSUnDwijv6PZfe8qHjcUYv5X9bJF71WTt5HwOeaeVandf9zACK4jcWroNw==}
     engines: {node: '>=10.13.0'}
 
   entities@1.1.2:
@@ -4729,6 +4735,10 @@ packages:
 
   form-data@4.0.6:
     resolution: {integrity: sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==}
+    engines: {node: '>= 6'}
+
+  form-data@4.0.7:
+    resolution: {integrity: sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==}
     engines: {node: '>= 6'}
 
   fp-ts@2.16.2:
@@ -6611,6 +6621,10 @@ packages:
     resolution: {integrity: sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==}
     engines: {node: '>=6.0.0'}
 
+  source-map-js@1.3.0:
+    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
+    engines: {node: '>=6.0.0'}
+
   source-map-resolve@0.5.3:
     resolution: {integrity: sha512-Htz+RnsXWk5+P2slx5Jh3Q66vhQj1Cllm0zvnaY98+NFx+Dv2CF/f5O/t8x+KaNdrdIAsruNzoh/KpialbqAnw==}
     deprecated: See https://github.com/lydell/source-map-resolve#deprecated
@@ -6776,8 +6790,8 @@ packages:
     resolution: {integrity: sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==}
     engines: {node: '>=6'}
 
-  tapable@2.3.4:
-    resolution: {integrity: sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==}
+  tapable@2.3.6:
+    resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
   terser@5.31.1:
@@ -10446,16 +10460,16 @@ snapshots:
 
   '@sxzz/popperjs-es@2.11.8': {}
 
-  '@sybz-components/utils@1.0.25(@vitejs/plugin-legacy@5.4.3(terser@5.31.1)(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)))(element-plus@2.14.8(vue@3.5.46(typescript@5.3.3)))(jiti@2.7.0)(typescript@5.3.3)(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1))(vue@3.5.46(typescript@5.3.3))':
+  '@sybz-components/utils@1.0.27(@vitejs/plugin-legacy@5.4.3(terser@5.31.1)(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)))(element-plus@2.14.8(vue@3.5.46(typescript@5.3.3)))(jiti@2.7.0)(typescript@5.3.3)(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1))(vue@3.5.46(typescript@5.3.3))':
     dependencies:
       '@eslint/js': 9.39.4
       '@tailwindcss/vite': 4.3.5(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1))
       '@typescript-eslint/eslint-plugin': 8.62.0(@typescript-eslint/parser@8.62.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.3.3))(eslint@9.39.4(jiti@2.7.0))(typescript@5.3.3)
       '@typescript-eslint/parser': 8.62.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.3.3)
       '@vitejs/plugin-vue-jsx': 4.2.0(vite@5.2.11(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1))(vue@3.5.46(typescript@5.3.3))
-      '@vue/reactivity': 3.5.46
-      '@vue/shared': 3.5.46
-      axios: 1.21.1
+      '@vue/reactivity': 3.5.47
+      '@vue/shared': 3.5.47
+      axios: 1.22.0
       code-inspector-plugin: 2.0.9
       consola: 3.4.2
       element-plus: 2.14.8(vue@3.5.46(typescript@5.3.3))
@@ -10501,11 +10515,11 @@ snapshots:
   '@tailwindcss/node@4.3.5':
     dependencies:
       '@jridgewell/remapping': 2.3.5
-      enhanced-resolve: 5.27.0
+      enhanced-resolve: 5.27.2
       jiti: 2.7.0
       lightningcss: 1.33.0
       magic-string: 1.4.5
-      source-map-js: 1.2.4
+      source-map-js: 1.3.0
       tailwindcss: 4.3.5
 
   '@tailwindcss/oxide-android-arm64@4.3.3':
@@ -11085,7 +11099,7 @@ snapshots:
       '@vue/shared': 3.5.25
       entities: 4.5.0
       estree-walker: 2.0.2
-      source-map-js: 1.2.4
+      source-map-js: 1.3.0
 
   '@vue/compiler-core@3.5.42':
     dependencies:
@@ -11093,7 +11107,7 @@ snapshots:
       '@vue/shared': 3.5.42
       entities: 7.0.1
       estree-walker: 2.0.2
-      source-map-js: 1.2.4
+      source-map-js: 1.3.0
 
   '@vue/compiler-core@3.5.46':
     dependencies:
@@ -11145,7 +11159,7 @@ snapshots:
       estree-walker: 2.0.2
       magic-string: 0.30.21
       postcss: 8.5.33
-      source-map-js: 1.2.4
+      source-map-js: 1.3.0
 
   '@vue/compiler-sfc@3.5.46':
     dependencies:
@@ -11189,7 +11203,7 @@ snapshots:
     dependencies:
       '@volar/language-core': 2.4.23
       '@vue/compiler-dom': 3.5.25
-      '@vue/shared': 3.5.46
+      '@vue/shared': 3.5.47
       alien-signals: 3.1.1
       muggle-string: 0.4.1
       path-browserify: 1.0.1
@@ -11204,6 +11218,10 @@ snapshots:
   '@vue/reactivity@3.5.46':
     dependencies:
       '@vue/shared': 3.5.46
+
+  '@vue/reactivity@3.5.47':
+    dependencies:
+      '@vue/shared': 3.5.47
 
   '@vue/runtime-core@3.5.46':
     dependencies:
@@ -11235,6 +11253,8 @@ snapshots:
 
   '@vue/shared@3.5.46': {}
 
+  '@vue/shared@3.5.47': {}
+
   '@vueuse/core@10.9.0(vue@3.5.46(typescript@5.3.3))':
     dependencies:
       '@types/web-bluetooth': 0.0.20
@@ -11252,14 +11272,14 @@ snapshots:
       '@vueuse/shared': 15.0.0(vue@3.5.46(typescript@5.3.3))
       vue: 3.5.46(typescript@5.3.3)
 
-  '@vueuse/integrations@10.9.0(async-validator@4.2.5)(axios@1.21.1)(focus-trap@7.5.4)(idb-keyval@6.3.0)(vue@3.5.46(typescript@5.3.3))':
+  '@vueuse/integrations@10.9.0(async-validator@4.2.5)(axios@1.22.0)(focus-trap@7.5.4)(idb-keyval@6.3.0)(vue@3.5.46(typescript@5.3.3))':
     dependencies:
       '@vueuse/core': 10.9.0(vue@3.5.46(typescript@5.3.3))
       '@vueuse/shared': 10.9.0(vue@3.5.46(typescript@5.3.3))
       vue-demi: 0.14.7(vue@3.5.46(typescript@5.3.3))
     optionalDependencies:
       async-validator: 4.2.5
-      axios: 1.21.1
+      axios: 1.22.0
       focus-trap: 7.5.4
       idb-keyval: 6.3.0
     transitivePeerDependencies:
@@ -11500,12 +11520,11 @@ snapshots:
       - debug
       - supports-color
 
-  axios@1.21.1:
+  axios@1.22.0:
     dependencies:
       follow-redirects: 1.16.3
-      form-data: 4.0.6
+      form-data: 4.0.7
       https-proxy-agent: 5.0.1
-      proxy-from-env: 2.1.0
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -11642,7 +11661,7 @@ snapshots:
     dependencies:
       bumpp: 8.2.1
       callsites: 4.1.0
-      inferred-types: 0.37.6
+      inferred-types: 0.37.6(happy-dom@12.10.3)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
       vitest: 0.25.8(happy-dom@8.9.0)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
     transitivePeerDependencies:
       - '@edge-runtime/vm'
@@ -11977,7 +11996,7 @@ snapshots:
   css-tree@3.1.0:
     dependencies:
       mdn-data: 2.12.2
-      source-map-js: 1.2.4
+      source-map-js: 1.3.0
 
   css-what@6.1.0: {}
 
@@ -12415,10 +12434,10 @@ snapshots:
       graceful-fs: 4.2.11
       tapable: 2.3.3
 
-  enhanced-resolve@5.27.0:
+  enhanced-resolve@5.27.2:
     dependencies:
       graceful-fs: 4.2.12
-      tapable: 2.3.4
+      tapable: 2.3.6
 
   entities@1.1.2: {}
 
@@ -12886,6 +12905,14 @@ snapshots:
       hasown: 2.0.4
       mime-types: 2.1.35
 
+  form-data@4.0.7:
+    dependencies:
+      asynckit: 0.4.0
+      combined-stream: 1.0.8
+      es-set-tostringtag: 2.1.0
+      hasown: 2.0.4
+      mime-types: 2.1.35
+
   fp-ts@2.16.2: {}
 
   frac@1.1.2: {}
@@ -13110,30 +13137,9 @@ snapshots:
 
   imurmurhash@0.1.4: {}
 
-  inferred-types@0.37.6:
-    dependencies:
-      brilliant-errors: 0.7.3(happy-dom@8.9.0)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
-
   inferred-types@0.37.6(happy-dom@12.10.3)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1):
     dependencies:
       brilliant-errors: 0.7.3(happy-dom@12.10.3)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
-    transitivePeerDependencies:
-      - '@edge-runtime/vm'
-      - '@vitest/browser'
-      - '@vitest/ui'
-      - happy-dom
-      - jsdom
-      - less
-      - lightningcss
-      - sass
-      - stylus
-      - sugarss
-      - supports-color
-      - terser
-
-  inferred-types@0.37.6(happy-dom@8.9.0)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1):
-    dependencies:
-      brilliant-errors: 0.7.3(happy-dom@8.9.0)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
     transitivePeerDependencies:
       - '@edge-runtime/vm'
       - '@vitest/browser'
@@ -13852,7 +13858,7 @@ snapshots:
   native-dash@1.25.0(happy-dom@8.9.0)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1):
     dependencies:
       brilliant-errors: 0.7.3(happy-dom@8.9.0)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
-      inferred-types: 0.37.6(happy-dom@8.9.0)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
+      inferred-types: 0.37.6(happy-dom@12.10.3)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1)
     transitivePeerDependencies:
       - '@edge-runtime/vm'
       - '@vitest/browser'
@@ -14871,6 +14877,8 @@ snapshots:
 
   source-map-js@1.2.4: {}
 
+  source-map-js@1.3.0: {}
+
   source-map-resolve@0.5.3:
     dependencies:
       atob: 2.1.2
@@ -15055,7 +15063,7 @@ snapshots:
 
   tapable@2.3.3: {}
 
-  tapable@2.3.4: {}
+  tapable@2.3.6: {}
 
   terser@5.31.1:
     dependencies:
@@ -15453,14 +15461,14 @@ snapshots:
       terser: 5.31.1
       yaml: 2.9.0
 
-  vitepress@1.0.0-rc.1(@algolia/client-search@4.22.1)(@types/node@20.11.16)(async-validator@4.2.5)(axios@1.21.1)(idb-keyval@6.3.0)(lightningcss@1.33.0)(sass@1.70.0)(search-insights@2.13.0)(terser@5.31.1)(typescript@5.3.3):
+  vitepress@1.0.0-rc.1(@algolia/client-search@4.22.1)(@types/node@20.11.16)(async-validator@4.2.5)(axios@1.22.0)(idb-keyval@6.3.0)(lightningcss@1.33.0)(sass@1.70.0)(search-insights@2.13.0)(terser@5.31.1)(typescript@5.3.3):
     dependencies:
       '@docsearch/css': 3.5.2
       '@docsearch/js': 3.5.2(@algolia/client-search@4.22.1)(search-insights@2.13.0)
       '@vitejs/plugin-vue': 4.6.2(vite@4.5.2(@types/node@20.11.16)(lightningcss@1.33.0)(sass@1.70.0)(terser@5.31.1))(vue@3.5.46(typescript@5.3.3))
       '@vue/devtools-api': 6.5.1
       '@vueuse/core': 10.9.0(vue@3.5.46(typescript@5.3.3))
-      '@vueuse/integrations': 10.9.0(async-validator@4.2.5)(axios@1.21.1)(focus-trap@7.5.4)(idb-keyval@6.3.0)(vue@3.5.46(typescript@5.3.3))
+      '@vueuse/integrations': 10.9.0(async-validator@4.2.5)(axios@1.22.0)(focus-trap@7.5.4)(idb-keyval@6.3.0)(vue@3.5.46(typescript@5.3.3))
       body-scroll-lock: 4.0.0-beta.0
       focus-trap: 7.5.4
       mark.js: 8.11.1
