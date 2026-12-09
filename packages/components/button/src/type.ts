@@ -2,6 +2,8 @@ import type { SybzComponentTheme } from '../../../types/component-props'
 import type { ButtonPropsPublic } from 'element-plus/es/components/button'
 
 export interface SButtonSelfProps {
+  /** 悬停显示复制图标；true 复制文字，字符串指定内容，默认 false */
+  copy?: boolean | string
   /** 链接地址，设置后按钮会渲染为可直接打开 URL 的链接 */
   href?: string
   /** 链接打开目标 */

@@ -7,14 +7,19 @@
     v-bind="mergedProps.tooltipAttrs"
   >
     <template #trigger>
-      <el-button v-bind="buttonAttrs" :class="['s-button-content', buttonClass]" @click="handleClick">
+      <el-button
+        v-copy.hover="mergedProps.copy"
+        v-bind="buttonAttrs"
+        :class="['s-button-content', buttonClass]"
+        @click="handleClick"
+      >
         <template v-for="(arg, name, index) in $slots" #[name]>
           <slot :name="name" v-bind="arg" :index="index" />
         </template>
       </el-button>
     </template>
   </s-tooltip>
-  <el-button v-else v-bind="buttonAttrs" :class="buttonClass" @click="handleClick">
+  <el-button v-else v-copy.hover="mergedProps.copy" v-bind="buttonAttrs" :class="buttonClass" @click="handleClick">
     <template v-for="(arg, name, index) in $slots" #[name]>
       <slot :name="name" v-bind="arg" :index="index" />
     </template>
@@ -22,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import vCopy from '@/directives/copy'
 import type { SybzComponentTheme } from '../../../types/component-props'
 import { computed, getCurrentInstance, ref, useAttrs } from 'vue'
 import { processWidth } from '@sybz-components/utils'
@@ -35,6 +41,8 @@ defineOptions({
 })
 
 interface SButtonSelfProps {
+  /** 悬停显示复制图标；true 复制文字，字符串指定内容，默认 false */
+  copy?: boolean | string
   href?: string
   target?: '_blank' | '_parent' | '_self' | '_top'
   time?: number

@@ -22,7 +22,7 @@ const dangerouslyUseHTMLString = ref(true)
 const text =
   '这是一段用于展示 s-text 的较长文字。可以切换语义色、常用颜色、根元素、字号、字重和显示行数，观察文本在有限宽度内的换行与省略效果。'
 const richText =
-  '普通文字<br><s-tag type="danger">危险标签</s-tag><br><strong>加粗文字</strong> <s-button type="primary">我是按钮</s-button> <el-button type="primary">我是按钮</el-button> '
+  '普通文字<br><s-tag type="danger">危险标签</s-tag><br><strong>加粗文字</strong> <s-button type="primary" copy="我是自定义内容">我是按钮</s-button> <el-button type="primary">我是按钮</el-button> '
 </script>
 
 <template>
@@ -139,5 +139,6 @@ const richText =
     <span>点击次数：{{ clickCount }}（disabled 为 true 时不增加）</span>
   </s-flex>
 
-  <s-text>我是link</s-text>
+  <s-text copy>我是link</s-text>
+  <s-text copy="我是自定义copy内容" title="copy：true / false / 字符串，默认 false">移入后点击右上角复制</s-text>
 </template>

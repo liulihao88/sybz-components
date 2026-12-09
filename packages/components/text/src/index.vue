@@ -1,6 +1,7 @@
 <template>
   <component
     :is="rootComponent"
+    v-copy.hover="mergedProps.copy"
     class="s-text"
     :class="[
       's-text--' + mergedProps.theme,
@@ -33,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import vCopy from '@/directives/copy'
 import { computed } from 'vue'
 import { resolveStyleColor, resolveThemeColor, useStyleProps } from '@/hooks/useStyleProps'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'

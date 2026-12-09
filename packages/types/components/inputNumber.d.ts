@@ -52,7 +52,7 @@ export type SInputNumberComponent = {
       quickAttrs?: SybzRecord
       /** 绑定值 */
       modelValue?: number
-      /** 到达 min / max 后点击控制按钮时从另一端继续，默认 false */
+      /** 同时设置 min 和 max 时默认循环；显式设置 loop 可覆盖 */
       loop?: boolean
       title?: string
       /** 嵌在输入框上边框的标题，与左侧前缀 title 区分；默认空字符串 */

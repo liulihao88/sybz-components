@@ -272,6 +272,8 @@ export interface SBuildTimeProps {
 }
 
 export interface SButtonSelfProps extends SHtmlStringProps {
+  /** 悬停显示复制图标；true 复制文字，字符串指定内容，默认 false */
+  copy?: boolean | string
   /** 点击后进入 loading 状态的毫秒数，0 表示不启用点击节流 loading */
   time?: number
   /** 按钮提示内容，设置后会用 s-tooltip 包裹按钮 */

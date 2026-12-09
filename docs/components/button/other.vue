@@ -167,6 +167,7 @@ watch(size, (val) => (val === 'disabled' ? (dynamicSize.value = 'default') : (dy
       </el-button-group>
     </s-title>
   </el-card>
+  <s-button copy title="copy：true / false / 字符串，默认 false">移入后点击右上角复制</s-button>
 </template>
 
 <style lang="scss" scoped>

@@ -7,7 +7,7 @@ type ElButtonInstance = InstanceType<typeof ElButton>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/button/home.html | 查看文档}
  *
- * s-button 按钮组件，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角与 ghost 幽灵按钮。
+ * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角与 ghost 幽灵按钮。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Button 的公开属性。
  */
@@ -20,6 +20,8 @@ export type SButtonComponent = {
   install: (app: import('vue').App) => void
   new <SButton文档 = 'https://liulihao88.github.io/sybz-components/components/button/home.html'>(): {
     $props: {
+      /** 悬停显示复制图标；true 复制文字，字符串指定内容，默认 false */
+      copy?: boolean | string
       /** 链接地址，设置后按钮会渲染为可直接打开 URL 的链接 */
       href?: string
       /** 链接打开目标 */
@@ -46,6 +48,7 @@ export type SButtonComponent = {
       iconPlacement?: 'start' | 'end'
     } & Omit<
       ElButtonInstance['$props'],
+      | 'copy'
       | 'href'
       | 'target'
       | 'time'

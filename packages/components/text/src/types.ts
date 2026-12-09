@@ -5,6 +5,8 @@ import type { SybzTextColor } from '@/hooks/useStyleProps'
 export type STextType = 'primary' | 'success' | 'warning' | 'danger' | 'error' | 'info' | 'default'
 /** s-text 自有属性；原生 HTML 属性会透传到根元素。 */
 export interface STextProps {
+  /** 悬停显示复制图标；true 复制文字，字符串指定内容，默认 false */
+  copy?: boolean | string
   /** 主题；默认 default，支持全局主题配置 */
   theme?: SybzComponentTheme
   /** 品牌或状态色；默认 default。color / c 优先于 type */

@@ -1,8 +1,11 @@
+import { hoverCopy } from './hover'
 import { useEventListener } from '@vueuse/core'
 import { copy as copyText, $toast } from '@sybz-components/utils'
 import type { Directive, DirectiveBinding } from 'vue'
 
 type CopyValue =
+  | boolean
+  | undefined
   | string
   | {
       value: string
@@ -43,23 +46,27 @@ function setCopyOptions(el: CopyEl, binding: DirectiveBinding<CopyValue>) {
 
 /** 文本复制指令（默认双击复制） */
 const copy: Directive = {
-  mounted(el: CopyEl, binding: DirectiveBinding<CopyValue>) {
+  mounted(el: CopyEl, binding: DirectiveBinding<CopyValue>, vnode, previousVNode) {
+    if (binding.modifiers.hover) {
+      hoverCopy.mounted?.(el, binding as any, vnode, previousVNode)
+      return
+    }
     const { value } = getCopyOptions(binding)
     if (value) {
       setCopyOptions(el, binding)
       const arg = binding.arg ?? 'dblclick'
       // Register using addEventListener on mounted, and removeEventListener automatically on unmounted
-      useEventListener(el, arg, () => {
-        const success: boolean = copyText(el.copyValue, { hideToast: true })
+      useEventListener(el, arg, async () => {
+        const success = await copyText(el.copyValue, { hideToast: true })
         if (el.copyHideToast) {
           return
         }
 
         success
-          ? $toast(`<span class="cl-blue">${el.copyValue}</span> 复制成功`, {
+          ? $toast(`<s-tag type="primary>${el.copyValue}</s-tag> 复制成功`, {
               dangerouslyUseHTMLString: true,
             })
-          : $toast.error(`<span class="cl-blue">${el.copyValue}</span> 复制失败`, {
+          : $toast.error(`<s-tag type="danger">${el.copyValue}</s-tag> 复制失败`, {
               dangerouslyUseHTMLString: true,
             })
       })
@@ -67,8 +74,15 @@ const copy: Directive = {
       throw new Error('[Directive: copy]: need value! Like v-copy="modelValue"')
     }
   },
-  updated(el: CopyEl, binding: DirectiveBinding<CopyValue>) {
+  updated(el: CopyEl, binding: DirectiveBinding<CopyValue>, vnode, previousVNode) {
+    if (binding.modifiers.hover) {
+      hoverCopy.updated?.(el, binding as any, vnode, previousVNode)
+      return
+    }
     setCopyOptions(el, binding)
+  },
+  unmounted(el, binding, vnode, previousVNode) {
+    if (binding.modifiers.hover) hoverCopy.unmounted?.(el, binding as any, vnode, previousVNode)
   },
 }
 

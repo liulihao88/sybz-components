@@ -7,7 +7,7 @@ import type { SybzThemeProps, SybzStyleProps } from '../component-props'
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/text/home.html | 查看文档}
  *
- * s-text 文字组件，支持语义色、常用颜色、文字渐变、行数省略、根元素，以及 mark 高亮、loading 等待流光和 code 代码片段；disabled 禁止点击，loading 高光从左到右斜向扫过，link 使用链接文字样式，默认均为 false。dangerouslyUseHTMLString 默认 true，可解析插槽字符串中的白名单 HTML 和已全局注册的组件标签。可通过 fs/fw/td 等样式简写设置排版；span 等行内标签在使用纵向间距或宽高简写时会自动切换为 inline-block 显示。
+ * s-text 文字组件，copy 支持悬停复制，支持语义色、常用颜色、文字渐变、行数省略、根元素，以及 mark 高亮、loading 等待流光和 code 代码片段；disabled 禁止点击，loading 高光从左到右斜向扫过，link 使用链接文字样式，默认均为 false。dangerouslyUseHTMLString 默认 true，可解析插槽字符串中的白名单 HTML 和已全局注册的组件标签。可通过 fs/fw/td 等样式简写设置排版；span 等行内标签在使用纵向间距或宽高简写时会自动切换为 inline-block 显示。
  *
  * 先提示 sybz 自身属性。
  */
@@ -15,6 +15,8 @@ export type STextComponent = {
   install: (app: import('vue').App) => void
   new <SText文档 = 'https://liulihao88.github.io/sybz-components/components/text/home.html'>(): {
     $props: {
+      /** 悬停显示复制图标；true 复制文字，字符串指定内容，默认 false */
+      copy?: boolean | string
       /** 品牌或状态色；默认 default。color / c 优先于 type */
       type?: STextType
       /** 文字色：文字层级（main / default / secondary 对应 85 / 65 / 45）、primary / success / warning / danger / info 主题语义色，或 CSS 颜色；不传时使用 default */
