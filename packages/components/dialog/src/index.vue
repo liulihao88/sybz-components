@@ -619,7 +619,6 @@ onBeforeUnmount(() => {
   :deep(.el-dialog) {
     display: flex;
     flex-direction: column;
-    min-height: 240px;
     padding: 0 !important;
   }
   :deep(.el-dialog__body) {
@@ -823,7 +822,6 @@ onBeforeUnmount(() => {
 .s-dialog__panel.el-dialog {
   display: flex;
   flex-direction: column;
-  min-height: 240px;
   padding: 0 !important;
 
   &:not(.is-fullscreen, .s-dialog__fixed-height, .s-dialog__maximize-height) {
