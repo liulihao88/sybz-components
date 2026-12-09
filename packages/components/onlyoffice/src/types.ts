@@ -1,7 +1,7 @@
 export interface DocProps {
-  /** DOCX 文件地址；Document Server 需要能访问到该地址 */
+  /** Office 文件地址；Document Server 需要能访问到该地址 */
   src?: string
-  /** 本地 DOCX 文件，优先于 src；需要配置 uploadUrl 才能上传 */
+  /** 本地 Office 文件，优先于 src；需要配置 uploadUrl 才能上传 */
   file?: File
   /** 下载文件名，默认使用原文件名 */
   name?: string
@@ -42,7 +42,7 @@ export interface DocExposed {
   getBlob: () => Promise<Blob | undefined>
   /** 导出 DOCX 后提取纯文本 */
   getText: () => Promise<string>
-  /** 打开本地 DOCX 选择框；需要配置 uploadUrl */
+  /** 打开本地 Office 文件选择框；需要配置 uploadUrl */
   openFile: () => void
   /** 重新加载当前 src / file，放弃未保存的修改 */
   reload: () => Promise<void>

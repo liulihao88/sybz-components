@@ -11,7 +11,7 @@ const proxyUrl = 'http://localhost:3999/proxy'
 </script>
 
 <template>
-  <s-doc
+  <s-onlyoffice
     :src="src"
     name="招标文件模板.docx"
     h="700"

@@ -1,13 +1,13 @@
 <template>
-  <div class="s-doc" :style="[frameStyle, style]">
-    <div v-if="error" class="s-doc__message" role="alert">{{ error }}</div>
-    <div v-show="!error" :id="editorId" ref="editorRef" class="s-doc__editor" />
-    <div v-if="loading" class="s-doc__loading">正在加载 OnlyOffice…</div>
+  <div class="s-onlyoffice" :style="[frameStyle, style]">
+    <div v-if="error" class="s-onlyoffice__message" role="alert">{{ error }}</div>
+    <div v-show="!error" :id="editorId" ref="editorRef" class="s-onlyoffice__editor" />
+    <div v-if="loading" class="s-onlyoffice__loading">正在加载 OnlyOffice…</div>
     <input
       ref="fileInputRef"
-      class="s-doc__file-input"
+      class="s-onlyoffice__file-input"
       type="file"
-      accept=".docx,.doc,.odt,.rtf"
+      accept=".docx,.doc,.odt,.rtf,.pptx,.ppt,.odp,.xlsx,.xls,.ods"
       @change="onFileChange"
     />
   </div>
@@ -38,7 +38,7 @@ declare global {
   }
 }
 
-defineOptions({ name: 'SDoc' })
+defineOptions({ name: 'SOnlyoffice' })
 
 const props = withDefaults(defineProps<DocProps>(), {
   src: '',
@@ -64,7 +64,7 @@ const frameStyle = computed(() => ({
   height: processWidth(sizeProps.value.height, true),
 }))
 
-const editorId = `s-doc-onlyoffice-${useId()}`
+const editorId = `s-onlyoffice-${useId()}`
 const editorRef = ref<HTMLDivElement>()
 const fileInputRef = ref<HTMLInputElement>()
 const localFile = ref<File>()
@@ -140,7 +140,11 @@ function filenameFromUrl(value: string) {
 function buildConfig(url: string, title: string) {
   const fileType = (title.split('?')[0].split('.').pop() || 'docx').toLowerCase()
   const config: Record<string, unknown> = {
-    documentType: 'word',
+    documentType: ['ppt', 'pptx', 'odp'].includes(fileType)
+      ? 'slide'
+      : ['xls', 'xlsx', 'ods'].includes(fileType)
+        ? 'cell'
+        : 'word',
     document: {
       fileType,
       key: `sdoc-${Date.now()}-${Math.random().toString(36).slice(2)}`,
@@ -157,7 +161,7 @@ function buildConfig(url: string, title: string) {
     editorConfig: {
       lang: props.lang,
       mode: props.editable ? 'edit' : 'view',
-      user: { id: 's-doc-user', name: 's-doc' },
+      user: { id: 's-onlyoffice-user', name: 's-onlyoffice' },
       callbackUrl: props.callbackUrl || undefined,
       customization: {
         autosave: true,
@@ -385,27 +389,27 @@ defineExpose<DocExposed>({ download, getBlob, getText, openFile, reload })
 </script>
 
 <style scoped>
-.s-doc {
+.s-onlyoffice {
   position: relative;
   display: block;
   min-height: 320px;
   overflow: hidden;
   background: #f3f3f3;
 }
-.s-doc__editor {
+.s-onlyoffice__editor {
   width: 100%;
   height: 100%;
 }
-.s-doc__editor :deep(iframe) {
+.s-onlyoffice__editor :deep(iframe) {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
 }
-.s-doc__file-input {
+.s-onlyoffice__file-input {
   display: none;
 }
-.s-doc__message {
+.s-onlyoffice__message {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -414,7 +418,7 @@ defineExpose<DocExposed>({ download, getBlob, getText, openFile, reload })
   color: var(--el-color-danger);
   text-align: center;
 }
-.s-doc__loading {
+.s-onlyoffice__loading {
   position: absolute;
   inset: 0;
   display: flex;

@@ -107,13 +107,13 @@ const TYPED_COMPONENT_PROPS = new Map([
     },
   ],
   [
-    'SDoc',
+    'SOnlyoffice',
     {
-      importPath: resolve(rootDir, 'packages/components/doc/src/types.ts'),
+      importPath: resolve(rootDir, 'packages/components/onlyoffice/src/types.ts'),
       typeName: 'DocProps',
-      tagName: 's-doc',
+      tagName: 's-onlyoffice',
       description:
-        's-doc 基于本地 OnlyOffice Document Server 的 DOCX 编辑组件，直接使用 OnlyOffice 完整编辑器；可通过实例方法下载、生成 Blob、读取文本。',
+        's-onlyoffice 基于本地 OnlyOffice Document Server 的 Office 编辑组件，直接使用 OnlyOffice 完整编辑器；可通过实例方法下载、生成 Blob、读取文本。',
       instanceMembers: [
         "download: DocExposed['download']",
         "getBlob: DocExposed['getBlob']",
@@ -123,7 +123,7 @@ const TYPED_COMPONENT_PROPS = new Map([
         '$emit: DocEmits',
       ],
       hoverProps: {
-        sourcePath: resolve(rootDir, 'packages/components/doc/src/types.ts'),
+        sourcePath: resolve(rootDir, 'packages/components/onlyoffice/src/types.ts'),
         interfaceName: 'DocProps',
         importTypeNames: ['DocEmits', 'DocExposed', 'DocProps'],
       },

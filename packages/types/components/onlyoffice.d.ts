@@ -1,20 +1,18 @@
-import type { DocEmits, DocExposed, DocProps } from '../../components/doc/src/types'
+import type { DocEmits, DocExposed, DocProps } from '../../components/onlyoffice/src/types'
 import type { SybzDimensionProps, SybzStyleProps } from '../component-props'
 
 /**
- * {@link https://liulihao88.github.io/sybz-components/components/doc/home.html | 查看文档}
- *
- * s-doc 基于本地 OnlyOffice Document Server 的 DOCX 编辑组件，直接使用 OnlyOffice 完整编辑器；可通过实例方法下载、生成 Blob、读取文本。
+ * s-onlyoffice 基于本地 OnlyOffice Document Server 的 Office 编辑组件，直接使用 OnlyOffice 完整编辑器；可通过实例方法下载、生成 Blob、读取文本。
  *
  * 先提示 sybz 自身属性。
  */
-export type SDocComponent = {
+export type SOnlyofficeComponent = {
   install: (app: import('vue').App) => void
-  new <SDoc文档 = 'https://liulihao88.github.io/sybz-components/components/doc/home.html'>(): {
+  new (): {
     $props: {
-      /** DOCX 文件地址；Document Server 需要能访问到该地址 */
+      /** Office 文件地址；Document Server 需要能访问到该地址 */
       src?: string
-      /** 本地 DOCX 文件，优先于 src；需要配置 uploadUrl 才能上传 */
+      /** 本地 Office 文件，优先于 src；需要配置 uploadUrl 才能上传 */
       file?: File
       /** 下载文件名，默认使用原文件名 */
       name?: string
@@ -47,8 +45,5 @@ export type SDocComponent = {
   }
 }
 
-/**
- * {@link https://liulihao88.github.io/sybz-components/components/doc/home.html | 查看文档}
- */
-declare const SDoc: SDocComponent
-export default SDoc
+declare const SOnlyoffice: SOnlyofficeComponent
+export default SOnlyoffice

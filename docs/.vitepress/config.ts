@@ -483,7 +483,7 @@ export default defineConfig({
               link: '/components/documentPreview/home.md',
             },
             {
-              text: 's-doc',
+              text: 's-onlyoffice',
               link: '/components/doc/home.md',
             },
           ],
