@@ -7,7 +7,7 @@ const otherParams = ref({
   topTitle: '数量',
   title: '',
   disabled: false,
-  quickPosition: 'before',
+  quickPosition: 'left',
   loop: undefined,
 })
 const topTitleOptions = [
@@ -44,7 +44,7 @@ const validateRequiredInputNumber = () => {
     />
     <s-radio
       v-model="otherParams.quickPosition"
-      :options="['before', 'after', 'top', 'bottom']"
+      :options="['left', 'right', 'top', 'bottom']"
       variant="button"
       title="quickPosition"
     />

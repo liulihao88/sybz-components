@@ -2,7 +2,7 @@
   <div
     class="s-input"
     v-bind="mergedProps.subAttrs"
-    :style="[mergedStyle, style]"
+    :style="[mergedStyle, rootStyle]"
     :class="[
       inputClass,
       fieldClass,
@@ -14,7 +14,7 @@
     </div>
     <div class="s-input__row">
       <QuickFill
-        v-if="quickBefore"
+        v-if="quickLeft"
         v-bind="quickFillProps"
         @update:model-value="handleQuickUpdate"
         @select="handleQuickSelect"
@@ -124,7 +124,7 @@
         </div>
       </el-tooltip>
       <QuickFill
-        v-if="quickAfter"
+        v-if="quickRight"
         v-bind="quickFillProps"
         @update:model-value="handleQuickUpdate"
         @select="handleQuickSelect"
@@ -240,7 +240,7 @@ const props = withDefaults(defineProps<SInputProps>(), {
   contentAttrs: () => ({}),
   hideTooltip: false,
   quickOptions: () => [],
-  quickPosition: 'before',
+  quickPosition: 'left',
   quickAttrs: () => ({}),
   // 适用于el-autocomplete
   options: undefined,
@@ -317,9 +317,15 @@ const quickOptions = computed<SQuickFillOption[]>(() =>
   }),
 )
 
-const quickPosition = computed(() => mergedProps.value.quickPosition ?? 'before')
-const quickBefore = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'before')
-const quickAfter = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'after')
+const quickPosition = computed(() => {
+  const position = mergedProps.value.quickPosition as string | undefined
+  // 兼容旧值 before / after，对外统一使用 left / right
+  if (position === 'before') return 'left'
+  if (position === 'after') return 'right'
+  return position ?? 'left'
+})
+const quickLeft = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'left')
+const quickRight = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'right')
 const quickTop = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'top')
 const quickBottom = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'bottom')
 
@@ -595,7 +601,10 @@ const mergedAttrs = computed(() => {
 })
 
 const mergedStyle = computed(() => {
-  const inputHeight = style.value.height
+  const rawHeight =
+    typeof attrs.style === 'object' && attrs.style ? (attrs.style as Record<string, unknown>).height : undefined
+  const inputHeight =
+    style.value.height ?? (typeof rawHeight === 'string' || typeof rawHeight === 'number' ? rawHeight : undefined)
   return {
     ...(inputHeight
       ? {
@@ -606,6 +615,13 @@ const mergedStyle = computed(() => {
       : {}),
     ...(typeof attrs.style === 'object' && attrs.style ? attrs.style : {}),
   }
+})
+
+// height 表示输入框本身的高度；quickPosition 为 top/bottom 时让根节点按内容撑开，
+// 快速填充区额外占高，避免它挤占输入框高度造成重叠。
+const rootStyle = computed(() => {
+  if (!quickTop.value && !quickBottom.value) return style.value
+  return { ...style.value, height: 'auto' }
 })
 
 defineExpose({
@@ -681,6 +697,22 @@ defineExpose({
     width: 100%;
     min-width: 0;
     height: 100%;
+  }
+
+  &.has-quick-top,
+  &.has-quick-bottom {
+    display: flex;
+    flex-direction: column;
+
+    .s-input__quick {
+      flex: none;
+    }
+
+    .s-input__row {
+      flex: 0 0 auto;
+      min-height: 0;
+      height: auto;
+    }
   }
 
   &.s-input--textarea .s-input__row {

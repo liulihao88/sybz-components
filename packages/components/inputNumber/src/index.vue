@@ -9,7 +9,7 @@
       <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
     </div>
     <div class="s-input-number__row">
-      <span v-if="quickBefore" class="s-input-number__quick is-before">
+      <span v-if="quickLeft" class="s-input-number__quick is-left">
         <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
       </span>
       <s-comp-title v-if="mergedProps.title" v-bind="compTitleProps" />
@@ -37,7 +37,7 @@
           </template>
         </el-input-number>
       </div>
-      <span v-if="quickAfter" class="s-input-number__quick is-after">
+      <span v-if="quickRight" class="s-input-number__quick is-right">
         <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
       </span>
       <span v-if="mergedProps.content" class="s-input-number__tip">
@@ -127,7 +127,7 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
   dangerouslyUseHTMLString: true,
   modelValue: undefined,
   quickOptions: () => [],
-  quickPosition: 'before',
+  quickPosition: 'left',
   quickAttrs: () => ({}),
   rules: () => [],
   errorMode: 'inline',
@@ -195,9 +195,15 @@ const quickOptions = computed<SQuickFillOption[]>(() => {
     .filter((option): option is SQuickFillOption => option !== null)
 })
 
-const quickPosition = computed(() => mergedProps.value.quickPosition ?? 'before')
-const quickBefore = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'before')
-const quickAfter = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'after')
+const quickPosition = computed(() => {
+  const position = mergedProps.value.quickPosition as string | undefined
+  // 兼容旧值 before / after，对外统一使用 left / right
+  if (position === 'before') return 'left'
+  if (position === 'after') return 'right'
+  return position ?? 'left'
+})
+const quickLeft = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'left')
+const quickRight = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'right')
 const quickTop = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'top')
 const quickBottom = computed(() => quickOptions.value.length > 0 && quickPosition.value === 'bottom')
 
@@ -405,11 +411,11 @@ defineExpose({
     max-width: 60%;
   }
 
-  .s-input-number__quick.is-before {
+  .s-input-number__quick.is-left {
     margin-right: 8px;
   }
 
-  .s-input-number__quick.is-after {
+  .s-input-number__quick.is-right {
     margin-left: 8px;
   }
 

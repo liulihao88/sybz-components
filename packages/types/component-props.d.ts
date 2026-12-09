@@ -468,8 +468,8 @@ export type SQuickFillValue = string | number | SQuickFillOption
 export interface SQuickFillProps {
   /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
   quickOptions?: SQuickFillValue[]
-  /** 快速填充组位置，默认 before */
-  quickPosition?: 'before' | 'after' | 'top' | 'bottom'
+  /** 快速填充组位置，默认 left */
+  quickPosition?: 'left' | 'right' | 'top' | 'bottom'
   /** 透传给快速填充按钮组的属性 */
   quickAttrs?: SybzRecord
 }

@@ -26,7 +26,7 @@
       <QuickFill v-bind="quickFillProps" @select="handleQuickSelect" />
     </div>
     <div class="s-select__row">
-      <span v-if="quickBefore" class="s-select__quick is-before">
+      <span v-if="quickLeft" class="s-select__quick is-left">
         <QuickFill v-bind="quickFillProps" @select="handleQuickSelect" />
       </span>
       <s-comp-title v-bind="compTitleProps" />
@@ -127,7 +127,7 @@
           <s-icon icon="ArrowDown" :size="quickIconSize" :disabled="quickDisabled" @click="quickSelect(true)" />
         </span>
       </span>
-      <span v-if="quickAfter" class="s-select__quick is-after">
+      <span v-if="quickRight" class="s-select__quick is-right">
         <QuickFill v-bind="quickFillProps" @select="handleQuickSelect" />
       </span>
       <span v-if="mergedProps.content" class="s-select__tip">
@@ -313,10 +313,16 @@ const quickOptions = computed<SQuickFillOption[]>(() =>
   }),
 )
 
-const quickPosition = computed(() => mergedProps.value.quickPosition ?? 'before')
+const quickPosition = computed(() => {
+  const position = mergedProps.value.quickPosition as string | undefined
+  // 兼容旧值 before / after，对外统一使用 left / right
+  if (position === 'before') return 'left'
+  if (position === 'after') return 'right'
+  return position ?? 'left'
+})
 const hasQuick = computed(() => !mergedProps.value.multiple && quickOptions.value.length > 0)
-const quickBefore = computed(() => hasQuick.value && quickPosition.value === 'before')
-const quickAfter = computed(() => hasQuick.value && quickPosition.value === 'after')
+const quickLeft = computed(() => hasQuick.value && quickPosition.value === 'left')
+const quickRight = computed(() => hasQuick.value && quickPosition.value === 'right')
 const quickTop = computed(() => hasQuick.value && quickPosition.value === 'top')
 const quickBottom = computed(() => hasQuick.value && quickPosition.value === 'bottom')
 
@@ -1007,11 +1013,11 @@ defineExpose({
     max-width: 60%;
   }
 
-  .s-select__quick.is-before {
+  .s-select__quick.is-left {
     margin-right: 8px;
   }
 
-  .s-select__quick.is-after {
+  .s-select__quick.is-right {
     margin-left: 8px;
   }
 

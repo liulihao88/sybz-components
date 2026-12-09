@@ -177,7 +177,7 @@ select/top-title
 |        `emptyColor`        | 选项为空时是否高亮边框                                                       | boolean                              | `false`                 |
 |       `showTooltip`        | 选中项文本溢出时是否显示 tooltip                                             | boolean                              | `true`                  |
 |       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                                | `[]`                    |
-|      `quickPosition`       | 快速填充组位置，`before` / `after` / `top` / `bottom`                        | string                               | `before`                |
+|      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                          | string                               | `left`                  |
 |        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                               | `{}`                    |
 |       `tooltipAttrs`       | 选中项溢出提示 tooltip 额外属性                                              | object                               | `{}`                    |
 |         `trigger`          | 下拉展开触发方式；`hover` 移入展开、移出收起，`focus` 聚焦展开               | `'click' / 'hover' / 'focus'`        | `'click'`               |

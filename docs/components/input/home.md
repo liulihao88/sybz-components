@@ -110,7 +110,7 @@ input/top-title
 |          `theme`           | 输入框主题                                                                   | string                    | `default`       |
 |      `showWordLimit`       | 是否显示字数统计                                                             | boolean / string          | `false`         |
 |       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                     | `[]`            |
-|      `quickPosition`       | 快速填充组位置，`before` / `after` / `top` / `bottom`                        | string                    | `before`        |
+|      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                          | string                    | `left`          |
 |        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                    | `{}`            |
 |          `block`           | 是否按块级宽度展示                                                           | boolean                   | `false`         |
 |      `disPlaceholder`      | 禁用态下显示的占位文案                                                       | string                    | `''`            |

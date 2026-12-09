@@ -74,7 +74,7 @@ inputNumber/usually
 |          `theme`           | 主题样式                                                                     | `default` / `chenghua` / `shijingshan` / `sybz` | `default`                       |
 |           `size`           | 输入框尺寸                                                                   | `''` / `large` / `default` / `small`            | `''`                            |
 |       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                                           | `[]`                            |
-|      `quickPosition`       | 快速填充组位置，`before` / `after` / `top` / `bottom`                        | string                                          | `before`                        |
+|      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                          | string                                          | `left`                          |
 |        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                                          | `{}`                            |
 |    `controls-position`     | 控制按钮位置                                                                 | `''` / `right`                                  | `right`                         |
 |         `subAttrs`         | 外层容器额外属性                                                             | object                                          | `{}`                            |
