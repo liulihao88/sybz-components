@@ -13,7 +13,12 @@
         <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
       </span>
       <s-comp-title v-if="mergedProps.title" v-bind="compTitleProps" />
-      <div class="s-input-number__main" @click.capture="handleLoopClick" @keydown.capture="handleLoopKeydown">
+      <div
+        class="s-input-number__main"
+        @mousedown.capture="handleLoopMouseDown"
+        @click.capture="handleLoopClick"
+        @keydown.capture="handleLoopKeydown"
+      >
         <TopTitleOutline
           v-if="mergedProps.topTitle"
           :title="mergedProps.topTitle"
@@ -241,11 +246,20 @@ const loopTo = (direction: 'increase' | 'decrease', event: Event) => {
   callChangeListener(next, value)
 }
 
-const handleLoopClick = (event: MouseEvent) => {
+const handleLoopButton = (event: MouseEvent) => {
   const target = event.target
   if (!(target instanceof Element)) return
   if (target.closest('.el-input-number__decrease')) loopTo('decrease', event)
   else if (target.closest('.el-input-number__increase')) loopTo('increase', event)
+}
+
+// Element Plus 在 mousedown 时已经增减数值，必须在同一阶段判断循环边界。
+const handleLoopMouseDown = (event: MouseEvent) => {
+  if (event.button === 0) handleLoopButton(event)
+}
+const handleLoopClick = (event: MouseEvent) => {
+  // detail 为 0 的辅助技术 / 程序触发点击没有前置 mousedown。
+  if (event.detail === 0) handleLoopButton(event)
 }
 
 const handleLoopKeydown = (event: KeyboardEvent) => {
