@@ -757,6 +757,7 @@ defineExpose({
   &.s-input--search {
     :deep(.el-input__wrapper) {
       padding: 0 4px 0 11px;
+      border-radius: 9999px;
     }
 
     :deep(.el-input__suffix) {
@@ -814,7 +815,7 @@ defineExpose({
     margin: 4px 0;
     padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: 50%;
     background: var(--el-color-primary);
     color: #fff;
     cursor: pointer;
