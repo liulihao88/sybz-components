@@ -91,8 +91,8 @@
       color: var(--s-#{$token-prefix}-primary-hover);
     }
 
-    .el-input-number__decrease.is-disabled,
-    .el-input-number__increase.is-disabled,
+    &:not(.is-loop) .el-input-number__decrease.is-disabled,
+    &:not(.is-loop) .el-input-number__increase.is-disabled,
     .el-input-number.is-disabled .el-input-number__decrease,
     .el-input-number.is-disabled .el-input-number__increase {
       border-color: rgba(15, 23, 42, 0.08);

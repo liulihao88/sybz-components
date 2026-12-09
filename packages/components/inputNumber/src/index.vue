@@ -13,7 +13,7 @@
         <QuickFill v-bind="quickFillProps" @update:model-value="handleQuickUpdate" @select="handleQuickSelect" />
       </span>
       <s-comp-title v-if="mergedProps.title" v-bind="compTitleProps" />
-      <div class="s-input-number__main">
+      <div class="s-input-number__main" @click.capture="handleLoopClick" @keydown.capture="handleLoopKeydown">
         <TopTitleOutline
           v-if="mergedProps.topTitle"
           :title="mergedProps.topTitle"
@@ -26,8 +26,6 @@
           @update:model-value="handleModelUpdate"
           @blur="handleBlur"
           @change="handleChange"
-          @click.capture="handleLoopClick"
-          @keydown.capture="handleLoopKeydown"
         >
           <template v-for="(_, name) in $slots" #[name]="slotProps">
             <slot :name="name" v-bind="slotProps || {}" />
@@ -100,7 +98,7 @@ interface InputNumberProps extends SFieldTipProps, SQuickFillProps {
   h?: string | number | boolean
   theme?: SybzComponentTheme
   size?: '' | 'large' | 'default' | 'small'
-  /** 到达 min / max 后点击控制按钮时从另一端继续，默认 false */
+  /** 同时设置 min 和 max 时默认循环；显式设置 loop 可覆盖 */
   loop?: boolean
   subAttrs?: Record<string, any>
   /** 校验规则，写法同 s-form / el-form-item 的 rules；required: true 时显示红色星号 */
@@ -117,7 +115,7 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
   height: '',
   theme: 'default',
   size: '',
-  loop: false,
+  loop: undefined,
   subAttrs: () => ({}),
   content: '',
   contentAttrs: () => ({}),
@@ -166,7 +164,7 @@ const readBound = (key: 'min' | 'max') => {
 const canLoop = computed(() => {
   const min = readBound('min')
   const max = readBound('max')
-  return mergedProps.value.loop && min !== undefined && max !== undefined && min < max
+  return (mergedProps.value.loop ?? true) && min !== undefined && max !== undefined && min < max
 })
 
 const quickOptions = computed<SQuickFillOption[]>(() => {
@@ -449,9 +447,9 @@ defineExpose({
     height: 100%;
   }
 
-  &.is-loop :deep(.el-input-number__decrease.is-disabled),
-  &.is-loop :deep(.el-input-number__increase.is-disabled) {
-    color: inherit;
+  &.is-loop:not(.is-disabled) :deep(.el-input-number__decrease.is-disabled),
+  &.is-loop:not(.is-disabled) :deep(.el-input-number__increase.is-disabled) {
+    color: var(--el-text-color-regular);
     cursor: pointer;
   }
 

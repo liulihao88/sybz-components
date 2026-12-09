@@ -17,7 +17,7 @@ type ElInputNumberInstance = InstanceType<typeof ElInputNumber>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/inputNumber/home.html | 查看文档}
  *
- * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值和 loop 边界循环。
+ * s-input-number 数字输入框组件，支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值；同时设置 min 和 max 时默认启用 loop，显式传入 loop 优先。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus InputNumber 的公开属性。
  */
