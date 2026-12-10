@@ -382,7 +382,7 @@ a.s-icon__link-wrapper {
   color: inherit;
   text-decoration: none;
 }
-.s-icon__link-wrapper + .s-icon__link-wrapper {
+.s-icon__link-wrapper + .s-icon__link-wrapper > .s-icon {
   margin-left: 8px;
 }
 </style>
