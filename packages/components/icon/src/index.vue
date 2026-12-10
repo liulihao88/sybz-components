@@ -211,7 +211,7 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
       @click="handleClick"
     >
       <el-tooltip :disabled="!tooltipAttrs.content" v-bind="tooltipAttrs">
-        <span ref="contentRef">
+        <span ref="contentRef" class="s-icon__content">
           <slot v-if="$slots.default"></slot>
           <!-- 仅在默认插槽为空时渲染图标 -->
           <template v-else>
@@ -367,6 +367,16 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
 }
 .s-icon__link-wrapper {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+.s-icon__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 a.s-icon__link-wrapper {
   color: inherit;
