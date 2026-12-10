@@ -15,6 +15,7 @@ import {
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import type {
+  SIconSpin,
   SIconCursor,
   SIconSource,
   SIconType,
@@ -27,6 +28,8 @@ defineOptions({
   name: 'SIcon',
 })
 interface IconProps {
+  /** 无限旋转：true 使用 2000ms，数字为每圈毫秒数，也可配置对象；默认 false */
+  spin?: SIconSpin
   icon?: SIconValue
   color?: string
   size?: string | number
@@ -53,6 +56,7 @@ interface IconProps {
 }
 
 const props = withDefaults(defineProps<IconProps>(), {
+  spin: undefined,
   color: undefined,
   size: '16px', // 1em, 10px 10, 100%,
   width: undefined,
@@ -110,6 +114,18 @@ const parseColor = computed(() => {
   else color = 'var(--s-icon-color)'
 
   return mergedProps.value.link ? `var(--s-icon-link-current-color, ${color || 'inherit'})` : color
+})
+
+const spinStyle = computed<CSSProperties | undefined>(() => {
+  const spin = mergedProps.value.spin
+  if (spin === false || spin === undefined) return undefined
+  const options = typeof spin === 'object' ? spin : { duration: typeof spin === 'number' ? spin : 2000 }
+  const duration = options.duration ?? 2000
+  return {
+    animationDuration: `${Number.isFinite(duration) && duration > 0 ? duration : 2000}ms`,
+    animationTimingFunction: options.timingFunction || 'linear',
+    animationDirection: options.direction || 'normal',
+  }
 })
 
 const isRemoteImage = computed(() => {
@@ -211,7 +227,12 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
       @click="handleClick"
     >
       <el-tooltip :disabled="!tooltipAttrs.content" v-bind="tooltipAttrs">
-        <span ref="contentRef" class="s-icon__content">
+        <span
+          ref="contentRef"
+          class="s-icon__content"
+          :class="{ 's-icon__content--spinning': spinStyle }"
+          :style="spinStyle"
+        >
           <slot v-if="$slots.default"></slot>
           <!-- 仅在默认插槽为空时渲染图标 -->
           <template v-else>
@@ -377,6 +398,15 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
   align-items: center;
   justify-content: center;
   line-height: 1;
+}
+.s-icon__content--spinning,
+.s-icon__link-wrapper.is-loading .s-icon__content {
+  animation: s-icon-rotating 2s linear infinite;
+}
+@keyframes s-icon-rotating {
+  to {
+    transform: rotate(360deg);
+  }
 }
 a.s-icon__link-wrapper {
   color: inherit;

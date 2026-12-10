@@ -16,31 +16,24 @@
 icon/base
 :::
 
-### 常用图标查找
+### other
 
-:::demo 基础写法：`<s-icon icon="delete" />`。`link` 可选 `true / false`，默认值 `false`；`href` 默认 `''`；`target` 可选 `_self / _blank / _parent / _top`，默认 `_self`。
+:::demo
 icon/other
 :::
 
 ### 不同图标来源对比
 
-| 来源           | 示例                                | 解析方式                                             |
-| -------------- | ----------------------------------- | ---------------------------------------------------- |
-| Element Plus   | `<s-icon icon="plus" />`            | `plus` 自动解析为 Element Plus 图标                  |
-| Iconify        | `<s-icon icon="tabler:settings" />` | 按 `集合:名称` 格式解析                              |
-| CSS class      | `<s-icon icon="fas fa-home" />`     | 含空格的 class 自动渲染为 `<i>`                      |
-| 单个 CSS class | `<s-icon icon="fa-home" />`         | 自动识别为 CSS class；也可用 `source="css"` 显式指定 |
-| Vue 组件       | `<s-icon :icon="Plus" />`           | 直接渲染传入的组件                                   |
+| 来源           | 示例                                                                                                                           | 解析方式                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ------- |
+| `spin`         | 无限旋转；true 为 2000ms，数字为每圈毫秒数，对象支持 duration（2000）、direction（normal / reverse）、timingFunction（linear） | boolean / number / object                            | `false` |
+| Element Plus   | `<s-icon icon="plus" />`                                                                                                       | `plus` 自动解析为 Element Plus 图标                  |
+| Iconify        | `<s-icon icon="tabler:settings" />`                                                                                            | 按 `集合:名称` 格式解析                              |
+| CSS class      | `<s-icon icon="fas fa-home" />`                                                                                                | 含空格的 class 自动渲染为 `<i>`                      |
+| 单个 CSS class | `<s-icon icon="fa-home" />`                                                                                                    | 自动识别为 CSS class；也可用 `source="css"` 显式指定 |
+| Vue 组件       | `<s-icon :icon="Plus" />`                                                                                                      | 直接渲染传入的组件                                   |
 
 单个字符串会优先匹配 Element Plus 图标名，匹配不到时自动按 CSS class 处理。若名称存在歧义，可使用 `source="css"` 或 `source="element-plus"` 显式指定来源。
-
-### 主题（theme 默认值：default）
-
-切换主题查看不同类型和变体图标的颜色。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz / gulou`，默认值 `default`。
-
-:::demo
-icon/theme
-:::
 
 ### Iconify 图标（ https://icon-sets.iconify.design/ ）
 
@@ -279,6 +272,14 @@ icon/highlight
 ### 链接悬浮色（link 默认值：false）
 
 `link` 可选 `true / false`，默认值 `false`；鼠标移入时采用与 `s-button link` 一致的主题和语义色，禁用时不生效。基础写法：`<s-icon icon="delete" link />`。
+
+### 主题（theme 默认值：default）
+
+切换主题查看不同类型和变体图标的颜色。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz / gulou`，默认值 `default`。
+
+:::demo
+icon/theme
+:::
 
 ### 属性
 

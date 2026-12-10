@@ -792,7 +792,21 @@ export interface SMarkdownProps extends Omit<Partial<EditorProps>, 'modelValue' 
   emptyText?: string
 }
 
+export type SIconSpin =
+  | boolean
+  | number
+  | {
+      /** 每圈耗时（毫秒），默认 2000 */
+      duration?: number
+      /** 旋转方向，默认 normal */
+      direction?: 'normal' | 'reverse'
+      /** 动画速度曲线，默认 linear */
+      timingFunction?: string
+    }
+
 export interface SIconProps extends SHtmlStringProps {
+  /** 无限旋转：true 使用 2000ms，数字为每圈毫秒数，也可配置对象；默认 false */
+  spin?: SIconSpin
   /** 图标；支持 Vue 组件、Element Plus 图标名、Iconify 名称和在线图片 URL，业务图标推荐使用 Tabler，例如 `tabler:home` */
   icon?: SIconValue
   color?: string

@@ -1,4 +1,5 @@
 import type {
+  SIconSpin,
   SIconValue,
   SIconProps,
   SIconCursor,
@@ -13,7 +14,7 @@ import type { SybzDimensionProps, SybzThemeProps, SybzStyleProps } from '../comp
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/icon/home.html | 查看文档}
  *
- * Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；href 和 target 控制链接跳转，link 控制鼠标移入配色；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。
+ * spin 支持布尔值、每圈毫秒数或旋转配置对象；Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；href 和 target 控制链接跳转，link 控制鼠标移入配色；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。
  *
  * 先提示 sybz 自身属性。
  */
@@ -26,6 +27,8 @@ declare const SIcon: {
     $props: {
       /** 是否按 HTML 字符串渲染，默认 true，推荐使用 Element Plus 同名写法 */
       dangerouslyUseHTMLString?: boolean
+      /** 无限旋转：true 使用 2000ms，数字为每圈毫秒数，也可配置对象；默认 false */
+      spin?: SIconSpin
       /** 图标；支持 Vue 组件、Element Plus 图标名、Iconify 名称和在线图片 URL，业务图标推荐使用 Tabler，例如 `tabler:home` */
       icon?: SIconValue
       color?: string

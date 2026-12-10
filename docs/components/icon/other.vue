@@ -20,9 +20,20 @@ const lists = [
   { label: '未锁定', value: 'unlock' },
 ]
 const link = ref(false)
+const spinProps = ref({ spin: false as boolean | number })
 </script>
 
 <template>
+  <s-radio
+    v-model="spinProps.spin"
+    :options="[false, true, 1000, 3000]"
+    simple
+    size="small"
+    variant="button"
+    title="spin：boolean / 毫秒数 / 对象，默认 false；true 为 2000ms"
+  />
+  <s-icon icon="Refresh" v-bind="spinProps" />
+  <s-icon icon="Loading" :spin="{ duration: 1500, direction: 'reverse', timingFunction: 'linear' }" />
   <div>
     <s-radio
       v-model="link"
