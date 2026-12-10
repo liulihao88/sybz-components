@@ -33,7 +33,7 @@ app.use(SybzChartComponents)
 
 ### 基础用法
 
-:::demo 同时展示正常、空值和超额等配额占比。基础写法：`<SQuotaPie class="h-300" :used="used" :total="total" />`。属性：`used` 类型 `string / number`，必填，无默认值；`total` 类型 `string / number`，必填，无默认值；`type` 类型 `string`，默认值 `used`；`text` 类型 `string`，默认值 `总使用量 / 总可用量`。
+:::demo 三个等宽卡片：正常、空值、超额；`type` 默认 `used`，`text` 默认 `总使用量 / 总可用量`。
 company/quotaPie/base
 :::
 

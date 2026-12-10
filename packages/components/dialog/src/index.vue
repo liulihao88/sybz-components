@@ -100,7 +100,7 @@
 <script setup lang="ts">
 import { isSybzTheme } from '../../../utils/src/theme'
 import type { SDialogTheme, SybzComponentTheme } from '../../../types/component-props'
-import { ref, computed, useAttrs, watch, onBeforeUnmount, onMounted } from 'vue'
+import { ref, computed, useAttrs, onBeforeUnmount, onMounted } from 'vue'
 import type { CSSProperties, Directive } from 'vue'
 import { getType, processWidth } from '@sybz-components/utils'
 import { resolveConfirmSemantic } from '@/utils/src/confirmSemantic'
@@ -287,6 +287,7 @@ const panelClass = computed(() => {
     's-dialog',
     componentClass.value,
     attrs.class,
+    mergedShowFooter.value ? 's-dialog--has-footer' : '',
     mergedProps.value.loading ? 's-dialog__content-loading' : '',
     hasPanelHeight.value ? 's-dialog__fixed-height' : '',
     isDrawer.value ? 's-dialog__drawer' : '',
@@ -378,29 +379,12 @@ const drawerBodyClass = computed(() => {
   return mergedProps.value.mode === 'drawer' && mergedProps.value.fillSlot ? 's-dialog__drawer-body--fill' : ''
 })
 
-const fullscreenHeight = ref('calc(100vh - 124px)')
 const slotBoxClass = computed(() => {
   if (isFullscreen.value) {
     return 'dialog_fullscreen'
   }
   return mergedProps.value.fillSlot ? 'dialog_slot_box dialog_slot_box--fill' : 'dialog_slot_box'
 })
-watch(
-  () => mergedShowFooter.value,
-  (val) => {
-    if (isFullscreen.value) {
-      if (val === false) {
-        fullscreenHeight.value = 'calc(100vh - 74px)'
-      } else {
-        fullscreenHeight.value = 'calc(100vh - 124px)'
-      }
-    }
-  },
-  {
-    immediate: true,
-  },
-)
-
 const confirmLoading = ref(false)
 async function confirmHandler() {
   if (mergedProps.value.confirm && getType(mergedProps.value.confirm) === 'function') {
@@ -671,7 +655,6 @@ onBeforeUnmount(() => {
       overflow: hidden;
     }
     .dialog_fullscreen {
-      height: v-bind(fullscreenHeight);
       overflow-y: auto;
     }
   }
@@ -859,6 +842,24 @@ onBeforeUnmount(() => {
 
   > .el-dialog__body {
     padding: 16px;
+  }
+
+  &.s-dialog--has-footer > .el-dialog__body {
+    padding-bottom: 0;
+  }
+
+  &.is-fullscreen > .el-dialog__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+
+    > .dialog_fullscreen {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+    }
   }
 
   .el-dialog__headerbtn {

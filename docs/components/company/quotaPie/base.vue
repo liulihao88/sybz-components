@@ -43,28 +43,23 @@ const tenantDetailsExceed = {
         text="当前使用量 / 总空间"
       />
     </SCard>
-
-    <SCard title="空间占用率" class="quota-pie-demo__item">
-      <SQuotaPie
-        class="quota-pie-demo__chart"
-        type="used"
-        :used="tenantDetails.allocateQuota"
-        :total="tenantDetails.totalSpace"
-        text="分配配额 / 总空间"
-      />
-    </SCard>
   </div>
 </template>
 
 <style scoped>
 .quota-pie-demo {
   display: grid;
-  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 12px;
 }
 
 .quota-pie-demo__item {
   height: 300px;
+  min-width: 0;
 }
 
 .quota-pie-demo__chart {
@@ -73,7 +68,8 @@ const tenantDetailsExceed = {
 
 @media (max-width: 900px) {
   .quota-pie-demo {
-    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
   }
 }
 
