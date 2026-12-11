@@ -310,7 +310,7 @@ const handleMenuLeave = () => {
   hoverLeaveTimer = setTimeout(() => {
     hoverLeaveTimer = undefined
     closeHoverMenu()
-  }, 300)
+  }, 100)
 }
 
 onMounted(() => {
