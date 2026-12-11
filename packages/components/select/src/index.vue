@@ -836,9 +836,10 @@ const quickSelect = (isPlus: boolean) => {
   if (quickDisabled.value || values.length === 0) {
     return
   }
-  let nextIdx = 0
+  let nextIdx = isPlus ? 0 : values.length - 1
   if (isEmpty(props.modelValue, true) || (props.multiple === true && getModelValueArray().length > 1)) {
-    nextIdx = 0
+    // 未选中时：向上从最后一个开始，向下从第一个开始
+    nextIdx = isPlus ? 0 : values.length - 1
   } else {
     let nowIdx = values.findIndex((value) => {
       if (props.multiple === true) {

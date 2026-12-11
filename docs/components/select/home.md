@@ -118,7 +118,7 @@ select/inlineOptions
 
 ### 快速切换按钮（showQuick 默认值：true）
 
-`showQuick` 可选 `true / false`，默认值为 `true`。基础写法：`<s-select :options="[]" />`，空选项时也显示上下按钮；设置 `:show-quick="false"` 隐藏按钮。
+`showQuick` 可选 `true / false`，默认 `true`，空选项时也显示上下按钮。未选中值时，向上按钮从最后一个可选项开始，向下按钮从第一个开始；循环切换并跳过禁用项。
 
 :::demo 按钮显示与选项数量无关；没有可切换选项时，点击按钮不会改变当前值。
 select/quick
