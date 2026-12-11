@@ -13,7 +13,7 @@ import {
   resolveIconValue,
 } from '@/components/utils/icon'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
-import { useStyleProps } from '@/hooks/useStyleProps'
+import { resolveStyleColor, useStyleProps } from '@/hooks/useStyleProps'
 import type {
   SIconSpin,
   SIconCursor,
@@ -109,7 +109,7 @@ function handleClick($event) {
 const parseColor = computed(() => {
   if (mergedProps.value.disabled) return 'var(--el-disabled-text-color)'
   let color: string | undefined
-  if (mergedProps.value.color) color = mergedProps.value.color
+  if (mergedProps.value.color) color = resolveStyleColor(mergedProps.value.color, mergedProps.value.theme)
   else if (!mergedProps.value.type || (mergedProps.value.type === 'default' && mergedProps.value.variant === 'plain')) {
     color = undefined
   } else if (mergedProps.value.type === 'default') color = 'var(--s-icon-color)'
@@ -216,6 +216,7 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
       {
         fontSize: processWidth(mergedProps.size, true),
         '--color': parseColor,
+        color: parseColor,
         ...dimensionStyle,
         cursor: mergedProps.disabled ? 'not-allowed' : mergedProps.cursor,
         borderRadius: mergedProps.borderRadius ? processWidth(mergedProps.borderRadius, true) : undefined,

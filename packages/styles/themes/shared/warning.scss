@@ -1,0 +1,107 @@
+// Warning 的结构、状态和配色规则共用；主题通过 token 前缀提供颜色。
+@mixin s-warning-theme($theme, $token-prefix, $chenghua: false) {
+  .s-warning-box.s-warning-box--#{$theme}.s-warning-box--#{$theme}.s-warning-box--#{$theme} {
+    --s-warning-ch-color: var(--s-#{$token-prefix}-primary);
+    --s-warning-ch-color-rgb: var(--s-#{$token-prefix}-primary-rgb);
+    --s-warning-ch-soft: rgba(var(--s-warning-ch-color-rgb), 0.08);
+    --s-warning-ch-border: rgba(var(--s-warning-ch-color-rgb), 0.24);
+    --s-warning-ch-border-strong: rgba(var(--s-warning-ch-color-rgb), 0.66);
+    --s-code-primary-color: var(--s-warning-ch-color);
+    --s-code-primary-bg-color: var(--s-warning-ch-soft);
+    --s-code-primary-border-color: var(--s-warning-ch-border);
+    --s-code-success-color: var(--s-#{$token-prefix}-success);
+    --s-code-success-bg-color: rgba(var(--s-#{$token-prefix}-success-rgb), 0.08);
+    --s-code-success-border-color: rgba(var(--s-#{$token-prefix}-success-rgb), 0.18);
+    --s-code-warning-color: var(--s-#{$token-prefix}-warning);
+    --s-code-warning-bg-color: rgba(var(--s-#{$token-prefix}-warning-rgb), 0.08);
+    --s-code-warning-border-color: rgba(var(--s-#{$token-prefix}-warning-rgb), 0.2);
+    --s-code-danger-color: var(--s-#{$token-prefix}-danger);
+    --s-code-danger-bg-color: rgba(var(--s-#{$token-prefix}-danger-rgb), 0.08);
+    --s-code-danger-border-color: rgba(var(--s-#{$token-prefix}-danger-rgb), 0.18);
+    --s-code-info-color: var(--s-#{$token-prefix}-info);
+    --s-code-info-bg-color: rgba(var(--s-#{$token-prefix}-info-rgb), 0.08);
+    --s-code-info-border-color: rgba(var(--s-#{$token-prefix}-info-rgb), 0.18);
+
+    align-items: flex-start;
+    border-color: var(--s-warning-ch-border);
+    border-left-color: var(--s-warning-ch-color);
+    border-radius: var(--s-#{$token-prefix}-radius);
+    @if $chenghua {
+      background: linear-gradient(
+        180deg,
+        rgba(var(--s-warning-ch-color-rgb), 0.08) 0%,
+        rgba(var(--s-warning-ch-color-rgb), 0.04) 100%
+      );
+    } @else {
+      background: rgba(var(--s-warning-ch-color-rgb), 0.08);
+    }
+    color: var(--s-#{$token-prefix}-text);
+    font-family: var(--s-#{$token-prefix}-font-family);
+    @if $chenghua {
+      box-shadow: 0 6px 18px rgba(var(--s-warning-ch-color-rgb), 0.06);
+    } @else {
+      box-shadow: var(--s-#{$token-prefix}-shadow-soft);
+    }
+
+    .s-warning-box__title,
+    .s-warning-box__title--info,
+    .s-warning-box__title--warning,
+    .s-warning-box__title--danger,
+    .s-warning-box__title--simple {
+      color: var(--s-warning-ch-color);
+      font-weight: 600;
+    }
+
+    .s-warning-box__content {
+      color: var(--s-#{$token-prefix}-text-regular);
+      line-height: 1.6;
+    }
+
+    --s-warning-icon-gap: 8px;
+
+    .s-warning-box__icon {
+      color: var(--s-warning-ch-color);
+    }
+
+    blue {
+      background-color: var(--s-warning-ch-soft);
+      color: var(--s-warning-ch-color);
+    }
+  }
+
+  .s-warning-box.s-warning-box--#{$theme}.s-warning-box--#{$theme}.s-warning__primary,
+  .s-warning-box.s-warning-box--#{$theme}.s-warning-box--#{$theme}.s-warning__info {
+    --s-warning-ch-color: var(--s-#{$token-prefix}-primary);
+    --s-warning-ch-color-rgb: var(--s-#{$token-prefix}-primary-rgb);
+  }
+
+  .s-warning-box.s-warning-box--#{$theme}.s-warning-box--#{$theme}.s-warning__warning {
+    --s-warning-ch-color: var(--s-#{$token-prefix}-warning);
+    --s-warning-ch-color-rgb: var(--s-#{$token-prefix}-warning-rgb);
+  }
+
+  .s-warning-box.s-warning-box--#{$theme}.s-warning-box--#{$theme}.s-warning__danger {
+    --s-warning-ch-color: var(--s-#{$token-prefix}-danger);
+    --s-warning-ch-color-rgb: var(--s-#{$token-prefix}-danger-rgb);
+  }
+
+  .s-warning-box.s-warning-box--#{$theme}.s-warning-box--#{$theme}.s-warning__simple {
+    --s-warning-ch-color: var(--s-#{$token-prefix}-info);
+    --s-warning-ch-color-rgb: var(--s-#{$token-prefix}-info-rgb);
+
+    min-height: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    .s-warning-box__content {
+      color: var(--s-#{$token-prefix}-text-muted);
+    }
+  }
+
+  .s-warning-box.s-warning-box--#{$theme}.s-warning-box--#{$theme}.s-warning__success {
+    --s-warning-ch-color: var(--s-#{$token-prefix}-success);
+    --s-warning-ch-color-rgb: var(--s-#{$token-prefix}-success-rgb);
+  }
+}

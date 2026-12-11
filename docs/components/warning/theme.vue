@@ -13,7 +13,7 @@ watch(
 </script>
 
 <template>
-  <s-radio v-model="theme" :options="docThemeOptions" variant="button" title="theme" class="p-b-10" />
+  <s-radio v-model="theme" :options="docThemeOptions" variant="button" title="theme" mb />
   <div class="warning-chenghua-demo">
     <div class="warning-chenghua-demo__list">
       <s-warning :theme="theme" title="服务提示" content="已启用成华主题的信息提示，可用于展示普通说明。" />
@@ -28,7 +28,7 @@ watch(
       />
       <s-warning
         :theme="theme"
-        type="error"
+        type="danger"
         title="审核失败"
         content="请检查任务配置后重新提交，错误字段会在表单中高亮。"
       />

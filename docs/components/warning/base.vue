@@ -5,6 +5,6 @@ const { proxy } = getCurrentInstance()
 
 <template>
   <div>
-    <s-warning content="这是基础用法" title="我是title"></s-warning>
+    <s-warning title="我是title">我是内容</s-warning>
   </div>
 </template>

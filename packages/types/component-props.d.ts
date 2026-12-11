@@ -809,6 +809,7 @@ export interface SIconProps extends SHtmlStringProps {
   spin?: SIconSpin
   /** 图标；支持 Vue 组件、Element Plus 图标名、Iconify 名称和在线图片 URL，业务图标推荐使用 Tabler，例如 `tabler:home` */
   icon?: SIconValue
+  /** 语义色（如 warning / primary）或 CSS 颜色，优先于 type */
   color?: string
   size?: string | number
   /** 容器宽度，数字自动补 px；默认未设置，仅设置宽度时高度与宽度一致 */
@@ -1435,22 +1436,19 @@ export interface SRowSelfProps {
 
 export type SRowProps = SRowSelfProps & Partial<Omit<RowPropsPublic, keyof SRowSelfProps>>
 
-export type SWarningType = 'info' | 'simple' | 'warning' | 'error'
+export type SWarningType = 'primary' | 'success' | 'info' | 'simple' | 'warning' | 'danger'
 export type SWarningSize = 'small' | 'default'
 
 export interface SWarningProps extends SHtmlStringProps {
-  content: string
+  content?: string
   title?: string
   theme?: SybzComponentTheme
   type?: SWarningType
-  width?: string | number | boolean
-  w?: string | number | boolean
-  height?: string | number | boolean
-  h?: string | number | boolean
-  icon?: boolean
+  /** true 使用默认图标，false 隐藏，或直接传图标名称 / 组件 */
+  icon?: boolean | SIconValue
   size?: SWarningSize
   dotted?: boolean
   customStyle?: SybzRecord
-  iconAttrs?: SybzRecord
-  left?: boolean | string | number
+  /** 图标配置；color 优先于图标 type 和提示类型 */
+  iconAttrs?: SIconProps & SybzRecord
 }

@@ -14,56 +14,48 @@
 warning/base
 :::
 
+### other
+
+::: other
+warning/other
+:::
+
 ### 主题（theme 默认值：default）
 
 :::demo
 warning/theme
 :::
 
-### 通常用法
-
-:::demo 展示基础用法。基础写法：`<s-warning content="这是基础用法" title="我是title"></s-warning>`。
-warning/usually
-:::
-
 ### 插槽
 
-:::demo 展示插槽内容定制。基础写法：`<s-warning></s-warning>`。插槽：按示例中的插槽名定制内容。
+:::demo 正文优先级：content 插槽 > 默认插槽 > content 属性（默认空字符串）。
 warning/slot
-:::
-
-### 高度
-
-:::demo 设置 `height` 后，提示内容会在指定高度内垂直居中。基础写法：`<s-warning content="固定高度提示" height="80px" />`。属性：`height` 类型 `string / number`，支持 CSS 长度值，默认不设置。
-warning/height
 :::
 
 ### 属性
 
-|          属性名          | 说明                                                           | 类型                      | 默认值    |
-| :----------------------: | -------------------------------------------------------------- | ------------------------- | --------- |
-|          title           | 标题内容                                                       | string                    | `''`      |
-|          theme           | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz` | string                    | `default` |
-|           type           | 提示类型，支持 `info/simple/warning/error`                     | string                    | `info`    |
-|         content          | 显示的正文内容                                                 | string                    | -         |
-|          width           | 宽度                                                           | string / number           | `100%`    |
-|          height          | 高度，设置后内容垂直居中                                       | string / number           | -         |
-| dangerouslyUseHTMLString | 是否将 `content` 作为 HTML 片段处理                            | boolean                   | `true`    |
-|           icon           | 是否显示图标                                                   | boolean                   | `true`    |
-|           size           | 组件尺寸，支持 `small/default`                                 | string                    | `default` |
-|          dotted          | 是否使用虚线边框                                               | boolean                   | `false`   |
-|       customStyle        | 自定义样式对象                                                 | object                    | `{}`      |
-|        iconAttrs         | 图标额外属性                                                   | object                    | `{}`      |
-|           left           | 左侧额外间距，传 `true` 时默认 `8px`                           | boolean / string / number | `false`   |
+|          属性名          | 说明                                                                            | 类型                         | 默认值    |
+| :----------------------: | ------------------------------------------------------------------------------- | ---------------------------- | --------- |
+|          title           | 标题内容                                                                        | string                       | `''`      |
+|          theme           | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`                  | string                       | `default` |
+|           type           | 提示类型，未知值回退 primary；支持 `primary/success/info/simple/warning/danger` | string                       | `primary` |
+|         content          | 显示的正文内容                                                                  | string                       | `''`      |
+| dangerouslyUseHTMLString | 是否将 `content` 作为 HTML 片段处理                                             | boolean / string / Component | `true`    |
+|           icon           | true 使用默认图标、false 隐藏，或直接传图标名称 / 组件                          | boolean / string / Component | `true`    |
+|           size           | 组件尺寸，支持 `small/default`                                                  | string                       | `default` |
+|          dotted          | 是否使用虚线边框                                                                | boolean                      | `false`   |
+|       customStyle        | 自定义样式对象                                                                  | object                       | `{}`      |
+|        iconAttrs         | 图标额外属性，color 优先于图标 type 和提示类型                                  | object                       | `{}`      |
 
 ### Slots
 
-| 插槽名  | 说明           |
-| :-----: | -------------- |
-| default | 默认正文内容   |
-|  title  | 自定义标题内容 |
-| content | 自定义正文内容 |
+| 插槽名  | 说明                                          |
+| :-----: | --------------------------------------------- |
+| default | 正文简写，等同 content 插槽；content 插槽优先 |
+|  title  | 自定义标题内容                                |
+| content | 自定义正文内容，优先于默认插槽和 content 属性 |
+|  icon   | 自定义图标                                    |
 
-### 宽高布尔写法
+### 通用尺寸样式
 
-`w` / `width` 裸写或传入 `true` 表示宽度 `100%`；`h` / `height` 裸写或传入 `true` 表示高度 `100%`。传入 `false` 表示不设置该尺寸；也可传数字或 CSS 长度。未传时沿用组件属性表中的默认值。百分比高度需要父容器有明确高度。
+`w` / `width` 裸写或传入 `true` 表示宽度 `100%`；`h` / `height` 裸写或传入 `true` 表示高度 `100%`。传入 `false` 表示不设置该尺寸；也可传数字或 CSS 长度。宽高由 `useStyleProps` 统一处理；未传宽度时通过 CSS 默认铺满容器。百分比高度需要父容器有明确高度。

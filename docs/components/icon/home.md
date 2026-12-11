@@ -88,7 +88,7 @@ tabler:home
 
 第一次显示某个在线图标时，浏览器会从 Iconify API 获取图标数据并缓存。组件库只加载页面实际使用的图标，不会把整个图标库打包进项目。
 
-:::demo 展示默认推荐的 Tabler 图标、显式指定来源、语义颜色、属性透传、品牌图标和离线注册。基础写法：`<s-icon icon="tabler:home"></s-icon>`。属性：`icon` 类型 `SIconValue`，默认值 `''`，Iconify 字符串格式为 `图标集前缀:图标名称`；`source` 可选 `auto / element-plus / iconify / svg / url`，默认值 `auto`；`type` 可选 `default / primary / success / warning / danger / info`，默认值未设置；`color` 类型 `string`，默认值未设置；`size` 类型 `string / number`，默认值 `16px`；`attrs` 类型 `object`，默认值 `{}`。
+:::demo 展示默认推荐的 Tabler 图标、显式指定来源、语义颜色、属性透传、品牌图标和离线注册。基础写法：`<s-icon icon="tabler:home"></s-icon>`。属性：`icon` 类型 `SIconValue`，默认值 `''`，Iconify 字符串格式为 `图标集前缀:图标名称`；`source` 可选 `auto / element-plus / iconify / svg / url`，默认值 `auto`；`type` 可选 `default / primary / success / warning / danger / info`，默认值未设置；`color` 支持语义色（如 warning）或 CSS 颜色，默认值未设置；`size` 类型 `string / number`，默认值 `16px`；`attrs` 类型 `object`，默认值 `{}`。
 icon/iconify
 :::
 
@@ -202,7 +202,7 @@ icon/rotate
 
 ### 语义类型与背景样式（type 默认值：未设置，variant 默认值：plain）
 
-:::demo 展示图标的语义颜色和背景样式。基础写法：`<s-icon icon="warning" type="warning" variant="light"></s-icon>`。属性：`type` 可选 `default / primary / success / warning / danger / info`，默认值未设置；`variant` 可选 `plain / light / solid`，默认值 `plain`；`color` 类型 `string`，默认值未设置，显式设置时优先于语义颜色；`type="default"` 配合 `variant="solid"` 时使用白色背景和默认边框。
+:::demo 展示图标的语义颜色和背景样式。基础写法：`<s-icon icon="warning" type="warning" variant="light"></s-icon>`。属性：`type` 可选 `default / primary / success / warning / danger / info`，默认值未设置；`variant` 可选 `plain / light / solid`，默认值 `plain`；`color` 支持语义色（如 warning）或 CSS 颜色，默认值未设置，显式设置时优先于语义颜色；`type="default"` 配合 `variant="solid"` 时使用白色背景和默认边框。
 icon/type
 :::
 

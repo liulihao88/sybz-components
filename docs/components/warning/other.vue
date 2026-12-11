@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+const warningProps = ref({ type: 'primary' })
 const htmlContent = `
   <div>这是html</div> 
   <span class="cl-blue">这是蓝色</span>  <br />
@@ -16,11 +17,20 @@ const ulContent = `
 </script>
 
 <template>
+  <s-radio
+    v-model="warningProps.type"
+    :options="['primary', 'success', 'info', 'simple', 'warning', 'danger']"
+    simple
+    size="small"
+    variant="button"
+    title="type（默认 primary，未知值回退 primary）"
+  />
+  <s-warning v-bind="warningProps" mt>提示内容</s-warning>
   <div>
-    <s-warning content="这是基础用法" title="我是title"></s-warning>
+    <s-warning content="这是基础用法" title="我是title" mt></s-warning>
     <br />
     <s-warning
-      content="<span class='vp-tag m-r-10'>1.2.0</span>这是基础用法-size为small <code>这是code包裹内容</code> <blue>这是blue包裹内容</blue>, <strong class='m-l-100'>这是strong包裹的内容</strong> 并且设置了left <a href='http://www.baidu.com'>设置根路径</a>   "
+      content="<span class='vp-tag m-r-10'>1.2.0</span>这是基础用法-size为small <code>这是code包裹内容</code> <blue>这是blue包裹内容</blue>, <strong class='m-l-100'>这是strong包裹的内容</strong> 并且设置了左侧间距 <a href='http://www.baidu.com'>设置根路径</a>   "
       size="small"
       class="m-l-10"
     ></s-warning>
@@ -47,8 +57,8 @@ const ulContent = `
       />
       <s-warning
         title="我是title"
-        content="type=error <code>这是code包裹内容</code> <mark>我是mark</mark>"
-        type="error"
+        content="type=danger <code>这是code包裹内容</code> <mark>我是mark</mark>"
+        type="danger"
         class="m-r-8"
       />
       <s-warning
@@ -60,15 +70,17 @@ const ulContent = `
 
     <br />
     <s-warning
-      type="info"
-      content="这是info的基础用法, 并更改图标"
+      type="danger"
+      icon="mdi:alert-decagram"
+      content="icon 可直接指定图标；iconAttrs.color 优先于 type"
       :icon-attrs="{
-        name: 'delete',
+        type: 'danger',
+        color: 'warning',
       }"
     ></s-warning>
     <br />
 
-    <s-warning content="这是更改样式" style="border-style: dotted; padding-left: 50px" left="10"></s-warning>
+    <s-warning content="这是更改样式" style="border-style: dotted; padding-left: 50px" ml="10"></s-warning>
 
     <br />
     <s-warning :content="htmlContent"></s-warning>

@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { isSybzTheme } from '../../../utils/src/theme'
-import type { SybzComponentTheme } from '../../../types/component-props'
+import type { SIconValue, SIconProps, SybzComponentTheme } from '../../../types/component-props'
 import { computed, useAttrs, useSlots } from 'vue'
 import SIcon from '@/components/icon/src/index.vue'
 import SafeHtml from '@/components/utils/SafeHtml.vue'
-import { processWidth } from '@sybz-components/utils'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 
@@ -13,35 +12,29 @@ defineOptions({
 })
 
 interface Props {
-  content: string
+  content?: string
   title?: string
   theme?: SybzComponentTheme
-  type?: 'info' | 'simple' | 'warning' | 'error' | 'icon'
-  width?: string | number | boolean
-  w?: string | number | boolean
-  height?: string | number | boolean
-  h?: string | number | boolean
+  type?: 'primary' | 'success' | 'info' | 'simple' | 'warning' | 'danger'
   dangerouslyUseHTMLString?: boolean
-  icon?: boolean
+  icon?: boolean | SIconValue
   size?: 'small' | 'default'
   dotted?: boolean
   customStyle?: Record<string, any>
-  iconAttrs?: Record<string, any>
-  left?: boolean | number | string
+  iconAttrs?: SIconProps & Record<string, any>
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  content: '',
   title: '',
   theme: 'default',
-  type: 'info',
-  width: '100%',
+  type: 'primary',
   dangerouslyUseHTMLString: true,
   icon: true,
   size: 'default',
   dotted: false,
   customStyle: () => ({}),
   iconAttrs: () => ({}),
-  left: false,
 })
 const mergedProps = useGlobalComponentConfig('warning', props)
 
@@ -49,48 +42,49 @@ const attrs = useAttrs()
 const slots = useSlots()
 const { style } = useStyleProps()
 const htmlStringEnabled = computed(() => Boolean(mergedProps.value.dangerouslyUseHTMLString))
-const hasContent = computed(() => Boolean(slots.content || String(mergedProps.value.content ?? '').trim()))
-const hasHeight = computed(() => mergedProps.value.height !== undefined)
+const hasContent = computed(() =>
+  Boolean(slots.content || slots.default || String(mergedProps.value.content ?? '').trim()),
+)
+const hasHeight = computed(() => Boolean(style.value.height))
 
 const mergedStyle = computed(() => {
-  let obj: Record<string, any> = {}
+  const obj: Record<string, any> = {}
   if (mergedProps.value.size === 'small') {
     obj.paddingTop = 0
     obj.paddingBottom = 0
   }
-  if (hasHeight.value) {
-    obj.height = processWidth(mergedProps.value.height, true)
-  }
   if (mergedProps.value.dotted) {
     obj['border-style'] = 'dotted'
   }
-  if (mergedProps.value.left) {
-    if (typeof mergedProps.value.left === 'boolean') {
-      obj.marginLeft = '8px'
-    } else {
-      obj.marginLeft = processWidth(mergedProps.value.left, true)
-    }
+  return { ...obj, ...mergedProps.value.customStyle }
+})
+
+const resolvedType = computed(() => {
+  const type = mergedProps.value.type
+  return ['primary', 'success', 'info', 'simple', 'warning', 'danger'].includes(type) ? type : 'primary'
+})
+
+const resolvedIconAttrs = computed<SIconProps>(() => {
+  const { icon, iconAttrs, theme } = mergedProps.value
+  const type = resolvedType.value
+  return {
+    icon:
+      typeof icon === 'boolean'
+        ? type === 'danger'
+          ? 'circle-close'
+          : type === 'success'
+            ? 'circle-check'
+            : 'warning'
+        : icon,
+    type: type === 'danger' ? 'danger' : type === 'warning' ? 'warning' : type === 'success' ? 'success' : 'primary',
+    theme,
+    size: 16,
+    ...iconAttrs,
   }
-  let res = { ...obj, ...mergedProps.value.customStyle }
-  return res
-})
-
-const infoIconColor = computed(() => {
-  if (mergedProps.value.theme === 'chenghua') return 'var(--s-ch-primary)'
-  if (mergedProps.value.theme === 'shijingshan') return 'var(--s-sjs-primary)'
-  if (mergedProps.value.theme === 'sybz') return 'var(--s-sybz-primary)'
-  return 'var(--45)'
-})
-
-const errorIconColor = computed(() => {
-  if (mergedProps.value.theme === 'chenghua') return 'var(--s-ch-danger)'
-  if (mergedProps.value.theme === 'shijingshan') return 'var(--s-sjs-danger)'
-  if (mergedProps.value.theme === 'sybz') return 'var(--s-sybz-danger)'
-  return 'var(--el-color-danger)'
 })
 
 function parseClass(): string {
-  let type = mergedProps.value.type
+  const type = resolvedType.value
   const themeClass = isSybzTheme(mergedProps.value.theme) ? ` s-warning-box--${mergedProps.value.theme}` : ''
   return `s-warning__${type}${themeClass}`
 }
@@ -100,53 +94,45 @@ function parseClass(): string {
   <div
     :class="[parseClass(), { 'is-fixed-height': hasHeight }]"
     class="s-warning-box"
-    :style="[{ ...processWidth(mergedProps.width), ...mergedStyle }, style]"
+    :style="[mergedStyle, style]"
     v-bind="attrs"
   >
     <div class="s-warning-box__body">
-      <slot name="icon">
-        <img v-if="mergedProps.type === 'warning' && mergedProps.icon" src="../notic.png" class="s-warning-box__img" />
-        <s-icon
-          v-else-if="mergedProps.type === 'error' && mergedProps.icon"
-          icon="circle-close"
-          :color="errorIconColor"
-          v-bind="mergedProps.iconAttrs"
-          class="s-warning-box__icon"
-          size="16"
-        />
-        <s-icon
-          v-else-if="mergedProps.type !== 'warning' && mergedProps.icon"
-          icon="warning"
-          :color="infoIconColor"
-          v-bind="mergedProps.iconAttrs"
-          class="s-warning-box__icon"
-          size="16"
-        />
-      </slot>
+      <span v-if="$slots.icon || mergedProps.icon" class="s-warning-box__icon-slot">
+        <slot name="icon">
+          <img
+            v-if="
+              resolvedType === 'warning' &&
+              mergedProps.icon === true &&
+              !mergedProps.iconAttrs.icon &&
+              !mergedProps.iconAttrs.color &&
+              !mergedProps.iconAttrs.type
+            "
+            src="../notic.png"
+            alt=""
+            class="s-warning-box__img"
+          />
+          <s-icon v-else-if="mergedProps.icon" v-bind="resolvedIconAttrs" class="s-warning-box__icon" />
+        </slot>
+      </span>
       <div class="s-warning-box__container">
         <div
           v-if="$slots.title || mergedProps.title"
           class="s-warning-box__title"
-          :class="[`s-warning-box__title--${mergedProps.type}`, { 's-warning-box__title--with-content': hasContent }]"
+          :class="[`s-warning-box__title--${resolvedType}`, { 's-warning-box__title--with-content': hasContent }]"
         >
           <slot name="title">
             {{ mergedProps.title }}
           </slot>
         </div>
-        <slot name="content">
-          <SafeHtml
-            v-if="htmlStringEnabled"
-            class="s-warning-box__content"
-            :class="{ 's-warning-box__content--muted': mergedProps.type === 'icon' }"
-            :html="mergedProps.content"
-          />
-          <span
-            v-else
-            class="s-warning-box__content"
-            :class="{ 's-warning-box__content--muted': mergedProps.type === 'icon' }"
-            v-text="mergedProps.content"
-          />
-        </slot>
+        <div v-if="hasContent" class="s-warning-box__content">
+          <slot name="content">
+            <slot>
+              <SafeHtml v-if="htmlStringEnabled" :html="mergedProps.content" />
+              <span v-else v-text="mergedProps.content" />
+            </slot>
+          </slot>
+        </div>
       </div>
     </div>
   </div>
@@ -154,7 +140,10 @@ function parseClass(): string {
 
 <style lang="scss" scoped>
 .s-warning-box {
+  width: 100%;
   display: flex;
+  box-sizing: border-box;
+  min-width: 0;
   align-items: baseline;
   padding: 8px 8px;
   border: 1px solid var(--el-color-warning-light-5);
@@ -170,6 +159,12 @@ function parseClass(): string {
     width: 100%;
   }
 
+  .s-warning-box__container {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .s-warning-box__title {
     font-size: 16px;
     font-weight: 500;
@@ -178,15 +173,20 @@ function parseClass(): string {
       margin-bottom: 4px;
     }
 
+    &.s-warning-box__title--primary,
     &.s-warning-box__title--info {
       color: var(--el-color-primary);
+    }
+
+    &.s-warning-box__title--success {
+      color: var(--el-color-success);
     }
 
     &.s-warning-box__title--warning {
       color: var(--el-color-warning);
     }
 
-    &.s-warning-box__title--error {
+    &.s-warning-box__title--danger {
       color: var(--el-color-danger);
     }
 
@@ -201,23 +201,26 @@ function parseClass(): string {
     color: var(--el-text-color-primary);
     overflow: auto;
   }
-  .s-warning-box__content--muted {
-    color: var(--45);
-    font-size: 14px;
+  .s-warning-box__icon-slot {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    margin-right: var(--s-warning-icon-gap, 4px);
   }
+
   .s-warning-box__icon {
+    flex-shrink: 0;
     position: relative;
     top: 3px;
     width: 16px;
     height: 16px;
-    margin-right: 4px;
   }
   .s-warning-box__img {
+    flex-shrink: 0;
     position: relative;
     top: 2px;
     width: 16px;
     height: 16px;
-    margin-right: 4px;
   }
   :deep(code) {
     padding: 3px 6px;
@@ -229,11 +232,9 @@ function parseClass(): string {
   }
   :deep(blue) {
     margin: 0;
-    padding: 3px 6px;
     border-radius: 4px;
     background-color: var(--el-fill-color-light);
     color: var(--el-color-primary);
-    border-radius: 4px;
     padding: 0.15rem 0.5rem;
     font-family: var(--code-font-family);
     font-size: var(--vp-code-font-size);
@@ -244,6 +245,7 @@ function parseClass(): string {
   }
 }
 
+.s-warning__primary,
 .s-warning__info {
   border: 1px solid var(--line);
   background: var(--el-color-primary-light-9);
@@ -269,7 +271,16 @@ function parseClass(): string {
     color: var(--el-color-warning-dark-2);
   }
 }
-.s-warning__error {
+.s-warning__success {
+  background: var(--el-color-success-light-9);
+  border: 1px solid var(--el-color-success-light-5);
+  border-left: 5px solid var(--el-color-success);
+  :deep(code) {
+    background-color: var(--el-color-success-light-8);
+    color: var(--el-color-success-dark-2);
+  }
+}
+.s-warning__danger {
   background: var(--el-color-danger-light-9);
   border: 1px solid var(--el-color-danger-light-5);
   border-left: 5px solid var(--el-color-danger);

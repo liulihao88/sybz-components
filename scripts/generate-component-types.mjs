@@ -624,7 +624,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'SIconProps',
       description:
-        'spin 支持布尔值、每圈毫秒数或旋转配置对象；Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；href 和 target 控制链接跳转，link 控制鼠标移入配色；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。',
+        'color 支持语义色与 CSS 颜色；spin 支持布尔值、每圈毫秒数或旋转配置对象；Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；href 和 target 控制链接跳转，link 控制鼠标移入配色；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形。',
       // 模板悬浮会展开构造签名而省略 JSDoc，把查询地址直接放进签名。
       hoverConstructorTypeParameters: "<Iconify图标查询 = 'https://icon-sets.iconify.design/'>",
       slots: ['default'],
@@ -1090,9 +1090,17 @@ const TYPED_COMPONENT_PROPS = new Map([
     {
       importPath: componentPropsPath,
       typeName: 'SWarningProps',
-      description: 's-warning 警告组件，支持设置 width 和 height；设置 height 后内容会垂直居中。',
-      slots: ['title', 'content'],
+      description:
+        's-warning 提示组件，间距使用通用 ml 等样式属性；type 支持 primary、success、info、simple、warning、danger，默认和未知值回退 primary（不支持 error），icon 可直接指定图标；iconAttrs.color 优先于 type；正文优先使用 content 插槽，其次默认插槽，最后 content 属性（默认空字符串）；尺寸统一使用 useStyleProps 的 w/width、h/height，指定高度后内容垂直居中。',
+      slots: ['default', 'title', 'content', 'icon'],
       hoverProps: componentHoverProps('SWarningProps', [
+        'SIconProps',
+        'SIconValue',
+        'SIconSpin',
+        'SIconCursor',
+        'SIconSource',
+        'SIconType',
+        'SIconVariant',
         'SWarningProps',
         'SWarningSize',
         'SWarningType',
@@ -1129,7 +1137,6 @@ const SIZE_ALIAS_COMPONENTS = new Map([
   ['STag', 'wh'],
   ['STitle', 'wh'],
   ['STooltip', 'w'],
-  ['SWarning', 'wh'],
   ['SWrapper', 'wh'],
 ])
 
