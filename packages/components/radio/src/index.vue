@@ -29,14 +29,22 @@
           :is="radioType"
           v-for="(item, index) in parseOptions"
           :key="getOptionKey(item, index)"
-          :size="mergedProps.size || undefined"
+          v-bind="getOptionAttrs(item)"
+          :size="item.size ?? mergedProps.itemAttrs?.size ?? mergedProps.size ?? undefined"
           :label="item[mergedProps.label!]"
           :value="item[mergedProps.value!]"
-          :border="mergedProps.border"
+          :border="item.border ?? mergedProps.itemAttrs?.border ?? mergedProps.border"
           :disabled="getOptionDisabled(item, index)"
-          :class="[item.class, { 's-radio-button--empty': isEmptyButtonLabel(item, index) }]"
+          :class="[
+            mergedProps.itemAttrs?.class,
+            item.class,
+            {
+              's-radio-button--empty': isEmptyButtonLabel(item, index),
+              's-radio-item--width': (item.style?.width ?? mergedProps.itemAttrs?.style?.width) !== undefined,
+              's-radio-item--padding': (item.style?.padding ?? mergedProps.itemAttrs?.style?.padding) !== undefined,
+            },
+          ]"
           :style="getOptionStyle(item)"
-          v-bind="getOptionAttrs(item)"
         >
           <slot :name="'slot' in item ? item.slot : undefined" v-bind="item">
             {{ getOptionLabel(item, index) }}
@@ -71,6 +79,8 @@ interface RadioProps extends SFieldTipProps {
   size?: 'small' | 'default' | 'large'
   type?: 'boolean' | 'simple' | ''
   variant?: 'radio' | 'button'
+  /** 统一透传给每个选项的属性；单项配置优先，style.width / padding 同时作用于按钮内容 */
+  itemAttrs?: Record<string, any>
   options?: RadioOption[]
   /** 再次点击已选项取消选中，清空值为 undefined；默认 false */
   clearable?: boolean
@@ -106,6 +116,7 @@ const props = withDefaults(defineProps<RadioProps>(), {
   size: 'default',
   type: '',
   variant: 'radio',
+  itemAttrs: () => ({}),
   options: () => [],
   border: false,
   clearable: false,
@@ -208,11 +219,12 @@ const getOptionAttrs = (option: RadioItem) => {
     value: _value,
     ...attrs
   } = option
-  return attrs
+  const { class: _globalClass, style: _globalStyle, ...itemAttrs } = mergedProps.value.itemAttrs ?? {}
+  return { ...itemAttrs, ...attrs }
 }
 const isDisabled = computed(() => attrs.disabled === '' || Boolean(attrs.disabled ?? mergedProps.value.disabled))
 const getOptionDisabled = (option: RadioItem, index: number) => {
-  if (isDisabled.value || option.disabled) return true
+  if (isDisabled.value || (option.disabled ?? mergedProps.value.itemAttrs?.disabled)) return true
   if (typeof mergedProps.value.customDisabled !== 'function') return false
   return (
     mergedProps.value.customDisabled({ option, index, value: option[mergedProps.value.value as keyof RadioItem] }) ??
@@ -265,14 +277,17 @@ const getTypeColors = (type: keyof typeof radioTypeColors) => {
   }
 }
 const getOptionStyle = (option: RadioItem): CSSProperties | undefined => {
-  if (mergedProps.value.variant !== 'button') return option.style
+  const itemStyle = { ...mergedProps.value.itemAttrs?.style, ...option.style } as CSSProperties
+  if (mergedProps.value.variant !== 'button') return itemStyle
+  const { padding, ...buttonStyle } = itemStyle
 
-  const type = option.type && radioTypeColors[option.type]
+  const itemType = option.type ?? mergedProps.value.itemAttrs?.type
+  const type = itemType && radioTypeColors[itemType as keyof typeof radioTypeColors]
 
   const typeColors = getTypeColors(type || 'primary')
 
   return {
-    '--s-radio-button-color': option.color || typeColors?.color,
+    '--s-radio-button-color': option.color || mergedProps.value.itemAttrs?.color || typeColors?.color,
     ...(typeColors
       ? {
           '--s-radio-button-hover-bg': typeColors.hoverBg,
@@ -280,7 +295,8 @@ const getOptionStyle = (option: RadioItem): CSSProperties | undefined => {
           '--s-radio-button-hover-text': typeColors.color,
         }
       : {}),
-    ...option.style,
+    ...buttonStyle,
+    '--s-radio-item-padding': typeof padding === 'number' ? `${padding}px` : padding,
   } as CSSProperties
 }
 const radioClass = computed(() => {
@@ -297,6 +313,15 @@ const radioClass = computed(() => {
 <style lang="scss" scoped>
 .s-radio-box {
   display: flex;
+
+  :deep(.s-radio-item--width .el-radio-button__inner) {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  :deep(.s-radio-item--padding .el-radio-button__inner) {
+    padding: var(--s-radio-item-padding);
+  }
 
   .s-radio-box__title {
     display: inline-flex;

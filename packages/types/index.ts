@@ -72,6 +72,8 @@ export interface SybzComponentsInstallOptions {
   icon?: SybzComponentInstallConfig
   input?: SybzComponentInstallConfig
   popconfirm?: SybzComponentInstallConfig
+  /** 快速填充公共配置，itemAttrs 控制每项样式；局部 quickAttrs.itemAttrs 优先 */
+  quickFill?: SybzComponentInstallConfig
   radio?: SybzComponentInstallConfig
   select?: SybzComponentInstallConfig
   switch?: SybzComponentInstallConfig

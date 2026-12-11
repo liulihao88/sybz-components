@@ -123,7 +123,10 @@ const getComponentOptionKey = (component: any) => {
   return lowerFirst(name)
 }
 
-const componentConfigKeys = new Set(Object.values(allComponents).map(getComponentOptionKey).filter(Boolean))
+const componentConfigKeys = new Set([
+  ...Object.values(allComponents).map(getComponentOptionKey).filter(Boolean),
+  'quickFill',
+])
 
 const installOptionKeys = new Set(['registerDirectives', 'registerElementPlusIcons', 'themeColors'])
 

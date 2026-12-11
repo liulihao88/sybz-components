@@ -1,20 +1,22 @@
 <template>
-  <span v-if="options.length" class="s-quick-fill">
+  <span v-if="mergedProps.options.length" class="s-quick-fill">
     <s-radio
       clearable
-      v-bind="quickAttrs"
-      :model-value="modelValue"
-      :options="options"
+      v-bind="mergedProps.quickAttrs"
+      :model-value="mergedProps.modelValue"
+      :options="mergedProps.options"
       variant="button"
-      :size="size"
-      :disabled="disabled"
+      :size="mergedProps.size"
+      :disabled="mergedProps.disabled"
       aria-label="快速填充值"
+      :item-attrs="mergedProps.quickAttrs.itemAttrs ?? mergedProps.itemAttrs"
       @update:model-value="handleUpdate"
     />
   </span>
 </template>
 
 <script setup lang="ts">
+import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import SRadio from '@/components/radio/src/index.vue'
 import type { SQuickFillOption, SybzRecord } from '../../types/component-props'
 
@@ -28,6 +30,7 @@ interface QuickFillProps {
   size?: 'small' | 'default' | 'large'
   disabled?: boolean
   quickAttrs?: SybzRecord
+  itemAttrs?: SybzRecord
 }
 
 const props = withDefaults(defineProps<QuickFillProps>(), {
@@ -36,7 +39,10 @@ const props = withDefaults(defineProps<QuickFillProps>(), {
   size: 'small',
   disabled: false,
   quickAttrs: () => ({}),
+  itemAttrs: () => ({ style: { padding: '4px 6px' } }),
 })
+
+const mergedProps = useGlobalComponentConfig('quickFill', props)
 
 const emits = defineEmits<{
   'update:modelValue': [value: any]
@@ -45,8 +51,8 @@ const emits = defineEmits<{
 
 const handleUpdate = (value: any) => {
   emits('update:modelValue', value)
-  const index = props.options.findIndex((option) => Object.is(option.value, value))
-  emits('select', value, props.options[index], index)
+  const index = mergedProps.value.options.findIndex((option) => Object.is(option.value, value))
+  emits('select', value, mergedProps.value.options[index], index)
 }
 </script>
 

@@ -45,4 +45,12 @@ const radioProps = ref({
     content=""
     :clearable="radioProps.clearable"
   />
+  <s-radio
+    v-model="value"
+    :options="['是', '否']"
+    variant="button"
+    size="small"
+    :item-attrs="{ style: { width: '48px', padding: '4px 6px' } }"
+    title="itemAttrs：每项属性，默认 {}"
+  />
 </template>

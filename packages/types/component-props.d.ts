@@ -1023,6 +1023,8 @@ export interface SRadioOptionContext<Option = SRadioItem> {
 }
 
 export interface SRadioSelfProps<Option = SRadioItem> extends SFieldTipProps {
+  /** 每项公共属性；单项配置优先，style 支持 width / padding，默认 {} */
+  itemAttrs?: SybzRecord
   /** 再次点击已选项取消选中，清空值为 undefined；默认 false */
   clearable?: boolean
   /** 清空时写入的值或返回该值的函数；默认 undefined */

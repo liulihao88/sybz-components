@@ -74,6 +74,7 @@ radio/theme
 
 |           属性名           | 说明                                                                    | 类型                                          | 默认值                             |
 | :------------------------: | ----------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------- |
+|        `itemAttrs`         | 每项公共属性，支持 style.width、style.padding、class；单项配置优先      | object                                        | `{}`                               |
 |        `clearable`         | 再次点击已选项取消选中，清空值由 `valueOnClear` 决定                    | boolean                                       | `false`                            |
 |       `valueOnClear`       | 清空时写入的值，函数则写入其返回值；`()` => `undefined` 可覆盖全局配置  | string / number / boolean / null / Function   | `undefined`                        |
 |          `title`           | 左侧文字标题，普通和 button 模式样式一致                                | string                                        | -                                  |

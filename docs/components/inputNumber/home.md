@@ -59,28 +59,28 @@ inputNumber/usually
 
 ### 属性
 
-|           属性名           | 说明                                                                         | 类型                                            | 默认值                          |
-| :------------------------: | ---------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------- |
-|        `inputWidth`        | 输入区宽度，不包含标题、说明和快捷选项；width 仍控制整体                     | string / number                                 | 自适应                          |
-|        `modelValue`        | 绑定值                                                                       | any                                             | -                               |
-|           `loop`           | 到达 min / max 后点击控制按钮或按上下方向键时循环，显式传值优先              | boolean                                         | 同时设置 min 和 max 时为 `true` |
-|          `title`           | 左侧标题前缀文案                                                             | string                                          | `''`                            |
-|         `topTitle`         | 嵌在输入框上边框的标题，模板中写作 `top-title`                               | string                                          | `''`                            |
-|      `compTitleStyle`      | 标题前缀组件样式                                                             | object                                          | `{}`                            |
-|         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                         | string                                          | `''`                            |
-|       `contentAttrs`       | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`            | object                                          | `{}`                            |
-| `dangerouslyUseHTMLString` | 是否将说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本      | boolean                                         | `true`                          |
-|          `width`           | 组件总宽度                                                                   | string / number                                 | `''`                            |
-|          `height`          | 组件总高度                                                                   | string / number                                 | `''`                            |
-|          `theme`           | 主题样式                                                                     | `default` / `chenghua` / `shijingshan` / `sybz` | `default`                       |
-|           `size`           | 输入框尺寸                                                                   | `''` / `large` / `default` / `small`            | `''`                            |
-|       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                                           | `[]`                            |
-|      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                          | string                                          | `left`                          |
-|        `quickAttrs`        | 透传给快速填充按钮组；clearable 默认 true，再次点击清空，可显式关闭          | object                                          | `{}`                            |
-|    `controls-position`     | 控制按钮位置                                                                 | `''` / `right`                                  | `right`                         |
-|         `subAttrs`         | 外层容器额外属性                                                             | object                                          | `{}`                            |
-|          `rules`           | 校验规则，写法同 s-form；`required: true` 显示星号，`trigger: []` 只手动校验 | array / object                                  | `[]`                            |
-|        `errorMode`         | 错误显示方式；`toast` 用顶部 `$toast`，只在手动校验时提示                    | `'inline' / 'toast'`                            | `'inline'`                      |
+|           属性名           | 说明                                                                              | 类型                                            | 默认值                          |
+| :------------------------: | --------------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------- |
+|        `inputWidth`        | 输入区宽度，不包含标题、说明和快捷选项；width 仍控制整体                          | string / number                                 | 自适应                          |
+|        `modelValue`        | 绑定值                                                                            | any                                             | -                               |
+|           `loop`           | 到达 min / max 后点击控制按钮或按上下方向键时循环，显式传值优先                   | boolean                                         | 同时设置 min 和 max 时为 `true` |
+|          `title`           | 左侧标题前缀文案                                                                  | string                                          | `''`                            |
+|         `topTitle`         | 嵌在输入框上边框的标题，模板中写作 `top-title`                                    | string                                          | `''`                            |
+|      `compTitleStyle`      | 标题前缀组件样式                                                                  | object                                          | `{}`                            |
+|         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                              | string                                          | `''`                            |
+|       `contentAttrs`       | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`                 | object                                          | `{}`                            |
+| `dangerouslyUseHTMLString` | 是否将说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本           | boolean                                         | `true`                          |
+|          `width`           | 组件总宽度                                                                        | string / number                                 | `''`                            |
+|          `height`          | 组件总高度                                                                        | string / number                                 | `''`                            |
+|          `theme`           | 主题样式                                                                          | `default` / `chenghua` / `shijingshan` / `sybz` | `default`                       |
+|           `size`           | 输入框尺寸                                                                        | `''` / `large` / `default` / `small`            | `''`                            |
+|       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                       | array                                           | `[]`                            |
+|      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                               | string                                          | `left`                          |
+|        `quickAttrs`        | 透传给快速填充按钮组；itemAttrs 覆盖全局 quickFill.itemAttrs，clearable 默认 true | object                                          | `{}`                            |
+|    `controls-position`     | 控制按钮位置                                                                      | `''` / `right`                                  | `right`                         |
+|         `subAttrs`         | 外层容器额外属性                                                                  | object                                          | `{}`                            |
+|          `rules`           | 校验规则，写法同 s-form；`required: true` 显示星号，`trigger: []` 只手动校验      | array / object                                  | `[]`                            |
+|        `errorMode`         | 错误显示方式；`toast` 用顶部 `$toast`，只在手动校验时提示                         | `'inline' / 'toast'`                            | `'inline'`                      |
 
 ### 事件
 

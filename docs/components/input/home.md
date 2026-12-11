@@ -96,36 +96,36 @@ input/top-title
 
 ### 属性
 
-|           属性名           | 说明                                                                         | 类型                      | 默认值          |
-| :------------------------: | ---------------------------------------------------------------------------- | ------------------------- | --------------- |
-|        `inputWidth`        | 输入区宽度，不包含标题、说明和快捷选项；width 仍控制整体                     | string / number           | 自适应          |
-|        `modelValue`        | 绑定值                                                                       | any                       | -               |
-|      `compTitleStyle`      | 标题前缀组件样式；默认内边距为 `0 8px`，可覆盖                               | object                    | `{}`            |
-|         `topTitle`         | 嵌在输入框上边框的标题，模板中写作 `top-title`                               | string                    | `''`            |
-|        `width / w`         | 通用样式属性，设置输入框宽度                                                 | string / number / boolean | 未设置时 `100%` |
-|        `height / h`        | 通用样式属性，设置输入框高度                                                 | string / number / boolean | 未设置          |
-|        `maxlength`         | 最大输入长度，超出后截断输入并触发 `$toast` 提示                             | string / number           | `10`            |
-|    `hideMaxLengthError`    | 是否隐藏超出最大长度时的 `$toast` 提示                                       | boolean                   | `false`         |
-|    `maxLengthErrorText`    | 自定义超出最大长度时的 `$toast` 提示文案                                     | string                    | `''`            |
-|           `size`           | 输入框尺寸                                                                   | string                    | `''`            |
-|          `theme`           | 输入框主题                                                                   | string                    | `default`       |
-|      `showWordLimit`       | 是否显示字数统计                                                             | boolean / string          | `false`         |
-|       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                     | `[]`            |
-|      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                          | string                    | `left`          |
-|        `quickAttrs`        | 透传给快速填充按钮组；clearable 默认 true，再次点击清空，可显式关闭          | object                    | `{}`            |
-|          `block`           | 是否按块级宽度展示                                                           | boolean                   | `false`         |
-|      `disPlaceholder`      | 禁用态下显示的占位文案                                                       | string                    | `''`            |
-|         `subAttrs`         | 外层容器额外属性                                                             | object                    | `{}`            |
-|       `tooltipAttrs`       | 输入内容溢出提示 tooltip 额外属性                                            | object                    | `{}`            |
-|       `contentAttrs`       | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`            | object                    | `{}`            |
-|       `hideTooltip`        | 是否关闭溢出提示                                                             | boolean                   | `false`         |
-|         `options`          | 自动补全候选项，存在时渲染为 `el-autocomplete`                               | array                     | -               |
-|         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                         | string                    | `''`            |
-|          `search`          | 是否在清空图标右侧显示搜索按钮，支持点击或 Enter 搜索                        | boolean                   | `false`         |
-|         `debounce`         | `debounced-input` 事件的防抖时间；`true` 为 500ms                            | boolean / number          | `0`             |
-|          `rules`           | 校验规则，写法同 s-form；`required: true` 显示星号，`trigger: []` 只手动校验 | array / object            | `[]`            |
-|        `errorMode`         | 错误显示方式；`toast` 用顶部 `$toast`，只在手动校验时提示                    | `'inline' / 'toast'`      | `'inline'`      |
-| `dangerouslyUseHTMLString` | 是否将右侧说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本  | boolean                   | `true`          |
+|           属性名           | 说明                                                                              | 类型                      | 默认值          |
+| :------------------------: | --------------------------------------------------------------------------------- | ------------------------- | --------------- |
+|        `inputWidth`        | 输入区宽度，不包含标题、说明和快捷选项；width 仍控制整体                          | string / number           | 自适应          |
+|        `modelValue`        | 绑定值                                                                            | any                       | -               |
+|      `compTitleStyle`      | 标题前缀组件样式；默认内边距为 `0 8px`，可覆盖                                    | object                    | `{}`            |
+|         `topTitle`         | 嵌在输入框上边框的标题，模板中写作 `top-title`                                    | string                    | `''`            |
+|        `width / w`         | 通用样式属性，设置输入框宽度                                                      | string / number / boolean | 未设置时 `100%` |
+|        `height / h`        | 通用样式属性，设置输入框高度                                                      | string / number / boolean | 未设置          |
+|        `maxlength`         | 最大输入长度，超出后截断输入并触发 `$toast` 提示                                  | string / number           | `10`            |
+|    `hideMaxLengthError`    | 是否隐藏超出最大长度时的 `$toast` 提示                                            | boolean                   | `false`         |
+|    `maxLengthErrorText`    | 自定义超出最大长度时的 `$toast` 提示文案                                          | string                    | `''`            |
+|           `size`           | 输入框尺寸                                                                        | string                    | `''`            |
+|          `theme`           | 输入框主题                                                                        | string                    | `default`       |
+|      `showWordLimit`       | 是否显示字数统计                                                                  | boolean / string          | `false`         |
+|       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                       | array                     | `[]`            |
+|      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                               | string                    | `left`          |
+|        `quickAttrs`        | 透传给快速填充按钮组；itemAttrs 覆盖全局 quickFill.itemAttrs，clearable 默认 true | object                    | `{}`            |
+|          `block`           | 是否按块级宽度展示                                                                | boolean                   | `false`         |
+|      `disPlaceholder`      | 禁用态下显示的占位文案                                                            | string                    | `''`            |
+|         `subAttrs`         | 外层容器额外属性                                                                  | object                    | `{}`            |
+|       `tooltipAttrs`       | 输入内容溢出提示 tooltip 额外属性                                                 | object                    | `{}`            |
+|       `contentAttrs`       | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`                 | object                    | `{}`            |
+|       `hideTooltip`        | 是否关闭溢出提示                                                                  | boolean                   | `false`         |
+|         `options`          | 自动补全候选项，存在时渲染为 `el-autocomplete`                                    | array                     | -               |
+|         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                              | string                    | `''`            |
+|          `search`          | 是否在清空图标右侧显示搜索按钮，支持点击或 Enter 搜索                             | boolean                   | `false`         |
+|         `debounce`         | `debounced-input` 事件的防抖时间；`true` 为 500ms                                 | boolean / number          | `0`             |
+|          `rules`           | 校验规则，写法同 s-form；`required: true` 显示星号，`trigger: []` 只手动校验      | array / object            | `[]`            |
+|        `errorMode`         | 错误显示方式；`toast` 用顶部 `$toast`，只在手动校验时提示                         | `'inline' / 'toast'`      | `'inline'`      |
+| `dangerouslyUseHTMLString` | 是否将右侧说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本       | boolean                   | `true`          |
 
 ### 事件
 
