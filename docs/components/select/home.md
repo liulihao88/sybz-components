@@ -146,6 +146,7 @@ select/top-title
 
 |           属性名           | 说明                                                                         | 类型                                 | 默认值                  |
 | :------------------------: | ---------------------------------------------------------------------------- | ------------------------------------ | ----------------------- |
+|        `inputWidth`        | 输入区宽度，不包含标题、说明和快捷选项；width 仍控制整体                     | string / number                      | 自适应                  |
 |        `modelValue`        | 当前值                                                                       | array / string / number              | -                       |
 |      `value-on-clear`      | 清空时写入的值；支持全局 `select.valueOnClear`，局部配置优先                 | string / number / boolean / Function | `undefined`             |
 |       `empty-values`       | 视为空值的取值列表；支持全局 `select.emptyValues`，自定义清空值应包含在内    | array                                | `['', undefined, null]` |
@@ -178,7 +179,7 @@ select/top-title
 |       `showTooltip`        | 选中项文本溢出时是否显示 tooltip                                             | boolean                              | `true`                  |
 |       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                                | `[]`                    |
 |      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                          | string                               | `left`                  |
-|        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                               | `{}`                    |
+|        `quickAttrs`        | 透传给快速填充按钮组；clearable 默认 true，再次点击清空，可显式关闭          | object                               | `{}`                    |
 |       `tooltipAttrs`       | 选中项溢出提示 tooltip 额外属性                                              | object                               | `{}`                    |
 |         `trigger`          | 下拉展开触发方式；`hover` 移入展开、移出收起，`focus` 聚焦展开               | `'click' / 'hover' / 'focus'`        | `'click'`               |
 |         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                         | string                               | `''`                    |

@@ -95,4 +95,5 @@ const validateRequiredInputNumber = () => {
     :max="359"
     :loop="otherParams.loop"
   />
+  <s-input-number input-width="160" :quick-options="[1, 5, 10]" title="inputWidth：数字 / CSS 长度，默认自适应" />
 </template>

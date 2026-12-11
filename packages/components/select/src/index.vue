@@ -40,6 +40,7 @@
       >
         <div
           class="s-select__tooltip-trigger"
+          :style="inputWidthStyle"
           @mouseenter="handleHoverEnter"
           @mouseleave="handleTriggerMouseLeave"
           @mouseover="updateSelectTooltip"
@@ -155,6 +156,7 @@
 </template>
 
 <script setup lang="ts">
+import useInputWidth from '@/hooks/useInputWidth'
 import type {
   SFieldTipProps,
   SFormRule,
@@ -297,6 +299,7 @@ const props = withDefaults(defineProps<SelectProps>(), {
   errorMode: 'inline',
 })
 const mergedProps = useGlobalComponentConfig('select', props)
+const inputWidthStyle = useInputWidth(() => mergedProps.value.inputWidth)
 const isLoading = computed(() => mergedProps.value.loading === true)
 const isSimple = computed(() => props.simple || props.type === 'simple')
 

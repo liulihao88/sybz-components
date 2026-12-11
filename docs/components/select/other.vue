@@ -74,4 +74,5 @@ const validateRequiredSelect = () => {
       <s-button size="small" @click="validateRequiredSelect">校验</s-button>
     </s-flex>
   </s-flex>
+  <s-select input-width="160" :quick-options="[1, 5, 10]" title="inputWidth：数字 / CSS 长度，默认自适应" />
 </template>

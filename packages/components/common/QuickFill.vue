@@ -1,6 +1,7 @@
 <template>
   <span v-if="options.length" class="s-quick-fill">
     <s-radio
+      clearable
       v-bind="quickAttrs"
       :model-value="modelValue"
       :options="options"

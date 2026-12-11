@@ -15,6 +15,7 @@
       <s-comp-title v-if="mergedProps.title" v-bind="compTitleProps" />
       <div
         class="s-input-number__main"
+        :style="inputWidthStyle"
         @mousedown.capture="handleLoopMouseDown"
         @click.capture="handleLoopClick"
         @keydown.capture="handleLoopKeydown"
@@ -65,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+import useInputWidth from '@/hooks/useInputWidth'
 import type {
   SFieldTipProps,
   SFormRule,
@@ -133,11 +135,12 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
   errorMode: 'inline',
 })
 const mergedProps = useGlobalComponentConfig('inputNumber', props)
+const inputWidthStyle = useInputWidth(() => mergedProps.value.inputWidth)
 const { style } = useStyleProps()
 const fieldValue = computed(() => mergedProps.value.modelValue)
 const emits = defineEmits<{
   'update:modelValue': [value: number | undefined]
-  'quick-select': [value: number, option: SQuickFillOption, index: number]
+  'quick-select': [value: number | undefined, option: SQuickFillOption, index: number]
 }>()
 const fieldValidatorRef = ref<InstanceType<typeof FieldValidator>>()
 const {
@@ -215,7 +218,7 @@ const quickFillProps = computed(() => ({
   quickAttrs: mergedProps.value.quickAttrs,
 }))
 
-const callChangeListener = (value: number, oldValue: number | undefined) => {
+const callChangeListener = (value: number | undefined, oldValue: number | undefined) => {
   const listener = attrs.onChange
 
   if (typeof listener === 'function') {
@@ -277,11 +280,11 @@ const handleLoopKeydown = (event: KeyboardEvent) => {
   }
 }
 
-const handleQuickUpdate = (value: number) => {
+const handleQuickUpdate = (value: number | undefined) => {
   emits('update:modelValue', value)
 }
 
-const handleQuickSelect = (value: number, option: SQuickFillOption | undefined, index: number) => {
+const handleQuickSelect = (value: number | undefined, option: SQuickFillOption | undefined, index: number) => {
   const oldValue = fieldValue.value
   const selectedOption = option ?? { label: String(value), value }
 

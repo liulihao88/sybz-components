@@ -27,7 +27,7 @@
         transition="s-input-tooltip-no-transition"
         v-bind="mergedProps.tooltipAttrs"
       >
-        <div ref="inputMainRef" class="s-input__main" @mouseleave="hideInputTooltip">
+        <div ref="inputMainRef" class="s-input__main" :style="inputWidthStyle" @mouseleave="hideInputTooltip">
           <TopTitleOutline
             v-if="mergedProps.topTitle"
             :title="mergedProps.topTitle"
@@ -154,6 +154,7 @@
 </template>
 
 <script setup lang="ts">
+import useInputWidth from '@/hooks/useInputWidth'
 import type {
   SFieldTipProps,
   SFormRule,
@@ -259,6 +260,7 @@ const emits = defineEmits<{
   'quick-select': [value: any, option: SQuickFillOption, index: number]
 }>()
 const mergedProps = useGlobalComponentConfig('input', props)
+const inputWidthStyle = useInputWidth(() => mergedProps.value.inputWidth)
 const { style } = useStyleProps()
 const restaurants = ref([])
 const inputTooltipContent = ref('')
@@ -589,6 +591,7 @@ const mergedAttrs = computed(() => {
   delete merged.dangerouslyUseHTMLString
   delete merged.quickOptions
   delete merged.quickPosition
+  delete merged.inputWidth
   delete merged.quickAttrs
   // 校验相关属性由组件自行处理，避免透传成原生属性。
   delete merged.rules

@@ -61,6 +61,7 @@ inputNumber/usually
 
 |           属性名           | 说明                                                                         | 类型                                            | 默认值                          |
 | :------------------------: | ---------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------- |
+|        `inputWidth`        | 输入区宽度，不包含标题、说明和快捷选项；width 仍控制整体                     | string / number                                 | 自适应                          |
 |        `modelValue`        | 绑定值                                                                       | any                                             | -                               |
 |           `loop`           | 到达 min / max 后点击控制按钮或按上下方向键时循环，显式传值优先              | boolean                                         | 同时设置 min 和 max 时为 `true` |
 |          `title`           | 左侧标题前缀文案                                                             | string                                          | `''`                            |
@@ -75,7 +76,7 @@ inputNumber/usually
 |           `size`           | 输入框尺寸                                                                   | `''` / `large` / `default` / `small`            | `''`                            |
 |       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                                           | `[]`                            |
 |      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                          | string                                          | `left`                          |
-|        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                                          | `{}`                            |
+|        `quickAttrs`        | 透传给快速填充按钮组；clearable 默认 true，再次点击清空，可显式关闭          | object                                          | `{}`                            |
 |    `controls-position`     | 控制按钮位置                                                                 | `''` / `right`                                  | `right`                         |
 |         `subAttrs`         | 外层容器额外属性                                                             | object                                          | `{}`                            |
 |          `rules`           | 校验规则，写法同 s-form；`required: true` 显示星号，`trigger: []` 只手动校验 | array / object                                  | `[]`                            |

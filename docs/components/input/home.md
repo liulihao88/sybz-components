@@ -98,6 +98,7 @@ input/top-title
 
 |           属性名           | 说明                                                                         | 类型                      | 默认值          |
 | :------------------------: | ---------------------------------------------------------------------------- | ------------------------- | --------------- |
+|        `inputWidth`        | 输入区宽度，不包含标题、说明和快捷选项；width 仍控制整体                     | string / number           | 自适应          |
 |        `modelValue`        | 绑定值                                                                       | any                       | -               |
 |      `compTitleStyle`      | 标题前缀组件样式；默认内边距为 `0 8px`，可覆盖                               | object                    | `{}`            |
 |         `topTitle`         | 嵌在输入框上边框的标题，模板中写作 `top-title`                               | string                    | `''`            |
@@ -111,7 +112,7 @@ input/top-title
 |      `showWordLimit`       | 是否显示字数统计                                                             | boolean / string          | `false`         |
 |       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                  | array                     | `[]`            |
 |      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                          | string                    | `left`          |
-|        `quickAttrs`        | 透传给快速填充按钮组的属性                                                   | object                    | `{}`            |
+|        `quickAttrs`        | 透传给快速填充按钮组；clearable 默认 true，再次点击清空，可显式关闭          | object                    | `{}`            |
 |          `block`           | 是否按块级宽度展示                                                           | boolean                   | `false`         |
 |      `disPlaceholder`      | 禁用态下显示的占位文案                                                       | string                    | `''`            |
 |         `subAttrs`         | 外层容器额外属性                                                             | object                    | `{}`            |

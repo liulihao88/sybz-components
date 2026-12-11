@@ -466,11 +466,13 @@ export interface SQuickFillOption {
 export type SQuickFillValue = string | number | SQuickFillOption
 
 export interface SQuickFillProps {
+  /** 输入区宽度，不包含标题、说明和快捷选项；默认自适应 */
+  inputWidth?: string | number
   /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
   quickOptions?: SQuickFillValue[]
   /** 快速填充组位置，默认 left */
   quickPosition?: 'left' | 'right' | 'top' | 'bottom'
-  /** 透传给快速填充按钮组的属性 */
+  /** 透传给快速填充按钮组的属性；clearable 默认 true，可显式关闭 */
   quickAttrs?: SybzRecord
 }
 
@@ -497,7 +499,7 @@ export type SInputNumberProps = SInputNumberSelfProps &
 
 export interface SInputNumberEmits {
   'update:modelValue': [value: number | undefined]
-  'quick-select': [value: number, option: SQuickFillOption, index: number]
+  'quick-select': [value: number | undefined, option: SQuickFillOption, index: number]
 }
 
 export interface SCheckboxOptionContext<Option = SybzRecord> {
