@@ -601,6 +601,48 @@ export type SFlexGapValue = boolean | SybzComponentSize | string | number
 export type SFlexGap = SFlexGapValue | [SFlexGapValue, SFlexGapValue]
 
 export interface SFlexProps {
+  /** 等价于 align="start"；完整属性优先，默认 false */
+  as?: boolean
+  /** 等价于 align="end"；完整属性优先，默认 false */
+  ae?: boolean
+  /** 等价于 align="center"；完整属性优先，默认 false */
+  ac?: boolean
+  /** 等价于 align="baseline"；完整属性优先，默认 false */
+  ab?: boolean
+  /** 等价于 align="stretch"；完整属性优先，默认 false */
+  ast?: boolean
+  /** 等价于 align="normal"；完整属性优先，默认 false */
+  an?: boolean
+  /** 等价于 justify="start"；完整属性优先，默认 false */
+  js?: boolean
+  /** 等价于 justify="end"；完整属性优先，默认 false */
+  je?: boolean
+  /** 等价于 justify="center"；完整属性优先，默认 false */
+  jc?: boolean
+  /** 等价于 justify="space-between"；完整属性优先，默认 false */
+  jsb?: boolean
+  /** 等价于 justify="space-around"；完整属性优先，默认 false */
+  jsa?: boolean
+  /** 等价于 justify="space-evenly"；完整属性优先，默认 false */
+  jse?: boolean
+  /** 等价于 justify="normal"；完整属性优先，默认 false */
+  jn?: boolean
+  /** 等价于 alignContent="start"；完整属性优先，默认 false */
+  acs?: boolean
+  /** 等价于 alignContent="end"；完整属性优先，默认 false */
+  ace?: boolean
+  /** 等价于 alignContent="center"；完整属性优先，默认 false */
+  acc?: boolean
+  /** 等价于 alignContent="stretch"；完整属性优先，默认 false */
+  acst?: boolean
+  /** 等价于 alignContent="space-between"；完整属性优先，默认 false */
+  acsb?: boolean
+  /** 等价于 alignContent="space-around"；完整属性优先，默认 false */
+  acsa?: boolean
+  /** 等价于 alignContent="space-evenly"；完整属性优先，默认 false */
+  acse?: boolean
+  /** 等价于 alignContent="normal"；完整属性优先，默认 false */
+  acn?: boolean
   direction?: SFlexDirection
   /** 简写：true 等价于 direction="column"；未显式设置 direction 时生效 */
   column?: boolean

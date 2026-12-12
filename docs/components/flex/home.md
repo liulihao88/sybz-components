@@ -20,7 +20,7 @@ flex/base
 
 ### other
 
-:::demo
+::: other
 flex/other
 :::
 
@@ -60,18 +60,21 @@ flex/styleProps
 
 ### API
 
-|     属性名     | 说明                                                                     | 类型                                 | 可选值                                                                                                | 默认值   |
-| :------------: | ------------------------------------------------------------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------- | -------- |
-|  `direction`   | 主轴方向，对应 `flex-direction`                                          | string                               | `row` / `row-reverse` / `column` / `column-reverse`                                                   | `row`    |
-|    `column`    | 垂直排列简写，等价于 `direction="column"`；未显式设置 `direction` 时生效 | boolean                              | `true` / `false`                                                                                      | `false`  |
-|     `wrap`     | 是否换行；裸写或传 `true` 等价于 `wrap`，传 `false` 等价于 `nowrap`      | boolean / string                     | `true` / `false` / `nowrap` / `wrap` / `wrap-reverse`                                                 | `nowrap` |
-|   `justify`    | 主轴对齐方式，对应 `justify-content`                                     | string                               | `start` / `end` / `center` / `space-between` / `space-around` / `space-evenly` / `normal`             | `normal` |
-|    `align`     | 交叉轴对齐方式，对应 `align-items`                                       | string                               | `start` / `end` / `center` / `baseline` / `stretch` / `normal`                                        | `normal` |
-| `alignContent` | 多行整体在交叉轴上的对齐方式，对应 `align-content`                       | string                               | `normal` / `start` / `end` / `center` / `stretch` / `space-between` / `space-around` / `space-evenly` | `normal` |
-|    `inline`    | 使用 `inline-flex` 展示容器                                              | boolean                              | `true` / `false`                                                                                      | `false`  |
-|     `gap`      | 单值同时控制水平和垂直间距；数组按 `[x, y]` 分别控制水平、垂直间距       | boolean / string / number / 二元数组 | 单值或数组项：`true` / `false` / `small` / `default` / `large` / 自定义宽度                           | `0px`    |
-|     `flex`     | 当前 `s-flex` 自身在父级 flex 容器中的伸缩规则，对应 CSS `flex` 简写     | string                               | 任意合法 CSS `flex` 值，如 `1`、`0 0 180px`                                                           | `''`     |
-|  `component`   | 自定义根节点标签或组件                                                   | string / Component                   | 原生标签名或 Vue 组件                                                                                 | `div`    |
+|                              属性名                               | 说明                                                                                                                                       | 类型                                 | 可选值                                                                                                | 默认值   |
+| :---------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------- | -------- |
+|             `as` / `ae` / `ac` / `ab` / `ast` / `an`              | as=start；ae=end；ac=center；ab=baseline；ast=stretch；an=normal；显式 align 优先                                                          | boolean                              | true / false                                                                                          | false    |
+|         `js` / `je` / `jc` / `jsb` / `jsa` / `jse` / `jn`         | js=start；je=end；jc=center；jsb=space-between；jsa=space-around；jse=space-evenly；jn=normal；显式 justify 优先                           | boolean                              | true / false                                                                                          | false    |
+| `acs` / `ace` / `acc` / `acst` / `acsb` / `acsa` / `acse` / `acn` | acs=start；ace=end；acc=center；acst=stretch；acsb=space-between；acsa=space-around；acse=space-evenly；acn=normal；显式 alignContent 优先 | boolean                              | true / false                                                                                          | false    |
+|                            `direction`                            | 主轴方向，对应 `flex-direction`                                                                                                            | string                               | `row` / `row-reverse` / `column` / `column-reverse`                                                   | `row`    |
+|                             `column`                              | 垂直排列简写，等价于 `direction="column"`；未显式设置 `direction` 时生效                                                                   | boolean                              | `true` / `false`                                                                                      | `false`  |
+|                              `wrap`                               | 是否换行；裸写或传 `true` 等价于 `wrap`，传 `false` 等价于 `nowrap`                                                                        | boolean / string                     | `true` / `false` / `nowrap` / `wrap` / `wrap-reverse`                                                 | `nowrap` |
+|                             `justify`                             | 主轴对齐方式，对应 `justify-content`                                                                                                       | string                               | `start` / `end` / `center` / `space-between` / `space-around` / `space-evenly` / `normal`             | `normal` |
+|                              `align`                              | 交叉轴对齐方式，对应 `align-items`                                                                                                         | string                               | `start` / `end` / `center` / `baseline` / `stretch` / `normal`                                        | `normal` |
+|                          `alignContent`                           | 多行整体在交叉轴上的对齐方式，对应 `align-content`                                                                                         | string                               | `normal` / `start` / `end` / `center` / `stretch` / `space-between` / `space-around` / `space-evenly` | `normal` |
+|                             `inline`                              | 使用 `inline-flex` 展示容器                                                                                                                | boolean                              | `true` / `false`                                                                                      | `false`  |
+|                               `gap`                               | 单值同时控制水平和垂直间距；数组按 `[x, y]` 分别控制水平、垂直间距                                                                         | boolean / string / number / 二元数组 | 单值或数组项：`true` / `false` / `small` / `default` / `large` / 自定义宽度                           | `0px`    |
+|                              `flex`                               | 当前 `s-flex` 自身在父级 flex 容器中的伸缩规则，对应 CSS `flex` 简写                                                                       | string                               | 任意合法 CSS `flex` 值，如 `1`、`0 0 180px`                                                           | `''`     |
+|                            `component`                            | 自定义根节点标签或组件                                                                                                                     | string / Component                   | 原生标签名或 Vue 组件                                                                                 | `div`    |
 
 ### 插槽
 
