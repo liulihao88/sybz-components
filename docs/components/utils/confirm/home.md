@@ -46,6 +46,8 @@ utils/confirm/test
 
 应用入口可通过 `configureUtils({ theme: 'shijingshan' })` 设置全局默认主题。单次调用的 `theme` 会覆盖全局配置。
 
+正文默认支持 HTML 和已注册的组件标签，例如 `confirm('确定删除 <s-tag type="danger">当前记录</s-tag> 吗？')`；设置 `dangerouslyUseHTMLString: false` 按纯文本显示，组件事件通过 `handlers` 映射回调。
+
 ### 调用形式
 
 ```ts

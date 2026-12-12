@@ -221,6 +221,8 @@ export interface ConfirmCustomOptions {
    * 手动传入 appContext，处理多应用或嵌套弹窗场景。
    */
   appContext?: AppContext | null
+  /** HTML 组件标签中 @事件="名称" 对应的回调 */
+  handlers?: Record<string, (...args: any[]) => void>
 }
 
 export type ConfirmOptions = ElMessageBoxOptions & ConfirmCustomOptions
@@ -306,7 +308,7 @@ type MessageType = 'success' | 'info' | 'error' | 'warning'
 type ShortType = 's' | 'i' | 'e' | 'w'
 type ToastType = MessageType | ShortType
 
-function renderToastComponents(
+function renderMessageComponents(
   message: string,
   components: Record<string, Component>,
   handlers: ToastOptions['handlers'],
@@ -425,7 +427,7 @@ export function $toast(
     if (typeof messageOptions.message === 'string' && htmlStringEnabled) {
       const registeredComponents = appComponents ?? {}
       if (Object.keys(registeredComponents).length > 0) {
-        messageOptions.message = renderToastComponents(messageOptions.message, registeredComponents, handlers)
+        messageOptions.message = renderMessageComponents(messageOptions.message, registeredComponents, handlers)
         htmlStringEnabled = false
       }
     }
@@ -1919,6 +1921,7 @@ export function confirm(
     cancelButtonClass,
     appendTo,
     appContext: optionAppContext,
+    handlers,
     ...messageBoxOptions
   } = options
   const inputMessage = typeof message === 'function' ? (message as () => VNode)() : message
@@ -1975,7 +1978,13 @@ export function confirm(
     ),
   }
 
-  const result = ElMessageBox.confirm(resolvedMessage, mergeOptions)
+  let renderedMessage = resolvedMessage
+  const components = resolvedAppContext?.components ?? {}
+  if (typeof resolvedMessage === 'string' && mergeOptions.dangerouslyUseHTMLString && Object.keys(components).length) {
+    renderedMessage = renderMessageComponents(resolvedMessage, components, handlers)
+    mergeOptions.dangerouslyUseHTMLString = false
+  }
+  const result = ElMessageBox.confirm(renderedMessage, mergeOptions)
   void nextTick(() => {
     document
       .querySelectorAll<HTMLElement>('.s-message-box--selectable-title .el-message-box__title > span')

@@ -578,6 +578,20 @@ describe('base utils', () => {
     expect(logger).toHaveBeenCalledTimes(2)
   })
 
+  it('renders registered components in confirm strings and respects plain text mode', async () => {
+    const Tag = { name: 'STag', render: () => null }
+    const context = { components: { STag: Tag } } as any
+    const message = '<s-tag type="danger">当前记录</s-tag>'
+    await confirm(message, { appContext: context })
+    const calls = elementPlusMocks.confirm.mock.calls as unknown as [any, { dangerouslyUseHTMLString: boolean }][]
+    const [rendered, options] = calls[calls.length - 1]
+    expect((rendered as any).children[0].type).toBe(Tag)
+    expect((rendered as any).children[0].props.type).toBe('danger')
+    expect(options.dangerouslyUseHTMLString).toBe(false)
+    await confirm(message, { appContext: context, dangerouslyUseHTMLString: false })
+    expect(calls[calls.length - 1][0]).toBe(message)
+  })
+
   it('opens confirm with default, theme and append target options', async () => {
     const appendTarget = document.createElement('div')
     appendTarget.id = 'dialogRoot'
