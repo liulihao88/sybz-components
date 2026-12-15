@@ -10,9 +10,8 @@ import type { SFieldTipProps, SybzComponentTheme } from '../../../types/componen
   :customDisabled="judgeDisabled"
 ></s-checkbox>
 */
-import { ref, watch, computed, useAttrs } from 'vue'
+import { computed, useAttrs } from 'vue'
 import { Check, Minus } from '@element-plus/icons-vue'
-import { isEmpty, getType } from '@sybz-components/utils'
 import SCompTitle from '@/components/compTitle/src/index.vue'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
@@ -70,54 +69,7 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
 
 const mergedProps = useGlobalComponentConfig('checkbox', props)
 const { style } = useStyleProps()
-const checkAll = ref(false)
-const isIndeterminate = ref(false)
-const allCheckList = ref([])
-
-watch(
-  () => props.modelValue,
-  (newValue) => {
-    // 一些不在options里的值, 需要考虑进来, 进行过滤. 这里还要考虑type===simple的情况
-    let pureValue = []
-    if (isEmpty(newValue) || typeof newValue !== 'object') {
-      pureValue = []
-    } else {
-      pureValue = newValue.filter((v) => {
-        return props.options.some((val) => {
-          let res = props.type === 'simple' ? val === v : val[props.value]
-          return res
-        })
-      })
-    }
-
-    if (isEmpty(pureValue)) {
-      isIndeterminate.value = false
-      checkAll.value = false
-    } else if (pureValue.length === props.options.length) {
-      isIndeterminate.value = false
-      checkAll.value = true
-    } else {
-      isIndeterminate.value = true
-      checkAll.value = false
-    }
-  },
-  { deep: true, immediate: true },
-)
-
 const emits = defineEmits(['update:modelValue'])
-function checkAllChange() {
-  const optionAll = props.options.map((v) => {
-    let res = props.type === 'simple' ? v : v[props.value]
-    return res
-  })
-  if (isIndeterminate.value || (checkAll.value === false && isIndeterminate.value === true)) {
-    emitValue(optionAll)
-  } else if (checkAll.value === true && isIndeterminate.value === false) {
-    emitValue(optionAll)
-  } else if (checkAll.value === false && isIndeterminate.value === false) {
-    emitValue([])
-  }
-}
 const checkType = computed(() => {
   const obj = {
     checkbox: 'el-checkbox',
@@ -125,16 +77,42 @@ const checkType = computed(() => {
   }
   return obj[mergedProps.value.variant] ?? 'el-checkbox'
 })
-const getOptionValue = (option: any) => (props.type === 'simple' ? option : option[props.value!])
+const getOptionValue = (option: any) =>
+  mergedProps.value.type === 'simple' ? option : option[mergedProps.value.value!]
 const isDisabled = computed(
   () => rootAttrs.disabled === '' || Boolean(rootAttrs.disabled ?? mergedProps.value.disabled),
 )
 const getOptionDisabled = (option: any, index: number) => {
   if (isDisabled.value) return true
-  if (getType(props.customDisabled) !== 'function') {
+  if (option && typeof option === 'object' && option.disabled) return true
+  if (typeof mergedProps.value.customDisabled !== 'function') {
     return false
   }
-  return props.customDisabled({ option, index, value: getOptionValue(option) }) ?? false
+  return mergedProps.value.customDisabled({ option, index, value: getOptionValue(option) }) ?? false
+}
+const selectedValues = computed<any[]>(() =>
+  Array.isArray(mergedProps.value.modelValue) ? mergedProps.value.modelValue : [],
+)
+const selectableValues = computed(() => [
+  ...new Set(
+    mergedProps.value.options.filter((option, index) => !getOptionDisabled(option, index)).map(getOptionValue),
+  ),
+])
+const selectedCount = computed(
+  () => selectableValues.value.filter((value) => selectedValues.value.includes(value)).length,
+)
+const checkAll = computed(
+  () => selectableValues.value.length > 0 && selectedCount.value === selectableValues.value.length,
+)
+const isIndeterminate = computed(() => selectedCount.value > 0 && !checkAll.value)
+function checkAllChange(checked: boolean) {
+  if (isDisabled.value || !selectableValues.value.length) return
+  const current = selectedValues.value
+  emitValue(
+    checked
+      ? [...new Set([...current, ...selectableValues.value])]
+      : current.filter((value) => !selectableValues.value.includes(value)),
+  )
 }
 const checkAllClass = computed(() => ({
   's-checkbox__all--none': !checkAll.value && !isIndeterminate.value,
@@ -144,8 +122,7 @@ const checkAllClass = computed(() => ({
     mergedProps.value.variant === 'button' && ['small', 'large'].includes(mergedProps.value.size),
 }))
 function emitValue(item) {
-  allCheckList.value = item
-  emits('update:modelValue', allCheckList.value)
+  emits('update:modelValue', item)
 }
 function handleLabel(option, index) {
   // 如果customLabel是函数就执行customLabel的函数去处理label显示
@@ -206,13 +183,13 @@ const checkboxClass = computed(() => ({
       <component
         :is="checkType"
         v-if="mergedProps.showAll"
-        v-model="checkAll"
+        :model-value="checkAll"
         class="s-checkbox__all"
         :class="checkAllClass"
         :size="mergedProps.size || undefined"
         :indeterminate="isIndeterminate"
         v-bind="$attrs"
-        :disabled="isDisabled"
+        :disabled="isDisabled || !selectableValues.length"
         @change="checkAllChange"
       >
         <span v-if="mergedProps.variant === 'button'" class="s-checkbox__all-icon" aria-hidden="true">

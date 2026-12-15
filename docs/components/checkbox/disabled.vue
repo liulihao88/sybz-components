@@ -26,6 +26,7 @@ function customDisabled({ option, index, value }) {
     variant="button"
     theme="chenghua"
     value="id"
+    mb
     @change="change"
   ></s-checkbox>
   <s-checkbox

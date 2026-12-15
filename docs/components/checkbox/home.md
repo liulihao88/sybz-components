@@ -22,28 +22,10 @@ checkbox/base
 checkbox/other
 :::
 
-### 主题（theme 默认值：default）
-
-:::demo
-checkbox/theme
-:::
-
-### 通常用法
-
-:::demo 展示通常用法配置。基础写法：`<s-checkbox v-model="checkboxValue" :options="options" label="name" value="id"></s-checkbox>`。属性：`options` 类型 `array`，默认值 `[]`；`label` 类型 `string / number`，默认值按组件配置。
-checkbox/options
-:::
-
 ### disabled（variant 默认值：checkbox）
 
 :::demo 展示按钮形式与自定义禁用。基础写法：`<s-checkbox v-model="checkboxValue" :options="options" variant="button" :customDisabled="customDisabled"></s-checkbox>`。属性：`variant` 可选 `checkbox / button`，默认值 `checkbox`；`customDisabled` 类型 `({ option, index, value }) => boolean`，默认值 `undefined`。
 checkbox/disabled
-:::
-
-### 多属性用法（variant 默认值：checkbox）
-
-:::demo 展示按钮形式与其他属性组合。基础写法：`<s-checkbox v-model="checkboxValue" :options="options" variant="button" />`。属性：`variant` 可选 `checkbox / button`，默认值 `checkbox`。
-checkbox/options
 :::
 
 ### 插槽用法
@@ -56,6 +38,12 @@ checkbox/slot
 
 :::demo 展示自定义配置。基础写法：`<s-checkbox v-model="value" :options="options" :gap="horizontalGap"></s-checkbox>`。属性：`gap` 支持单值或 `[水平, 垂直]` 数组，数组项支持 `true / false / small / default / large / 数字 / 带单位长度`；单值只控制水平间距，垂直间距保持 `8px`，默认值为空字符串（沿用原样式）。`variant="button"` 时按钮水平相连，`gap` 不生效；超出宽度可横向滚动，滚动条隐藏。
 checkbox/customGap
+:::
+
+### 主题（theme 默认值：default）
+
+:::demo
+checkbox/theme
 :::
 
 ### 属性
@@ -73,7 +61,7 @@ checkbox/customGap
 |         variant          | 展示形式，可选 `checkbox` / `button`                                    | string                                          | checkbox  |
 |          label           | 显示的文本对应的字段                                                    | string                                          | label     |
 |          value           | 后台的值需要的字段                                                      | string                                          | value     |
-|         showAll          | 是否显示全选                                                            | boolean                                         | true      |
+|         showAll          | 是否显示全选；仅统计可选项，操作时保留禁用项原值                        | boolean                                         | true      |
 |          attrs           | 控制el-checkbox组件的参数                                               | object                                          | {}        |
 |      customDisabled      | 自定义禁用，参数为 `{ option, index, value }`                           | `(context) => boolean`                          | -         |
 |       customLabel        | 自定义 label，参数为 `{ option, index, value }`                         | function                                        | -         |
