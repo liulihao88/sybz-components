@@ -1,19 +1,19 @@
-import type { SInputTagEmits, SInputTagProps, SInputTagValue, SybzRecord } from '../component-props'
+import type { SInputTagsEmits, SInputTagsProps, SInputTagsValue, SybzRecord } from '../component-props'
 import type { SybzStyleProps } from '../component-props'
 
 /**
- * {@link https://liulihao88.github.io/sybz-components/components/inputTag/home.html | 查看文档}
+ * {@link https://liulihao88.github.io/sybz-components/components/inputTags/home.html | 查看文档}
  *
- * s-input-tag 标签输入组件，按可配置的 splitRegExp 把输入或粘贴的文本（中英文逗号、顿号、分号、空白等）切分成多个标签，支持单个标签正则校验、去重、max/maxCount 数量限制、禁用、一键清空、tag 插槽，并可通过 tagAttrs 透传 s-tag 属性；singleLine 默认 true 时单行左右滚动，设为 false 时自动换行、高度随标签数量变化。
+ * s-input-tags 标签输入组件，按可配置的 splitRegExp 把输入或粘贴的文本（中英文逗号、顿号、分号、空白等）切分成多个标签，支持单个标签正则校验、去重、max/maxCount 数量限制、禁用、一键清空、tag 插槽，并可通过 tagAttrs 透传 s-tag 属性；singleLine 默认 true 时单行左右滚动，设为 false 时自动换行、高度随标签数量变化。
  *
  * 先提示 sybz 自身属性。
  */
-export type SInputTagComponent = {
+export type SInputTagsComponent = {
   install: (app: import('vue').App) => void
-  new <SInputTag文档 = 'https://liulihao88.github.io/sybz-components/components/inputTag/home.html'>(): {
+  new <SInputTags文档 = 'https://liulihao88.github.io/sybz-components/components/inputTags/home.html'>(): {
     $props: {
       /** 标签数组，支持字符串或对象数组；默认 [] */
-      modelValue?: SInputTagValue[]
+      modelValue?: SInputTagsValue[]
       /** 分隔符正则：输入或粘贴时按它切分成多个标签，也可传正则字符串；传 false 关闭自动分割 */
       splitRegExp?: RegExp | string | false
       /** 单个标签的校验正则，校验失败时提示 message */
@@ -44,15 +44,15 @@ export type SInputTagComponent = {
     $slots: {
       tag?: () => any
     }
-    $emit: SInputTagEmits
-    $getValue: () => SInputTagValue[]
+    $emit: SInputTagsEmits
+    $getValue: () => SInputTagsValue[]
     clearAll: () => void
     focus: () => void
   }
 }
 
 /**
- * {@link https://liulihao88.github.io/sybz-components/components/inputTag/home.html | 查看文档}
+ * {@link https://liulihao88.github.io/sybz-components/components/inputTags/home.html | 查看文档}
  */
-declare const SInputTag: SInputTagComponent
-export default SInputTag
+declare const SInputTags: SInputTagsComponent
+export default SInputTags

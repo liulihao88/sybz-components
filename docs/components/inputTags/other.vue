@@ -71,7 +71,7 @@ const splitRegExpMap: Record<string, RegExp | false> = {
       size="small"
     />
   </s-flex>
-  <s-input-tag
+  <s-input-tags
     v-model="tags"
     :split-reg-exp="splitRegExpMap[tagProps.split]"
     :allow-duplicate="tagProps.allowDuplicate"

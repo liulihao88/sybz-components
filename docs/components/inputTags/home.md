@@ -1,8 +1,8 @@
-# inputTag标签输入组件
+# inputTags标签输入组件
 
 ## Hidden Title {.md-hidden}
 
-<DocBasicUsage code='<s-input-tag v-model="tags"></s-input-tag>' />
+<DocBasicUsage code='<s-input-tags v-model="tags"></s-input-tags>' />
 
 ## 属性事件插槽简介
 
@@ -10,20 +10,20 @@
 
 ### 基础用法
 
-:::demo 基础写法：`<s-input-tag v-model="tags" />`；回车、失焦或粘贴时按 `splitRegExp`（默认 `/(?:,|，|、|;|；|\s)+/`）切分，任一结果校验失败则整批不添加，输入框为空时按退格删除最后一个标签；`singleLine` 默认 `true`，标签单行、超出时左右滚动，设为 `false` 时自动换行并按标签数量撑高。
-inputTag/base
+:::demo 基础写法：`<s-input-tags v-model="tags" />`；回车、失焦或粘贴时按 `splitRegExp`（默认 `/(?:,|，|、|;|；|\s)+/`）切分，任一结果校验失败则整批不添加，输入框为空时按退格删除最后一个标签；`singleLine` 默认 `true`，标签单行、超出时左右滚动，设为 `false` 时自动换行并按标签数量撑高。
+inputTags/base
 :::
 
 ### 其他用法（singleLine 默认 true；splitRegExp 默认 `/(?:,|，|、|;|；|\s)+/`；allowDuplicate 默认 false；max 默认 0；disabled 默认 false；tagAttrs 默认 `{}`，示例 type / effect）
 
 ::: other
-inputTag/other
+inputTags/other
 :::
 
 ### 校验（regexp 默认未设置；message 默认 `输入有误`）
 
-:::demo 基础写法：`<s-input-tag v-model="ports" :regexp="/^\d{1,5}$/" message="请输入端口号" />`；`regexp` 校验每个切分后的标签，失败时 `$toast` 提示并保留输入内容。
-inputTag/validate
+:::demo 基础写法：`<s-input-tags v-model="ports" :regexp="/^\d{1,5}$/" message="请输入端口号" />`；`regexp` 校验每个切分后的标签，失败时 `$toast` 提示并保留输入内容。
+inputTags/validate
 :::
 
 ### 属性

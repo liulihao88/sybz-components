@@ -299,17 +299,17 @@ declare module 'vue' {
      */
     's-input-number': (typeof import('./types/components/inputNumber'))['default']
     /**
-     * {@link https://liulihao88.github.io/sybz-components/components/inputTag/home.html | 查看文档}
+     * {@link https://liulihao88.github.io/sybz-components/components/inputTags/home.html | 查看文档}
      *
-     * s-input-tag 标签输入组件，按可配置的 splitRegExp 把输入或粘贴的文本（中英文逗号、顿号、分号、空白等）切分成多个标签，支持单个标签正则校验、去重、max/maxCount 数量限制、禁用、一键清空、tag 插槽，并可通过 tagAttrs 透传 s-tag 属性；singleLine 默认 true 时单行左右滚动，设为 false 时自动换行、高度随标签数量变化。
+     * s-input-tags 标签输入组件，按可配置的 splitRegExp 把输入或粘贴的文本（中英文逗号、顿号、分号、空白等）切分成多个标签，支持单个标签正则校验、去重、max/maxCount 数量限制、禁用、一键清空、tag 插槽，并可通过 tagAttrs 透传 s-tag 属性；singleLine 默认 true 时单行左右滚动，设为 false 时自动换行、高度随标签数量变化。
      */
-    SInputTag: (typeof import('./types/components/inputTag'))['default']
+    SInputTags: (typeof import('./types/components/inputTags'))['default']
     /**
-     * {@link https://liulihao88.github.io/sybz-components/components/inputTag/home.html | 查看文档}
+     * {@link https://liulihao88.github.io/sybz-components/components/inputTags/home.html | 查看文档}
      *
-     * s-input-tag 标签输入组件，按可配置的 splitRegExp 把输入或粘贴的文本（中英文逗号、顿号、分号、空白等）切分成多个标签，支持单个标签正则校验、去重、max/maxCount 数量限制、禁用、一键清空、tag 插槽，并可通过 tagAttrs 透传 s-tag 属性；singleLine 默认 true 时单行左右滚动，设为 false 时自动换行、高度随标签数量变化。
+     * s-input-tags 标签输入组件，按可配置的 splitRegExp 把输入或粘贴的文本（中英文逗号、顿号、分号、空白等）切分成多个标签，支持单个标签正则校验、去重、max/maxCount 数量限制、禁用、一键清空、tag 插槽，并可通过 tagAttrs 透传 s-tag 属性；singleLine 默认 true 时单行左右滚动，设为 false 时自动换行、高度随标签数量变化。
      */
-    's-input-tag': (typeof import('./types/components/inputTag'))['default']
+    's-input-tags': (typeof import('./types/components/inputTags'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/item/home.html | 查看文档}
      *
@@ -709,9 +709,9 @@ export type SInputNumberComponent = import('./types/components/inputNumber').SIn
 export type SInputNumberInstance = ComponentInstance<SInputNumberComponent>
 export type SInputNumberPublicProps = import('./types/components/inputNumber').SInputNumberPublicProps
 
-export type SInputTagComponent = (typeof import('./types/components/inputTag'))['default']
-export type SInputTagInstance = ComponentInstance<SInputTagComponent>
-export type SInputTagPublicProps = SInputTagInstance['$props']
+export type SInputTagsComponent = (typeof import('./types/components/inputTags'))['default']
+export type SInputTagsInstance = ComponentInstance<SInputTagsComponent>
+export type SInputTagsPublicProps = SInputTagsInstance['$props']
 
 export type SItemComponent = (typeof import('./types/components/item'))['default']
 export type SItemInstance = ComponentInstance<SItemComponent>
@@ -852,7 +852,7 @@ declare global {
       's-image': JSXComponentProps<SImagePublicProps>
       's-input': JSXComponentProps<SInputPublicProps>
       's-input-number': JSXComponentProps<SInputNumberPublicProps>
-      's-input-tag': JSXComponentProps<SInputTagPublicProps>
+      's-input-tags': JSXComponentProps<SInputTagsPublicProps>
       's-item': JSXComponentProps<SItemPublicProps>
       's-json': JSXComponentProps<SJsonPublicProps>
       's-markdown': JSXComponentProps<SMarkdownPublicProps>

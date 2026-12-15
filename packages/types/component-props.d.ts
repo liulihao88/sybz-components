@@ -1013,11 +1013,11 @@ export interface SWrapperProps {
 }
 
 /** 标签值：字符串、数字，或 isComplex 模式下的对象 */
-export type SInputTagValue = string | number | SybzRecord
+export type SInputTagsValue = string | number | SybzRecord
 
-export interface SInputTagProps {
+export interface SInputTagsProps {
   /** 标签数组，支持字符串或对象数组；默认 [] */
-  modelValue?: SInputTagValue[]
+  modelValue?: SInputTagsValue[]
   /** 分隔符正则：输入或粘贴时按它切分成多个标签，也可传正则字符串；传 false 关闭自动分割 */
   splitRegExp?: RegExp | string | false
   /** 单个标签的校验正则，校验失败时提示 message */
@@ -1046,14 +1046,14 @@ export interface SInputTagProps {
   clearable?: boolean
 }
 
-export interface SInputTagEmits {
-  'update:modelValue': [value: SInputTagValue[]]
+export interface SInputTagsEmits {
+  'update:modelValue': [value: SInputTagsValue[]]
   /** 标签变化后触发，包含新增、删除和清空 */
-  change: [value: SInputTagValue[]]
+  change: [value: SInputTagsValue[]]
   /** 新增标签时触发，多标签分割时每个标签触发一次 */
-  add: [value: SInputTagValue]
+  add: [value: SInputTagsValue]
   /** 删除标签时触发 */
-  remove: [value: SInputTagValue, index: number]
+  remove: [value: SInputTagsValue, index: number]
   /** 点击一键清空时触发 */
   clear: []
 }

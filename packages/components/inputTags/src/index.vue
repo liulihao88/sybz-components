@@ -7,14 +7,14 @@ import { $toast, isEmpty } from '@sybz-components/utils'
 import { useStyleProps } from '@/hooks/useStyleProps'
 
 defineOptions({
-  name: 'SInputTag',
+  name: 'SInputTags',
 })
 
-type InputTagValue = string | number | Record<string, any>
+type InputTagsValue = string | number | Record<string, any>
 
-interface InputTagProps {
+interface InputTagsProps {
   /** 标签数组，支持字符串或对象数组 */
-  modelValue?: InputTagValue[]
+  modelValue?: InputTagsValue[]
   /** 分隔符正则：输入或粘贴时按它切分成多个标签；传 false 关闭自动分割 */
   splitRegExp?: RegExp | string | false
   /** 单个标签的校验正则，校验失败时提示 message */
@@ -46,7 +46,7 @@ interface InputTagProps {
 // 默认按中英文逗号、顿号、中英文分号和空白切分；小数点不在此列，345.456 会保持完整
 const DEFAULT_SPLIT_REGEXP = /(?:,|，|、|;|；|\s)+/
 
-const props = withDefaults(defineProps<InputTagProps>(), {
+const props = withDefaults(defineProps<InputTagsProps>(), {
   modelValue: () => [],
   // 显式声明 undefined：类型里含 Boolean 时，缺省值会被 Vue 转成 false，导致默认分割失效
   splitRegExp: undefined,
@@ -65,10 +65,10 @@ const props = withDefaults(defineProps<InputTagProps>(), {
 })
 
 const emit = defineEmits<{
-  'update:modelValue': [value: InputTagValue[]]
-  change: [value: InputTagValue[]]
-  add: [value: InputTagValue]
-  remove: [value: InputTagValue, index: number]
+  'update:modelValue': [value: InputTagsValue[]]
+  change: [value: InputTagsValue[]]
+  add: [value: InputTagsValue]
+  remove: [value: InputTagsValue, index: number]
   clear: []
 }>()
 
@@ -76,7 +76,7 @@ const { style } = useStyleProps()
 const containerRef = ref<HTMLElement>()
 const tagListRef = ref<HTMLElement>()
 const inputValue = ref('')
-const tags = ref<InputTagValue[]>([])
+const tags = ref<InputTagsValue[]>([])
 const focused = ref(false)
 const hoveredTagIndex = ref<number | null>(null)
 const closeBadgeStyle = ref<Record<string, string>>({})
@@ -98,14 +98,14 @@ const getLabel = (item: unknown): string => {
   return isEmpty(item) ? '' : String(item)
 }
 
-const isLocked = (item: InputTagValue) => isObjectItem(item) && item.isDelete === 0
+const isLocked = (item: InputTagsValue) => isObjectItem(item) && item.isDelete === 0
 
-const canRemove = (item: InputTagValue) => !isDisabled.value && !isLocked(item)
+const canRemove = (item: InputTagsValue) => !isDisabled.value && !isLocked(item)
 
 // tagAttrs.closable 设为 false 时隐藏所有关闭按钮；锁定项和禁用态始终不可删除
-const isClosable = (item: InputTagValue) => canRemove(item) && props.tagAttrs.closable !== false
+const isClosable = (item: InputTagsValue) => canRemove(item) && props.tagAttrs.closable !== false
 
-const normalizeModel = (value: unknown): InputTagValue[] => {
+const normalizeModel = (value: unknown): InputTagsValue[] => {
   if (!Array.isArray(value)) return []
   return value.filter((item) => getLabel(item) !== '')
 }
@@ -180,7 +180,7 @@ const commitTokens = (tokens: string[], clearInput = true) => {
 
   const next = [...tags.value]
   const exists = new Set(next.map((item) => getLabel(item)))
-  const added: InputTagValue[] = []
+  const added: InputTagsValue[] = []
   let duplicated = false
   let overflow = false
 
@@ -195,7 +195,7 @@ const commitTokens = (tokens: string[], clearInput = true) => {
       break
     }
 
-    const item: InputTagValue = props.isComplex ? { name: token } : token
+    const item: InputTagsValue = props.isComplex ? { name: token } : token
     next.push(item)
     added.push(item)
     if (!props.allowDuplicate) exists.add(token)
@@ -291,7 +291,7 @@ const handleContainerClick = () => {
 const handleRootMouseDown = (event: MouseEvent) => {
   const target = event.target as HTMLElement | null
   // 只阻止关闭、清空按钮抢走输入框焦点，避免触发 blur 提交；其它区域保留复制能力
-  if (target?.closest('.s-input-tag__close-badge, .el-tag__close, .s-input-tag__clear')) event.preventDefault()
+  if (target?.closest('.s-input-tags__close-badge, .el-tag__close, .s-input-tags__clear')) event.preventDefault()
 }
 
 const CLOSE_BADGE_SIZE = 16
@@ -328,7 +328,7 @@ const updateCloseBadgePosition = () => {
   const index = hoveredTagIndex.value
   const root = containerRef.value
   if (index === null || !root) return
-  const item = root.querySelectorAll<HTMLElement>('.s-input-tag__item')[index]
+  const item = root.querySelectorAll<HTMLElement>('.s-input-tags__item')[index]
   if (!item) return
   const tagRect = item.getBoundingClientRect()
   const rootRect = root.getBoundingClientRect()
@@ -441,7 +441,7 @@ defineExpose({
 <template>
   <div
     ref="containerRef"
-    class="s-input-tag"
+    class="s-input-tags"
     :class="{ 'is-focus': focused, 'is-disabled': isDisabled, 'has-clear': showClear }"
     :style="style"
     @click="handleContainerClick"
@@ -449,14 +449,14 @@ defineExpose({
     @focusin="focused = true"
     @focusout="handleFocusOut"
   >
-    <div class="s-input-tag__content" :class="{ 'has-tags': tags.length > 0, 'is-wrap': !singleLine }">
+    <div class="s-input-tags__content" :class="{ 'has-tags': tags.length > 0, 'is-wrap': !singleLine }">
       <!-- 单行模式用滚动容器包裹标签；换行模式让标签直接参与 content 的 flex 布局。两处标签结构需保持一致 -->
-      <div v-if="singleLine" ref="tagListRef" class="s-input-tag__list" @scroll="updateCloseBadgePosition">
+      <div v-if="singleLine" ref="tagListRef" class="s-input-tags__list" @scroll="updateCloseBadgePosition">
         <s-tag
           v-for="(item, index) in tags"
           :key="index"
           v-bind="tagAttrs"
-          class="s-input-tag__item"
+          class="s-input-tags__item"
           :class="{ 'is-locked': isLocked(item) }"
           :closable="!canHover && isClosable(item)"
           @mouseenter="handleTagMouseEnter($event, index)"
@@ -472,7 +472,7 @@ defineExpose({
           v-for="(item, index) in tags"
           :key="index"
           v-bind="tagAttrs"
-          class="s-input-tag__item"
+          class="s-input-tags__item"
           :class="{ 'is-locked': isLocked(item) }"
           :closable="!canHover && isClosable(item)"
           @mouseenter="handleTagMouseEnter($event, index)"
@@ -486,7 +486,7 @@ defineExpose({
       <s-input
         v-if="!isDisabled"
         v-model="inputValue"
-        class="s-input-tag__input"
+        class="s-input-tags__input"
         v-bind="inputAttrs"
         :placeholder="placeholder"
         :dis-placeholder="placeholder"
@@ -500,7 +500,7 @@ defineExpose({
 
     <span
       v-if="showHoverClose"
-      class="s-input-tag__close-badge"
+      class="s-input-tags__close-badge"
       :style="closeBadgeStyle"
       role="button"
       aria-label="删除标签"
@@ -514,7 +514,7 @@ defineExpose({
 
     <s-icon
       v-if="showClear"
-      class="s-input-tag__clear"
+      class="s-input-tags__clear"
       icon="circle-close"
       size="14px"
       @mousedown.prevent
@@ -524,14 +524,14 @@ defineExpose({
 </template>
 
 <style scoped lang="scss">
-.s-input-tag {
-  --s-input-tag-height: 32px;
+.s-input-tags {
+  --s-input-tags-height: 32px;
 
   position: relative;
   display: block;
   box-sizing: border-box;
   width: 100%;
-  min-height: var(--s-input-tag-height);
+  min-height: var(--s-input-tags-height);
   padding: 3px 8px;
   border: 1px solid var(--el-border-color);
   border-radius: var(--el-border-radius-base, 4px);
@@ -562,7 +562,7 @@ defineExpose({
   }
 }
 
-.s-input-tag__content {
+.s-input-tags__content {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -580,7 +580,7 @@ defineExpose({
 }
 
 // 标签固定一行，超出时左右滚动；输入框始终保留在右侧
-.s-input-tag__list {
+.s-input-tags__list {
   display: flex;
   flex: 0 1 auto;
   align-items: center;
@@ -595,7 +595,7 @@ defineExpose({
   }
 }
 
-.s-input-tag__item {
+.s-input-tags__item {
   max-width: 100%;
   user-select: text;
 
@@ -605,12 +605,12 @@ defineExpose({
   }
 }
 
-.is-disabled .s-input-tag__item {
+.is-disabled .s-input-tags__item {
   opacity: 0.6;
 }
 
 // 标签关闭按钮：浮层定位在标签右上角，不占布局，避免换行边缘 hover 时上下抖动
-.s-input-tag__close-badge {
+.s-input-tags__close-badge {
   position: absolute;
   z-index: 3;
   display: inline-flex;
@@ -636,7 +636,7 @@ defineExpose({
 }
 
 // 内层输入框只保留输入能力，边框、背景和间距都由外层容器承担
-.s-input-tag .s-input-tag__input {
+.s-input-tags .s-input-tags__input {
   flex: 1 1 auto;
   width: auto;
   min-width: 80px;
@@ -668,7 +668,7 @@ defineExpose({
 }
 
 // 一键清空：相对整个控件垂直居中，只在鼠标移入时显示
-.s-input-tag__clear {
+.s-input-tags__clear {
   position: absolute;
   top: 50%;
   right: 8px;
@@ -687,14 +687,14 @@ defineExpose({
   }
 }
 
-.s-input-tag:hover .s-input-tag__clear {
+.s-input-tags:hover .s-input-tags__clear {
   opacity: 1;
   pointer-events: auto;
 }
 
 // 触屏设备没有 hover，清空按钮常显；单个标签仍使用 el-tag 自带的关闭按钮
 @media (hover: none) {
-  .s-input-tag__clear {
+  .s-input-tags__clear {
     opacity: 1;
     pointer-events: auto;
   }
