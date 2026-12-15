@@ -49,7 +49,9 @@ export interface SybzUtilsConfig {
   http?: CreateHttpOptions
 }
 
-export interface ToastOptions extends Omit<Partial<MessageOptions>, 'icon'> {
+export interface ToastOptions extends Omit<Partial<MessageOptions>, 'icon' | 'type'> {
+  /** danger / d 是 error 的别名。 */
+  type?: MessageOptions['type'] | 'danger' | 'd'
   /** 是否解析 HTML 字符串，并将已全局注册的组件标签渲染为 Vue 组件；默认 true。仅传可信内容。 */
   dangerouslyUseHTMLString?: boolean
   /** 图标组件，或由全局 SIcon 自动解析的图标名称。 */
@@ -307,8 +309,8 @@ function _parseStorageValue<T = any>(value: string | null): T | string | number 
 }
 
 type MessageType = 'success' | 'info' | 'error' | 'warning'
-type ShortType = 's' | 'i' | 'e' | 'w'
-type ToastType = MessageType | ShortType
+type ShortType = 's' | 'i' | 'e' | 'w' | 'd'
+type ToastType = MessageType | ShortType | 'danger'
 
 function renderMessageComponents(
   message: string,
@@ -391,11 +393,12 @@ export function $toast(
     s: 'success',
     i: 'info',
     e: 'error',
+    d: 'error',
     w: 'warning',
   }
 
   function isShortType(t: any): t is ShortType {
-    return ['s', 'i', 'e', 'w'].includes(t)
+    return ['s', 'i', 'e', 'w', 'd'].includes(t)
   }
 
   function isToastOptions(obj: any): obj is ToastOptions {
@@ -411,6 +414,7 @@ export function $toast(
       dangerouslyUseHTMLString = true,
       ...messageOptions
     } = options
+    if (messageOptions.type === 'danger' || messageOptions.type === 'd') messageOptions.type = 'error'
     let htmlStringEnabled = dangerouslyUseHTMLString
     const appContext = _resolveAppContext(null)
     const appComponents = appContext?.components
@@ -496,6 +500,8 @@ $toast.info = (message: string | ToastOptions | VNode | (() => VNode), otherPara
  */
 $toast.error = (message: string | ToastOptions | VNode | (() => VNode), otherParams: ToastOptions = {}) =>
   $toast(message, 'error', otherParams)
+/** danger 为 error 的别名。 */
+$toast.danger = $toast.error
 /**
  * `$toast.warning(...)` 的快捷调用。
  */

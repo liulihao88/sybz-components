@@ -110,3 +110,7 @@ $toast({ message: '单次使用成华主题', theme: 'chenghua' })
 
 :::utils-source $toast
 :::
+
+### danger 别名
+
+`$toast.danger('失败')`、`$toast('失败', 'danger')`、`$toast('失败', 'd')` 与 error 相同，对象式 `type` 也支持 danger / d。

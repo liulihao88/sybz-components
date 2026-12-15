@@ -35,10 +35,10 @@ const warningConfirm = () => {
 
 <template>
   <div>
-    <el-button type="primary" @click="base">基础用法</el-button>
+    <s-button type="primary" @click="base">基础用法</s-button>
     <s-button @click="useGradient">渐变标题栏（headerGradient 默认 false）</s-button>
-    <el-button type="primary" @click="useHtml">使用html</el-button>
-    <el-button type="danger" @click="deleteConfirm">删除确认</el-button>
-    <el-button type="warning" @click="warningConfirm">警告确认</el-button>
+    <s-button type="primary" @click="useHtml">使用html</s-button>
+    <s-button type="danger" @click="deleteConfirm">删除确认</s-button>
+    <s-button type="warning" @click="warningConfirm">警告确认</s-button>
   </div>
 </template>

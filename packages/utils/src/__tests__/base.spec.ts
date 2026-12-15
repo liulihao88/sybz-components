@@ -470,6 +470,20 @@ describe('base utils', () => {
     })
   })
 
+  it('normalizes danger aliases to error for all toast call forms', () => {
+    for (const type of ['danger', 'd'] as const) {
+      $toast('失败', type)
+      expect(elementPlusMocks.message.mock.lastCall?.[0]).toMatchObject({ type: 'error' })
+      $toast({ message: '失败', type })
+      expect(elementPlusMocks.message.mock.lastCall?.[0]).toMatchObject({ type: 'error' })
+      $toast('失败', { type })
+      expect(elementPlusMocks.message.mock.lastCall?.[0]).toMatchObject({ type: 'error' })
+    }
+    $toast.danger('失败')
+    expect(elementPlusMocks.message.mock.lastCall?.[0]).toMatchObject({ type: 'error' })
+    expect($toast.danger).toBe($toast.error)
+  })
+
   it('resolves global Vue components from an HTML toast string', () => {
     const Tag = { name: 'STag', render: () => null }
     const Button = { name: 'SButton', render: () => null }
