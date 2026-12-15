@@ -73,7 +73,7 @@
               :style="appendStyle"
             >
               <slot name="append">
-                <SafeHtml
+                <RichTextContent
                   v-if="mergedProps.dangerouslyUseHTMLString"
                   :html="mergedProps.append"
                   :theme="mergedProps.theme"
@@ -118,6 +118,7 @@ import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import SIcon from '@/components/icon/src/index.vue'
 import STooltip from '@/components/tooltip/src/index.vue'
+import RichTextContent from '@/components/utils/RichTextContent.vue'
 import SafeHtml from '@/components/utils/SafeHtml.vue'
 import FieldTip from '../../common/FieldTip.vue'
 
@@ -339,7 +340,7 @@ const hasIcon = computed(() => {
   }
   .s-title__title-row {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     gap: var(--s-title-gap, 8px);
     min-width: 0;
   }
@@ -428,6 +429,9 @@ const hasIcon = computed(() => {
     align-items: center;
     min-width: 0;
     font-weight: 400;
+  }
+  .s-title__append {
+    column-gap: 4px;
   }
   .s-title__subTitle,
   .s-title__append {

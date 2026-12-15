@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 const titleContent = ref('<s-text type="danger">你好</s-text>')
-const appendContent = ref('<s-tag type="danger">你好</s-tag>')
+const appendContent = ref('我是个好人 <s-tag h>我好我好我好我好我好我好</s-tag> 你不是个好人')
 const subTitleContent = ref('版本 <s-text c="blue">v1.0</s-text>')
 const dangerouslyUseHTMLString = ref(true)
 
