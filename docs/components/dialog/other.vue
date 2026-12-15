@@ -10,6 +10,8 @@ const confirmLoading = ref(false)
 const htmlEnabled = ref(true)
 const appendText = ref('附加 <s-tag>草稿</s-tag>')
 const bodyPadding = ref('默认')
+const headerGradient = ref(false)
+const headerActions = ref(false)
 async function cusConfirm() {
   console.log(`***** 点我作甚  10行 docs/examples/SDialog/usually.vue  15:06:26`)
   confirmLoading.value = true
@@ -50,6 +52,22 @@ function delay(delay = 0, fn = () => {}) {
     type="simple"
     title="bodyStyle.padding（默认主题间距）"
   />
+  <s-radio
+    v-model="headerGradient"
+    :options="[false, true]"
+    simple
+    variant="button"
+    size="small"
+    title="headerGradient（默认 false）"
+  />
+  <s-radio
+    v-model="headerActions"
+    :options="[false, true]"
+    simple
+    variant="button"
+    size="small"
+    title="headerActions（默认 false）"
+  />
   <el-button type="danger" @click="btnClick">打开dialog</el-button>
   <s-dialog
     ref="dialogRef"
@@ -59,6 +77,8 @@ function delay(delay = 0, fn = () => {}) {
     sub-title="副标题 <s-tag type='success'>可用</s-tag>"
     title="常用 dialog <s-tag>标签</s-tag>"
     :dangerouslyUseHTMLString="htmlEnabled"
+    :header-gradient="headerGradient"
+    :header-actions="headerActions"
     append-to-body
     width="80%"
     :close-on-click-modal="false"

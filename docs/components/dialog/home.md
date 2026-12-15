@@ -129,12 +129,6 @@ dialog/contentLoading
 dialog/height
 :::
 
-### 标题栏更多操作（headerActions 默认 false）
-
-:::demo 最小化原位保留标题栏与遮罩，标题栏可拖拽（draggable=false 时禁用），正文和 footer 隐藏并保留状态；恢复后返回原尺寸，全屏可还原；仅 dialog 模式支持。
-dialog/headerActions
-:::
-
 ### 属性
 
 |          属性名          | 说明                                                                                          | 类型                                          | 默认值    |
