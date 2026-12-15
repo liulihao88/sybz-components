@@ -5,7 +5,7 @@ const tags = ref<string[]>(['alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta'
 const tagProps = ref({
   split: '默认',
   allowDuplicate: false,
-  maxCount: 0,
+  max: 0,
   disabled: false,
   singleLine: true,
   type: 'primary',
@@ -37,7 +37,7 @@ const splitRegExpMap: Record<string, RegExp | false> = {
       variant="button"
       size="small"
     />
-    <s-radio v-model="tagProps.maxCount" :options="[0, 2, 5]" simple title="maxCount" variant="button" size="small" />
+    <s-radio v-model="tagProps.max" :options="[0, 2, 5]" simple title="max" variant="button" size="small" />
     <s-radio
       v-model="tagProps.disabled"
       :options="[true, false]"
@@ -75,7 +75,7 @@ const splitRegExpMap: Record<string, RegExp | false> = {
     v-model="tags"
     :split-reg-exp="splitRegExpMap[tagProps.split]"
     :allow-duplicate="tagProps.allowDuplicate"
-    :max-count="tagProps.maxCount"
+    :max="tagProps.max"
     :disabled="tagProps.disabled"
     :single-line="tagProps.singleLine"
     :tag-attrs="{ type: tagProps.type, effect: tagProps.effect }"

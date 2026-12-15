@@ -4,7 +4,7 @@ import type { SybzStyleProps } from '../component-props'
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/inputTag/home.html | 查看文档}
  *
- * s-input-tag 标签输入组件，按可配置的 splitRegExp 把输入或粘贴的文本（中英文逗号、顿号、分号、空白等）切分成多个标签，支持单个标签正则校验、去重、数量限制、禁用、一键清空、tag 插槽，并可通过 tagAttrs 透传 s-tag 属性；singleLine 默认 true 时单行左右滚动，设为 false 时自动换行、高度随标签数量变化。
+ * s-input-tag 标签输入组件，按可配置的 splitRegExp 把输入或粘贴的文本（中英文逗号、顿号、分号、空白等）切分成多个标签，支持单个标签正则校验、去重、max/maxCount 数量限制、禁用、一键清空、tag 插槽，并可通过 tagAttrs 透传 s-tag 属性；singleLine 默认 true 时单行左右滚动，设为 false 时自动换行、高度随标签数量变化。
  *
  * 先提示 sybz 自身属性。
  */
@@ -22,7 +22,9 @@ export type SInputTagComponent = {
       message?: string
       /** 是否允许重复标签，默认 false */
       allowDuplicate?: boolean
-      /** 最多允许的标签数量，0 表示不限制，默认 0 */
+      /** 最多允许的标签数量，0 表示不限制，默认 0；max > 0 时优先于 maxCount */
+      max?: number
+      /** 兼容旧写法的最大标签数量，max 未设置或为 0 时生效，默认 0 */
       maxCount?: number
       /** 是否按对象数组处理，新增标签时写入 { name }；对象项 isDelete 为 0 时不可删除；默认 false */
       isComplex?: boolean

@@ -23,7 +23,9 @@ interface InputTagProps {
   message?: string
   /** 是否允许重复标签 */
   allowDuplicate?: boolean
-  /** 最多允许的标签数量，0 表示不限制 */
+  /** 最多允许的标签数量，0 表示不限制；max > 0 时优先于 maxCount */
+  max?: number
+  /** 兼容旧写法的最大标签数量，max 未设置或为 0 时生效 */
   maxCount?: number
   /** 是否按对象数组处理，新增标签时写入 { name }；对象项 isDelete 为 0 时不可删除 */
   isComplex?: boolean
@@ -51,6 +53,7 @@ const props = withDefaults(defineProps<InputTagProps>(), {
   regexp: undefined,
   message: '输入有误',
   allowDuplicate: false,
+  max: 0,
   maxCount: 0,
   isComplex: false,
   inputAttrs: () => ({}),
@@ -83,6 +86,7 @@ let closeHideTimer: ReturnType<typeof setTimeout> | undefined
 let hoverMedia: MediaQueryList | undefined
 
 const isDisabled = computed(() => props.disabled)
+const maxTags = computed(() => (props.max > 0 ? props.max : props.maxCount))
 const showClear = computed(() => props.clearable && !isDisabled.value && tags.value.length > 0)
 
 const isObjectItem = (item: unknown): item is Record<string, any> => typeof item === 'object' && item !== null
@@ -186,7 +190,7 @@ const commitTokens = (tokens: string[], clearInput = true) => {
       continue
     }
 
-    if (props.maxCount > 0 && next.length >= props.maxCount) {
+    if (maxTags.value > 0 && next.length >= maxTags.value) {
       overflow = true
       break
     }
@@ -197,7 +201,7 @@ const commitTokens = (tokens: string[], clearInput = true) => {
     if (!props.allowDuplicate) exists.add(token)
   }
 
-  if (overflow) $toast(`最多添加 ${props.maxCount} 个标签`, 'w')
+  if (overflow) $toast(`最多添加 ${maxTags.value} 个`, 'w')
   if (duplicated) $toast('重复项不允许添加', 'w')
   // 重复项或超出数量限制时只提示、不清空输入，避免把用户刚输入的内容自动删掉
   if (!added.length) return

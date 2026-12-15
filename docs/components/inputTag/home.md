@@ -14,7 +14,7 @@
 inputTag/base
 :::
 
-### 其他用法（singleLine 默认 true；splitRegExp 默认 `/(?:,|，|、|;|；|\s)+/`；allowDuplicate 默认 false；maxCount 默认 0；disabled 默认 false；tagAttrs 默认 `{}`，示例 type / effect）
+### 其他用法（singleLine 默认 true；splitRegExp 默认 `/(?:,|，|、|;|；|\s)+/`；allowDuplicate 默认 false；max 默认 0；disabled 默认 false；tagAttrs 默认 `{}`，示例 type / effect）
 
 ::: other
 inputTag/other
@@ -35,7 +35,8 @@ inputTag/validate
 |     `regexp`     | 单个标签的校验正则                                                                                       | RegExp                  | -                             |
 |    `message`     | 校验失败提示文案                                                                                         | string                  | `输入有误`                    |
 | `allowDuplicate` | 是否允许重复标签；不允许时通过 `$toast` 提示并保留输入内容                                               | boolean                 | `false`                       |
-|    `maxCount`    | 最多标签数，`0` 表示不限制                                                                               | number                  | `0`                           |
+|      `max`       | 最多标签数，`0` 表示不限制；`max > 0` 时优先于 `maxCount`                                                | number                  | `0`                           |
+|    `maxCount`    | 兼容旧写法，`max` 未设置或为 `0` 时生效                                                                  | number                  | `0`                           |
 |   `isComplex`    | 是否按对象数组处理，新增时写入 `{ name }`；对象项 `isDelete: 0` 时锁定                                   | boolean                 | `false`                       |
 |   `inputAttrs`   | 透传给内部 `s-input` 的属性                                                                              | object                  | `{}`                          |
 |    `tagAttrs`    | 透传给每个标签 `s-tag` 的属性，如 type / effect / size / round / theme；`closable: false` 可隐藏关闭按钮 | object                  | `{}`                          |

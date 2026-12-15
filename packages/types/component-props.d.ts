@@ -1026,7 +1026,9 @@ export interface SInputTagProps {
   message?: string
   /** 是否允许重复标签，默认 false */
   allowDuplicate?: boolean
-  /** 最多允许的标签数量，0 表示不限制，默认 0 */
+  /** 最多允许的标签数量，0 表示不限制，默认 0；max > 0 时优先于 maxCount */
+  max?: number
+  /** 兼容旧写法的最大标签数量，max 未设置或为 0 时生效，默认 0 */
   maxCount?: number
   /** 是否按对象数组处理，新增标签时写入 { name }；对象项 isDelete 为 0 时不可删除；默认 false */
   isComplex?: boolean
