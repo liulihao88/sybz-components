@@ -146,6 +146,7 @@ dialog/height
 |         variant          | 语义样式，可选 `default` / `delete` / `warning`                                               | string                                        | `default` |
 |          target          | 删除场景中要操作的目标名称                                                                    | string                                        | -         |
 |      hideHeaderIcon      | 是否隐藏顶部默认icon                                                                          | boolean                                       | false     |
+|      headerGradient      | 是否使用主题色渐变标题栏；默认 false 为白色背景                                               | boolean                                       | false     |
 |        cancelText        | 取消按钮文本                                                                                  | string                                        | 取消      |
 |       confirmText        | 确认按钮文本                                                                                  | string                                        | 确认      |
 |          footer          | 是否显示底部操作按钮                                                                          | object                                        | -         |

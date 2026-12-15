@@ -10,5 +10,6 @@ const navList = [
 </script>
 
 <template>
-  <s-tabs v-model="activeTab" :options="navList" type="capsule-theme" theme="chenghua" height="80" />
+  <s-tabs v-model="activeTab" :options="navList" type="capsule-theme" theme="chenghua" size="small" />
+  <s-tabs v-model="activeTab" :options="navList" type="capsule" theme="chenghua" />
 </template>

@@ -39,7 +39,8 @@
       position: relative;
       padding: 14px 56px 14px 16px;
       border-bottom: 0;
-      background: linear-gradient(90deg, var(--s-#{$prefix}-primary) 0%, var(--s-#{$prefix}-primary-hover) 100%);
+      color: var(--s-#{$prefix}-text);
+      background: var(--s-#{$prefix}-card-bg, var(--s-#{$prefix}-bg));
       font-weight: 700;
     }
 
@@ -56,12 +57,12 @@
       font-size: 20px;
       font-weight: 600;
       line-height: 1.4;
-      color: #ffffff;
+      color: var(--s-#{$prefix}-text);
     }
 
     .s-dialog__header-sub-title,
     .s-dialog__header-append {
-      color: rgba(255, 255, 255, 0.78);
+      color: var(--s-#{$prefix}-text-muted);
     }
 
     .el-dialog__headerbtn {
@@ -83,12 +84,46 @@
         align-items: center;
         justify-content: center;
         line-height: 1;
-        color: rgba(255, 255, 255, 0.86);
+        color: var(--s-#{$prefix}-text-muted);
         font-size: 22px;
       }
 
       &:hover,
       &:focus {
+        background: var(--s-#{$prefix}-primary-soft);
+
+        .el-dialog__close {
+          color: var(--s-#{$prefix}-primary);
+        }
+      }
+    }
+
+    &.s-dialog--header-gradient {
+      .el-dialog__header {
+        border-bottom: 0;
+        color: #ffffff;
+        background: linear-gradient(90deg, var(--s-#{$prefix}-primary) 0%, var(--s-#{$prefix}-primary-hover) 100%);
+      }
+
+      .s-dialog__header {
+        color: #ffffff;
+      }
+
+      .s-dialog__header-content {
+        color: #ffffff;
+      }
+
+      .s-dialog__header-sub-title,
+      .s-dialog__header-append {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .el-dialog__headerbtn .el-dialog__close {
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .el-dialog__headerbtn:hover,
+      .el-dialog__headerbtn:focus {
         background: rgba(255, 255, 255, 0.14);
 
         .el-dialog__close {
@@ -104,7 +139,7 @@
     }
 
     .el-dialog__footer {
-      border-top: 0px solid var(--line);
+      border-top: 0;
     }
 
     &.s-dialog__drawer--#{$theme},
@@ -120,7 +155,7 @@
         align-items: center;
         min-height: 60px;
         padding: 14px 20px;
-        border-bottom: 1px solid var(--s-#{$prefix}-divider);
+        border-bottom: 0;
         margin: 0;
         background: $drawer-header-bg;
       }
@@ -181,7 +216,7 @@
       .el-drawer__footer {
         min-height: 60px;
         padding: 12px 20px;
-        border-top: 1px solid var(--s-#{$prefix}-divider);
+        border-top: 0;
         background: $drawer-footer-bg;
         @if $chenghua {
           backdrop-filter: blur(10px);

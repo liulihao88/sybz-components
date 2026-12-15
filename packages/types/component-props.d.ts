@@ -409,6 +409,8 @@ export interface SDialogSelfProps extends SHtmlStringProps {
   fillSlot?: boolean
   maximizeHeight?: boolean
   hideHeaderIcon?: boolean
+  /** 是否使用主题色渐变标题栏；默认 false（白色） */
+  headerGradient?: boolean
 }
 
 export type SDialogPanelProps = Partial<Omit<DialogPropsPublic & DrawerPropsPublic, keyof SDialogSelfProps>>

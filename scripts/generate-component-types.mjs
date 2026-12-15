@@ -418,7 +418,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       exportedComponentTypeName: 'SDialogComponent',
       tagName: 's-dialog',
       description:
-        's-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；并支持 append、height、bodyStyle、loading 和 maximizeHeight 等扩展属性。',
+        's-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。',
       publicPropsTypeName: 'SDialogPublicProps',
       useDefaultExportForGlobal: true,
       explicitComponentType: 'dialog',

@@ -189,6 +189,8 @@ interface DialogProps {
   fillSlot?: boolean
   maximizeHeight?: boolean
   hideHeaderIcon?: boolean
+  /** 是否使用主题色渐变标题栏；默认 false（白色） */
+  headerGradient?: boolean
 }
 
 const props = withDefaults(defineProps<DialogProps>(), {
@@ -218,6 +220,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   fillSlot: false,
   maximizeHeight: false,
   hideHeaderIcon: false,
+  headerGradient: false,
 })
 const mergedProps = useGlobalComponentConfig('dialog', props)
 const { style } = useStyleProps()
@@ -305,6 +308,7 @@ const panelClass = computed(() => {
     mergedProps.value.loading ? 's-dialog__content-loading' : '',
     hasPanelHeight.value ? 's-dialog__fixed-height' : '',
     isDrawer.value ? 's-dialog__drawer' : '',
+    mergedProps.value.headerGradient ? 's-dialog--header-gradient' : '',
     !isDrawer.value && !isFullscreen.value && !hasPanelHeight.value && mergedProps.value.maximizeHeight
       ? 's-dialog__maximize-height'
       : '',
@@ -542,18 +546,26 @@ onBeforeUnmount(() => {
   &.s-dialog--delete,
   &.s-dialog--warning {
     .s-dialog__header,
+    .s-dialog__header-content,
     .s-dialog__header-sub-title,
     .s-dialog__header-append,
     :deep(.el-dialog__close),
     :deep(.el-drawer__close-btn) {
       color: #fff !important;
     }
+
+    :deep(.el-dialog__headerbtn:hover),
+    :deep(.el-dialog__headerbtn:focus),
+    :deep(.el-drawer__close-btn:hover),
+    :deep(.el-drawer__close-btn:focus) {
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
   }
 
   :deep(.el-dialog__header),
   :deep(.el-drawer__header) {
     padding: 10px 16px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 0;
     font-weight: 700;
   }
 
@@ -576,7 +588,7 @@ onBeforeUnmount(() => {
     flex: 0 0 auto;
     min-height: 56px;
     padding: 14px 20px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 0;
   }
   :deep(.s-dialog__drawer .el-drawer__body) {
     flex: 1 1 auto;
@@ -588,7 +600,7 @@ onBeforeUnmount(() => {
     flex: 0 0 auto;
     min-height: 56px;
     padding: 10px 20px;
-    border-top: 1px solid var(--line);
+    border-top: 0;
     background: var(--el-fill-color-extra-light);
   }
   :deep(.s-dialog__drawer .el-drawer__close-btn) {
@@ -696,7 +708,7 @@ onBeforeUnmount(() => {
   }
   :deep(.el-dialog__footer),
   :deep(.el-drawer__footer) {
-    border-top: 1px solid var(--line);
+    border-top: 0;
     padding: 10px 16px;
     box-sizing: border-box;
     display: flex;
@@ -841,7 +853,7 @@ onBeforeUnmount(() => {
 
   > .el-dialog__header {
     padding: 10px 40px 10px 16px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 0;
     font-weight: 700;
   }
 
@@ -851,11 +863,16 @@ onBeforeUnmount(() => {
     justify-content: flex-end;
     box-sizing: border-box;
     padding: 10px 16px;
-    border-top: 1px solid var(--line);
+    border-top: 0;
   }
 
   > .el-dialog__body {
     padding: 16px;
+  }
+
+  // 白色标题栏与正文连续排版，只保留 header 底部的一份间距。
+  &:not(.s-dialog--header-gradient, .s-dialog--delete, .s-dialog--warning) > .el-dialog__body {
+    padding-top: 0;
   }
 
   &.s-dialog--has-footer > .el-dialog__body {
@@ -892,6 +909,45 @@ onBeforeUnmount(() => {
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
+    }
+  }
+}
+
+// 默认 / norm 等非业务主题，headerGradient 用 Element Plus 主色恢复蓝色渐变标题栏。
+.s-dialog__panel.s-dialog--header-gradient:not(.s-chenghua-dialog, .s-shijingshan-dialog, .s-sybz-dialog) {
+  > .el-dialog__header {
+    border-bottom: 0;
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--el-color-primary) 0%, var(--el-color-primary-dark-2) 100%);
+  }
+
+  > .el-dialog__footer {
+    border-top: 0;
+  }
+
+  .s-dialog__header {
+    color: #ffffff;
+  }
+
+  .s-dialog__header-content {
+    color: #ffffff;
+  }
+
+  .s-dialog__header-sub-title,
+  .s-dialog__header-append {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .el-dialog__headerbtn .el-dialog__close {
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .el-dialog__headerbtn:hover,
+  .el-dialog__headerbtn:focus {
+    background: rgba(255, 255, 255, 0.14);
+
+    .el-dialog__close {
+      color: #ffffff;
     }
   }
 }
