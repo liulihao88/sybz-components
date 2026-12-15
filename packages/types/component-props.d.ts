@@ -535,6 +535,11 @@ export interface SCheckboxSelfProps<Option = SybzRecord> extends SFieldTipProps 
   theme?: SybzComponentTheme
 }
 
+export interface SCheckboxEmits {
+  'update:modelValue': [value: any[]]
+  change: [value: any[]]
+}
+
 export type SCheckboxProps = SCheckboxSelfProps & Partial<Omit<CheckboxGroupPropsPublic, keyof SCheckboxSelfProps>>
 
 export interface SClickOutsideProps {

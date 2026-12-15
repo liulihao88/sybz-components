@@ -40,16 +40,16 @@ checkbox/slot
 checkbox/customGap
 :::
 
-### 主题（theme 默认值：default）
-
-:::demo
-checkbox/theme
-:::
-
 ### 数量限制（min / max 默认未设置）
 
 :::demo min 阻止减少到下限以下，max 阻止增加到上限以上；示例至少 2 项、至多 3 项；设置任一限制时默认隐藏全选，显式开启后全选同样遵守限制。
 checkbox/limits
+:::
+
+### 主题（theme 默认值：default）
+
+:::demo
+checkbox/theme
 :::
 
 ### 属性
@@ -77,19 +77,14 @@ checkbox/limits
 |          theme           | 主题样式                                                                                   | `default` / `chenghua` / `shijingshan` / `sybz` | `default`                          |
 |           size           | 多选尺寸，支持顶层传入和全局默认配置                                                       | `''` / `large` / `default` / `small`            | `''`                               |
 
-### 方法
+### 事件
 
-| 属性名 | 说明                           | 类型     |
-| :----: | ------------------------------ | -------- |
-| change | 值的改变可以通过change事件监听 | Function |
+| 属性名 | 说明                                       | 类型     |
+| :----: | ------------------------------------------ | -------- |
+| change | 有效选择变更时触发一次，参数为完整选中数组 | Function |
 
 ### Slots插槽
 
-| 插槽名  | 说明             |
-| :-----: | ---------------- |
-| default | 默认可以使用插槽 |
-
-### 说明
-
-- `gap` 数组第一个值为水平 x，第二个值为垂直 y；单值时垂直间距为 8px。`small / default / large` 对应 8 / 16 / 24px，`true` 对应 8px，`false` 对应 0px；也支持 `16`、`'16'`、`'16px'`、`'1rem'`、`'5%'` 这类常见写法；纯数字或数字字符串会自动补成 `px`。
-- `customDisabled` 中的 `option` 是当前选项，`index` 是选项下标，`value` 是按 `type` 和 `value` 属性解析后的实际值。
+| 插槽名  | 说明                                                                        |
+| :-----: | --------------------------------------------------------------------------- |
+| default | 默认插槽支持直接传入 el-checkbox / el-checkbox-button，并参与全选和禁用统计 |

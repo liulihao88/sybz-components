@@ -10,19 +10,25 @@ import type { SFieldTipProps, SybzComponentTheme } from '../../../types/componen
   :customDisabled="judgeDisabled"
 ></s-checkbox>
 */
-import { computed, useAttrs } from 'vue'
+import { computed, ref, useAttrs, useSlots } from 'vue'
 import { $toast } from '@sybz-components/utils'
 import { Check, Minus } from '@element-plus/icons-vue'
 import SCompTitle from '@/components/compTitle/src/index.vue'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import { parseGap, type Gap } from '@/hooks/parseGap'
+import CheckboxSlotContent from './CheckboxSlotContent'
+import type { CheckboxSlotOption } from './CheckboxSlotContent'
 import FieldTip from '../../common/FieldTip.vue'
 
 defineOptions({
   name: 'SCheckbox',
+  inheritAttrs: false,
 })
 const rootAttrs = useAttrs()
+const slots = useSlots()
+const slotOptions = ref<CheckboxSlotOption[]>([])
+const activeOptions = computed(() => (slots.default ? slotOptions.value : mergedProps.value.options))
 interface CheckboxOptionContext<Option = Record<string, any>> {
   option: Option
   index: number
@@ -75,7 +81,10 @@ const effectiveShowAll = computed(
   () => mergedProps.value.showAll ?? (mergedProps.value.min == null && mergedProps.value.max == null),
 )
 const { style } = useStyleProps()
-const emits = defineEmits(['update:modelValue'])
+const emits = defineEmits<{
+  'update:modelValue': [value: any[]]
+  change: [value: any[]]
+}>()
 const checkType = computed(() => {
   const obj = {
     checkbox: 'el-checkbox',
@@ -84,7 +93,7 @@ const checkType = computed(() => {
   return obj[mergedProps.value.variant] ?? 'el-checkbox'
 })
 const getOptionValue = (option: any) =>
-  mergedProps.value.type === 'simple' ? option : option[mergedProps.value.value!]
+  slots.default ? option.value : mergedProps.value.type === 'simple' ? option : option[mergedProps.value.value!]
 const isDisabled = computed(
   () => rootAttrs.disabled === '' || Boolean(rootAttrs.disabled ?? mergedProps.value.disabled),
 )
@@ -100,9 +109,7 @@ const selectedValues = computed<any[]>(() =>
   Array.isArray(mergedProps.value.modelValue) ? mergedProps.value.modelValue : [],
 )
 const selectableValues = computed(() => [
-  ...new Set(
-    mergedProps.value.options.filter((option, index) => !getOptionDisabled(option, index)).map(getOptionValue),
-  ),
+  ...new Set(activeOptions.value.filter((option, index) => !getOptionDisabled(option, index)).map(getOptionValue)),
 ])
 const selectedCount = computed(
   () => selectableValues.value.filter((value) => selectedValues.value.includes(value)).length,
@@ -141,17 +148,26 @@ function checkLimit(nextLength: number) {
   return true
 }
 function emitValue(item: any[]) {
-  if (checkLimit(item.length)) emits('update:modelValue', item)
+  if (!checkLimit(item.length)) return
+  emits('update:modelValue', item)
+  emits('change', item)
 }
 function guardLimitClick(event: MouseEvent | KeyboardEvent) {
   if (event instanceof KeyboardEvent && event.key !== ' ' && event.key !== 'Enter') return
   if (!(event.target instanceof Element) || isDisabled.value) return
-  const item = event.target.closest<HTMLElement>('.s-checkbox__item')
+  const item = event.target.closest<HTMLElement>(
+    '.s-checkbox__wrapper .el-checkbox, .s-checkbox__wrapper .el-checkbox-button',
+  )
   const all = event.target.closest('.s-checkbox__all')
   let nextLength: number
   if (item) {
-    const index = Number(item.dataset.optionIndex)
-    const option = mergedProps.value.options[index]
+    const index = slots.default
+      ? Array.from(item.closest('.s-checkbox__wrapper')!.querySelectorAll('.el-checkbox, .el-checkbox-button')).indexOf(
+          item,
+        )
+      : Number(item.dataset.optionIndex)
+    if (index < 0 || index >= activeOptions.value.length) return
+    const option = activeOptions.value[index]
     if (getOptionDisabled(option, index)) return
     const selected = selectedValues.value.includes(getOptionValue(option))
     nextLength = selectedValues.value.length + (selected ? -1 : 1)
@@ -167,15 +183,15 @@ function guardLimitClick(event: MouseEvent | KeyboardEvent) {
 }
 function handleLabel(option, index) {
   // 如果customLabel是函数就执行customLabel的函数去处理label显示
-  if (typeof props.customLabel === 'function') {
-    return props.customLabel({ option, index, value: getOptionValue(option) })
+  if (typeof mergedProps.value.customLabel === 'function') {
+    return mergedProps.value.customLabel({ option, index, value: getOptionValue(option) })
   } else {
-    let res = props.type === 'simple' ? option : option[props.label]
+    let res = mergedProps.value.type === 'simple' ? option : option[mergedProps.value.label]
     return res
   }
 }
 const filteredAttrs = computed(() => {
-  const { label: _label, min: _min, max: _max, ...rest } = rootAttrs
+  const { label: _label, min: _min, max: _max, class: _class, style: _style, ...rest } = rootAttrs
   return rest
 })
 const checkboxModel = computed({
@@ -187,8 +203,10 @@ const checkboxModel = computed({
   },
 })
 
-const gapValues = computed(() => parseGap(props.gap, 8))
-const hasGap = computed(() => mergedProps.value.variant !== 'button' && props.gap !== '' && props.gap !== undefined)
+const gapValues = computed(() => parseGap(mergedProps.value.gap, 8))
+const hasGap = computed(
+  () => mergedProps.value.variant !== 'button' && mergedProps.value.gap !== '' && mergedProps.value.gap !== undefined,
+)
 const checkboxClass = computed(() => ({
   's-gap-checkbox': hasGap.value,
   's-checkbox--chenghua': mergedProps.value.theme === 'chenghua',
@@ -202,8 +220,12 @@ const checkboxClass = computed(() => ({
 <template>
   <div
     class="s-checkbox"
-    :class="checkboxClass"
-    :style="[style, hasGap ? { '--s-checkbox-gap-x': gapValues.x, '--s-checkbox-gap-y': gapValues.y } : undefined]"
+    :class="[checkboxClass, rootAttrs.class]"
+    :style="[
+      rootAttrs.style as any,
+      style,
+      hasGap ? { '--s-checkbox-gap-x': gapValues.x, '--s-checkbox-gap-y': gapValues.y } : undefined,
+    ]"
   >
     <span v-if="mergedProps.title || mergedProps.content" class="s-checkbox__title">
       <SCompTitle
@@ -229,7 +251,6 @@ const checkboxClass = computed(() => ({
         :class="checkAllClass"
         :size="mergedProps.size || undefined"
         :indeterminate="isIndeterminate"
-        v-bind="$attrs"
         :disabled="isDisabled || !selectableValues.length"
         @change="checkAllChange"
       >
@@ -248,24 +269,29 @@ const checkboxClass = computed(() => ({
         }"
         class="s-checkbox__wrapper"
       >
-        <slot>
+        <CheckboxSlotContent v-if="$slots.default" @options="slotOptions = $event">
+          <slot />
+        </CheckboxSlotContent>
+        <template v-else>
           <component
             :is="checkType"
-            v-bind="rootAttrs"
-            v-for="(item, index) in props.options"
+            v-for="(item, index) in mergedProps.options"
             :key="index"
             :size="mergedProps.size || undefined"
             :value="getOptionValue(item)"
-            :label="props.type === 'simple' ? item : item[props.label!]"
+            :label="mergedProps.type === 'simple' ? item : item[mergedProps.label!]"
             :disabled="getOptionDisabled(item, index)"
             class="s-checkbox__item"
             :data-option-index="index"
           >
-            <slot :name="props.type === 'simple' ? item : item.slot" v-bind="props.type === 'simple' ? {} : item">
+            <slot
+              :name="mergedProps.type === 'simple' ? item : item.slot"
+              v-bind="mergedProps.type === 'simple' ? {} : item"
+            >
               {{ handleLabel(item, index) }}
             </slot>
           </component>
-        </slot>
+        </template>
       </el-checkbox-group>
     </div>
   </div>
