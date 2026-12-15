@@ -106,14 +106,7 @@ watch(size, (val) => (val === 'disabled' ? (dynamicSize.value = 'default') : (dy
       >
         {{ size === 'disabled' ? '停止加载' : '加载中' }}
       </s-button>
-      <s-button
-        type="primary"
-        plain
-        :size="dynamicSize"
-        :disabled="size === 'disabled'"
-        :loading-icon="h('ep:eleme')"
-        :loading="size !== 'disabled'"
-      >
+      <s-button type="primary" plain :size="dynamicSize" :disabled="size === 'disabled'" :loading="size !== 'disabled'">
         {{ size === 'disabled' ? '停止加载' : '加载中' }}
       </s-button>
       <s-button type="primary" :size="dynamicSize" :disabled="size === 'disabled'" :loading="size !== 'disabled'">
@@ -148,10 +141,8 @@ watch(size, (val) => (val === 'disabled' ? (dynamicSize.value = 'default') : (dy
       </s-button>
       <s-button
         type="primary"
-        tag="a"
         :href="size === 'disabled' ? 'javascript:void(0);' : 'https://element-plus.org/zh-CN/component/button.html#tag'"
         :target="size === 'disabled' ? '_self' : '_blank'"
-        rel="noopener noreferrer"
         :size="dynamicSize"
         :disabled="size === 'disabled'"
       >

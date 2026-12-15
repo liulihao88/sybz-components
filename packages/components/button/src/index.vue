@@ -119,9 +119,8 @@ const buttonAttrs = computed(() => {
     round: mergedProps.value.round,
     disabled: mergedProps.value.disabled,
     ...normalizedAttrs,
-    tag: mergedProps.value.href ? 'a' : normalizedAttrs.tag,
-    href: mergedProps.value.href || normalizedAttrs.href,
-    target: mergedProps.value.href ? mergedProps.value.target : normalizedAttrs.target,
+    // 默认仍渲染成普通 button，href 只负责点击跳转。
+    role: normalizedAttrs.role ?? (mergedProps.value.href ? 'link' : undefined),
     style: [
       {
         ...processWidth(mergedProps.value.width),
@@ -162,9 +161,28 @@ const buttonClass = computed(() => ({
   's-button--sybz-gradient': mergedProps.value.theme === 'sybz' && mergedProps.value.variant === 'gradient',
 }))
 
+function navigateHref(evt: MouseEvent) {
+  const href = mergedProps.value.href
+  if (!href || evt.defaultPrevented) return
+
+  const target = mergedProps.value.target || '_self'
+  if (target === '_blank' || evt.ctrlKey || evt.metaKey) {
+    window.open(href, '_blank', 'noopener,noreferrer')
+    return
+  }
+
+  if (target === '_self') {
+    window.location.href = href
+    return
+  }
+
+  window.open(href, target)
+}
+
 const handleClick = (evt: MouseEvent) => {
   if (mergedProps.value.time === 0) {
     emits('click', evt)
+    navigateHref(evt)
     return
   }
 
@@ -172,6 +190,7 @@ const handleClick = (evt: MouseEvent) => {
   if (lastClickTime.value === null || now - lastClickTime.value >= mergedProps.value.time) {
     loading.value = true
     emits('click', evt)
+    navigateHref(evt)
     lastClickTime.value = now
 
     setTimeout(() => {
