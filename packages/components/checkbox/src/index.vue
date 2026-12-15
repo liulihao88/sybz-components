@@ -52,7 +52,7 @@ interface CheckboxProps extends SFieldTipProps {
   customLabel?: (context: CheckboxOptionContext) => any
   gap?: Gap
   theme?: SybzComponentTheme
-  size?: 'large' | 'default' | 'small'
+  size?: 'mini' | 'large' | 'default' | 'small'
 }
 
 const props = withDefaults(defineProps<CheckboxProps>(), {
@@ -77,6 +77,11 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
 })
 
 const mergedProps = useGlobalComponentConfig('checkbox', props)
+const normalizeSize = (size?: string): 'small' | 'default' | 'large' | undefined => {
+  if (size === 'mini') return 'small'
+  return size === 'small' || size === 'default' || size === 'large' ? size : undefined
+}
+const normalizedSize = computed(() => normalizeSize(mergedProps.value.size))
 const effectiveShowAll = computed(
   () => mergedProps.value.showAll ?? (mergedProps.value.min == null && mergedProps.value.max == null),
 )
@@ -131,8 +136,8 @@ const checkAllClass = computed(() => ({
   's-checkbox__all--none': !checkAll.value && !isIndeterminate.value,
   's-checkbox__all--indeterminate': isIndeterminate.value,
   's-checkbox__all--checked': checkAll.value && !isIndeterminate.value,
-  [`el-checkbox-button--${mergedProps.value.size}`]:
-    mergedProps.value.variant === 'button' && ['small', 'large'].includes(mergedProps.value.size),
+  [`el-checkbox-button--${normalizedSize.value}`]:
+    mergedProps.value.variant === 'button' && ['small', 'large'].includes(normalizedSize.value || ''),
 }))
 function checkLimit(nextLength: number) {
   const currentLength = selectedValues.value.length
@@ -213,6 +218,7 @@ const checkboxClass = computed(() => ({
   's-checkbox--shijingshan': mergedProps.value.theme === 'shijingshan',
   's-checkbox--sybz': mergedProps.value.theme === 'sybz',
   's-checkbox--button': mergedProps.value.variant === 'button',
+  's-checkbox--mini': mergedProps.value.size === 'mini',
   's-checkbox--show-all': effectiveShowAll.value,
 }))
 </script>
@@ -249,7 +255,7 @@ const checkboxClass = computed(() => ({
         :model-value="checkAll"
         class="s-checkbox__all"
         :class="checkAllClass"
-        :size="mergedProps.size || undefined"
+        :size="normalizedSize"
         :indeterminate="isIndeterminate"
         :disabled="isDisabled || !selectableValues.length"
         @change="checkAllChange"
@@ -265,7 +271,7 @@ const checkboxClass = computed(() => ({
         v-bind="{
           disabled: mergedProps.disabled,
           ...filteredAttrs,
-          size: mergedProps.size || undefined,
+          size: normalizedSize,
         }"
         class="s-checkbox__wrapper"
       >
@@ -277,7 +283,7 @@ const checkboxClass = computed(() => ({
             :is="checkType"
             v-for="(item, index) in mergedProps.options"
             :key="index"
-            :size="mergedProps.size || undefined"
+            :size="normalizedSize"
             :value="getOptionValue(item)"
             :label="mergedProps.type === 'simple' ? item : item[mergedProps.label!]"
             :disabled="getOptionDisabled(item, index)"
@@ -436,6 +442,43 @@ const checkboxClass = computed(() => ({
   :deep(.s-checkbox__wrapper .el-checkbox-button:first-child .el-checkbox-button__inner) {
     border-top-left-radius: 0 !important;
     border-bottom-left-radius: 0 !important;
+  }
+}
+
+.s-checkbox--mini {
+  :deep(.el-checkbox) {
+    height: 20px;
+    font-size: 12px;
+  }
+
+  :deep(.el-checkbox__inner) {
+    width: 12px;
+    height: 12px;
+  }
+
+  :deep(.el-checkbox__label) {
+    padding-left: 4px;
+    font-size: 12px;
+  }
+
+  :deep(.el-checkbox-button__inner) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 20px;
+    padding: 2px;
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  :deep(.el-checkbox.is-bordered) {
+    height: 20px;
+    padding: 0 4px 0 2px;
+  }
+
+  .s-checkbox__all-icon {
+    margin-right: 4px;
   }
 }
 

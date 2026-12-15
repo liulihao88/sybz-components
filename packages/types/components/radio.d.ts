@@ -16,7 +16,7 @@ type ElRadioGroupInstance = InstanceType<typeof ElRadioGroup>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/radio/home.html | 查看文档}
  *
- * clearable 开启后再次点击已选项按 valueOnClear 清空，支持值或函数，默认 undefined；s-radio 单选组件，itemAttrs 统一设置每项属性、class 和 style，支持全局 radio.itemAttrs，单项配置优先；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；普通 radio 的 gap 默认 16px，支持单值或 [水平, 垂直] 数组；button 忽略 gap、保持连续单行，超出时横向滚动。
+ * clearable 开启后再次点击已选项按 valueOnClear 清空，支持值或函数，默认 undefined；s-radio 单选组件，itemAttrs 统一设置每项属性、class 和 style，支持全局 radio.itemAttrs，单项配置优先；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；普通 radio 的 gap 默认 16px，支持单值或 [水平, 垂直] 数组；button 忽略 gap、保持连续单行，超出时横向滚动；size 支持 mini 紧凑尺寸。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus RadioGroup 的公开属性。
  */
@@ -45,6 +45,8 @@ export type SRadioComponent = {
       /** 左侧标题前显示必填星号；默认 false */
       required?: boolean
       compTitleStyle?: SybzRecord
+      /** 尺寸；mini 为紧凑尺寸 */
+      size?: SybzComponentSize | 'mini'
       type?: '' | 'boolean' | 'simple'
       variant?: 'radio' | 'button'
       options?: SRadioOption[]
@@ -67,6 +69,7 @@ export type SRadioComponent = {
       | 'required'
       | 'compTitleStyle'
       | 'theme'
+      | 'size'
       | 'type'
       | 'variant'
       | 'options'

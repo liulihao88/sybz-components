@@ -31,9 +31,9 @@ const checkboxProps = ref({
   />
   <s-radio
     v-model="checkboxProps.size"
-    :options="['small', 'default', 'large']"
+    :options="['mini', 'small', 'default', 'large']"
     simple
-    title="size：small / default / large，默认 default"
+    title="size：mini / small / default / large，默认 default"
     variant="button"
     size="small"
   />
@@ -58,7 +58,5 @@ const checkboxProps = ref({
     v-bind="checkboxProps"
     :options="['选项一', '选项二', '选项三', '选项四']"
     type="simple"
-    :max="3"
-    :min="1"
   />
 </template>

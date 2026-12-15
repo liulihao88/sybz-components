@@ -28,12 +28,6 @@ radio/other
 radio/disabled
 :::
 
-### 通常用法
-
-:::demo 展示通常用法配置。基础写法：`<s-radio v-model="value" :options="options" value="id" label="name" />`。属性：`options` 类型 `array`，默认值 `[]`；`value` 类型 `string / number / boolean`，默认值按组件配置。
-radio/options
-:::
-
 ### 使用type
 
 :::demo 展示 `type`。基础写法：`<s-radio v-model="value" type="boolean" />`。属性：`type` 可选 `'' / simple / boolean`，默认值 `''`。
@@ -89,7 +83,7 @@ radio/theme
 |         `options`          | 单选项列表，支持对象数组或基础值数组                                    | RadioItem[] / string[] / number[] / boolean[] | `[]`                               |
 |          `border`          | 是否显示边框                                                            | boolean                                       | `false`                            |
 |           `gap`            | 普通 radio 单值控制双向间距，数组按 `[x, y]` 分别控制；button 忽略      | string / number / 二元数组                    | 普通 radio：`16px`；button：不生效 |
-|           `size`           | 单选尺寸，支持顶层传入和全局默认配置                                    | `''` / `large` / `default` / `small`          | `''`                               |
+|           `size`           | 单选尺寸，支持顶层传入和全局默认配置；`mini` 为紧凑尺寸                 | `''` / `mini` / `large` / `default` / `small` | `''`                               |
 |          `value`           | 选项值字段名                                                            | string / number / boolean                     | `value`                            |
 |          `label`           | 选项展示字段名                                                          | string / number / boolean                     | `label`                            |
 |       `customLabel`        | 自定义显示内容，参数为 `{ option, index, value }`                       | `(context) => any`                            | -                                  |

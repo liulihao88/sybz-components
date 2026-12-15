@@ -316,7 +316,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'SCheckboxProps',
       description:
-        's-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘及全选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选只统计可选项，批量选中或清空保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组和 variant="checkbox|button"。',
+        's-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘及全选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选只统计可选项，批量选中或清空保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。',
       exportedComponentTypeName: 'SCheckboxComponent',
       publicPropsTypeName: 'SCheckboxPublicProps',
       useDefaultExportForGlobal: true,
@@ -834,7 +834,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'SRadioProps',
       description:
-        'clearable 开启后再次点击已选项按 valueOnClear 清空，支持值或函数，默认 undefined；s-radio 单选组件，itemAttrs 统一设置每项属性、class 和 style，支持全局 radio.itemAttrs，单项配置优先；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；普通 radio 的 gap 默认 16px，支持单值或 [水平, 垂直] 数组；button 忽略 gap、保持连续单行，超出时横向滚动。',
+        'clearable 开启后再次点击已选项按 valueOnClear 清空，支持值或函数，默认 undefined；s-radio 单选组件，itemAttrs 统一设置每项属性、class 和 style，支持全局 radio.itemAttrs，单项配置优先；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；普通 radio 的 gap 默认 16px，支持单值或 [水平, 垂直] 数组；button 忽略 gap、保持连续单行，超出时横向滚动；size 支持 mini 紧凑尺寸。',
       exportedComponentTypeName: 'SRadioComponent',
       publicPropsTypeName: 'SRadioPublicProps',
       useDefaultExportForGlobal: true,

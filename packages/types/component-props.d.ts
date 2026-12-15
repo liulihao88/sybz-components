@@ -537,6 +537,8 @@ export interface SCheckboxSelfProps<Option = SybzRecord> extends SFieldTipProps 
   /** 单值设置水平间距（垂直间距为 8px）；数组按 [水平, 垂直] 设置 */
   gap?: SFlexGap
   theme?: SybzComponentTheme
+  /** 尺寸；mini 为紧凑尺寸 */
+  size?: SybzComponentSize | 'mini'
 }
 
 export interface SCheckboxEmits {
@@ -1090,6 +1092,8 @@ export interface SRadioSelfProps<Option = SRadioItem> extends SFieldTipProps {
   required?: boolean
   compTitleStyle?: SybzRecord
   theme?: SybzComponentTheme
+  /** 尺寸；mini 为紧凑尺寸 */
+  size?: SybzComponentSize | 'mini'
   type?: '' | 'boolean' | 'simple'
   variant?: 'radio' | 'button'
   options?: SRadioOption[]

@@ -7,6 +7,7 @@ const radioProps = ref({
   clearable: false,
   valueOnClear: '',
   content: '请选择是否启用该功能',
+  size: 'default',
 })
 </script>
 
@@ -53,4 +54,14 @@ const radioProps = ref({
     :item-attrs="{ style: { width: '48px', padding: '4px 6px' } }"
     title="itemAttrs：每项属性，默认 {}"
   />
+  <s-title>
+    <s-radio
+      v-model="radioProps.size"
+      :options="['mini', 'small', 'default', 'large']"
+      variant="button"
+      title="size尺寸"
+      size="small"
+    ></s-radio>
+    <s-radio :size="radioProps.size" type="boolean" ml variant="button"></s-radio>
+  </s-title>
 </template>

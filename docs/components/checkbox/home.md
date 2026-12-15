@@ -75,7 +75,7 @@ checkbox/theme
 |       customLabel        | 自定义 label，参数为 `{ option, index, value }`                                            | function                                        | -                                  |
 |           gap            | 单值控制水平间距；数组按 `[x, y]` 控制水平和垂直间距                                       | boolean / string / number / 二元数组            | -                                  |
 |          theme           | 主题样式                                                                                   | `default` / `chenghua` / `shijingshan` / `sybz` | `default`                          |
-|           size           | 多选尺寸，支持顶层传入和全局默认配置                                                       | `''` / `large` / `default` / `small`            | `''`                               |
+|           size           | 多选尺寸，支持顶层传入和全局默认配置；`mini` 为紧凑尺寸                                    | `''` / `mini` / `large` / `default` / `small`   | `''`                               |
 
 ### 事件
 

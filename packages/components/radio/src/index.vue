@@ -30,7 +30,7 @@
           v-for="(item, index) in parseOptions"
           :key="getOptionKey(item, index)"
           v-bind="getOptionAttrs(item)"
-          :size="item.size ?? mergedProps.itemAttrs?.size ?? mergedProps.size ?? undefined"
+          :size="normalizeSize(item.size ?? mergedProps.itemAttrs?.size ?? mergedProps.size)"
           :label="item[mergedProps.label!]"
           :value="item[mergedProps.value!]"
           :border="item.border ?? mergedProps.itemAttrs?.border ?? mergedProps.border"
@@ -40,6 +40,7 @@
             item.class,
             {
               's-radio-button--empty': isEmptyButtonLabel(item, index),
+              's-radio-item--mini': (item.size ?? mergedProps.itemAttrs?.size ?? mergedProps.size) === 'mini',
               's-radio-item--width': (item.style?.width ?? mergedProps.itemAttrs?.style?.width) !== undefined,
               's-radio-item--padding': (item.style?.padding ?? mergedProps.itemAttrs?.style?.padding) !== undefined,
             },
@@ -76,7 +77,7 @@ interface RadioProps extends SFieldTipProps {
   required?: boolean
   compTitleStyle?: Record<string, any>
   theme?: SybzComponentTheme
-  size?: 'small' | 'default' | 'large'
+  size?: 'mini' | 'small' | 'default' | 'large'
   type?: 'boolean' | 'simple' | ''
   variant?: 'radio' | 'button'
   /** 统一透传给每个选项的属性；单项配置优先，style.width / padding 同时作用于按钮内容 */
@@ -154,10 +155,14 @@ const clearSelection = (event: MouseEvent | KeyboardEvent) => {
 const mergedProps = useGlobalComponentConfig('radio', props)
 const attrs = useAttrs()
 const { style } = useStyleProps()
+const normalizeSize = (size?: string): 'small' | 'default' | 'large' | undefined => {
+  if (size === 'mini') return 'small'
+  return size === 'small' || size === 'default' || size === 'large' ? size : undefined
+}
 const groupAttrs = computed(() => ({
   disabled: mergedProps.value.disabled,
   ...attrs,
-  size: mergedProps.value.size || undefined,
+  size: normalizeSize(mergedProps.value.size),
 }))
 const defaultRadioGap = 16
 const gapValue = computed(() => {
@@ -305,6 +310,7 @@ const radioClass = computed(() => {
     's-radio-box--shijingshan': mergedProps.value.theme === 'shijingshan',
     's-radio-box--sybz': mergedProps.value.theme === 'sybz',
     's-radio-box--button': mergedProps.value.variant === 'button',
+    's-radio-box--mini': mergedProps.value.size === 'mini',
     's-radio-box--border': Boolean(attrs.border ?? mergedProps.value.border),
   }
 })
@@ -405,6 +411,40 @@ const radioClass = computed(() => {
 .s-radio-box--button:is(.s-radio-box--sybz, .s-radio-box--shijingshan) {
   :deep(.el-radio-button.is-active.is-disabled .el-radio-button__inner) {
     color: var(--el-color-white);
+  }
+}
+
+.s-radio-box--mini,
+.s-radio-item--mini {
+  :deep(.el-radio) {
+    height: 20px;
+    font-size: 12px;
+  }
+
+  :deep(.el-radio__inner) {
+    width: 12px;
+    height: 12px;
+  }
+
+  :deep(.el-radio__label) {
+    padding-left: 4px;
+    font-size: 12px;
+  }
+
+  :deep(.el-radio-button__inner) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 20px;
+    padding: 2px;
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  :deep(.el-radio.is-bordered) {
+    height: 20px;
+    padding: 0 4px 0 2px;
   }
 }
 
