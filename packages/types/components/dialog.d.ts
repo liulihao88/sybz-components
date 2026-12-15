@@ -16,7 +16,7 @@ type ElDrawerInstance = InstanceType<typeof ElDrawer>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/dialog/home.html | 查看文档}
  *
- * s-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。
+ * s-dialog 弹框组件，headerActions 默认 false，启用后通过更多菜单原位最小化（保留遮罩与正文状态，最小化标题栏可拖拽）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Dialog/Drawer 的公开属性。
  */
@@ -33,6 +33,8 @@ export type SDialogComponent = {
     $props: {
       /** 是否按 HTML 字符串渲染，默认 true，推荐使用 Element Plus 同名写法 */
       dangerouslyUseHTMLString?: boolean
+      /** 标题栏更多操作，支持原位最小化 / 全屏；默认 false，仅 dialog 模式 */
+      headerActions?: boolean
       mode?: SDialogMode
       variant?: SDialogVariant
       target?: string
@@ -62,6 +64,7 @@ export type SDialogComponent = {
     } & Omit<
       ElDialogInstance['$props'],
       | 'dangerouslyUseHTMLString'
+      | 'headerActions'
       | 'mode'
       | 'variant'
       | 'target'
@@ -93,6 +96,7 @@ export type SDialogComponent = {
       Omit<
         ElDrawerInstance['$props'],
         | 'dangerouslyUseHTMLString'
+        | 'headerActions'
         | 'mode'
         | 'variant'
         | 'target'

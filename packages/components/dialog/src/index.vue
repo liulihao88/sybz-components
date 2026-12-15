@@ -11,12 +11,15 @@
         draggable: true,
         ...$attrs,
         class: panelClass,
-        style: [attrs.style, panelHeightStyle],
+        style: [attrs.style, panelHeightStyle, minimizedStyle],
+        fullscreen: isFullscreen,
+        ...(isMinimized ? { modal: true, lockScroll: true, draggable: false } : {}),
       }"
       @close="handleClose"
+      @closed="resetHeaderState"
     >
       <template #header>
-        <div class="s-dialog__header">
+        <div ref="headerRef" class="s-dialog__header" @mousedown.capture="handleMinimizedDrag">
           <span v-if="!mergedProps.hideHeaderIcon" class="s-dialog__header-icon-box">
             <slot name="headerIcon">
               <svg
@@ -63,6 +66,34 @@
               </span>
             </slot>
           </span>
+          <div
+            v-if="mergedProps.headerActions && !isDrawer"
+            class="s-dialog__window-actions"
+            :class="{ 'is-without-close': attrs.showClose === false || attrs['show-close'] === false }"
+            @mousedown.stop
+          >
+            <button
+              v-if="isMinimized"
+              type="button"
+              class="s-dialog__window-button"
+              title="恢复"
+              aria-label="恢复弹框"
+              @click="restoreDialog"
+            >
+              <SIcon icon="CopyDocument" :size="18" color="inherit" />
+            </button>
+            <ElDropdown v-else trigger="click" @command="handleWindowCommand">
+              <button type="button" class="s-dialog__window-button" title="更多操作" aria-label="弹框更多操作">
+                <SIcon icon="MoreFilled" :size="18" color="inherit" />
+              </button>
+              <template #dropdown>
+                <ElDropdownMenu>
+                  <ElDropdownItem command="minimize">最小化</ElDropdownItem>
+                  <ElDropdownItem command="fullscreen">{{ isFullscreen ? '还原窗口' : '全屏' }}</ElDropdownItem>
+                </ElDropdownMenu>
+              </template>
+            </ElDropdown>
+          </div>
         </div>
       </template>
       <div v-loading="mergedProps.loading" v-body-style="mergedProps.bodyStyle" :class="slotBoxClass">
@@ -111,12 +142,14 @@
 <script setup lang="ts">
 import { isSybzTheme } from '../../../utils/src/theme'
 import type { SDialogTheme, SybzComponentTheme } from '../../../types/component-props'
-import { ref, computed, useAttrs, onBeforeUnmount, onMounted } from 'vue'
+import { ref, computed, nextTick, watch, useAttrs, onBeforeUnmount, onMounted } from 'vue'
 import type { CSSProperties, Directive } from 'vue'
 import { getType, processWidth } from '@sybz-components/utils'
 import { resolveConfirmSemantic } from '@/utils/src/confirmSemantic'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
+import { ElDropdown, ElDropdownMenu, ElDropdownItem } from 'element-plus'
+import SIcon from '@/components/icon/src/index.vue'
 import SButton from '@/components/button/src/index.vue'
 import STag from '@/components/tag/src/index.vue'
 import RichTextContent from '@/components/utils/RichTextContent.vue'
@@ -156,6 +189,8 @@ function handleHeaderTextMouseDown(event: MouseEvent) {
   }
 }
 interface DialogProps {
+  /** 标题栏更多操作：最小化 / 全屏；默认 false，仅 dialog 模式 */
+  headerActions?: boolean
   /** 标题区域解析 HTML 和已注册组件标签，默认 true */
   dangerouslyUseHTMLString?: boolean
   modelValue?: boolean
@@ -221,6 +256,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   maximizeHeight: false,
   hideHeaderIcon: false,
   headerGradient: false,
+  headerActions: false,
 })
 const mergedProps = useGlobalComponentConfig('dialog', props)
 const { style } = useStyleProps()
@@ -275,7 +311,101 @@ const componentClass = computed(() => {
 const isDrawer = computed(() => mergedProps.value.mode === 'drawer')
 const dialogTitle = computed(() => confirmSemantic.value.title)
 const dialogConfirmText = computed(() => confirmSemantic.value.confirmButtonText)
-const isFullscreen = computed(() => attrs.fullscreen === true || attrs.fullscreen === '')
+const fullscreenOverride = ref<boolean>()
+const isFullscreen = computed(() => fullscreenOverride.value ?? (attrs.fullscreen === true || attrs.fullscreen === ''))
+const headerRef = ref<HTMLElement>()
+const isMinimized = ref(false)
+const minimizedStyle = ref<CSSProperties>()
+let savedTransform = ''
+let savedScroll: { element: HTMLElement; top: number; left: number }[] = []
+let stopMinimizedDrag: (() => void) | undefined
+function handleMinimizedDrag(event: MouseEvent) {
+  if (!isMinimized.value || event.button !== 0 || attrs.draggable === false) return
+  if (!(event.target instanceof Element) || event.target.closest('button, a, input, select, textarea, [role="button"]'))
+    return
+  const panel = headerRef.value?.closest<HTMLElement>('.el-dialog')
+  if (!panel) return
+  event.preventDefault()
+  event.stopPropagation()
+  stopMinimizedDrag?.()
+  const rect = panel.getBoundingClientRect()
+  const startX = event.clientX
+  const startY = event.clientY
+  const move = (next: MouseEvent) => {
+    minimizedStyle.value = {
+      ...minimizedStyle.value,
+      left: `${Math.max(0, Math.min(window.innerWidth - rect.width, rect.left + next.clientX - startX))}px`,
+      top: `${Math.max(0, Math.min(window.innerHeight - rect.height, rect.top + next.clientY - startY))}px`,
+    }
+  }
+  const stop = () => {
+    document.removeEventListener('mousemove', move)
+    document.removeEventListener('mouseup', stop)
+    window.removeEventListener('blur', stop)
+    stopMinimizedDrag = undefined
+  }
+  stopMinimizedDrag = stop
+  document.addEventListener('mousemove', move)
+  document.addEventListener('mouseup', stop)
+  window.addEventListener('blur', stop)
+}
+function minimizeDialog() {
+  const panel = headerRef.value?.closest<HTMLElement>('.el-dialog')
+  if (!panel) return
+  const rect = panel.getBoundingClientRect()
+  savedTransform = panel.style.transform
+  savedScroll = Array.from(panel.querySelectorAll<HTMLElement>('.el-dialog__body, .el-dialog__body *'))
+    .filter((element) => element.scrollTop !== 0 || element.scrollLeft !== 0)
+    .map((element) => ({ element, top: element.scrollTop, left: element.scrollLeft }))
+  minimizedStyle.value = {
+    position: 'fixed',
+    top: `${rect.top}px`,
+    left: `${rect.left}px`,
+    width: `${rect.width}px`,
+    margin: 0,
+    transform: 'none',
+  }
+  isMinimized.value = true
+  void nextTick(() => headerRef.value?.querySelector<HTMLButtonElement>('.s-dialog__window-button')?.focus())
+}
+function restoreDialog() {
+  stopMinimizedDrag?.()
+  isMinimized.value = false
+  minimizedStyle.value = undefined
+  void nextTick(() => {
+    const panel = headerRef.value?.closest<HTMLElement>('.el-dialog')
+    if (panel) panel.style.transform = savedTransform
+    for (const { element, top, left } of savedScroll) {
+      element.scrollTop = top
+      element.scrollLeft = left
+    }
+    savedScroll = []
+    headerRef.value?.querySelector<HTMLButtonElement>('.s-dialog__window-button')?.focus()
+  })
+}
+function handleWindowCommand(command: string) {
+  if (command === 'minimize') minimizeDialog()
+  else if (command === 'fullscreen') fullscreenOverride.value = !isFullscreen.value
+}
+function resetHeaderState() {
+  stopMinimizedDrag?.()
+  isMinimized.value = false
+  minimizedStyle.value = undefined
+  fullscreenOverride.value = undefined
+  savedTransform = ''
+  savedScroll = []
+}
+watch(
+  () => mergedProps.value.headerActions,
+  (value) => {
+    if (!value && isMinimized.value) restoreDialog()
+  },
+)
+watch(
+  () => mergedProps.value.mode,
+  () => resetHeaderState(),
+)
+
 const panelWidth = computed(() => processWidth(mergedProps.value.width, true))
 const panelHeight = computed(() => processWidth(mergedProps.value.height, true))
 const hasPanelHeight = computed(() => !!panelHeight.value && !isFullscreen.value)
@@ -302,6 +432,8 @@ const defaultPanelAttrs = computed(() => {
 const panelClass = computed(() => {
   return [
     's-dialog',
+    isMinimized.value ? 's-dialog--minimized' : '',
+    mergedProps.value.headerActions && !isDrawer.value ? 's-dialog--window-actions' : '',
     componentClass.value,
     attrs.class,
     mergedShowFooter.value ? 's-dialog--has-footer' : '',
@@ -443,7 +575,7 @@ function hasOpenPopper() {
 // 只有当弹框打开时, 且按的是回车键, 且回车没有被输入框、按钮、展开的弹层等占用时, 才走confirm
 // 用 keydown 而不是 keypress: 输入法组词状态(isComposing)在 keydown 上更可靠, 且能识别业务代码的 preventDefault
 function onkeydown(event: KeyboardEvent) {
-  if (mergedProps.value.modelValue !== true || event.code !== 'Enter') {
+  if (isMinimized.value || mergedProps.value.modelValue !== true || event.code !== 'Enter') {
     return
   }
   if (!mergedProps.value.enableConfirm || confirmButtonLoading.value) {
@@ -470,6 +602,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  stopMinimizedDrag?.()
   document.removeEventListener('keydown', onkeydown)
 })
 </script>
@@ -570,7 +703,7 @@ onBeforeUnmount(() => {
   }
 
   :deep(.el-dialog__header) {
-    padding-right: 40px;
+    padding-right: var(--s-dialog-header-right-padding, 40px);
   }
 
   :deep(.el-drawer__header) {
@@ -852,7 +985,7 @@ onBeforeUnmount(() => {
   }
 
   > .el-dialog__header {
-    padding: 10px 40px 10px 16px;
+    padding: 10px var(--s-dialog-header-right-padding, 40px) 10px 16px;
     border-bottom: 0;
     font-weight: 700;
   }
@@ -949,6 +1082,66 @@ onBeforeUnmount(() => {
     .el-dialog__close {
       color: #ffffff;
     }
+  }
+}
+
+.s-dialog__panel.s-dialog--window-actions {
+  --s-dialog-header-right-padding: 104px;
+}
+.s-dialog__panel > .el-dialog__header {
+  position: relative;
+}
+.s-dialog__window-actions {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 60px;
+  z-index: 1;
+  &.is-without-close {
+    right: 16px;
+  }
+}
+.s-dialog__window-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--el-text-color-secondary);
+  cursor: pointer;
+  &:hover {
+    background: var(--el-fill-color-light);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--el-color-primary);
+    outline-offset: -2px;
+  }
+  .s-icon {
+    color: inherit;
+  }
+}
+.s-dialog--header-gradient .s-dialog__window-button,
+.s-dialog--delete .s-dialog__window-button,
+.s-dialog--warning .s-dialog__window-button {
+  color: #fff;
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+.s-dialog__panel.el-dialog.s-dialog--minimized {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  .s-dialog__header {
+    cursor: move;
+  }
+  > .el-dialog__body,
+  > .el-dialog__footer {
+    display: none !important;
   }
 }
 </style>

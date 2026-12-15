@@ -379,6 +379,8 @@ export type SDialogTheme = SybzComponentTheme | 'norm' | 'norm16' | 'simple'
 export type SDialogHandler = string | ((...args: any[]) => any)
 
 export interface SDialogSelfProps extends SHtmlStringProps {
+  /** 标题栏更多操作，支持原位最小化 / 全屏；默认 false，仅 dialog 模式 */
+  headerActions?: boolean
   mode?: SDialogMode
   variant?: SDialogVariant
   target?: string
