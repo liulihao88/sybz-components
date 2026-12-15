@@ -7,7 +7,8 @@ function btnClick() {
 const a = ref(33)
 const isShow = ref(false)
 const confirmLoading = ref(false)
-const appendText = ref('')
+const htmlEnabled = ref(true)
+const appendText = ref('附加 <s-tag>草稿</s-tag>')
 const bodyPadding = ref('默认')
 async function cusConfirm() {
   console.log(`***** 点我作甚  10行 docs/examples/SDialog/usually.vue  15:06:26`)
@@ -29,7 +30,20 @@ function delay(delay = 0, fn = () => {}) {
 </script>
 
 <template>
-  <s-radio v-model="appendText" :options="['', '草稿', '已发布']" type="simple" title="append（默认空字符串）" />
+  <s-radio
+    v-model="htmlEnabled"
+    :options="[true, false]"
+    simple
+    variant="button"
+    size="small"
+    title="dangerouslyUseHTMLString（默认 true）"
+  />
+  <s-radio
+    v-model="appendText"
+    :options="['', '草稿', '附加 <s-tag>草稿</s-tag>']"
+    type="simple"
+    title="append（默认空字符串）"
+  />
   <s-radio
     v-model="bodyPadding"
     :options="['默认', '0', '24px']"
@@ -40,10 +54,11 @@ function delay(delay = 0, fn = () => {}) {
   <s-dialog
     ref="dialogRef"
     v-model="isShow"
-    append="appendText"
+    :append="appendText"
     :body-style="bodyPadding === '默认' ? {} : { padding: bodyPadding }"
-    sub-title="subTitle: 我是底部subTitle"
-    title="常用的dialog"
+    sub-title="副标题 <s-tag type='success'>可用</s-tag>"
+    title="常用 dialog <s-tag>标签</s-tag>"
+    :dangerouslyUseHTMLString="htmlEnabled"
     append-to-body
     width="80%"
     :close-on-click-modal="false"

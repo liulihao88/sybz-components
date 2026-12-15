@@ -41,14 +41,25 @@
             <slot name="header">
               <span class="s-dialog__header-title-row">
                 <span class="s-dialog__header-title">
-                  {{ dialogTitle }}
+                  <RichTextContent
+                    v-if="mergedProps.dangerouslyUseHTMLString"
+                    :html="dialogTitle"
+                    :theme="dialogButtonTheme"
+                  />
+                  <template v-else>{{ dialogTitle }}</template>
                 </span>
                 <span v-if="$slots.append || mergedProps.append" class="s-dialog__header-append">
-                  <slot name="append">{{ mergedProps.append }}</slot>
+                  <RichTextContent v-if="mergedProps.dangerouslyUseHTMLString" :theme="dialogButtonTheme">
+                    <slot name="append">{{ mergedProps.append }}</slot>
+                  </RichTextContent>
+                  <slot v-else name="append">{{ mergedProps.append }}</slot>
                 </span>
               </span>
               <span v-if="$slots['sub-title'] || mergedProps.subTitle" class="s-dialog__header-sub-title">
-                <slot name="sub-title"><SafeHtml :html="mergedProps.subTitle" :theme="dialogButtonTheme" /></slot>
+                <RichTextContent v-if="mergedProps.dangerouslyUseHTMLString" :theme="dialogButtonTheme">
+                  <slot name="sub-title">{{ mergedProps.subTitle }}</slot>
+                </RichTextContent>
+                <slot v-else name="sub-title">{{ mergedProps.subTitle }}</slot>
               </span>
             </slot>
           </span>
@@ -108,7 +119,7 @@ import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import SButton from '@/components/button/src/index.vue'
 import STag from '@/components/tag/src/index.vue'
-import SafeHtml from '@/components/utils/SafeHtml.vue'
+import RichTextContent from '@/components/utils/RichTextContent.vue'
 
 defineOptions({
   name: 'SDialog',
@@ -145,13 +156,15 @@ function handleHeaderTextMouseDown(event: MouseEvent) {
   }
 }
 interface DialogProps {
+  /** 标题区域解析 HTML 和已注册组件标签，默认 true */
+  dangerouslyUseHTMLString?: boolean
   modelValue?: boolean
   mode?: 'dialog' | 'drawer'
   variant?: 'default' | 'delete' | 'warning'
   target?: string | number
   title?: string
   subTitle?: string
-  /** 主标题后的纯文本；append 插槽优先 */
+  /** 主标题追加内容，支持 HTML / 组件标签；append 插槽优先 */
   append?: string
   width?: string | number | boolean
   w?: string | number | boolean
@@ -183,6 +196,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   mode: 'dialog',
   variant: 'default',
   target: undefined,
+  dangerouslyUseHTMLString: true,
   subTitle: '',
   append: '',
   width: '',

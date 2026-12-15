@@ -16,7 +16,7 @@ type ElDrawerInstance = InstanceType<typeof ElDrawer>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/dialog/home.html | 查看文档}
  *
- * s-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性；subTitle 使用 SafeHtml 渲染且 sub-title 插槽优先；并支持 append、height、bodyStyle、loading 和 maximizeHeight 等扩展属性。
+ * s-dialog 弹框组件，支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；并支持 append、height、bodyStyle、loading 和 maximizeHeight 等扩展属性。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Dialog/Drawer 的公开属性。
  */
@@ -31,12 +31,14 @@ export type SDialogComponent = {
   install: (app: import('vue').App) => void
   new <SDialog文档 = 'https://liulihao88.github.io/sybz-components/components/dialog/home.html'>(): {
     $props: {
+      /** 是否按 HTML 字符串渲染，默认 true，推荐使用 Element Plus 同名写法 */
+      dangerouslyUseHTMLString?: boolean
       mode?: SDialogMode
       variant?: SDialogVariant
       target?: string
       title?: string
       subTitle?: string
-      /** 主标题后的纯文本，默认空字符串；append 插槽优先 */
+      /** 主标题追加内容，支持 HTML / 组件标签，默认空字符串；append 插槽优先 */
       append?: string
       cancel?: SDialogHandler
       cancelText?: string
@@ -57,6 +59,7 @@ export type SDialogComponent = {
       hideHeaderIcon?: boolean
     } & Omit<
       ElDialogInstance['$props'],
+      | 'dangerouslyUseHTMLString'
       | 'mode'
       | 'variant'
       | 'target'
@@ -86,6 +89,7 @@ export type SDialogComponent = {
     > &
       Omit<
         ElDrawerInstance['$props'],
+        | 'dangerouslyUseHTMLString'
         | 'mode'
         | 'variant'
         | 'target'

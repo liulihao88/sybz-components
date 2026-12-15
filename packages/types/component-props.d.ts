@@ -378,13 +378,13 @@ export type SDialogVariant = 'default' | 'delete' | 'warning'
 export type SDialogTheme = SybzComponentTheme | 'norm' | 'norm16' | 'simple'
 export type SDialogHandler = string | ((...args: any[]) => any)
 
-export interface SDialogSelfProps {
+export interface SDialogSelfProps extends SHtmlStringProps {
   mode?: SDialogMode
   variant?: SDialogVariant
   target?: string
   title?: string
   subTitle?: string
-  /** 主标题后的纯文本，默认空字符串；append 插槽优先 */
+  /** 主标题追加内容，支持 HTML / 组件标签，默认空字符串；append 插槽优先 */
   append?: string
   width?: string | number | boolean
   w?: string | number | boolean
