@@ -65,13 +65,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/button/home.html | 查看文档}
      *
-     * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角与 ghost 幽灵按钮。
+     * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角、ghost 幽灵按钮和 mini 紧凑尺寸（高度 20px、padding 2px）。
      */
     SButton: (typeof import('./types/components/button'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/button/home.html | 查看文档}
      *
-     * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角与 ghost 幽灵按钮。
+     * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角、ghost 幽灵按钮和 mini 紧凑尺寸（高度 20px、padding 2px）。
      */
     's-button': (typeof import('./types/components/button'))['default']
     /**
@@ -513,13 +513,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/tabs/home.html | 查看文档}
      *
-     * s-tabs 标签页组件，modelValue 支持 string / number / boolean / null / undefined，并支持 capsule、capsule-theme 类型、主题、尺寸、width/height 及其 w/h 缩写、headerMargin，以及头部右侧的 extra 属性和插槽。
+     * s-tabs 标签页组件，modelValue 支持 string / number / boolean / null / undefined，并支持 capsule、capsule-theme 类型、主题、mini/small/default/large 尺寸、width/height 及其 w/h 缩写、headerMargin，以及头部右侧的 extra 属性和插槽。
      */
     STabs: (typeof import('./types/components/tabs'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/tabs/home.html | 查看文档}
      *
-     * s-tabs 标签页组件，modelValue 支持 string / number / boolean / null / undefined，并支持 capsule、capsule-theme 类型、主题、尺寸、width/height 及其 w/h 缩写、headerMargin，以及头部右侧的 extra 属性和插槽。
+     * s-tabs 标签页组件，modelValue 支持 string / number / boolean / null / undefined，并支持 capsule、capsule-theme 类型、主题、mini/small/default/large 尺寸、width/height 及其 w/h 缩写、headerMargin，以及头部右侧的 extra 属性和插槽。
      */
     's-tabs': (typeof import('./types/components/tabs'))['default']
     /**

@@ -21,7 +21,7 @@ export interface SButtonSelfProps {
   /** 主题按钮变体 */
   variant?: '' | 'outline' | 'gradient'
   /** 按钮尺寸 */
-  size?: 'small' | 'default' | 'large'
+  size?: 'mini' | 'small' | 'default' | 'large'
   /** 是否显示为圆角按钮 */
   round?: boolean
   /** 按钮宽度，数字会按工具方法补单位 */

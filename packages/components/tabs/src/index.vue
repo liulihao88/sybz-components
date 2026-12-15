@@ -183,6 +183,14 @@ const handleMouseEnter = (tabVal: string) => {
     margin: var(--s-tabs-header-margin);
   }
 
+  &.s-tabs-box--size-mini {
+    --s-tabs-item-height: 24px;
+    --s-tabs-item-padding-x: 8px;
+    --s-tabs-font-size: 12px;
+    --s-tabs-icon-size: 14px;
+    --s-tabs-label-gap: 2px;
+  }
+
   &.s-tabs-box--size-small {
     --s-tabs-item-height: 32px;
     --s-tabs-item-padding-x: 12px;
@@ -351,6 +359,16 @@ const handleMouseEnter = (tabVal: string) => {
 
   &.s-tabs-box--capsule-theme {
     --s-tabs-capsule-radius: var(--s-theme-radius, 8px);
+  }
+
+  &.s-tabs-box--size-mini {
+    --s-tabs-capsule-height: 32px;
+    --s-tabs-capsule-padding-x: 10px;
+    --s-tabs-capsule-font-size: 12px;
+    --s-tabs-capsule-icon-size: 14px;
+    --s-tabs-capsule-label-gap: 4px;
+    --s-tabs-capsule-item-gap: 2px;
+    --s-tabs-capsule-outer-gap: 2px;
   }
 
   &.s-tabs-box--size-small {

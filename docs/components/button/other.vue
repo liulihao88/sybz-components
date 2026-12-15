@@ -55,6 +55,7 @@ watch(size, (val) => (val === 'disabled' ? (dynamicSize.value = 'default') : (dy
             <el-radio value="large">大尺寸</el-radio>
             <el-radio value="default">默认尺寸</el-radio>
             <el-radio value="small">小尺寸</el-radio>
+            <el-radio value="mini">最小尺寸</el-radio>
             <el-radio value="disabled">禁用</el-radio>
           </el-radio-group>
         </el-space>

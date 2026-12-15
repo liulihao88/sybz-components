@@ -51,7 +51,7 @@ interface SButtonSelfProps {
   dangerouslyUseHTMLString?: boolean
   theme?: SybzComponentTheme
   variant?: '' | 'outline' | 'gradient'
-  size?: 'small' | 'default' | 'large'
+  size?: 'mini' | 'small' | 'default' | 'large'
   round?: boolean
   width?: string | number | boolean
   w?: string | number | boolean
@@ -97,6 +97,7 @@ const loading = ref(false)
 
 const buttonAttrs = computed(() => {
   const normalizedAttrs = { ...attrs }
+  const isMini = mergedProps.value.size === 'mini'
   if (callerScopeId) normalizedAttrs[callerScopeId] = ''
   const buttonHeight = processWidth(mergedProps.value.height, true)
 
@@ -114,7 +115,7 @@ const buttonAttrs = computed(() => {
 
   return {
     loading: loading.value,
-    size: mergedProps.value.size || undefined,
+    size: isMini ? 'small' : mergedProps.value.size || undefined,
     round: mergedProps.value.round,
     disabled: mergedProps.value.disabled,
     ...normalizedAttrs,
@@ -126,6 +127,16 @@ const buttonAttrs = computed(() => {
         ...processWidth(mergedProps.value.width),
         height: buttonHeight,
         minHeight: buttonHeight,
+        ...(isMini
+          ? {
+              '--el-button-size': '20px',
+              height: buttonHeight || '20px',
+              minHeight: buttonHeight || '20px',
+              padding: '2px',
+              fontSize: '12px',
+              lineHeight: '1',
+            }
+          : {}),
       },
       normalizedAttrs.style,
       style.value,
@@ -136,6 +147,7 @@ const buttonAttrs = computed(() => {
 const buttonClass = computed(() => ({
   's-button--theme': mergedProps.value.theme !== 'default',
   's-button--hover-animation': mergedProps.value.hoverAnimation,
+  's-button--mini': mergedProps.value.size === 'mini',
   's-button--ghost': mergedProps.value.ghost,
   's-button--icon-end': mergedProps.value.iconPlacement === 'end',
   's-button--chenghua': mergedProps.value.theme === 'chenghua',

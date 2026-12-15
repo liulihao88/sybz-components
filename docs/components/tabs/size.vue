@@ -17,6 +17,12 @@ const navList = [
 
 <template>
   <div class="tabs-size-demo">
+    <s-tabs :options="navList" size="mini">
+      <template #sys>系统服务</template>
+      <template #base>基础服务</template>
+      <template #task>高级定时</template>
+    </s-tabs>
+
     <s-tabs :options="navList" size="small">
       <template #sys>系统服务</template>
       <template #base>基础服务</template>

@@ -30,13 +30,13 @@ tabs/theme
 
 ### 尺寸
 
-:::demo 展示尺寸配置。基础写法：`<s-tabs :options="navList" size="small"></s-tabs>`。属性：`size` 可选 `'' / small / default / large`，默认值 `default`。
+:::demo 展示尺寸配置。基础写法：`<s-tabs :options="navList" size="small"></s-tabs>`。属性：`size` 可选 `mini / small / default / large`，默认值 `default`。
 tabs/size
 :::
 
 ### 胶囊类型
 
-:::demo 展示胶囊类型切换，激活胶囊会从当前项平滑滑动到目标项。基础写法：`<s-tabs v-model="defaultActiveTab" :options="navList" type="capsule"></s-tabs>`。属性：`type` 可选 `'' / capsule / card / border-card`，默认值 `''`；`size` 可选 `small / default / large`，默认值 `default`。
+:::demo 展示胶囊类型切换，激活胶囊会从当前项平滑滑动到目标项。基础写法：`<s-tabs v-model="defaultActiveTab" :options="navList" type="capsule"></s-tabs>`。属性：`type` 可选 `'' / capsule / card / border-card`，默认值 `''`；`size` 可选 `mini / small / default / large`，默认值 `default`。
 tabs/capsule
 :::
 
@@ -110,7 +110,7 @@ tabs/height
 |   `trigger`    | 切换触发方式，支持 `click` / `hover`                                        | string                                          | `click`                            |
 |     `type`     | 标签类型，支持 `capsule` 和 Element Plus 原生 `card` / `border-card` 等类型 | string                                          | 按内部组件或 Element Plus 对应属性 |
 |    `theme`     | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`              | `default` / `chenghua` / `shijingshan` / `sybz` | `default`                          |
-|     `size`     | 尺寸，支持 `small` / `default` / `large`                                    | string                                          | `default`                          |
+|     `size`     | 尺寸，支持 `mini` / `small` / `default` / `large`                           | string                                          | `default`                          |
 |    `width`     | 组件宽度，数字按 px 处理                                                    | string / number                                 | `''`                               |
 |    `height`    | 组件高度，数字按 px 处理，也支持 `100%` 等 CSS 高度                         | string / number                                 | `''`                               |
 | `headerMargin` | 页签头部外边距，数字按 px 处理，也支持完整 CSS margin                       | string / number                                 | `undefined`                        |

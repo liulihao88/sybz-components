@@ -286,8 +286,8 @@ export interface SButtonSelfProps extends SHtmlStringProps {
   hoverAnimation?: boolean
   /** 主题按钮变体 */
   variant?: '' | 'outline' | 'gradient'
-  /** 按钮尺寸 */
-  size?: SybzComponentSize
+  /** 按钮尺寸；mini 为紧凑尺寸 */
+  size?: SybzComponentSize | 'mini'
   /** 按钮宽度，数字会按工具方法补单位 */
   width?: string | number | boolean
   w?: string | number | boolean
@@ -1385,7 +1385,7 @@ export interface STabsSelfProps {
   trigger?: 'click' | 'hover'
   type?: '' | 'capsule' | 'capsule-theme' | TabsPropsPublic['type']
   theme?: SybzComponentTheme
-  size?: 'small' | 'default' | 'large'
+  size?: 'mini' | 'small' | 'default' | 'large'
   width?: string | number | boolean
   w?: string | number | boolean
   height?: string | number | boolean

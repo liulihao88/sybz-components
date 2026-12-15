@@ -16,11 +16,11 @@
 button/base
 :::
 
-### 其他属性（round 默认值：false）
+### other
 
 基础写法：`<s-button round type="primary">圆角按钮</s-button>`。切换 `round` 可直接比较普通按钮和圆角按钮，也可切换尺寸、禁用及其他按钮形态。
 
-:::demo 展示按钮常用属性。`round` 可选 `true / false`，默认值 `false`；`size` 可选 `small / default / large`，默认值 `default`；`disabled`、`plain`、`circle`、`link`、`text`、`bg` 可选 `true / false`，默认值均为 `false`。
+:::demo 展示按钮常用属性。`round` 可选 `true / false`，默认值 `false`；`size` 可选 `mini / small / default / large`，默认值 `default`；`disabled`、`plain`、`circle`、`link`、`text`、`bg` 可选 `true / false`，默认值均为 `false`。
 button/other
 :::
 
@@ -104,7 +104,7 @@ button/href
 | `dangerouslyUseHTMLString` | 是否将 `content` 按 HTML 字符串渲染                   | boolean                                                         | `true`    |
 |          `theme`           | 主题样式                                              | `'default' \| 'chenghua' \| 'shijingshan' \| 'sybz' \| 'gulou'` | `default` |
 |         `variant`          | 主题样式变体                                          | `'' \| 'outline' \| 'gradient'`                                 | `default` |
-|           `size`           | 按钮尺寸（高度 32px / 40px / 48px）                   | `'small' \| 'default' \| 'large'`                               | `default` |
+|           `size`           | 按钮尺寸；`mini` 高度 20px、padding 2px               | `'mini' \| 'small' \| 'default' \| 'large'`                     | `default` |
 |          `round`           | 是否显示为圆角按钮                                    | boolean                                                         | `false`   |
 |          `width`           | 按钮宽度，支持 `processWidth` 写法                    | string / number                                                 | `''`      |
 |          `height`          | 按钮高度，支持 `processWidth` 写法                    | string / number                                                 | `''`      |
