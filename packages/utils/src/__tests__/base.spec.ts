@@ -592,6 +592,15 @@ describe('base utils', () => {
     expect(calls[calls.length - 1][0]).toBe(message)
   })
 
+  it('uses a plain confirm header by default and opts into gradient without forwarding custom options', async () => {
+    const calls = elementPlusMocks.confirm.mock.calls as unknown as [unknown, Record<string, any>][]
+    await confirm('默认标题栏')
+    expect(calls[calls.length - 1][1].customClass).not.toContain('s-message-box--header-gradient')
+    await confirm('渐变标题栏', { headerGradient: true })
+    expect(calls[calls.length - 1][1].customClass).toContain('s-message-box--header-gradient')
+    expect(calls[calls.length - 1][1]).not.toHaveProperty('headerGradient')
+  })
+
   it('opens confirm with default, theme and append target options', async () => {
     const appendTarget = document.createElement('div')
     appendTarget.id = 'dialogRoot'

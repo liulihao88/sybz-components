@@ -205,6 +205,8 @@ type AppRootElement = Element & {
 }
 
 export interface ConfirmCustomOptions {
+  /** 主题色渐变标题栏；默认 false（白色） */
+  headerGradient?: boolean
   /**
    * 确认框语义样式。
    */
@@ -1915,6 +1917,7 @@ export function confirm(
     message: _message,
     theme = utilsConfig.theme,
     variant = 'default',
+    headerGradient = false,
     target,
     customClass,
     confirmButtonClass,
@@ -1956,6 +1959,7 @@ export function confirm(
     appContext: resolvedAppContext,
     customClass: _mergeClassNames(
       's-message-box--selectable-title',
+      headerGradient && 's-message-box--header-gradient',
       isChenghuaTheme && CHENGHUA_CONFIRM_BOX_CLASS,
       isShijingshanTheme && SHIJINGSHAN_CONFIRM_BOX_CLASS,
       isSybzTheme && SYBZ_CONFIRM_BOX_CLASS,

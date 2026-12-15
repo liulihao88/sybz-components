@@ -1,0 +1,73 @@
+// Confirm 与 Dialog 一致：默认浅色标题栏，显式开启主题色渐变。
+@mixin s-message-box-header($prefix) {
+  .el-message-box__header {
+    position: relative;
+    box-sizing: border-box;
+    text-align: left;
+    padding: 14px 56px 14px 16px;
+    border-bottom: 0;
+    background: var(--s-#{$prefix}-card-bg, var(--el-bg-color));
+  }
+  .el-message-box__header.show-close {
+    padding-right: 56px;
+  }
+  .el-message-box__title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--s-#{$prefix}-text, var(--el-text-color-primary));
+  }
+  .el-message-box__headerbtn {
+    top: 8px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--s-#{$prefix}-radius, var(--el-border-radius-base));
+    .el-message-box__close {
+      color: var(--s-#{$prefix}-text-muted, var(--el-text-color-secondary));
+      font-size: 22px;
+    }
+    &:hover,
+    &:focus {
+      background: var(--s-#{$prefix}-primary-soft, var(--el-color-primary-light-9));
+      .el-message-box__close {
+        color: var(--s-#{$prefix}-primary, var(--el-color-primary));
+      }
+    }
+  }
+  .el-message-box__btns {
+    border-top: 0;
+  }
+  &:not(.s-message-box--header-gradient, .s-message-box--delete, .s-message-box--warning) .el-message-box__content {
+    padding-top: 0;
+  }
+  &:is(.s-message-box--header-gradient, .s-message-box--delete, .s-message-box--warning) .el-message-box__content {
+    padding-top: 16px;
+  }
+  &.s-message-box--header-gradient {
+    .el-message-box__header {
+      background: linear-gradient(
+        90deg,
+        var(--s-#{$prefix}-primary, var(--el-color-primary)) 0%,
+        var(--s-#{$prefix}-primary-hover, var(--el-color-primary-dark-2)) 100%
+      );
+    }
+    .el-message-box__title {
+      color: #fff;
+    }
+    .el-message-box__headerbtn .el-message-box__close {
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .el-message-box__headerbtn:hover,
+    .el-message-box__headerbtn:focus {
+      background: rgba(255, 255, 255, 0.14);
+      .el-message-box__close {
+        color: #fff;
+      }
+    }
+  }
+}

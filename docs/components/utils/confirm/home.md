@@ -48,6 +48,8 @@ utils/confirm/test
 
 正文默认支持 HTML 和已注册的组件标签，例如 `confirm('确定删除 <s-tag type="danger">当前记录</s-tag> 吗？')`；设置 `dangerouslyUseHTMLString: false` 按纯文本显示，组件事件通过 `handlers` 映射回调。
 
+默认使用白色标题栏，无上下分隔线；传 `headerGradient: true` 恢复主题色渐变标题栏。标题中的组件保留自身样式。
+
 ### 调用形式
 
 ```ts

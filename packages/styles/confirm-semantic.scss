@@ -1,3 +1,25 @@
+@import './themes/shared/message-box-header.scss';
+
+.s-message-box--selectable-title:not(.s-message-box--chenghua, .s-message-box--shijingshan, .s-message-box--sybz) {
+  width: 512px;
+  max-width: calc(100vw - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--el-border-radius-base, 8px);
+  overflow: hidden;
+  background: var(--el-bg-color, #fff);
+
+  @include s-message-box-header('default');
+
+  .el-message-box__content {
+    padding: 16px;
+  }
+
+  .el-message-box__btns {
+    padding: 10px 16px 16px;
+  }
+}
+
 .s-message-box--selectable-title.is-draggable .el-message-box__title > span {
   cursor: text;
   user-select: text;

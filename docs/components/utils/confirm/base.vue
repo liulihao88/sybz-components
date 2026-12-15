@@ -5,6 +5,10 @@ const base = () => {
   confirm('确定要执行此操作吗？', { confirmButtonClass: '', cancelButtonClass: '' })
 }
 
+const useGradient = () => {
+  confirm('使用原来的渐变标题栏', { headerGradient: true })
+}
+
 const useHtml = () => {
   confirm({
     message:
@@ -32,6 +36,7 @@ const warningConfirm = () => {
 <template>
   <div>
     <el-button type="primary" @click="base">基础用法</el-button>
+    <s-button @click="useGradient">渐变标题栏（headerGradient 默认 false）</s-button>
     <el-button type="primary" @click="useHtml">使用html</el-button>
     <el-button type="danger" @click="deleteConfirm">删除确认</el-button>
     <el-button type="warning" @click="warningConfirm">警告确认</el-button>
