@@ -357,11 +357,16 @@ function minimizeDialog() {
   savedScroll = Array.from(panel.querySelectorAll<HTMLElement>('.el-dialog__body, .el-dialog__body *'))
     .filter((element) => element.scrollTop !== 0 || element.scrollLeft !== 0)
     .map((element) => ({ element, top: element.scrollTop, left: element.scrollLeft }))
+  // 最小化后收成紧凑的悬浮条，停在原窗口右上角（更多操作/最小化按钮附近），
+  // 这样恢复按钮仍在鼠标附近，不会跑到窗口另一侧。
+  const width = Math.min(240, rect.width, window.innerWidth - 32)
+  const maxLeft = Math.max(0, window.innerWidth - width - 16)
+  const maxTop = Math.max(0, window.innerHeight - 60)
   minimizedStyle.value = {
     position: 'fixed',
-    top: `${rect.top}px`,
-    left: `${rect.left}px`,
-    width: `${rect.width}px`,
+    top: `${Math.max(0, Math.min(maxTop, rect.top))}px`,
+    left: `${Math.max(0, Math.min(maxLeft, rect.right - width))}px`,
+    width: `${width}px`,
     margin: 0,
     transform: 'none',
   }
@@ -1137,8 +1142,34 @@ onBeforeUnmount(() => {
   min-height: 0 !important;
   max-height: none !important;
   .s-dialog__header {
+    align-items: center;
     cursor: move;
   }
+
+  .s-dialog__header-title-row,
+  .s-dialog__header-content {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .s-dialog__header-title-row {
+    flex-wrap: nowrap;
+  }
+
+  .s-dialog__header-title {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .s-dialog__header-sub-title,
+  .s-dialog__header-append {
+    display: none;
+  }
+
   > .el-dialog__body,
   > .el-dialog__footer {
     display: none !important;
