@@ -11,6 +11,7 @@ import type { SFieldTipProps, SybzComponentTheme } from '../../../types/componen
 ></s-checkbox>
 */
 import { computed, useAttrs } from 'vue'
+import { $toast } from '@sybz-components/utils'
 import { Check, Minus } from '@element-plus/icons-vue'
 import SCompTitle from '@/components/compTitle/src/index.vue'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
@@ -37,6 +38,8 @@ interface CheckboxProps extends SFieldTipProps {
   modelValue?: any[]
   label?: string
   value?: string
+  min?: number
+  max?: number
   showAll?: boolean
   attrs?: Record<string, any>
   customDisabled?: (context: CheckboxOptionContext) => boolean | null
@@ -59,7 +62,7 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
   modelValue: () => [],
   label: 'label',
   value: 'value',
-  showAll: true,
+  showAll: undefined,
   attrs: () => ({}),
   // 自定义label显示多个参数的函数
   gap: '',
@@ -68,6 +71,9 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
 })
 
 const mergedProps = useGlobalComponentConfig('checkbox', props)
+const effectiveShowAll = computed(
+  () => mergedProps.value.showAll ?? (mergedProps.value.min == null && mergedProps.value.max == null),
+)
 const { style } = useStyleProps()
 const emits = defineEmits(['update:modelValue'])
 const checkType = computed(() => {
@@ -121,8 +127,43 @@ const checkAllClass = computed(() => ({
   [`el-checkbox-button--${mergedProps.value.size}`]:
     mergedProps.value.variant === 'button' && ['small', 'large'].includes(mergedProps.value.size),
 }))
-function emitValue(item) {
-  emits('update:modelValue', item)
+function checkLimit(nextLength: number) {
+  const currentLength = selectedValues.value.length
+  const { min, max } = mergedProps.value
+  if (min !== undefined && nextLength < min && nextLength < currentLength) {
+    $toast(`最少选 ${min} 个`, 'e')
+    return false
+  }
+  if (max !== undefined && nextLength > max && nextLength > currentLength) {
+    $toast(`最多选 ${max} 个`, 'e')
+    return false
+  }
+  return true
+}
+function emitValue(item: any[]) {
+  if (checkLimit(item.length)) emits('update:modelValue', item)
+}
+function guardLimitClick(event: MouseEvent | KeyboardEvent) {
+  if (event instanceof KeyboardEvent && event.key !== ' ' && event.key !== 'Enter') return
+  if (!(event.target instanceof Element) || isDisabled.value) return
+  const item = event.target.closest<HTMLElement>('.s-checkbox__item')
+  const all = event.target.closest('.s-checkbox__all')
+  let nextLength: number
+  if (item) {
+    const index = Number(item.dataset.optionIndex)
+    const option = mergedProps.value.options[index]
+    if (getOptionDisabled(option, index)) return
+    const selected = selectedValues.value.includes(getOptionValue(option))
+    nextLength = selectedValues.value.length + (selected ? -1 : 1)
+  } else if (all && selectableValues.value.length) {
+    nextLength = checkAll.value
+      ? selectedValues.value.filter((value) => !selectableValues.value.includes(value)).length
+      : new Set([...selectedValues.value, ...selectableValues.value]).size
+  } else return
+  if (!checkLimit(nextLength)) {
+    event.preventDefault()
+    event.stopPropagation()
+  }
 }
 function handleLabel(option, index) {
   // 如果customLabel是函数就执行customLabel的函数去处理label显示
@@ -134,12 +175,12 @@ function handleLabel(option, index) {
   }
 }
 const filteredAttrs = computed(() => {
-  const { label: _label, ...rest } = rootAttrs
+  const { label: _label, min: _min, max: _max, ...rest } = rootAttrs
   return rest
 })
 const checkboxModel = computed({
   get() {
-    return props.modelValue
+    return selectedValues.value
   },
   set(value) {
     emitValue(value)
@@ -154,7 +195,7 @@ const checkboxClass = computed(() => ({
   's-checkbox--shijingshan': mergedProps.value.theme === 'shijingshan',
   's-checkbox--sybz': mergedProps.value.theme === 'sybz',
   's-checkbox--button': mergedProps.value.variant === 'button',
-  's-checkbox--show-all': mergedProps.value.showAll,
+  's-checkbox--show-all': effectiveShowAll.value,
 }))
 </script>
 
@@ -179,10 +220,10 @@ const checkboxClass = computed(() => ({
         :tooltip-attrs="mergedProps.contentAttrs?.tooltipAttrs"
       />
     </span>
-    <div class="s-checkbox__content">
+    <div class="s-checkbox__content" @click.capture="guardLimitClick" @keydown.capture="guardLimitClick">
       <component
         :is="checkType"
-        v-if="mergedProps.showAll"
+        v-if="effectiveShowAll"
         :model-value="checkAll"
         class="s-checkbox__all"
         :class="checkAllClass"
@@ -200,7 +241,11 @@ const checkboxClass = computed(() => ({
       </component>
       <el-checkbox-group
         v-model="checkboxModel"
-        v-bind="{ disabled: mergedProps.disabled, ...filteredAttrs, size: mergedProps.size || undefined }"
+        v-bind="{
+          disabled: mergedProps.disabled,
+          ...filteredAttrs,
+          size: mergedProps.size || undefined,
+        }"
         class="s-checkbox__wrapper"
       >
         <slot>
@@ -214,6 +259,7 @@ const checkboxClass = computed(() => ({
             :label="props.type === 'simple' ? item : item[props.label!]"
             :disabled="getOptionDisabled(item, index)"
             class="s-checkbox__item"
+            :data-option-index="index"
           >
             <slot :name="props.type === 'simple' ? item : item.slot" v-bind="props.type === 'simple' ? {} : item">
               {{ handleLabel(item, index) }}

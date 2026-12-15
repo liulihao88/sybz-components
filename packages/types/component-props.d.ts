@@ -509,6 +509,10 @@ export interface SCheckboxOptionContext<Option = SybzRecord> {
 }
 
 export interface SCheckboxSelfProps<Option = SybzRecord> extends SFieldTipProps {
+  /** 最少选择数量；触及限制时默认提示 */
+  min?: number
+  /** 最多选择数量；触及限制时默认提示 */
+  max?: number
   /** 左侧标题；button 模式显示为紧凑文字标签 */
   title?: string
   /** 左侧标题前显示必填星号；默认 false */
@@ -521,6 +525,7 @@ export interface SCheckboxSelfProps<Option = SybzRecord> extends SFieldTipProps 
   modelValue?: any[]
   label?: string
   value?: string
+  /** 是否显示全选；设置 min 或 max 时默认 false，否则默认 true；显式值优先 */
   showAll?: boolean
   attrs?: SybzRecord
   customDisabled?: (context: SCheckboxOptionContext<Option>) => boolean

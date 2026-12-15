@@ -15,7 +15,7 @@ type ElCheckboxGroupInstance = InstanceType<typeof ElCheckboxGroup>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/checkbox/home.html | 查看文档}
  *
- * s-checkbox 多选组件，左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选只统计可选项，批量选中或清空保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组和 variant="checkbox|button"。
+ * s-checkbox 多选组件，设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘及全选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选只统计可选项，批量选中或清空保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组和 variant="checkbox|button"。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus CheckboxGroup 的公开属性。
  */
@@ -35,6 +35,10 @@ export type SCheckboxComponent = {
       content?: string
       /** 说明提示的图标和 tooltip 配置 */
       contentAttrs?: SFieldTipContentAttrs
+      /** 最少选择数量；触及限制时默认提示 */
+      min?: number
+      /** 最多选择数量；触及限制时默认提示 */
+      max?: number
       /** 左侧标题；button 模式显示为紧凑文字标签 */
       title?: string
       /** 左侧标题前显示必填星号；默认 false */
@@ -47,6 +51,7 @@ export type SCheckboxComponent = {
       modelValue?: any[]
       label?: string
       value?: string
+      /** 是否显示全选；设置 min 或 max 时默认 false，否则默认 true；显式值优先 */
       showAll?: boolean
       attrs?: SybzRecord
       customDisabled?: (context: SCheckboxOptionContext<SybzRecord>) => boolean
@@ -58,6 +63,8 @@ export type SCheckboxComponent = {
       | 'dangerouslyUseHTMLString'
       | 'content'
       | 'contentAttrs'
+      | 'min'
+      | 'max'
       | 'title'
       | 'required'
       | 'compTitleStyle'
