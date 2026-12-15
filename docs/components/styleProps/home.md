@@ -24,8 +24,9 @@
   <!-- 裸写内外边距时使用 small（8px） -->
   <s-button m px>四周外边距和左右内边距均为 8px</s-button>
 
-  <!-- 标题：字重 400 -->
+  <!-- 标题：字重 400；裸写 fw 等同 bold -->
   <s-title title="标题" fw="400" />
+  <s-title title="加粗标题" fw />
 </template>
 ```
 
@@ -45,16 +46,16 @@
 
 ### 字体与文本
 
-| 简写  | 对应 CSS          | 说明                                   |
-| :---: | :---------------- | :------------------------------------- |
-| `fs`  | `font-size`       | 数字补 `px`                            |
-| `fw`  | `font-weight`     | 如 `400`、`700`、`bold`                |
-| `lh`  | `line-height`     | 数字保持无单位（如 `1.5`），字符串原样 |
-| `ta`  | `text-align`      | `left / center / right`                |
-| `tt`  | `text-transform`  | `uppercase / capitalize` 等            |
-| `td`  | `text-decoration` | `underline` 等                         |
-| `ff`  | `font-family`     | 字体族                                 |
-| `lts` | `letter-spacing`  | 数字补 `px`                            |
+| 简写  | 对应 CSS          | 说明                                          |
+| :---: | :---------------- | :-------------------------------------------- |
+| `fs`  | `font-size`       | 数字补 `px`                                   |
+| `fw`  | `font-weight`     | 如 `400`、`700`、`bold`；`fw` 裸写等同 `bold` |
+| `lh`  | `line-height`     | 数字保持无单位（如 `1.5`），字符串原样        |
+| `ta`  | `text-align`      | `left / center / right`                       |
+| `tt`  | `text-transform`  | `uppercase / capitalize` 等                   |
+| `td`  | `text-decoration` | `underline` 等                                |
+| `ff`  | `font-family`     | 字体族                                        |
+| `lts` | `letter-spacing`  | 数字补 `px`                                   |
 
 ### 尺寸与定位
 

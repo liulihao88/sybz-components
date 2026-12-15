@@ -305,7 +305,9 @@ export const resolveStyleProps = (
           ? '100%'
           : value === true && key === 'cursor'
             ? 'pointer'
-            : value
+            : value === true && key === 'fw'
+              ? 'bold'
+              : value
     for (const target of targets)
       style[target] =
         (key === 'color' || key === 'c') && typeof resolvedValue === 'string'
@@ -354,7 +356,13 @@ export const styleProps = Object.fromEntries(
     key,
     {
       type:
-        SPACING_PROP_KEYS.has(key) || key === 'br' || key === 'w' || key === 'h' || key === 'width' || key === 'height'
+        SPACING_PROP_KEYS.has(key) ||
+        key === 'br' ||
+        key === 'w' ||
+        key === 'h' ||
+        key === 'width' ||
+        key === 'height' ||
+        key === 'fw'
           ? [Boolean, String, Number]
           : key === 'cursor'
             ? [Boolean, String]
