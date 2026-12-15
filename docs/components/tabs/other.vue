@@ -28,11 +28,11 @@ const size = ref('default')
         v-model="type"
         :options="['', 'capsule', 'capsule-theme', 'card', 'border-card']"
         type="simple"
-        title="类型"
+        title="type: 类型"
       ></s-radio>
-      <s-radio v-model="stretch" :options="[false, true]" type="simple" title="是否自动撑开"></s-radio>
+      <s-radio v-model="stretch" :options="[false, true]" type="simple" title="stretch: 是否自动撑开"></s-radio>
       <s-radio v-model="extra" :options="['', '右侧说明']" type="simple" title="extra：默认空"></s-radio>
-      <s-radio v-model="size" :options="['mini', 'small', 'default', 'large']" type="simple" title="size"></s-radio>
+      <s-radio v-model="size" :options="['mini', 'small', 'default', 'large']" type="simple" title="size:"></s-radio>
     </s-flex>
     <s-tabs v-model="value" :options="navList" :type="type" :stretch="stretch" :extra="extra" :size="size">
       <template #sys>系统服务</template>

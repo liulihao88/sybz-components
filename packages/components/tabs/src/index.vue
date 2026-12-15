@@ -343,12 +343,12 @@ const handleMouseEnter = (tabVal: string) => {
   --s-tabs-capsule-color: #1f2937;
   --s-tabs-capsule-muted-color: #7b8190;
   --s-tabs-capsule-active-shadow: rgba(64, 158, 255, 0.22);
-  --s-tabs-capsule-height: 48px;
-  --s-tabs-capsule-padding-x: 20px;
-  --s-tabs-capsule-font-size: 16px;
-  --s-tabs-capsule-icon-size: 22px;
-  --s-tabs-capsule-label-gap: 8px;
-  --s-tabs-capsule-item-gap: 4px;
+  --s-tabs-capsule-height: 40px;
+  --s-tabs-capsule-padding-x: 14px;
+  --s-tabs-capsule-font-size: 14px;
+  --s-tabs-capsule-icon-size: 18px;
+  --s-tabs-capsule-label-gap: 6px;
+  --s-tabs-capsule-item-gap: 2px;
   --s-tabs-capsule-outer-gap: 4px;
   --s-tabs-capsule-border-width: 1px;
   --s-tabs-capsule-radius: 999px;
@@ -362,6 +362,16 @@ const handleMouseEnter = (tabVal: string) => {
   }
 
   &.s-tabs-box--size-mini {
+    --s-tabs-capsule-height: 24px;
+    --s-tabs-capsule-padding-x: 8px;
+    --s-tabs-capsule-font-size: 12px;
+    --s-tabs-capsule-icon-size: 14px;
+    --s-tabs-capsule-label-gap: 2px;
+    --s-tabs-capsule-item-gap: 2px;
+    --s-tabs-capsule-outer-gap: 2px;
+  }
+
+  &.s-tabs-box--size-small {
     --s-tabs-capsule-height: 32px;
     --s-tabs-capsule-padding-x: 10px;
     --s-tabs-capsule-font-size: 12px;
@@ -371,21 +381,12 @@ const handleMouseEnter = (tabVal: string) => {
     --s-tabs-capsule-outer-gap: 2px;
   }
 
-  &.s-tabs-box--size-small {
-    --s-tabs-capsule-height: 40px;
-    --s-tabs-capsule-padding-x: 14px;
-    --s-tabs-capsule-font-size: 14px;
-    --s-tabs-capsule-icon-size: 18px;
-    --s-tabs-capsule-label-gap: 6px;
-    --s-tabs-capsule-item-gap: 2px;
-  }
-
   &.s-tabs-box--size-large {
-    --s-tabs-capsule-height: 56px;
-    --s-tabs-capsule-padding-x: 24px;
-    --s-tabs-capsule-font-size: 18px;
-    --s-tabs-capsule-icon-size: 24px;
-    --s-tabs-capsule-label-gap: 10px;
+    --s-tabs-capsule-height: 48px;
+    --s-tabs-capsule-padding-x: 20px;
+    --s-tabs-capsule-font-size: 16px;
+    --s-tabs-capsule-icon-size: 22px;
+    --s-tabs-capsule-label-gap: 8px;
     --s-tabs-capsule-item-gap: 4px;
   }
 
