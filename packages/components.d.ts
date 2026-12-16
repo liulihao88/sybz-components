@@ -165,13 +165,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/dialog/home.html | 查看文档}
      *
-     * s-dialog 弹框组件，headerActions 默认 false，启用后通过更多菜单原位最小化（保留遮罩与正文状态，最小化标题栏可拖拽）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。
+     * s-dialog 弹框组件，headerActions 默认 false，启用后通过更多菜单原位最小化（保留遮罩与正文状态，最小化标题栏可拖拽）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；size 支持 mini / small / default / large，控制标题栏、正文和底部间距及按钮尺寸；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。
      */
     SDialog: (typeof import('./types/components/dialog'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/dialog/home.html | 查看文档}
      *
-     * s-dialog 弹框组件，headerActions 默认 false，启用后通过更多菜单原位最小化（保留遮罩与正文状态，最小化标题栏可拖拽）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。
+     * s-dialog 弹框组件，headerActions 默认 false，启用后通过更多菜单原位最小化（保留遮罩与正文状态，最小化标题栏可拖拽）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；size 支持 mini / small / default / large，控制标题栏、正文和底部间距及按钮尺寸；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。
      */
     's-dialog': (typeof import('./types/components/dialog'))['default']
     /**

@@ -8,8 +8,10 @@ const a = ref(33)
 const isShow = ref(false)
 const confirmLoading = ref(false)
 const htmlEnabled = ref(true)
-const appendText = ref('附加 <s-tag>草稿</s-tag>')
+const appendText = ref('')
+const subTitle = ref('')
 const bodyPadding = ref('默认')
+const dialogSize = ref('default')
 const headerGradient = ref(false)
 const headerActions = ref(false)
 async function cusConfirm() {
@@ -42,15 +44,29 @@ function delay(delay = 0, fn = () => {}) {
   />
   <s-radio
     v-model="appendText"
-    :options="['', '草稿', '附加 <s-tag>草稿</s-tag>']"
+    :options="['', '草稿', '附加 <s-tag>append</s-tag>']"
     type="simple"
     title="append（默认空字符串）"
+  />
+  <s-radio
+    v-model="subTitle"
+    :options="['', '草稿', '<s-tag type=\'danger\'>subTitle</s-tag>']"
+    type="simple"
+    title="sub-title（默认空字符串）"
   />
   <s-radio
     v-model="bodyPadding"
     :options="['默认', '0', '24px']"
     type="simple"
     title="bodyStyle.padding（默认主题间距）"
+  />
+  <s-radio
+    v-model="dialogSize"
+    :options="['mini', 'small', 'default', 'large']"
+    simple
+    variant="button"
+    size="small"
+    title="size（默认 default）"
   />
   <s-radio
     v-model="headerGradient"
@@ -74,13 +90,15 @@ function delay(delay = 0, fn = () => {}) {
     v-model="isShow"
     :append="appendText"
     :body-style="bodyPadding === '默认' ? {} : { padding: bodyPadding }"
-    sub-title="副标题 <s-tag type='success'>可用</s-tag>"
+    :sub-title="subTitle"
     title="常用 dialog <s-tag>标签</s-tag>"
     :dangerouslyUseHTMLString="htmlEnabled"
+    :size="dialogSize"
     :header-gradient="headerGradient"
     :header-actions="headerActions"
     append-to-body
-    width="80%"
+    width="800"
+    height="800"
     :close-on-click-modal="false"
     :confirm-attrs="{
       loading: confirmLoading,

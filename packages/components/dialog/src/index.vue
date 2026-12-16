@@ -80,11 +80,11 @@
               aria-label="恢复弹框"
               @click="restoreDialog"
             >
-              <SIcon icon="CopyDocument" :size="18" color="inherit" />
+              <SIcon icon="CopyDocument" :size="dialogIconSize" color="inherit" />
             </button>
             <ElDropdown v-else trigger="click" @command="handleWindowCommand">
               <button type="button" class="s-dialog__window-button" title="更多操作" aria-label="弹框更多操作">
-                <SIcon icon="MoreFilled" :size="18" color="inherit" />
+                <SIcon icon="MoreFilled" :size="dialogIconSize" color="inherit" />
               </button>
               <template #dropdown>
                 <ElDropdownMenu>
@@ -141,7 +141,7 @@
 
 <script setup lang="ts">
 import { isSybzTheme } from '../../../utils/src/theme'
-import type { SDialogTheme, SybzComponentTheme } from '../../../types/component-props'
+import type { SDialogSize, SDialogTheme, SybzComponentTheme } from '../../../types/component-props'
 import { ref, computed, nextTick, watch, useAttrs, onBeforeUnmount, onMounted } from 'vue'
 import type { CSSProperties, Directive } from 'vue'
 import { getType, processWidth } from '@sybz-components/utils'
@@ -207,6 +207,8 @@ interface DialogProps {
   height?: string | number | boolean
   h?: string | number | boolean
   theme?: SDialogTheme
+  /** 尺寸：mini / small / default / large，控制标题栏、正文和底部的间距与字体；默认 default。drawer 模式下传其他宽度值按抽屉宽度处理 */
+  size?: SDialogSize | (string & {}) | number
   cancel?: DialogAction
   cancelText?: string
   confirmText?: string
@@ -239,6 +241,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   width: '',
   height: undefined,
   theme: 'default', // 弹框样式: default, norm, norm16, simple, chenghua, shijingshan, sybz, gulou
+  size: 'default',
   cancel: '',
   cancelText: '取消',
   confirmText: undefined,
@@ -282,6 +285,12 @@ const vBodyStyle: Directive<HTMLElement, CSSProperties> = {
   beforeUnmount: (el) => applyBodyStyle(el, {}),
 }
 const isBusinessTheme = computed(() => isSybzTheme(mergedProps.value.theme))
+const isDialogSize = (value: unknown): value is SDialogSize =>
+  value === 'mini' || value === 'small' || value === 'default' || value === 'large'
+const dialogSize = computed<SDialogSize>(() =>
+  isDialogSize(mergedProps.value.size) ? mergedProps.value.size : 'default',
+)
+const dialogIconSize = computed(() => ({ mini: 14, small: 16, default: 18, large: 20 })[dialogSize.value])
 
 const getThemeClass = computed(() => {
   if (mergedProps.value.theme === 'norm') {
@@ -302,6 +311,7 @@ const componentClass = computed(() => {
     's-dialog__panel',
     getThemeClass.value,
     `s-dialog--${mergedProps.value.variant}`,
+    `s-dialog--size-${dialogSize.value}`,
     ...confirmSemantic.value.classNames,
   ]
     .filter(Boolean)
@@ -423,10 +433,17 @@ const panelHeightStyle = computed(() =>
     : {},
 )
 
+const drawerPanelSize = computed(() => {
+  if (panelWidth.value) return panelWidth.value
+  const size = mergedProps.value.size
+  if ((typeof size === 'string' || typeof size === 'number') && !isDialogSize(size)) return size
+  return 'min(480px, calc(100vw - 32px))'
+})
+
 const defaultPanelAttrs = computed(() => {
   return isDrawer.value
     ? {
-        size: panelWidth.value || 'min(480px, calc(100vw - 32px))',
+        size: drawerPanelSize.value,
       }
     : {
         width: panelWidth.value || '640px',
@@ -479,6 +496,7 @@ const confirmSemantic = computed(() =>
 
 const mergedConfirmAttrs = computed<DialogButtonAttrs>(() => {
   return {
+    size: dialogSize.value,
     icon: isBusinessTheme.value ? '' : 'el-icon-check',
     ...mergedProps.value.confirmAttrs,
   }
@@ -487,6 +505,7 @@ const mergedConfirmAttrs = computed<DialogButtonAttrs>(() => {
 const mergedCancelAttrs = computed<DialogButtonAttrs>(() => {
   const cancelAttrs = mergedProps.value.cancelAttrs ?? {}
   return {
+    size: dialogSize.value,
     icon: isBusinessTheme.value ? '' : 'el-icon-close',
     ...cancelAttrs,
     style:
@@ -702,7 +721,7 @@ onBeforeUnmount(() => {
 
   :deep(.el-dialog__header),
   :deep(.el-drawer__header) {
-    padding: 10px 16px;
+    padding: var(--s-dialog-header-padding-y, 10px) var(--s-dialog-header-padding-x, 16px);
     border-bottom: 0;
     font-weight: 700;
   }
@@ -724,20 +743,20 @@ onBeforeUnmount(() => {
   }
   :deep(.s-dialog__drawer .el-drawer__header) {
     flex: 0 0 auto;
-    min-height: 56px;
-    padding: 14px 20px;
+    min-height: var(--s-dialog-drawer-header-min-height, 56px);
+    padding: var(--s-dialog-drawer-header-padding-y, 14px) var(--s-dialog-drawer-header-padding-x, 20px);
     border-bottom: 0;
   }
   :deep(.s-dialog__drawer .el-drawer__body) {
     flex: 1 1 auto;
     min-height: 0;
-    padding: 20px;
+    padding: var(--s-dialog-drawer-body-padding, 20px);
     overflow-y: auto;
   }
   :deep(.s-dialog__drawer .el-drawer__footer) {
     flex: 0 0 auto;
-    min-height: 56px;
-    padding: 10px 20px;
+    min-height: var(--s-dialog-drawer-footer-min-height, 56px);
+    padding: var(--s-dialog-footer-padding-y, 10px) var(--s-dialog-drawer-footer-padding-x, 20px);
     border-top: 0;
     background: var(--el-fill-color-extra-light);
   }
@@ -749,8 +768,8 @@ onBeforeUnmount(() => {
     padding: 0;
     line-height: 1;
     box-sizing: border-box;
-    width: 32px;
-    height: 32px;
+    width: var(--s-dialog-drawer-close-size, 32px);
+    height: var(--s-dialog-drawer-close-size, 32px);
     border-radius: 6px;
     color: var(--el-text-color-secondary);
   }
@@ -806,7 +825,7 @@ onBeforeUnmount(() => {
     height: auto;
   }
   :deep(.el-dialog__body) {
-    padding: 16px;
+    padding: var(--s-dialog-body-padding, 16px);
     .dialog_slot_box {
       min-height: 20px;
       overflow-y: auto;
@@ -847,7 +866,7 @@ onBeforeUnmount(() => {
   :deep(.el-dialog__footer),
   :deep(.el-drawer__footer) {
     border-top: 0;
-    padding: 10px 16px;
+    padding: var(--s-dialog-footer-padding-y, 10px) var(--s-dialog-footer-padding-x, 16px);
     box-sizing: border-box;
     display: flex;
     justify-content: flex-end;
@@ -862,8 +881,8 @@ onBeforeUnmount(() => {
     }
   }
   :deep(.el-dialog__headerbtn) {
-    width: 45px;
-    height: 45px;
+    width: var(--s-dialog-close-size, 45px);
+    height: var(--s-dialog-close-size, 45px);
   }
   .s-dialog__target {
     display: inline-flex;
@@ -896,11 +915,88 @@ onBeforeUnmount(() => {
 <!-- ElDialog 可挂载到 body；面板布局按实际节点类名匹配，避免依赖外层 .s-dialog。 -->
 <style lang="scss">
 .s-dialog__panel {
+  &:not(.s-dialog--size-default) {
+    --s-dialog-header-right-padding: calc(var(--s-dialog-close-size, 45px) + var(--s-dialog-close-right, 0px));
+  }
+
+  &.s-dialog--size-mini {
+    --s-dialog-header-padding-y: 4px;
+    --s-dialog-header-padding-x: 10px;
+    --s-dialog-header-min-height: 18px;
+    --s-dialog-header-font-size: 13px;
+    --s-dialog-header-icon-size: 14px;
+    --s-dialog-header-icon-box-height: 18px;
+    --s-dialog-header-subtitle-font-size: 12px;
+    --s-dialog-body-padding: 8px;
+    --s-dialog-footer-padding-y: 4px;
+    --s-dialog-footer-padding-x: 10px;
+    --s-dialog-close-size: 28px;
+    --s-dialog-close-icon-size: 13px;
+    --s-dialog-window-button-size: 28px;
+    --s-dialog-drawer-header-padding-y: 6px;
+    --s-dialog-drawer-header-padding-x: 12px;
+    --s-dialog-drawer-header-min-height: 36px;
+    --s-dialog-drawer-body-padding: 10px;
+    --s-dialog-drawer-footer-padding-x: 12px;
+    --s-dialog-drawer-footer-min-height: 36px;
+    --s-dialog-drawer-close-size: 24px;
+    --s-dialog-drawer-close-icon-size: 14px;
+  }
+
+  &.s-dialog--size-small {
+    --s-dialog-header-padding-y: 6px;
+    --s-dialog-header-padding-x: 12px;
+    --s-dialog-header-min-height: 20px;
+    --s-dialog-header-font-size: 14px;
+    --s-dialog-header-icon-size: 15px;
+    --s-dialog-header-icon-box-height: 20px;
+    --s-dialog-header-subtitle-font-size: 12px;
+    --s-dialog-body-padding: 12px;
+    --s-dialog-footer-padding-y: 6px;
+    --s-dialog-footer-padding-x: 12px;
+    --s-dialog-close-size: 34px;
+    --s-dialog-close-icon-size: 14px;
+    --s-dialog-window-button-size: 32px;
+    --s-dialog-drawer-header-padding-y: 10px;
+    --s-dialog-drawer-header-padding-x: 16px;
+    --s-dialog-drawer-header-min-height: 46px;
+    --s-dialog-drawer-body-padding: 14px;
+    --s-dialog-drawer-footer-padding-x: 16px;
+    --s-dialog-drawer-footer-min-height: 46px;
+    --s-dialog-drawer-close-size: 28px;
+    --s-dialog-drawer-close-icon-size: 16px;
+  }
+
+  &.s-dialog--size-large {
+    --s-dialog-header-padding-y: 14px;
+    --s-dialog-header-padding-x: 20px;
+    --s-dialog-header-min-height: 30px;
+    --s-dialog-header-font-size: 18px;
+    --s-dialog-header-icon-size: 18px;
+    --s-dialog-header-icon-box-height: 24px;
+    --s-dialog-header-subtitle-font-size: 14px;
+    --s-dialog-body-padding: 20px;
+    --s-dialog-footer-padding-y: 14px;
+    --s-dialog-footer-padding-x: 20px;
+    --s-dialog-close-size: 52px;
+    --s-dialog-close-icon-size: 18px;
+    --s-dialog-window-button-size: 44px;
+    --s-dialog-drawer-header-padding-y: 18px;
+    --s-dialog-drawer-header-padding-x: 24px;
+    --s-dialog-drawer-header-min-height: 64px;
+    --s-dialog-drawer-body-padding: 24px;
+    --s-dialog-drawer-footer-padding-x: 24px;
+    --s-dialog-drawer-footer-min-height: 64px;
+    --s-dialog-drawer-close-size: 36px;
+    --s-dialog-drawer-close-icon-size: 22px;
+  }
+
   .s-dialog__header {
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    font-size: 16px;
+    min-height: var(--s-dialog-header-min-height, 0px);
+    font-size: var(--s-dialog-header-font-size, 16px);
     color: var(--el-text-color-primary);
   }
 
@@ -909,13 +1005,13 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
-    height: 22px;
+    height: var(--s-dialog-header-icon-box-height, 22px);
   }
 
   .s-dialog__header-icon {
     display: block;
-    width: 16px;
-    height: 16px;
+    width: var(--s-dialog-header-icon-size, 16px);
+    height: var(--s-dialog-header-icon-size, 16px);
     color: currentColor;
   }
 
@@ -955,7 +1051,7 @@ onBeforeUnmount(() => {
   .s-dialog__header-append,
   .s-dialog__header-sub-title {
     color: var(--el-text-color-secondary);
-    font-size: 13px;
+    font-size: var(--s-dialog-header-subtitle-font-size, 13px);
     font-weight: 400;
     line-height: 20px;
   }
@@ -990,7 +1086,8 @@ onBeforeUnmount(() => {
   }
 
   > .el-dialog__header {
-    padding: 10px var(--s-dialog-header-right-padding, 40px) 10px 16px;
+    padding: var(--s-dialog-header-padding-y, 10px) var(--s-dialog-header-right-padding, 40px)
+      var(--s-dialog-header-padding-y, 10px) var(--s-dialog-header-padding-x, 16px);
     border-bottom: 0;
     font-weight: 700;
   }
@@ -1000,12 +1097,12 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: flex-end;
     box-sizing: border-box;
-    padding: 10px 16px;
+    padding: var(--s-dialog-footer-padding-y, 10px) var(--s-dialog-footer-padding-x, 16px);
     border-top: 0;
   }
 
   > .el-dialog__body {
-    padding: 16px;
+    padding: var(--s-dialog-body-padding, 16px);
   }
 
   // 白色标题栏与正文连续排版，只保留 header 底部的一份间距。
@@ -1032,8 +1129,21 @@ onBeforeUnmount(() => {
   }
 
   .el-dialog__headerbtn {
-    width: 45px;
-    height: 45px;
+    width: var(--s-dialog-close-size, 45px);
+    height: var(--s-dialog-close-size, 45px);
+  }
+
+  .el-dialog__headerbtn .el-dialog__close {
+    font-size: var(--s-dialog-close-icon-size, 16px);
+  }
+
+  .el-drawer__close-btn {
+    width: var(--s-dialog-drawer-close-size, 32px);
+    height: var(--s-dialog-drawer-close-size, 32px);
+  }
+
+  .el-drawer__close-btn .el-icon {
+    font-size: var(--s-dialog-drawer-close-icon-size, 20px);
   }
 
   &:not(.is-fullscreen) > .el-dialog__body {
@@ -1091,7 +1201,9 @@ onBeforeUnmount(() => {
 }
 
 .s-dialog__panel.s-dialog--window-actions {
-  --s-dialog-header-right-padding: 104px;
+  --s-dialog-header-right-padding: calc(
+    var(--s-dialog-close-size, 45px) + 15px + var(--s-dialog-window-button-size, 40px) + 4px
+  );
 }
 .s-dialog__panel > .el-dialog__header {
   position: relative;
@@ -1100,7 +1212,7 @@ onBeforeUnmount(() => {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  right: 60px;
+  right: calc(var(--s-dialog-close-size, 45px) + 15px);
   z-index: 1;
   &.is-without-close {
     right: 16px;
@@ -1110,8 +1222,8 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--s-dialog-window-button-size, 40px);
+  height: var(--s-dialog-window-button-size, 40px);
   padding: 0;
   border: 0;
   border-radius: 6px;

@@ -142,6 +142,7 @@ dialog/height
 |          height          | 整个弹窗或抽屉的高度，数字按 px 处理，内容超出时正文滚动                                      | string / number                               | -         |
 |          theme           | 弹框样式，可选 `default` / `norm` / `norm16` / `simple` / `chenghua` / `shijingshan` / `sybz` | string                                        | `default` |
 |           mode           | 展示形态，可选 `dialog` / `drawer`                                                            | string                                        | `dialog`  |
+|           size           | 尺寸，可选 `mini` / `small` / `default` / `large`；控制标题栏、正文和底部间距及按钮尺寸       | string                                        | `default` |
 |         loading          | 是否在内容区域显示加载状态                                                                    | boolean                                       | `false`   |
 |        bodyStyle         | 内容区样式，可用 `{ padding: 0 }` 取消默认内边距                                              | object                                        | `{}`      |
 |         variant          | 语义样式，可选 `default` / `delete` / `warning`                                               | string                                        | `default` |

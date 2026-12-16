@@ -25,6 +25,8 @@
   }
 
   .s-dialog.s-#{$theme}-dialog.s-#{$theme}-dialog {
+    --s-dialog-close-right: 16px;
+
     &.el-dialog,
     .el-dialog {
       overflow: hidden;
@@ -37,7 +39,8 @@
 
     .el-dialog__header {
       position: relative;
-      padding: 14px var(--s-dialog-header-right-padding, 56px) 14px 16px;
+      padding: var(--s-dialog-header-padding-y, 14px) var(--s-dialog-header-right-padding, 56px)
+        var(--s-dialog-header-padding-y, 14px) var(--s-dialog-header-padding-x, 16px);
       border-bottom: 0;
       color: var(--s-#{$prefix}-text);
       background: var(--s-#{$prefix}-card-bg, var(--s-#{$prefix}-bg));
@@ -46,7 +49,7 @@
 
     .s-dialog__header {
       align-items: center;
-      min-height: 28px;
+      min-height: var(--s-dialog-header-min-height, 28px);
     }
 
     .s-dialog__header-icon-box:empty {
@@ -54,7 +57,7 @@
     }
 
     .s-dialog__header-content {
-      font-size: 20px;
+      font-size: var(--s-dialog-header-font-size, 20px);
       font-weight: 600;
       line-height: 1.4;
       color: var(--s-#{$prefix}-text);
@@ -74,8 +77,8 @@
       padding: 0;
       line-height: 1;
       box-sizing: border-box;
-      width: 40px;
-      height: 40px;
+      width: var(--s-dialog-close-size, 40px);
+      height: var(--s-dialog-close-size, 40px);
       border-radius: var(--s-#{$prefix}-radius);
       transform: translateY(-50%);
 
@@ -85,7 +88,7 @@
         justify-content: center;
         line-height: 1;
         color: var(--s-#{$prefix}-text-muted);
-        font-size: 22px;
+        font-size: var(--s-dialog-close-icon-size, 22px);
       }
 
       &:hover,
@@ -133,7 +136,7 @@
     }
 
     .el-drawer__header {
-      padding: 10px 16px;
+      padding: var(--s-dialog-header-padding-y, 10px) var(--s-dialog-header-padding-x, 16px);
       border-bottom: 0px solid var(--line);
       font-weight: 700;
     }
@@ -153,8 +156,8 @@
       .el-drawer__header {
         display: flex;
         align-items: center;
-        min-height: 60px;
-        padding: 14px 20px;
+        min-height: var(--s-dialog-drawer-header-min-height, 60px);
+        padding: var(--s-dialog-drawer-header-padding-y, 14px) var(--s-dialog-drawer-header-padding-x, 20px);
         border-bottom: 0;
         margin: 0;
         background: $drawer-header-bg;
@@ -168,7 +171,7 @@
       .s-dialog__header-content {
         overflow: hidden;
         color: var(--s-#{$prefix}-text);
-        font-size: 18px;
+        font-size: var(--s-dialog-header-font-size, 18px);
         font-weight: 600;
         line-height: 1.35;
         text-overflow: ellipsis;
@@ -182,8 +185,8 @@
         padding: 0;
         line-height: 1;
         box-sizing: border-box;
-        width: 34px;
-        height: 34px;
+        width: var(--s-dialog-drawer-close-size, 34px);
+        height: var(--s-dialog-drawer-close-size, 34px);
         border-radius: var(--s-#{$prefix}-radius-small);
         color: var(--s-#{$prefix}-text-muted);
 
@@ -202,7 +205,7 @@
       }
 
       .el-drawer__body {
-        padding: 20px;
+        padding: var(--s-dialog-drawer-body-padding, 20px);
         background: $drawer-body-bg;
         color: var(--s-#{$prefix}-text-regular);
         font-size: 14px;
@@ -214,8 +217,8 @@
       }
 
       .el-drawer__footer {
-        min-height: 60px;
-        padding: 12px 20px;
+        min-height: var(--s-dialog-drawer-footer-min-height, 60px);
+        padding: var(--s-dialog-footer-padding-y, 12px) var(--s-dialog-drawer-footer-padding-x, 20px);
         border-top: 0;
         background: $drawer-footer-bg;
         @if $chenghua {

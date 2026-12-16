@@ -374,6 +374,7 @@ export interface SDescriptionsOwnProps {
 }
 
 export type SDialogMode = 'dialog' | 'drawer'
+export type SDialogSize = 'mini' | 'small' | 'default' | 'large'
 export type SDialogVariant = 'default' | 'delete' | 'warning'
 export type SDialogTheme = SybzComponentTheme | 'norm' | 'norm16' | 'simple'
 export type SDialogHandler = string | ((...args: any[]) => any)
@@ -394,6 +395,8 @@ export interface SDialogSelfProps extends SHtmlStringProps {
   height?: string | number | boolean
   h?: string | number | boolean
   theme?: SDialogTheme
+  /** 尺寸：mini / small / default / large，控制标题栏、正文和底部的间距与字体；默认 default。drawer 模式下传其他宽度值按抽屉宽度处理 */
+  size?: SDialogSize | (string & {}) | number
   cancel?: SDialogHandler
   cancelText?: string
   confirmText?: string

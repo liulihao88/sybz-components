@@ -4,6 +4,7 @@ import type {
   SDialogHandler,
   SDialogMode,
   SDialogSelfProps,
+  SDialogSize,
   SDialogTheme,
   SDialogVariant,
   SybzRecord,
@@ -16,7 +17,7 @@ type ElDrawerInstance = InstanceType<typeof ElDrawer>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/dialog/home.html | 查看文档}
  *
- * s-dialog 弹框组件，headerActions 默认 false，启用后通过更多菜单原位最小化（保留遮罩与正文状态，最小化标题栏可拖拽）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。
+ * s-dialog 弹框组件，headerActions 默认 false，启用后通过更多菜单原位最小化（保留遮罩与正文状态，最小化标题栏可拖拽）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；size 支持 mini / small / default / large，控制标题栏、正文和底部间距及按钮尺寸；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Dialog/Drawer 的公开属性。
  */
@@ -42,6 +43,8 @@ export type SDialogComponent = {
       subTitle?: string
       /** 主标题追加内容，支持 HTML / 组件标签，默认空字符串；append 插槽优先 */
       append?: string
+      /** 尺寸：mini / small / default / large，控制标题栏、正文和底部的间距与字体；默认 default。drawer 模式下传其他宽度值按抽屉宽度处理 */
+      size?: SDialogSize | (string & {}) | number
       cancel?: SDialogHandler
       cancelText?: string
       confirmText?: string
@@ -76,6 +79,7 @@ export type SDialogComponent = {
       | 'height'
       | 'h'
       | 'theme'
+      | 'size'
       | 'cancel'
       | 'cancelText'
       | 'confirmText'
@@ -108,6 +112,7 @@ export type SDialogComponent = {
         | 'height'
         | 'h'
         | 'theme'
+        | 'size'
         | 'cancel'
         | 'cancelText'
         | 'confirmText'
