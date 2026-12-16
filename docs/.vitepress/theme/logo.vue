@@ -6,7 +6,8 @@
     size="small"
     class="prod-toogle"
     tabindex="-1"
-    @click.stop.prevent="toggleSourceVisible"
+    :aria-expanded="sourceVisible"
+    @click.stop.prevent="toggleCodeVisible"
   >
     <div class="visible-text">
       {{ sourceVisible === true ? '代码折叠' : '代码显示' }}
@@ -40,13 +41,13 @@
 
 <script lang="ts" setup>
 import { h } from 'vue'
-import { getStorage, setStorage, $toast } from '@sybz-components/utils'
+import { $toast } from '@sybz-components/utils'
 import STitle from '@/components/title'
 
-import { ElMessage } from 'element-plus'
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useData, useRouter } from 'vitepress'
 import pkg from '../../../package.json'
+import { useCodeVisibility } from '../../shared/codeVisibility'
 import {
   buildVscodeFileUrl,
   getComponentDocPath,
@@ -62,7 +63,7 @@ const isDev = ref(import.meta.env.DEV)
 
 const pkgVersion = ref(pkg.version)
 
-const sourceVisible = ref(false)
+const { codeVisible: sourceVisible, toggleCodeVisible } = useCodeVisibility()
 const showPackagesButton = ref(true)
 const localTestPageModules = import.meta.glob('../../components/test/local.md')
 const showLocalTestButton = ref(Object.keys(localTestPageModules).length > 0)
@@ -106,11 +107,6 @@ watch(
     immediate: true,
   },
 )
-
-const toggleSourceVisible = () => {
-  setStorage('codeVisible', !sourceVisible.value)
-  location.reload()
-}
 
 const openLocalSourceFile = (targetPath: string) => {
   window.open(buildVscodeFileUrl(targetPath), '_blank')
@@ -176,7 +172,6 @@ const isHome = ref(false)
 const timer = ref<ReturnType<typeof setInterval> | null>(null)
 
 onMounted(() => {
-  sourceVisible.value = !!getStorage('codeVisible')
   timer.value = setInterval(() => {
     if (window.location.pathname === `${getDocsBasePath()}/`) {
       isHome.value = true

@@ -23,33 +23,29 @@
             <el-icon-copy-document />
           </ElIcon>
         </ElTooltip>
-        <ElTooltip content="查看源代码" :show-arrow="false" :teleported="false">
+        <ElTooltip :content="sourceVisible ? '隐藏源代码' : '查看源代码'" :show-arrow="false" :teleported="false">
           <ElIcon :size="16" class="op-btn" @click="toggleSourceVisible()">
             <el-icon-view />
           </ElIcon>
         </ElTooltip>
       </div>
-      <ElCollapseTransition>
-        <SourceCode v-show="sourceVisible" :source="source" />
-      </ElCollapseTransition>
-      <Transition name="el-fade-in-linear">
-        <div v-show="sourceVisible" class="example-float-control" @click="toggleSourceVisible(false)">
-          <ElIcon :size="16">
-            <CaretTop />
-          </ElIcon>
-          <span>隐藏源代码</span>
-        </div>
-      </Transition>
+      <SourceCode v-show="sourceVisible" :source="source" />
+      <div v-show="sourceVisible" class="example-float-control" @click="toggleSourceVisible(false)">
+        <ElIcon :size="16">
+          <CaretTop />
+        </ElIcon>
+        <span>隐藏源代码</span>
+      </div>
     </div>
   </ClientOnly>
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useClipboard } from '@vueuse/core'
-import { getStorage } from '@sybz-components/utils'
 import SafeHtml from '@/components/utils/SafeHtml.vue'
+import { useCodeVisibility } from '../../../../shared/codeVisibility'
 
 import Example from './vp-example.vue'
 import SourceCode from './vp-source-code.vue'
@@ -68,9 +64,10 @@ const { copy, isSupported } = useClipboard({
   read: false,
 })
 
-const sourceVisible = ref(true)
-onMounted(() => {
-  sourceVisible.value = !!getStorage('codeVisible')
+const { codeVisible } = useCodeVisibility()
+const sourceVisible = ref(codeVisible.value)
+watch(codeVisible, (visible) => {
+  sourceVisible.value = visible
 })
 
 const toggleSourceVisible = (isOpen?: boolean) => {

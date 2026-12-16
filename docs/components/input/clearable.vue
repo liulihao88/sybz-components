@@ -1,5 +1,5 @@
 <template>
-  <s-flex direction="column" gap="16">
+  <s-flex gap="16">
     <s-input v-model="clearableTextarea" width="320" type="textarea" :rows="3" placeholder="默认显示清除按钮" />
     <s-input
       v-model="fixedTextarea"
