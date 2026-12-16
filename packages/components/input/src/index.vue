@@ -27,100 +27,120 @@
         transition="s-input-tooltip-no-transition"
         v-bind="mergedProps.tooltipAttrs"
       >
-        <div ref="inputMainRef" class="s-input__main" :style="inputWidthStyle" @mouseleave="hideInputTooltip">
-          <TopTitleOutline
-            v-if="mergedProps.topTitle"
-            :title="mergedProps.topTitle"
-            :square-left="Boolean(attrs.title || slots.prepend)"
-            :square-right="Boolean(slots.append)"
-          />
-          <el-autocomplete
-            v-if="mergedProps.options"
-            :model-value="data"
-            :fetch-suggestions="querySearch"
-            :placeholder="handlePlaceholder()"
-            :clearable="$attrs.clearable !== false"
-            v-bind="mergedAttrs"
-            @clear="handleClear"
-            @keyup.enter="triggerSearch"
-            @mouseover="inputOnMouseOver($event)"
-            @blur="handleBlur"
-            @update:model-value="handleInputUpdate"
+        <div
+          ref="inputMainRef"
+          class="s-input__main"
+          :class="{
+            'el-input-group--prepend': inputConfig.type !== 'textarea' && (attrs.title || slots.prepend || hasPrepend),
+            'el-input-group--append': inputConfig.type !== 'textarea' && (slots.append || hasAppend),
+            'el-input--small': normalizeInputSize(inputConfig.size) === 'small',
+            'el-input--large': normalizeInputSize(inputConfig.size) === 'large',
+          }"
+          :style="inputWidthStyle"
+          @mouseleave="hideInputTooltip"
+        >
+          <div
+            v-if="inputConfig.type !== 'textarea' && (attrs.title || slots.prepend || hasPrepend)"
+            ref="prependRef"
+            class="el-input-group__prepend"
           >
-            <template v-if="$attrs.title || $slots.prepend" #prepend>
-              <slot v-if="$slots.prepend" name="prepend" />
-              <div v-else :style="{ ...computedBoxStyle }" class="s-input__title">
-                {{ $attrs.title }}
-              </div>
-            </template>
-            <template v-if="$slots.suffix || showSearchButton" #suffix>
-              <slot name="suffix" />
-              <button
-                v-if="showSearchButton"
-                type="button"
-                class="s-input__search-button"
-                :disabled="isDisabled"
-                aria-label="搜索"
-                title="搜索"
-                @click.stop="triggerSearch"
+            <slot v-if="slots.prepend || hasPrepend" name="prepend">{{ mergedProps.prepend }}</slot>
+            <div v-else :style="computedBoxStyle" class="s-input__title">{{ attrs.title }}</div>
+          </div>
+          <div class="s-input__control">
+            <TopTitleOutline
+              v-if="mergedProps.topTitle"
+              :title="mergedProps.topTitle"
+              :square-left="inputConfig.type !== 'textarea' && Boolean(attrs.title || slots.prepend || hasPrepend)"
+              :square-right="inputConfig.type !== 'textarea' && Boolean(slots.append || hasAppend)"
+            />
+            <el-autocomplete
+              v-if="mergedProps.options"
+              :model-value="data"
+              :fetch-suggestions="querySearch"
+              :placeholder="handlePlaceholder()"
+              :clearable="isClearable"
+              v-bind="mergedAttrs"
+              @clear="handleClear"
+              @keyup.enter="triggerSearch"
+              @mouseover="inputOnMouseOver($event)"
+              @blur="handleBlur"
+              @update:model-value="handleInputUpdate"
+            >
+              <template
+                v-if="$slots.suffix || mergedProps.suffix || mergedProps.suffix === 0 || showSearchButton"
+                #suffix
               >
-                <s-icon icon="Search" />
-              </button>
-            </template>
-          </el-autocomplete>
+                <slot name="suffix">{{ mergedProps.suffix }}</slot>
+                <button
+                  v-if="showSearchButton"
+                  type="button"
+                  class="s-input__search-button"
+                  :disabled="isDisabled"
+                  aria-label="搜索"
+                  title="搜索"
+                  @click.stop="triggerSearch"
+                >
+                  <s-icon icon="Search" />
+                </button>
+              </template>
+              <template v-if="$slots.prefix || mergedProps.prefix || mergedProps.prefix === 0" #prefix>
+                <slot name="prefix">{{ mergedProps.prefix }}</slot>
+              </template>
+            </el-autocomplete>
 
-          <el-input
-            v-else
-            :model-value="data"
-            :placeholder="handlePlaceholder()"
-            class="kd-ipt"
-            :show-password="showPassword"
-            :class="{ 'kd-textarea': $attrs.type === 'textarea' }"
-            v-bind="mergedAttrs"
-            :show-word-limit="handleShowWordLimit()"
-            @clear="handleClear"
-            @focus="focusHandler($event)"
-            @keyup.enter="triggerSearch"
-            @mouseover="inputOnMouseOver($event)"
-            @blur="handleBlur"
-            @update:model-value="handleInputUpdate"
+            <el-input
+              v-else
+              :model-value="data"
+              :placeholder="handlePlaceholder()"
+              class="kd-ipt"
+              :show-password="showPassword"
+              :class="{ 'kd-textarea': inputConfig.type === 'textarea' }"
+              v-bind="mergedAttrs"
+              :show-word-limit="handleShowWordLimit()"
+              @clear="handleClear"
+              @focus="focusHandler($event)"
+              @keyup.enter="triggerSearch"
+              @mouseover="inputOnMouseOver($event)"
+              @blur="handleBlur"
+              @update:model-value="handleInputUpdate"
+            >
+              <!-- 插槽默认内容 -->
+              <slot />
+
+              <!-- 前缀插槽 -->
+              <template v-if="$slots.prefix || mergedProps.prefix || mergedProps.prefix === 0" #prefix>
+                <slot name="prefix">{{ mergedProps.prefix }}</slot>
+              </template>
+
+              <!-- 后缀插槽 -->
+              <template
+                v-if="$slots.suffix || mergedProps.suffix || mergedProps.suffix === 0 || showSearchButton"
+                #suffix
+              >
+                <slot name="suffix">{{ mergedProps.suffix }}</slot>
+                <button
+                  v-if="showSearchButton"
+                  type="button"
+                  class="s-input__search-button"
+                  :disabled="isDisabled"
+                  aria-label="搜索"
+                  title="搜索"
+                  @click.stop="triggerSearch"
+                >
+                  <s-icon icon="Search" />
+                </button>
+              </template>
+            </el-input>
+            <s-icon v-if="showTextareaClear" icon="circle-close" class="s-input__clear" @click="clearTextareaValue" />
+          </div>
+          <div
+            v-if="inputConfig.type !== 'textarea' && (slots.append || hasAppend)"
+            ref="appendRef"
+            class="el-input-group__append"
           >
-            <template v-if="$attrs.title || $slots.prepend" #prepend>
-              <slot v-if="$slots.prepend" name="prepend" />
-              <div v-else :style="{ ...computedBoxStyle }" class="s-input__title">
-                {{ $attrs.title }}
-              </div>
-            </template>
-            <!-- 插槽默认内容 -->
-            <slot />
-
-            <!-- 前缀插槽 -->
-            <template v-if="$slots.prefix" #prefix>
-              <slot name="prefix" />
-            </template>
-
-            <!-- 后缀插槽 -->
-            <template v-if="$slots.suffix || showSearchButton" #suffix>
-              <slot name="suffix" />
-              <button
-                v-if="showSearchButton"
-                type="button"
-                class="s-input__search-button"
-                :disabled="isDisabled"
-                aria-label="搜索"
-                title="搜索"
-                @click.stop="triggerSearch"
-              >
-                <s-icon icon="Search" />
-              </button>
-            </template>
-
-            <!-- 后置插槽 -->
-            <template v-if="$slots.append" #append>
-              <slot name="append" />
-            </template>
-          </el-input>
-          <s-icon v-if="showTextareaClear" icon="circle-close" class="s-input__clear" @click="clearTextareaValue" />
+            <slot name="append">{{ mergedProps.append }}</slot>
+          </div>
         </div>
       </el-tooltip>
       <QuickFill
@@ -157,20 +177,31 @@
 import useInputWidth from '@/hooks/useInputWidth'
 import type {
   SFieldTipProps,
+  SInputAttrs,
   SFormRule,
   SQuickFillOption,
   SQuickFillProps,
   SQuickFillValue,
   SybzComponentTheme,
 } from '../../../types/component-props'
-import { ref, computed, useAttrs, useSlots, watch, nextTick, getCurrentInstance, onBeforeUnmount } from 'vue'
-import { useVModel } from '@vueuse/core'
+import {
+  ref,
+  computed,
+  useAttrs,
+  useSlots,
+  watch,
+  nextTick,
+  getCurrentInstance,
+  onBeforeUnmount,
+  normalizeStyle,
+} from 'vue'
+import { useElementSize, useVModel } from '@vueuse/core'
 import { processWidth, getType, $toast } from '@sybz-components/utils'
 import { inputProps } from 'element-plus/es/components/input/src/input'
 import type { InputPropsPublic } from 'element-plus/es/components/input/src/input'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import useFieldValidate from '@/hooks/useFieldValidate'
-import { useStyleProps } from '@/hooks/useStyleProps'
+import { resolveStyleProps, STYLE_PROP_MAP, useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
 import FieldValidator from '../../common/FieldValidator.vue'
 import FieldTip from '../../common/FieldTip.vue'
@@ -184,7 +215,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-type InputSize = NonNullable<InputPropsPublic['size']>
+type InputSize = Exclude<NonNullable<InputPropsPublic['size']>, ''>
 
 const normalizeInputSize = (size: unknown): InputSize | undefined => {
   if (!inputProps.size.validator?.(size)) {
@@ -194,13 +225,21 @@ const normalizeInputSize = (size: unknown): InputSize | undefined => {
   return size ? (size as InputSize) : undefined
 }
 
-interface SInputProps extends SFieldTipProps, SQuickFillProps {
+interface SInputProps extends SFieldTipProps, Omit<SQuickFillProps, 'inputWidth'> {
   modelValue: any
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
   compTitleStyle?: Record<string, any>
   /** 嵌在输入框上边框的标题，与左侧前缀 title 区分 */
   topTitle?: string
+  /** 输入框外前置文本，同名插槽优先，此属性优先于 title；默认空字符串 */
+  prepend?: string | number
+  /** 输入框内前缀文本，同名插槽优先；默认空字符串 */
+  prefix?: string | number
+  /** 输入框内后缀文本，同名插槽优先；默认空字符串 */
+  suffix?: string | number
+  /** 输入框外后置文本，同名插槽优先；默认空字符串 */
+  append?: string | number
   maxlength?: string | number
   hideMaxLengthError?: boolean
   maxLengthErrorText?: string
@@ -210,6 +249,8 @@ interface SInputProps extends SFieldTipProps, SQuickFillProps {
   block?: boolean
   disPlaceholder?: string
   subAttrs?: Record<string, any>
+  /** 内部输入组件的属性和样式；width 仅控制输入区，同名配置优先于外层；默认 {} */
+  inputAttrs?: SInputAttrs
   tooltipAttrs?: Record<string, any>
   hideTooltip?: boolean
   options?: any[]
@@ -227,6 +268,10 @@ const props = withDefaults(defineProps<SInputProps>(), {
   required: false,
   compTitleStyle: undefined,
   topTitle: '',
+  prepend: '',
+  prefix: '',
+  suffix: '',
+  append: '',
   maxlength: undefined,
   hideMaxLengthError: false,
   maxLengthErrorText: '',
@@ -237,6 +282,7 @@ const props = withDefaults(defineProps<SInputProps>(), {
   // placeholder在disabled的情况下是不显示的. 如果想要在这种情况下显示placeholder, 那么就用这个属性
   disPlaceholder: '',
   subAttrs: () => ({}),
+  inputAttrs: () => ({}),
   tooltipAttrs: () => ({}),
   contentAttrs: () => ({}),
   hideTooltip: false,
@@ -260,7 +306,45 @@ const emits = defineEmits<{
   'quick-select': [value: any, option: SQuickFillOption, index: number]
 }>()
 const mergedProps = useGlobalComponentConfig('input', props)
-const inputWidthStyle = useInputWidth(() => mergedProps.value.inputWidth)
+const normalizeInputAttrs = (source: Record<string, any>) =>
+  Object.fromEntries(
+    Object.entries(source).map(([key, value]) => [
+      key === 'max-length' || key === 'maxLength'
+        ? 'maxlength'
+        : key.startsWith('aria-') || key.startsWith('data-')
+          ? key
+          : key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()),
+      value,
+    ]),
+  )
+const inputConfig = computed(() => {
+  const { class: _class, style: _style, ...forwardedAttrs } = attrs
+  return {
+    ...normalizeInputAttrs(mergedProps.value),
+    ...normalizeInputAttrs(forwardedAttrs),
+    ...normalizeInputAttrs(mergedProps.value.inputAttrs ?? {}),
+  }
+})
+const inputStyle = computed(() => {
+  const inlineStyle = normalizeStyle([mergedProps.value.inputAttrs?.style])
+  return {
+    ...resolveStyleProps(mergedProps.value.inputAttrs ?? {}, { theme: mergedProps.value.theme }),
+    ...(typeof inlineStyle === 'object' ? inlineStyle : {}),
+  }
+})
+const hasPrepend = computed(() => Boolean(mergedProps.value.prepend || mergedProps.value.prepend === 0))
+const hasAppend = computed(() => Boolean(mergedProps.value.append || mergedProps.value.append === 0))
+const prependRef = ref<HTMLElement | null>(null)
+const appendRef = ref<HTMLElement | null>(null)
+const { width: prependWidth } = useElementSize(prependRef, undefined, { box: 'border-box' })
+const { width: appendWidth } = useElementSize(appendRef, undefined, { box: 'border-box' })
+const inputControlWidthStyle = useInputWidth(() => inputStyle.value.width)
+const inputWidthStyle = computed(() => {
+  const style = inputControlWidthStyle.value
+  if (!style?.width) return style
+  // 外层包含两侧附加区，额外预留其宽度，保证 inputAttrs.width 只控制中间输入区。
+  return { ...style, width: `calc(${style.width} + ${prependWidth.value + appendWidth.value}px)` }
+})
 const { style } = useStyleProps()
 const restaurants = ref([])
 const inputTooltipContent = ref('')
@@ -299,12 +383,12 @@ const emitDebouncedInput = (value: unknown, immediate = false) => {
   }
 }
 const htmlStringEnabled = computed(() => Boolean(mergedProps.value.dangerouslyUseHTMLString))
-const isClearable = computed(() => (attrs.clearable ?? mergedProps.value.clearable) !== false)
-const isDisabled = computed(() => (attrs.disabled ?? mergedProps.value.disabled) === true || attrs.disabled === '')
+const isClearable = computed(() => inputConfig.value.clearable !== false)
+const isDisabled = computed(() => inputConfig.value.disabled === true || inputConfig.value.disabled === '')
 const showTextareaClear = computed(
-  () => attrs.type === 'textarea' && isClearable.value && Boolean(data.value) && !isDisabled.value,
+  () => inputConfig.value.type === 'textarea' && isClearable.value && Boolean(data.value) && !isDisabled.value,
 )
-const showSearchButton = computed(() => mergedProps.value.search && attrs.type !== 'textarea')
+const showSearchButton = computed(() => mergedProps.value.search && inputConfig.value.type !== 'textarea')
 
 const quickOptions = computed<SQuickFillOption[]>(() =>
   (mergedProps.value.quickOptions ?? []).map((item: SQuickFillValue) => {
@@ -334,7 +418,7 @@ const quickBottom = computed(() => quickOptions.value.length > 0 && quickPositio
 const quickFillProps = computed(() => ({
   modelValue: data.value,
   options: quickOptions.value,
-  size: (mergedProps.value.size as 'small' | 'default' | 'large') || undefined,
+  size: normalizeInputSize(inputConfig.value.size),
   disabled: isDisabled.value,
   quickAttrs: mergedProps.value.quickAttrs,
 }))
@@ -353,22 +437,19 @@ const handleQuickSelect = (value: any, option: SQuickFillOption | undefined, ind
   emits('quick-select', value, option ?? { label: String(value), value }, index)
 }
 
-// `max-length` 未声明为 props 时会保留在 attrs 中；实例显式传入的值应覆盖全局配置。
-const effectiveMaxLength = computed(
-  () => attrs['max-length'] ?? attrs.maxLength ?? mergedProps.value.maxlength ?? mergedProps.value.maxLength,
-)
+const effectiveMaxLength = computed(() => inputConfig.value.maxlength)
 
 const inputClass = computed(() => [
   attrs.class,
   {
-    's-input--has-title': Boolean(attrs.title) && !slots.prepend,
+    's-input--has-title': Boolean(attrs.title) && !slots.prepend && !hasPrepend.value,
     's-input--top-title': Boolean(mergedProps.value.topTitle),
     'is-disabled': isDisabled.value,
     's-input--chenghua': mergedProps.value.theme === 'chenghua',
     's-input--shijingshan': mergedProps.value.theme === 'shijingshan',
     's-input--sybz': mergedProps.value.theme === 'sybz',
     's-input--search': showSearchButton.value,
-    's-input--textarea': attrs.type === 'textarea',
+    's-input--textarea': inputConfig.value.type === 'textarea',
   },
 ])
 
@@ -461,18 +542,18 @@ function handlePlaceholder(): string {
     return mergedProps.value.disPlaceholder
   }
 
-  return typeof attrs.placeholder === 'string' ? attrs.placeholder : '请输入'
+  return typeof inputConfig.value.placeholder === 'string' ? inputConfig.value.placeholder : '请输入'
 }
 // 是否显示showWordLimit属性
 function handleShowWordLimit() {
-  if (typeof mergedProps.value.showWordLimit === 'boolean') {
-    return mergedProps.value.showWordLimit
+  if (typeof inputConfig.value.showWordLimit === 'boolean') {
+    return inputConfig.value.showWordLimit
   }
-  return mergedProps.value.showWordLimit === 'true'
+  return inputConfig.value.showWordLimit === 'true'
 }
 // 如果是密码输入框, focus直接选中文本
 function focusHandler(evt) {
-  if (attrs.type === 'password') {
+  if (inputConfig.value.type === 'password') {
     evt.target.select()
   }
 }
@@ -509,17 +590,20 @@ async function inputOnMouseOver(event) {
   inputTooltipVisible.value = true
 }
 
-const clearTextareaValue = () => {
+const clearTextareaValue = (event?: MouseEvent) => {
   data.value = ''
   handleChange()
   emitDebouncedInput('', true)
+  for (const callback of [inputConfig.value.onClear].flat()) {
+    if (typeof callback === 'function') callback(event)
+  }
   handleClear()
 }
 
 const handleClear = () => {
   hideInputTooltip()
   const listeners = instance?.vnode.props
-  if (listeners?.onClear) {
+  if (listeners?.onClear || inputConfig.value.onClear) {
     emits('clear')
   } else if (showSearchButton.value) {
     emits('search', '')
@@ -536,12 +620,7 @@ const triggerSearch = (event: MouseEvent | KeyboardEvent) => {
   emits('search', data.value, event)
 }
 
-const showPassword = computed(() => {
-  if (attrs.type === 'password' && attrs.showPassword !== false) {
-    return true
-  }
-  return false
-})
+const showPassword = computed(() => inputConfig.value.showPassword ?? inputConfig.value.type === 'password')
 
 // 新增对el-auto-complete的支持
 const querySearch = (queryString, cb) => {
@@ -556,34 +635,28 @@ const createFilter = (queryString: string) => {
 }
 
 const mergedAttrs = computed(() => {
-  const baseAttrs: Record<string, any> & { size?: InputSize } = {
+  const merged: Record<string, any> = {
     resize: 'none',
     rows: 2,
     clearable: true,
-    size: normalizeInputSize(mergedProps.value.size),
-    ...mergedProps.value,
+    ...inputConfig.value,
+    size: normalizeInputSize(inputConfig.value.size),
+    placeholder: handlePlaceholder(),
   }
-  // Vue 会将未声明的 `max-length` 保留在 attrs 中，传给 Element Plus 前统一转换成
-  // `maxlength`；实例显式传入的值优先于组件及全局配置。
-  baseAttrs.maxlength = effectiveMaxLength.value
-  const merged = {
-    ...baseAttrs,
-    ...Object.entries(attrs).reduce(
-      (obj, [key, value]) => {
-        if (key !== 'class' && key !== 'style' && key !== 'maxlength' && key !== 'max-length' && key !== 'size') {
-          obj[key] = value
-        }
-        return obj
-      },
-      {} as Record<string, any>,
-    ),
-  }
-  if (attrs.type === 'textarea') {
-    merged.clearable = false
-  }
+  const { width: _width, ...innerStyle } = inputStyle.value
+  merged.style = innerStyle
+  for (const key of Object.keys(STYLE_PROP_MAP)) delete merged[key]
+  // v-model 由 s-input 统一管理，宽度由外层组合区预留。
+  delete merged.modelValue
+  delete merged.inputAttrs
+  if (inputConfig.value.type === 'textarea') merged.clearable = false
   delete merged.search
   delete merged.debounce
   delete merged.topTitle
+  delete merged.prepend
+  delete merged.prefix
+  delete merged.suffix
+  delete merged.append
   // 组件自有属性只由 s-input 消费，避免作为原生属性落到 input 上。
   delete merged.content
   delete merged.contentAttrs
@@ -607,7 +680,9 @@ const mergedStyle = computed(() => {
   const rawHeight =
     typeof attrs.style === 'object' && attrs.style ? (attrs.style as Record<string, unknown>).height : undefined
   const inputHeight =
-    style.value.height ?? (typeof rawHeight === 'string' || typeof rawHeight === 'number' ? rawHeight : undefined)
+    inputStyle.value.height ??
+    style.value.height ??
+    (typeof rawHeight === 'string' || typeof rawHeight === 'number' ? rawHeight : undefined)
   return {
     ...(inputHeight
       ? {
@@ -723,23 +798,44 @@ defineExpose({
   }
 
   .s-input__main {
+    --el-input-border-color: var(--el-border-color);
+    --el-input-border-radius: var(--el-border-radius-base);
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .s-input__control {
     position: relative;
     flex: 1 1 auto;
     min-width: 0;
     height: 100%;
   }
 
-  &.s-input--top-title:hover {
+  .el-input-group--prepend > .s-input__control :deep(.el-input__wrapper) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .el-input-group--append > .s-input__control :deep(.el-input__wrapper) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  &.s-input--top-title .s-input__control:hover {
     --s-top-title-border-color: var(--el-border-color-hover);
   }
 
-  &.s-input--top-title:focus-within {
+  &.s-input--top-title .s-input__control:focus-within {
     --s-top-title-border-color: var(--el-color-primary);
   }
 
   // 禁用态：上边框标题降级为禁用描边色，hover 也不再高亮
-  &.s-input--top-title.is-disabled,
-  &.s-input--top-title.is-disabled:hover {
+  &.s-input--top-title.is-disabled .s-input__control,
+  &.s-input--top-title.is-disabled .s-input__control:hover {
     --s-top-title-border-color: var(--el-disabled-border-color);
   }
 
@@ -821,6 +917,7 @@ defineExpose({
 
   :deep(.el-input-group__prepend),
   :deep(.el-input-group__append) {
+    flex-shrink: 0;
     padding: 0 4px;
   }
 
@@ -875,7 +972,7 @@ defineExpose({
   }
 
   // 放在 top-title hover 规则之后，错误态才能覆盖悬停色。
-  &.is-error.s-input--top-title {
+  &.is-error.s-input--top-title .s-input__control {
     --s-top-title-border-color: var(--el-color-danger);
   }
 }

@@ -3,6 +3,7 @@ import type {
   SFieldErrorMode,
   SFormRule,
   SFieldTipContentAttrs,
+  SInputAttrs,
   SInputEmits,
   SInputSelfProps,
   SQuickFillValue,
@@ -17,7 +18,7 @@ type ElInputInstance = InstanceType<typeof ElInput>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/input/home.html | 查看文档}
  *
- * s-input 输入框组件，inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
+ * s-input 输入框组件，prepend / prefix / suffix / append 支持字符串或数字属性简写及同名插槽，插槽优先，prepend 优先于 title；inputAttrs 可配置内部输入组件的属性、事件和样式，同名配置优先于外层；inputAttrs.width 仅控制中间输入区宽度，不包含 title、prepend 和 append；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Input 的公开属性。
  */
@@ -43,8 +44,6 @@ export type SInputComponent = {
       rules?: SFormRule | SFormRule[]
       /** 错误显示方式，默认 inline；toast 使用顶部 $toast，且只在手动 validate() 时提示 */
       errorMode?: SFieldErrorMode
-      /** 输入区宽度，不包含标题、说明和快捷选项；默认自适应 */
-      inputWidth?: string | number
       /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
       quickOptions?: SQuickFillValue[]
       /** 快速填充组位置，默认 left */
@@ -57,6 +56,14 @@ export type SInputComponent = {
       compTitleStyle?: SybzRecord
       /** 嵌在输入框上边框的标题，与左侧前缀 title 区分；默认空字符串 */
       topTitle?: string
+      /** 输入框外前置文本，同名插槽优先，此属性优先于 title；默认空字符串 */
+      prepend?: string | number
+      /** 输入框内前缀文本，同名插槽优先；默认空字符串 */
+      prefix?: string | number
+      /** 输入框内后缀文本，同名插槽优先；默认空字符串 */
+      suffix?: string | number
+      /** 输入框外后置文本，同名插槽优先；默认空字符串 */
+      append?: string | number
       maxlength?: string | number
       hideMaxLengthError?: boolean
       maxLengthErrorText?: string
@@ -65,6 +72,8 @@ export type SInputComponent = {
       block?: boolean
       disPlaceholder?: string
       subAttrs?: SybzRecord
+      /** 内部输入组件的属性和样式；width 仅控制输入区，同名配置优先于外层；默认 {} */
+      inputAttrs?: SInputAttrs
       /** 输入内容溢出提示的 tooltip 属性 */
       tooltipAttrs?: SybzRecord
       hideTooltip?: boolean
@@ -80,7 +89,6 @@ export type SInputComponent = {
       | 'contentAttrs'
       | 'rules'
       | 'errorMode'
-      | 'inputWidth'
       | 'quickOptions'
       | 'quickPosition'
       | 'quickAttrs'
@@ -88,6 +96,10 @@ export type SInputComponent = {
       | 'required'
       | 'compTitleStyle'
       | 'topTitle'
+      | 'prepend'
+      | 'prefix'
+      | 'suffix'
+      | 'append'
       | 'maxlength'
       | 'hideMaxLengthError'
       | 'maxLengthErrorText'
@@ -97,6 +109,7 @@ export type SInputComponent = {
       | 'block'
       | 'disPlaceholder'
       | 'subAttrs'
+      | 'inputAttrs'
       | 'tooltipAttrs'
       | 'hideTooltip'
       | 'options'

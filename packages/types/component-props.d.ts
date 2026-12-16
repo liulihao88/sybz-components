@@ -20,7 +20,7 @@ import type { ProgressPropsPublic } from 'element-plus/es/components/progress'
 import type { PaginationPropsPublic } from 'element-plus/es/components/pagination/src/pagination'
 import type { RadioGroupPropsPublic } from 'element-plus/es/components/radio'
 import type { TabsPropsPublic } from 'element-plus/es/components/tabs'
-import type { MenuProps } from 'element-plus'
+import type { ElInput, MenuProps } from 'element-plus'
 import type { TagPropsPublic } from 'element-plus/es/components/tag'
 import type { RowPropsPublic } from 'element-plus/es/components/row'
 import type {
@@ -419,13 +419,30 @@ export type SDialogPanelProps = Partial<Omit<DialogPropsPublic & DrawerPropsPubl
 
 export type SDialogProps = SDialogSelfProps & SDialogPanelProps
 
-export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps, SQuickFillProps {
+/** 内部 el-input / el-autocomplete 的属性、事件及样式配置。 */
+export type SInputAttrs = Partial<InstanceType<typeof ElInput>['$props']> & SybzStyleProps & SybzRecord
+
+export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps {
+  /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
+  quickOptions?: SQuickFillValue[]
+  /** 快速填充组位置，默认 left */
+  quickPosition?: 'left' | 'right' | 'top' | 'bottom'
+  /** 透传给快速填充按钮组的属性；clearable 默认 true，可显式关闭 */
+  quickAttrs?: SybzRecord
   modelValue: any
   /** 仅在左侧显示必填星号；默认 false，不触发校验 */
   required?: boolean
   compTitleStyle?: SybzRecord
   /** 嵌在输入框上边框的标题，与左侧前缀 title 区分；默认空字符串 */
   topTitle?: string
+  /** 输入框外前置文本，同名插槽优先，此属性优先于 title；默认空字符串 */
+  prepend?: string | number
+  /** 输入框内前缀文本，同名插槽优先；默认空字符串 */
+  prefix?: string | number
+  /** 输入框内后缀文本，同名插槽优先；默认空字符串 */
+  suffix?: string | number
+  /** 输入框外后置文本，同名插槽优先；默认空字符串 */
+  append?: string | number
   maxlength?: string | number
   hideMaxLengthError?: boolean
   maxLengthErrorText?: string
@@ -435,6 +452,8 @@ export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps, SQ
   block?: boolean
   disPlaceholder?: string
   subAttrs?: SybzRecord
+  /** 内部输入组件的属性和样式；width 仅控制输入区，同名配置优先于外层；默认 {} */
+  inputAttrs?: SInputAttrs
   /** 输入内容溢出提示的 tooltip 属性 */
   tooltipAttrs?: SybzRecord
   hideTooltip?: boolean
