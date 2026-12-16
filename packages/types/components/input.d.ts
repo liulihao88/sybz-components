@@ -18,7 +18,7 @@ type ElInputInstance = InstanceType<typeof ElInput>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/input/home.html | 查看文档}
  *
- * s-input 输入框组件，prepend / prefix / suffix / append 支持字符串或数字属性简写及同名插槽，插槽优先，prepend 优先于 title；inputAttrs 可配置内部输入组件的属性、事件和样式，同名配置优先于外层；inputAttrs.width 仅控制中间输入区宽度，不包含 title、prepend 和 append；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
+ * s-input 输入框组件，设置 maxlength 后默认显示已输入字数 / 最大字数，showWordLimit 可显式关闭统计；prepend / prefix / suffix / append 支持字符串或数字属性简写及同名插槽，插槽优先，prepend 优先于 title；inputAttrs 可配置内部输入组件的属性、事件和样式，同名配置优先于外层；inputAttrs.width 仅控制中间输入区宽度，不包含 title、prepend 和 append；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Input 的公开属性。
  */
@@ -64,10 +64,10 @@ export type SInputComponent = {
       suffix?: string | number
       /** 输入框外后置文本，同名插槽优先；默认空字符串 */
       append?: string | number
+      /** 最大输入长度；设置后默认显示已输入字数 / 最大字数 */
       maxlength?: string | number
-      hideMaxLengthError?: boolean
-      maxLengthErrorText?: string
       size?: SybzComponentSize
+      /** 是否显示字数统计；设置 maxlength 时默认显示，可显式关闭 */
       showWordLimit?: boolean | string
       block?: boolean
       disPlaceholder?: string
@@ -101,8 +101,6 @@ export type SInputComponent = {
       | 'suffix'
       | 'append'
       | 'maxlength'
-      | 'hideMaxLengthError'
-      | 'maxLengthErrorText'
       | 'size'
       | 'theme'
       | 'showWordLimit'

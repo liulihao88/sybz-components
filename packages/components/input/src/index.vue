@@ -98,7 +98,6 @@
               :show-password="showPassword"
               :class="{ 'kd-textarea': inputConfig.type === 'textarea' }"
               v-bind="mergedAttrs"
-              :show-word-limit="handleShowWordLimit()"
               @clear="handleClear"
               @focus="focusHandler($event)"
               @keyup.enter="triggerSearch"
@@ -242,11 +241,11 @@ interface SInputProps extends SFieldTipProps, Omit<SQuickFillProps, 'inputWidth'
   suffix?: string | number
   /** 输入框外后置文本，同名插槽优先；默认空字符串 */
   append?: string | number
+  /** 最大输入长度；设置后默认显示已输入字数 / 最大字数 */
   maxlength?: string | number
-  hideMaxLengthError?: boolean
-  maxLengthErrorText?: string
   size?: InputSize | ''
   theme?: SybzComponentTheme
+  /** 是否显示字数统计；设置 maxlength 时默认显示，可显式关闭 */
   showWordLimit?: boolean | string
   block?: boolean
   disPlaceholder?: string
@@ -275,11 +274,9 @@ const props = withDefaults(defineProps<SInputProps>(), {
   suffix: '',
   append: '',
   maxlength: undefined,
-  hideMaxLengthError: false,
-  maxLengthErrorText: '',
   size: '',
   theme: 'default',
-  showWordLimit: false,
+  showWordLimit: undefined,
   block: false,
   // placeholder在disabled的情况下是不显示的. 如果想要在这种情况下显示placeholder, 那么就用这个属性
   disPlaceholder: '',
@@ -460,10 +457,6 @@ const normalizedMaxLength = computed(() => {
   return Number.isFinite(maxLength) && maxLength > 0 ? maxLength : 0
 })
 
-const maxLengthErrorMessage = computed(
-  () => mergedProps.value.maxLengthErrorText || `输入长度不能超过${normalizedMaxLength.value}`,
-)
-
 const resolveMaxLengthValue = (value: unknown) => {
   if (value === null || value === undefined || !normalizedMaxLength.value) return value
 
@@ -473,13 +466,11 @@ const resolveMaxLengthValue = (value: unknown) => {
 
   const nextValue = text.slice(0, normalizedMaxLength.value)
 
-  if (!mergedProps.value.hideMaxLengthError) {
-    const now = Date.now()
+  const now = Date.now()
 
-    if (now - lastMaxLengthToastTime.value > 800) {
-      $toast.error(maxLengthErrorMessage.value)
-      lastMaxLengthToastTime.value = now
-    }
+  if (now - lastMaxLengthToastTime.value > 800) {
+    $toast.error(`输入长度不能超过${normalizedMaxLength.value}`)
+    lastMaxLengthToastTime.value = now
   }
 
   return nextValue
@@ -546,8 +537,10 @@ function handlePlaceholder(): string {
 
   return typeof inputConfig.value.placeholder === 'string' ? inputConfig.value.placeholder : '请输入'
 }
-// 是否显示showWordLimit属性
 function handleShowWordLimit() {
+  if (inputConfig.value.showWordLimit == null) {
+    return effectiveMaxLength.value != null
+  }
   if (typeof inputConfig.value.showWordLimit === 'boolean') {
     return inputConfig.value.showWordLimit
   }
@@ -644,6 +637,7 @@ const mergedAttrs = computed(() => {
     ...inputConfig.value,
     size: normalizeInputSize(inputConfig.value.size),
     placeholder: handlePlaceholder(),
+    showWordLimit: handleShowWordLimit(),
   }
   const { width: _width, ...innerStyle } = inputStyle.value
   merged.style = innerStyle

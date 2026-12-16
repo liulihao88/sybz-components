@@ -443,11 +443,11 @@ export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps {
   suffix?: string | number
   /** 输入框外后置文本，同名插槽优先；默认空字符串 */
   append?: string | number
+  /** 最大输入长度；设置后默认显示已输入字数 / 最大字数 */
   maxlength?: string | number
-  hideMaxLengthError?: boolean
-  maxLengthErrorText?: string
   size?: SybzComponentSize
   theme?: SybzComponentTheme
+  /** 是否显示字数统计；设置 maxlength 时默认显示，可显式关闭 */
   showWordLimit?: boolean | string
   block?: boolean
   disPlaceholder?: string

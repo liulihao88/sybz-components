@@ -1,5 +1,5 @@
 <template>
-  <s-flex gap="small" direction="column">
+  <s-flex gap="2" direction="column">
     <s-radio
       v-model="inputProps.prepend"
       :options="[{ label: '无', value: '' }, '%', 'https://', 0]"
@@ -139,7 +139,6 @@ const innerInputAttrs = ref({
   disabled: false,
   placeholder: '最多输入 12 个字',
   maxlength: 12,
-  showWordLimit: true,
 })
 const affixInput = ref('')
 const inputProps = ref({
