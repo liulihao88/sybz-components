@@ -18,9 +18,7 @@ button/base
 
 ### other
 
-基础写法：`<s-button round type="primary">圆角按钮</s-button>`。切换 `round` 可直接比较普通按钮和圆角按钮，也可切换尺寸、禁用及其他按钮形态。
-
-:::demo 展示按钮常用属性。`round` 可选 `true / false`，默认值 `false`；`size` 可选 `mini / small / default / large`，默认值 `default`；`disabled`、`plain`、`circle`、`link`、`text`、`bg` 可选 `true / false`，默认值均为 `false`。
+::: other
 button/other
 :::
 

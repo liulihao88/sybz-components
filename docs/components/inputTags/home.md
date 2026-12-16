@@ -14,7 +14,7 @@
 inputTags/base
 :::
 
-### 其他用法（singleLine 默认 true；splitRegExp 默认 `/(?:,|，|、|;|；|\s)+/`；allowDuplicate 默认 false；max 默认 0；disabled 默认 false；tagAttrs 默认 `{}`，示例 type / effect）
+### 其他用法
 
 ::: other
 inputTags/other

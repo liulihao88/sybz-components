@@ -2,98 +2,88 @@
 import { ref } from 'vue'
 
 const value = ref(12)
-const angle = ref(0)
-const otherParams = ref({
+const requiredValue = ref<number | undefined>()
+const requiredInputNumberRef = ref()
+const requiredRules = [{ required: true, trigger: ['blur', 'change'] }]
+const validateRequiredInputNumber = () => {
+  requiredInputNumberRef.value?.validate()
+}
+
+const inputNumberProps = ref({
   topTitle: '数量',
   title: '',
   disabled: false,
   quickPosition: 'left',
-  loop: undefined,
+  loop: undefined as boolean | undefined,
+  inputWidth: '' as string | number,
 })
-const topTitleOptions = [
-  { label: '不设置', value: '' },
-  { label: '数量', value: '数量' },
-  { label: '库存上限', value: '库存上限' },
-]
-const titleOptions = [
-  { label: '不设置', value: '' },
-  { label: '左侧标题：数量', value: '数量' },
-]
-const requiredValue = ref<number | undefined>()
-const requiredInputNumberRef = ref()
-
-const requiredRules = [{ required: true, trigger: ['blur', 'change'] }]
-
-const validateRequiredInputNumber = () => {
-  requiredInputNumberRef.value?.validate()
-}
 </script>
 
 <template>
-  <s-flex gap="small" direction="column" class="p-b-12">
-    <s-radio v-model="otherParams.topTitle" :options="topTitleOptions" variant="button" title="top-title" />
-    <s-radio v-model="otherParams.title" :options="titleOptions" variant="button" title="title" />
+  <s-flex gap="small" column>
     <s-radio
-      v-model="otherParams.disabled"
-      :options="[
-        { label: 'false', value: false },
-        { label: 'true', value: true },
-      ]"
+      v-model="inputNumberProps.topTitle"
+      :options="[{ label: '不设置', value: '' }, '数量', '库存上限']"
       variant="button"
-      title="disabled"
+      size="small"
+      title="<s-tag mr='2'>topTitle</s-tag> <s-tag type='info' mr='2'>上边框标题</s-tag> <s-text type='primary'>''</s-text> / 文本"
     />
     <s-radio
-      v-model="otherParams.quickPosition"
+      v-model="inputNumberProps.title"
+      :options="[{ label: '不设置', value: '' }, '数量']"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>title</s-tag> <s-tag type='info' mr='2'>左侧标题</s-tag> <s-text type='primary'>''</s-text> / 文本"
+    />
+    <s-radio
+      v-model="inputNumberProps.disabled"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>disabled</s-tag> <s-tag type='info' mr='2'>禁用</s-tag> true / <s-text type='primary'>false</s-text>"
+    />
+    <s-radio
+      v-model="inputNumberProps.quickPosition"
       :options="['left', 'right', 'top', 'bottom']"
       variant="button"
-      title="quickPosition"
+      size="small"
+      title="<s-tag mr='2'>quickPosition</s-tag> <s-tag type='info' mr='2'>快捷选项位置</s-tag> <s-text type='primary'>left</s-text> / right / top / bottom"
     />
     <s-radio
-      v-model="otherParams.loop"
-      :options="[
-        { label: 'undefined', value: undefined },
-        { label: 'true', value: true },
-        { label: 'false', value: false },
-      ]"
+      v-model="inputNumberProps.loop"
+      :options="[{ label: 'undefined', value: undefined }, true, false]"
       variant="button"
-      title="loop"
+      size="small"
+      title="<s-tag mr='2'>loop</s-tag> <s-tag type='info' mr='2'>到达边界后循环</s-tag> true / false / <s-text type='primary'>undefined</s-text>"
     />
-  </s-flex>
-  <s-input-number
-    v-model="value"
-    :top-title="otherParams.topTitle"
-    :title="otherParams.title"
-    :disabled="otherParams.disabled"
-    content="数量范围为 0-99"
-    width="580"
-    :quick-options="[1, 2, 3, 4, 5, 10, 20, { label: '82139', value: 89 }]"
-    :quick-position="otherParams.quickPosition"
-    :min="0"
-    mb
-    :max="99"
-    :loop="otherParams.loop"
-  />
-  <s-flex gap="small">
+    <s-radio
+      v-model="inputNumberProps.inputWidth"
+      :options="[{ label: '自适应', value: '' }, 160, 240]"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>inputWidth</s-tag> <s-tag type='info' mr='2'>输入区宽度</s-tag> <s-text type='primary'>自适应</s-text> / 数值 / CSS 长度"
+    />
     <s-input-number
-      ref="requiredInputNumberRef"
-      v-model="requiredValue"
-      :rules="requiredRules"
-      title="数量"
-      width="260"
+      v-model="value"
+      v-bind="inputNumberProps"
+      content="数量范围为 0-99"
+      width="580"
+      :quick-options="[1, 2, 3, 4, 5, 10, 20, { label: '82139', value: 89 }]"
       :min="0"
-      content="数量"
       :max="99"
-      :loop="otherParams.loop"
     />
-    <s-button size="small" @click="validateRequiredInputNumber">校验</s-button>
+    <s-flex gap="small">
+      <s-input-number
+        ref="requiredInputNumberRef"
+        v-model="requiredValue"
+        :rules="requiredRules"
+        title="数量"
+        width="260"
+        content="rules：required 校验（默认 []）"
+        :min="0"
+        :max="99"
+      />
+      <s-button size="small" @click="validateRequiredInputNumber">校验</s-button>
+    </s-flex>
   </s-flex>
-  <s-input-number
-    v-model="angle"
-    title="loop循环, 默认是根据min和max自动加的, 也可显示设置"
-    mt
-    :min="0"
-    :max="359"
-    :loop="otherParams.loop"
-  />
-  <s-input-number input-width="160" :quick-options="[1, 5, 10]" title="inputWidth：数字 / CSS 长度，默认自适应" />
 </template>

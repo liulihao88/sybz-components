@@ -20,9 +20,7 @@ tag/base
 
 ### other
 
-基础写法：`<s-tag width="120" :tooltip-attrs="{ placement: 'bottom', showAfter: 500 }">较长的标签文本</s-tag>`。`tooltipAttrs` 接受 `s-tooltip` 的属性对象，默认 `{}`；例如 `placement` 默认 `top`，`showAfter` 默认 `0` 毫秒。传入的属性优先于内部默认值；未设置时仍只在标签文本溢出时显示提示。
-
-:::demo 切换 Tooltip 的位置和显示延迟，悬停在标签文本上观察效果。
+::: other
 tag/other
 :::
 

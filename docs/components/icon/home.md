@@ -18,7 +18,7 @@ icon/base
 
 ### other
 
-:::demo
+::: other
 icon/other
 :::
 

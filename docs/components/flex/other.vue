@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+
 const flexProps = ref({
   column: false,
   wrap: 'nowrap',
@@ -9,42 +10,39 @@ const flexProps = ref({
 </script>
 
 <template>
-  <s-flex gap column>
+  <s-flex gap="small" column>
     <s-radio
       v-model="flexProps.column"
-      size="small"
+      type="boolean"
       variant="button"
-      simple
-      :options="[true, false]"
-      title="<s-tag>column</s-tag> <s-tag type='info'>纵向排列</s-tag> true / <s-tag>false（默认）</s-tag>"
-    ></s-radio>
+      size="small"
+      title="<s-tag mr='2'>column</s-tag> <s-tag type='info' mr='2'>纵向排列</s-tag> true / <s-text type='primary'>false</s-text>"
+    />
     <s-radio
       v-model="flexProps.wrap"
       :options="['wrap', 'nowrap', 'wrap-reverse']"
-      simple
-      title="<s-tag>wrap</s-tag> <s-tag type='info'>换行方式</s-tag> wrap / <s-tag>nowrap（默认）</s-tag> / wrap-reverse"
-      size="small"
       variant="button"
-    ></s-radio>
+      size="small"
+      title="<s-tag mr='2'>wrap</s-tag> <s-tag type='info' mr='2'>换行方式</s-tag> wrap / <s-text type='primary'>nowrap</s-text> / wrap-reverse"
+    />
     <s-radio
       v-model="flexProps.ac"
-      :options="[true, false]"
-      simple
-      size="small"
+      type="boolean"
       variant="button"
-      title="<s-tag>ac</s-tag> <s-tag type='info'>交叉轴居中</s-tag> true / <s-tag>false（默认）</s-tag>"
+      size="small"
+      title="<s-tag mr='2'>ac</s-tag> <s-tag type='info' mr='2'>交叉轴居中</s-tag> true / <s-text type='primary'>false</s-text>"
     />
     <s-radio
       v-model="flexProps.jsb"
-      :options="[true, false]"
-      simple
-      size="small"
+      type="boolean"
       variant="button"
-      title="<s-tag>jsb</s-tag> <s-tag type='info'>两端对齐</s-tag> true / <s-tag>false（默认）</s-tag>"
+      size="small"
+      title="<s-tag mr='2'>jsb</s-tag> <s-tag type='info' mr='2'>两端对齐</s-tag> true / <s-text type='primary'>false</s-text>"
     />
-  </s-flex>
-  <s-flex h="100" v-bind="flexProps">
-    <div>1</div>
-    <div>2</div>
+    <s-flex h="100" v-bind="flexProps">
+      <s-text bg="red" c="white">1</s-text>
+      <s-text bg="green" c="white">2</s-text>
+      <s-text bg="blue" c="white">3</s-text>
+    </s-flex>
   </s-flex>
 </template>

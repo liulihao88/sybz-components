@@ -1,45 +1,46 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 
-const placement = ref<'top' | 'bottom'>('top')
-const showAfter = ref(0)
-const tooltipAttrs = computed(() => ({ placement: placement.value, showAfter: showAfter.value }))
-const type = ref<any>('')
-const effect = ref<any>('light')
+const tagProps = ref({
+  type: '',
+  effect: 'light',
+  tooltipAttrs: {
+    placement: 'top',
+    showAfter: 0,
+  },
+})
 </script>
 
 <template>
-  <s-flex direction="column" align="start" gap="0" mb>
+  <s-flex gap="small" column>
     <s-radio
-      v-model="placement"
-      title="tooltipAttrs.placement：top / bottom（默认 top）"
+      v-model="tagProps.type"
+      :options="[{ label: '默认', value: '' }, 'primary', 'success', 'info', 'warning', 'danger']"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>type</s-tag> <s-tag type='info' mr='2'>标签类型</s-tag> <s-text type='primary'>''</s-text> / primary / success / info / warning / danger"
+    />
+    <s-radio
+      v-model="tagProps.effect"
+      :options="['light', 'dark', 'plain']"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>effect</s-tag> <s-tag type='info' mr='2'>标签主题</s-tag> <s-text type='primary'>light</s-text> / dark / plain"
+    />
+    <s-radio
+      v-model="tagProps.tooltipAttrs.placement"
       :options="['top', 'bottom']"
-      type="simple"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>tooltipAttrs.placement</s-tag> <s-tag type='info' mr='2'>提示位置</s-tag> <s-text type='primary'>top</s-text> / bottom"
     />
     <s-radio
-      v-model="showAfter"
+      v-model="tagProps.tooltipAttrs.showAfter"
       :options="[0, 500]"
-      type="simple"
-      title="tooltipAttrs.showAfter：0 / 500 毫秒（默认 0）"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>tooltipAttrs.showAfter</s-tag> <s-tag type='info' mr='2'>延迟显示</s-tag> <s-text type='primary'>0</s-text> / 毫秒"
     />
-    <s-radio
-      v-model="type"
-      :options="['', 'primary', 'danger', 'success', 'warning', 'info']"
-      type="simple"
-      title="类型:type"
-    />
-    <s-radio v-model="effect" :options="['dark', 'light', 'plain']" type="simple" title="主题:effect(默认light)" />
-    <s-tag width="120" :tooltip-attrs="tooltipAttrs" :type="type" :effect="effect">
-      这是一段需要悬停查看完整内容的标签文本
-    </s-tag>
-
-    <s-flex gap wrap></s-flex>
-  </s-flex>
-  <s-flex gap>
-    <s-tag width="120" :tooltip-attrs="tooltipAttrs" :effect="effect" type="primary">primary</s-tag>
-    <s-tag width="120" :tooltip-attrs="tooltipAttrs" :effect="effect" type="danger">danger</s-tag>
-    <s-tag width="120" :tooltip-attrs="tooltipAttrs" :effect="effect" type="warning">wraning</s-tag>
-    <s-tag width="120" :tooltip-attrs="tooltipAttrs" :effect="effect" type="success">success</s-tag>
-    <s-tag width="120" :tooltip-attrs="tooltipAttrs" :effect="effect" type="info">info</s-tag>
+    <s-tag width="120" v-bind="tagProps">这是一段需要悬停查看完整内容的标签文本</s-tag>
   </s-flex>
 </template>
