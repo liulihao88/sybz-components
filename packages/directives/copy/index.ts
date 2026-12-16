@@ -22,6 +22,8 @@ type CopyOptions = {
   hideToast: boolean
 }
 
+const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
 function getCopyOptions(binding: DirectiveBinding<CopyValue>): CopyOptions {
   const bindingValue = binding.value
   if (typeof bindingValue === 'object' && bindingValue !== null) {
@@ -63,10 +65,10 @@ const copy: Directive = {
         }
 
         success
-          ? $toast(`<s-tag type="primary>${el.copyValue}</s-tag> 复制成功`, {
+          ? $toast(`<s-tag type="primary" mr="2">${el.copyValue}</s-tag> 复制成功`, {
               dangerouslyUseHTMLString: true,
             })
-          : $toast.error(`<s-tag type="danger">${el.copyValue}</s-tag> 复制失败`, {
+          : $toast.error(`<s-tag type="danger" mr="2">${el.copyValue}</s-tag> 复制失败`, {
               dangerouslyUseHTMLString: true,
             })
       })
