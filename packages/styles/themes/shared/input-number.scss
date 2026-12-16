@@ -134,5 +134,30 @@
         --s-top-title-border-color: var(--s-#{$token-prefix}-divider);
       }
     }
+
+    // 表单错误态与独立校验错误态：覆盖主题 hover / focus 的描边优先级。
+    &.is-error:not(.s-input-number--top-title),
+    .el-form-item.is-error & {
+      .el-input__wrapper,
+      .el-input__wrapper:hover,
+      .el-input__wrapper.is-focus,
+      .el-input-number__decrease:hover ~ .el-input:not(.is-disabled) .el-input__wrapper,
+      .el-input-number__increase:hover ~ .el-input:not(.is-disabled) .el-input__wrapper {
+        box-shadow: 0 0 0 1px var(--s-#{$token-prefix}-danger) inset;
+      }
+    }
+
+    &.is-error.s-input-number--top-title,
+    .el-form-item.is-error &.s-input-number--top-title {
+      --s-top-title-border-color: var(--s-#{$token-prefix}-danger);
+
+      .el-input__wrapper,
+      .el-input__wrapper:hover,
+      .el-input__wrapper.is-focus,
+      .el-input-number__decrease:hover ~ .el-input:not(.is-disabled) .el-input__wrapper,
+      .el-input-number__increase:hover ~ .el-input:not(.is-disabled) .el-input__wrapper {
+        box-shadow: none;
+      }
+    }
   }
 }

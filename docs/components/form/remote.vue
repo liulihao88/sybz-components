@@ -1,5 +1,6 @@
 <script setup lang="tsx">
 import { ref, getCurrentInstance, reactive } from 'vue'
+import { validate } from '@sybz-components/utils'
 const { proxy } = getCurrentInstance()
 const model = ref({
   sex: 'sex2',
@@ -7,6 +8,7 @@ const model = ref({
   name: 'andy',
   desc: '12321321312',
   hobby: ['11', '33'],
+  age: '',
 })
 
 const fieldList = [
@@ -29,6 +31,17 @@ const fieldList = [
     showPassword: true,
     style: { width: '200px' },
     clearable: false,
+  },
+  {
+    label: '年龄',
+    prop: 'age',
+    comp: 's-input-number',
+    rules: [
+      {
+        required: true,
+      },
+      validate('between', { min: 20 }),
+    ],
   },
   {
     label: '昵称',

@@ -242,6 +242,31 @@
     .s-select__empty .el-select__wrapper {
       box-shadow: 0 0 0 1px var(--el-color-danger) inset;
     }
+
+    // 表单错误态与独立校验错误态：覆盖主题 hover / focus 的描边优先级。
+    &.is-error:not(.s-select--top-title),
+    .el-form-item.is-error & {
+      .el-select__wrapper,
+      .el-select__wrapper:hover,
+      .el-select__wrapper.is-focused,
+      .el-select__wrapper.is-hovering:not(.is-focused),
+      .el-select__wrapper.is-focus {
+        box-shadow: 0 0 0 1px var(--s-#{$token-prefix}-danger) inset;
+      }
+    }
+
+    &.is-error.s-select--top-title,
+    .el-form-item.is-error &.s-select--top-title {
+      --s-top-title-border-color: var(--s-#{$token-prefix}-danger);
+
+      .el-select__wrapper,
+      .el-select__wrapper:hover,
+      .el-select__wrapper.is-focused,
+      .el-select__wrapper.is-hovering:not(.is-focused),
+      .el-select__wrapper.is-focus {
+        box-shadow: none;
+      }
+    }
   }
 
   .s-select__popper--#{$theme}.s-select__popper--#{$theme} {

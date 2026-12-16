@@ -1171,6 +1171,19 @@ defineExpose({
   }
 }
 
+// 在 s-form 中由 el-form-item 标记错误态，默认主题也保持上边框标题一致。
+:global(.el-form-item.is-error .s-select.s-select--top-title) {
+  --s-top-title-border-color: var(--el-color-danger);
+
+  .el-select__wrapper,
+  .el-select__wrapper:hover,
+  .el-select__wrapper.is-focused,
+  .el-select__wrapper.is-hovering:not(.is-focused),
+  .el-select__wrapper.is-focus {
+    box-shadow: none;
+  }
+}
+
 @keyframes s-select-loading-spin {
   to {
     transform: translateY(-50%) rotate(360deg);

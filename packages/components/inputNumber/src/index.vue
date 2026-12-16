@@ -524,4 +524,17 @@ defineExpose({
     --s-top-title-border-color: var(--el-color-danger);
   }
 }
+
+// 在 s-form 中由 el-form-item 标记错误态，默认主题也保持上边框标题一致。
+:global(.el-form-item.is-error .s-input-number.s-input-number--top-title) {
+  --s-top-title-border-color: var(--el-color-danger);
+
+  .s-input-number__main .el-input__wrapper,
+  .s-input-number__main .el-input__wrapper:hover,
+  .s-input-number__main .el-input__wrapper.is-focus,
+  .s-input-number__main .el-input-number__decrease:hover ~ .el-input:not(.is-disabled) .el-input__wrapper,
+  .s-input-number__main .el-input-number__increase:hover ~ .el-input:not(.is-disabled) .el-input__wrapper {
+    box-shadow: none;
+  }
+}
 </style>
