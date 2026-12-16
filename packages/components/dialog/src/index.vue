@@ -207,7 +207,7 @@ interface DialogProps {
   height?: string | number | boolean
   h?: string | number | boolean
   theme?: SDialogTheme
-  /** 尺寸：mini / small / default / large，控制标题栏、正文和底部的间距与字体；默认 default。drawer 模式下传其他宽度值按抽屉宽度处理 */
+  /** 尺寸：mini / small / default / large，默认 default；mini 的底部按钮默认使用 small。drawer 模式下传其他宽度值按抽屉宽度处理 */
   size?: SDialogSize | (string & {}) | number
   cancel?: DialogAction
   cancelText?: string
@@ -291,6 +291,7 @@ const dialogSize = computed<SDialogSize>(() =>
   isDialogSize(mergedProps.value.size) ? mergedProps.value.size : 'default',
 )
 const dialogIconSize = computed(() => ({ mini: 14, small: 16, default: 18, large: 20 })[dialogSize.value])
+const dialogButtonSize = computed(() => (dialogSize.value === 'mini' ? 'small' : dialogSize.value))
 
 const getThemeClass = computed(() => {
   if (mergedProps.value.theme === 'norm') {
@@ -496,7 +497,7 @@ const confirmSemantic = computed(() =>
 
 const mergedConfirmAttrs = computed<DialogButtonAttrs>(() => {
   return {
-    size: dialogSize.value,
+    size: dialogButtonSize.value,
     icon: isBusinessTheme.value ? '' : 'el-icon-check',
     ...mergedProps.value.confirmAttrs,
   }
@@ -505,7 +506,7 @@ const mergedConfirmAttrs = computed<DialogButtonAttrs>(() => {
 const mergedCancelAttrs = computed<DialogButtonAttrs>(() => {
   const cancelAttrs = mergedProps.value.cancelAttrs ?? {}
   return {
-    size: dialogSize.value,
+    size: dialogButtonSize.value,
     icon: isBusinessTheme.value ? '' : 'el-icon-close',
     ...cancelAttrs,
     style:
@@ -727,6 +728,8 @@ onBeforeUnmount(() => {
   }
 
   :deep(.el-dialog__header) {
+    box-sizing: border-box;
+    min-height: calc(var(--s-dialog-close-button-size, 45px) + 2 * var(--s-dialog-close-inset, 4px));
     padding-right: var(--s-dialog-header-right-padding, 40px);
   }
 
@@ -881,8 +884,11 @@ onBeforeUnmount(() => {
     }
   }
   :deep(.el-dialog__headerbtn) {
-    width: var(--s-dialog-close-size, 45px);
-    height: var(--s-dialog-close-size, 45px);
+    top: var(--s-dialog-close-inset, 4px);
+    right: var(--s-dialog-close-inset, 4px);
+    width: var(--s-dialog-close-button-size, 45px);
+    height: var(--s-dialog-close-button-size, 45px);
+    transform: none;
   }
   .s-dialog__target {
     display: inline-flex;
@@ -915,9 +921,8 @@ onBeforeUnmount(() => {
 <!-- ElDialog 可挂载到 body；面板布局按实际节点类名匹配，避免依赖外层 .s-dialog。 -->
 <style lang="scss">
 .s-dialog__panel {
-  &:not(.s-dialog--size-default) {
-    --s-dialog-header-right-padding: calc(var(--s-dialog-close-size, 45px) + var(--s-dialog-close-right, 0px));
-  }
+  --s-dialog-close-button-size: var(--s-dialog-close-size, 45px);
+  --s-dialog-header-right-padding: calc(var(--s-dialog-close-button-size) + 2 * var(--s-dialog-close-inset, 4px));
 
   &.s-dialog--size-mini {
     --s-dialog-header-padding-y: 4px;
@@ -1086,6 +1091,8 @@ onBeforeUnmount(() => {
   }
 
   > .el-dialog__header {
+    box-sizing: border-box;
+    min-height: calc(var(--s-dialog-close-button-size, 45px) + 2 * var(--s-dialog-close-inset, 4px));
     padding: var(--s-dialog-header-padding-y, 10px) var(--s-dialog-header-right-padding, 40px)
       var(--s-dialog-header-padding-y, 10px) var(--s-dialog-header-padding-x, 16px);
     border-bottom: 0;
@@ -1129,8 +1136,11 @@ onBeforeUnmount(() => {
   }
 
   .el-dialog__headerbtn {
-    width: var(--s-dialog-close-size, 45px);
-    height: var(--s-dialog-close-size, 45px);
+    top: var(--s-dialog-close-inset, 4px);
+    right: var(--s-dialog-close-inset, 4px);
+    width: var(--s-dialog-close-button-size, 45px);
+    height: var(--s-dialog-close-button-size, 45px);
+    transform: none;
   }
 
   .el-dialog__headerbtn .el-dialog__close {
@@ -1202,7 +1212,8 @@ onBeforeUnmount(() => {
 
 .s-dialog__panel.s-dialog--window-actions {
   --s-dialog-header-right-padding: calc(
-    var(--s-dialog-close-size, 45px) + 15px + var(--s-dialog-window-button-size, 40px) + 4px
+    var(--s-dialog-close-button-size, 45px) + 2 * var(--s-dialog-close-inset, 4px) +
+      var(--s-dialog-window-button-size, 40px) + 4px
   );
 }
 .s-dialog__panel > .el-dialog__header {
@@ -1210,12 +1221,14 @@ onBeforeUnmount(() => {
 }
 .s-dialog__window-actions {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  right: calc(var(--s-dialog-close-size, 45px) + 15px);
+  top: calc(
+    var(--s-dialog-close-inset, 4px) +
+      (var(--s-dialog-close-button-size, 45px) - var(--s-dialog-window-button-size, 40px)) / 2
+  );
+  right: calc(var(--s-dialog-close-inset, 4px) + var(--s-dialog-close-button-size, 45px) + 4px);
   z-index: 1;
   &.is-without-close {
-    right: 16px;
+    right: var(--s-dialog-close-inset, 4px);
   }
 }
 .s-dialog__window-button {

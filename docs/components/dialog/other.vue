@@ -1,121 +1,98 @@
 <script setup lang="ts">
-import { ref, getCurrentInstance } from 'vue'
-const { proxy } = getCurrentInstance()
-function btnClick() {
-  isShow.value = true
-}
-const a = ref(33)
-const isShow = ref(false)
-const confirmLoading = ref(false)
-const htmlEnabled = ref(true)
-const appendText = ref('')
-const subTitle = ref('')
-const bodyPadding = ref('默认')
-const dialogSize = ref('default')
-const headerGradient = ref(false)
-const headerActions = ref(false)
-async function cusConfirm() {
-  console.log(`***** 点我作甚  10行 docs/examples/SDialog/usually.vue  15:06:26`)
-  confirmLoading.value = true
-  proxy.$toast('正在保存', 'i')
-  await delay(2000)
-  proxy.$toast('保存成功', { duration: 3000 })
-  confirmLoading.value = false
-  isShow.value = false
-}
-function delay(delay = 0, fn = () => {}) {
-  return new Promise((resolve) =>
-    setTimeout(() => {
-      fn && fn()
-      resolve()
-    }, delay),
-  )
-}
+import { ref } from 'vue'
+
+const visible = ref(false)
+const dialogProps = ref({
+  dangerouslyUseHTMLString: true,
+  append: '',
+  subTitle: '',
+  bodyStyle: { padding: '' },
+  size: 'default',
+  headerGradient: false,
+  headerActions: false,
+  maximizeHeight: false,
+  fullscreen: false,
+})
 </script>
 
 <template>
-  <s-radio
-    v-model="htmlEnabled"
-    :options="[true, false]"
-    simple
-    variant="button"
-    size="small"
-    title="dangerouslyUseHTMLString（默认 true）"
-  />
-  <s-radio
-    v-model="appendText"
-    :options="['', '草稿', '附加 <s-tag>append</s-tag>']"
-    type="simple"
-    title="append（默认空字符串）"
-  />
-  <s-radio
-    v-model="subTitle"
-    :options="['', '草稿', '<s-tag type=\'danger\'>subTitle</s-tag>']"
-    type="simple"
-    title="sub-title（默认空字符串）"
-  />
-  <s-radio
-    v-model="bodyPadding"
-    :options="['默认', '0', '24px']"
-    type="simple"
-    title="bodyStyle.padding（默认主题间距）"
-  />
-  <s-radio
-    v-model="dialogSize"
-    :options="['mini', 'small', 'default', 'large']"
-    simple
-    variant="button"
-    size="small"
-    title="size（默认 default）"
-  />
-  <s-radio
-    v-model="headerGradient"
-    :options="[false, true]"
-    simple
-    variant="button"
-    size="small"
-    title="headerGradient（默认 false）"
-  />
-  <s-radio
-    v-model="headerActions"
-    :options="[false, true]"
-    simple
-    variant="button"
-    size="small"
-    title="headerActions（默认 false）"
-  />
-  <el-button type="danger" @click="btnClick">打开dialog</el-button>
+  <s-button type="primary" @click="visible = true">打开弹框并实时调整</s-button>
   <s-dialog
-    ref="dialogRef"
-    v-model="isShow"
-    :append="appendText"
-    :body-style="bodyPadding === '默认' ? {} : { padding: bodyPadding }"
-    :sub-title="subTitle"
+    v-model="visible"
+    v-bind="dialogProps"
+    :body-style="{ ...dialogProps.bodyStyle }"
     title="常用 dialog <s-tag>标签</s-tag>"
-    :dangerouslyUseHTMLString="htmlEnabled"
-    :size="dialogSize"
-    :header-gradient="headerGradient"
-    :header-actions="headerActions"
-    append-to-body
-    width="800"
-    height="800"
+    width="min(860px, calc(100vw - 32px))"
     :close-on-click-modal="false"
-    :confirm-attrs="{
-      loading: confirmLoading,
-    }"
-    confirm-text="保存"
-    cancel-text="高级配置"
-    :cancel-attrs="{
-      type: 'primary',
-      icon: 'el-icon-edit',
-    }"
-    @confirm="cusConfirm"
-    @cancel="proxy.$toast('哈哈')"
   >
-    <div v-for="(v, i) in 40" :key="i">
-      <div>超长文本</div>
-    </div>
+    <s-flex gap="small" column>
+      <s-radio
+        v-model="dialogProps.maximizeHeight"
+        type="boolean"
+        variant="button"
+        size="small"
+        title="maximizeHeight：true / false，默认 false；全屏时以 fullscreen 为准"
+      />
+      <s-radio
+        v-model="dialogProps.fullscreen"
+        type="boolean"
+        variant="button"
+        size="small"
+        title="fullscreen：true / false，默认 false"
+      />
+      <s-radio
+        v-model="dialogProps.dangerouslyUseHTMLString"
+        type="boolean"
+        variant="button"
+        size="small"
+        title="dangerouslyUseHTMLString：true / false，默认 true"
+      />
+      <s-radio
+        v-model="dialogProps.append"
+        :options="[{ label: '无', value: '' }, '草稿', { label: '组件标签', value: '附加 <s-tag>append</s-tag>' }]"
+        variant="button"
+        size="small"
+        title="append：字符串 / 组件标签，默认空字符串"
+      />
+      <s-radio
+        v-model="dialogProps.subTitle"
+        :options="[
+          { label: '无', value: '' },
+          '草稿',
+          { label: '组件标签', value: '<s-tag type=\'danger\'>subTitle</s-tag>' },
+        ]"
+        variant="button"
+        size="small"
+        title="subTitle：字符串 / 组件标签，默认空字符串"
+      />
+      <s-radio
+        v-model="dialogProps.bodyStyle.padding"
+        :options="[{ label: '主题默认', value: '' }, '0', '24px']"
+        variant="button"
+        size="small"
+        title="bodyStyle.padding：CSS 长度，默认主题间距"
+      />
+      <s-radio
+        v-model="dialogProps.size"
+        :options="['mini', 'small', 'default', 'large']"
+        variant="button"
+        size="small"
+        title="size：mini / small / default / large，默认 default；mini 底部按钮使用 small"
+      />
+      <s-radio
+        v-model="dialogProps.headerGradient"
+        type="boolean"
+        variant="button"
+        size="small"
+        title="headerGradient：true / false，默认 false"
+      />
+      <s-radio
+        v-model="dialogProps.headerActions"
+        type="boolean"
+        variant="button"
+        size="small"
+        title="headerActions：true / false，默认 false"
+      />
+    </s-flex>
   </s-dialog>
 </template>
-
-<style scoped lang="scss"></style>

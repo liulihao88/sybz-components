@@ -395,7 +395,7 @@ export interface SDialogSelfProps extends SHtmlStringProps {
   height?: string | number | boolean
   h?: string | number | boolean
   theme?: SDialogTheme
-  /** 尺寸：mini / small / default / large，控制标题栏、正文和底部的间距与字体；默认 default。drawer 模式下传其他宽度值按抽屉宽度处理 */
+  /** 尺寸：mini / small / default / large，默认 default；mini 的底部按钮默认使用 small。drawer 模式下传其他宽度值按抽屉宽度处理 */
   size?: SDialogSize | (string & {}) | number
   cancel?: SDialogHandler
   cancelText?: string

@@ -25,7 +25,7 @@
   }
 
   .s-dialog.s-#{$theme}-dialog.s-#{$theme}-dialog {
-    --s-dialog-close-right: 16px;
+    --s-dialog-close-button-size: var(--s-dialog-close-size, 40px);
 
     &.el-dialog,
     .el-dialog {
@@ -69,18 +69,18 @@
     }
 
     .el-dialog__headerbtn {
-      top: 50%;
-      right: 16px;
+      top: var(--s-dialog-close-inset, 4px);
+      right: var(--s-dialog-close-inset, 4px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 0;
       line-height: 1;
       box-sizing: border-box;
-      width: var(--s-dialog-close-size, 40px);
-      height: var(--s-dialog-close-size, 40px);
+      width: var(--s-dialog-close-button-size, 40px);
+      height: var(--s-dialog-close-button-size, 40px);
       border-radius: var(--s-#{$prefix}-radius);
-      transform: translateY(-50%);
+      transform: none;
 
       .el-dialog__close {
         display: flex;

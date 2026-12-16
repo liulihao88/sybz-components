@@ -18,7 +18,7 @@ dialog/base
 
 ### other
 
-:::demo
+::: other
 dialog/other
 :::
 
@@ -48,20 +48,6 @@ dialog/theme
 
 :::demo `#sub-title` 自定义副标题，优先于默认值 `''` 的 `subTitle` 属性；`#header` 优先于整个默认标题区。
 dialog/slot
-:::
-
-### 全屏
-
-:::demo 展示全屏配置。基础写法：`<s-dialog title="基础dialog" v-model="isShow" fullscreen></s-dialog>`。属性：`title` 类型 `string`，默认值 `'提示'`。
-dialog/fullscreen
-:::
-
-### 最大化高度
-
-设置 `maximize-height` 后，普通 dialog 会尽量占满视口高度，上下各保留 `16px`，标题栏和底部操作区保持可见，内容区占满剩余空间。`maximizeHeight` 的可选值是 `true` 和 `false`，默认值是 `false`；`mode="drawer"` 时无需设置，drawer 本身已经占满可用高度；`fullscreen` 与该属性同时使用时，以 `fullscreen` 为准。
-
-:::demo 展示最大化高度配置。基础写法：`<s-dialog v-model="isShow" title="最大化高度 dialog" maximize-height></s-dialog>`。属性：`maximizeHeight` 可选 `true / false`，默认值 `false`。
-dialog/maximizeHeight
 :::
 
 ### 弹框form表单
@@ -131,39 +117,39 @@ dialog/height
 
 ### 属性
 
-|          属性名          | 说明                                                                                          | 类型                                          | 默认值    |
-| :----------------------: | --------------------------------------------------------------------------------------------- | --------------------------------------------- | --------- |
-|      headerActions       | 关闭按钮左侧显示更多菜单：最小化 / 全屏；最小化保留遮罩和内容状态，仅 dialog 模式             | boolean                                       | false     |
-| dangerouslyUseHTMLString | title、append、subTitle 统一解析 HTML 和已注册组件标签；false 显示纯文本                      | boolean                                       | true      |
-|          title           | 顶部title                                                                                     | string                                        | 提示      |
-|         subTitle         | 顶部二级标题，显示在 title 下方，支持白名单 HTML 与已注册组件标签                             | string                                        | ''        |
-|          append          | 主标题追加内容，支持 HTML 与组件标签，样式与 `subTitle` 一致；同名插槽优先                    | string                                        | ''        |
-|          width           | 弹框宽度；当 `mode="drawer"` 时用于控制抽屉宽度                                               | string / number                               | ''        |
-|          height          | 整个弹窗或抽屉的高度，数字按 px 处理，内容超出时正文滚动                                      | string / number                               | -         |
-|          theme           | 弹框样式，可选 `default` / `norm` / `norm16` / `simple` / `chenghua` / `shijingshan` / `sybz` | string                                        | `default` |
-|           mode           | 展示形态，可选 `dialog` / `drawer`                                                            | string                                        | `dialog`  |
-|           size           | 尺寸，可选 `mini` / `small` / `default` / `large`；控制标题栏、正文和底部间距及按钮尺寸       | string                                        | `default` |
-|         loading          | 是否在内容区域显示加载状态                                                                    | boolean                                       | `false`   |
-|        bodyStyle         | 内容区样式，可用 `{ padding: 0 }` 取消默认内边距                                              | object                                        | `{}`      |
-|         variant          | 语义样式，可选 `default` / `delete` / `warning`                                               | string                                        | `default` |
-|          target          | 删除场景中要操作的目标名称                                                                    | string                                        | -         |
-|      hideHeaderIcon      | 是否隐藏顶部默认icon                                                                          | boolean                                       | false     |
-|      headerGradient      | 是否使用主题色渐变标题栏；默认 false 为白色背景                                               | boolean                                       | false     |
-|        cancelText        | 取消按钮文本                                                                                  | string                                        | 取消      |
-|       confirmText        | 确认按钮文本                                                                                  | string                                        | 确认      |
-|          footer          | 是否显示底部操作按钮                                                                          | object                                        | -         |
-|        showFooter        | 是否显示底部操作按钮                                                                          | boolean                                       | true      |
-|        showCancel        | 是否显示取消按钮                                                                              | boolean <s-tip content="true\|false"></s-tip> | true      |
-|       showConfirm        | 是否显示确认按钮                                                                              | boolean                                       | true      |
-|       confirmAttrs       | 确认按钮的属性                                                                                | object                                        | {}        |
-|       cancleAttrs        | 取消按钮的属性                                                                                | object                                        | {}        |
-|     destroy-on-close     | 当关闭 Dialog 时，销毁其中的元素                                                              | boolean                                       | false     |
-|        fullscreen        | 是否为全屏Dialog                                                                              | boolean                                       | false     |
-|      maximizeHeight      | 是否尽量占满视口高度，上下各保留16px                                                          | boolean                                       | false     |
-|      enableConfirm       | 是否允许使用enter回车键执行confirm事件                                                        | boolean                                       | true      |
-|    closeOnClickModal     | 是否允许点击模态框关闭弹框                                                                    | boolean                                       | true      |
-|         confirm          | 绑定确认按钮的方法, 与方法的区别是, 可以使用属性绑定异步事件而直接让确认按钮加载loading       | Function                                      | -         |
-|         fillSlot         | 是否让默认slot内容区撑满dialog body高度, 并由slot内部自行处理滚动                             | boolean                                       | false     |
+|          属性名          | 说明                                                                                                                   | 类型                                          | 默认值    |
+| :----------------------: | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | --------- |
+|      headerActions       | 关闭按钮左侧显示更多菜单：最小化 / 全屏；最小化保留遮罩和内容状态，仅 dialog 模式                                      | boolean                                       | false     |
+| dangerouslyUseHTMLString | title、append、subTitle 统一解析 HTML 和已注册组件标签；false 显示纯文本                                               | boolean                                       | true      |
+|          title           | 顶部title                                                                                                              | string                                        | 提示      |
+|         subTitle         | 顶部二级标题，显示在 title 下方，支持白名单 HTML 与已注册组件标签                                                      | string                                        | ''        |
+|          append          | 主标题追加内容，支持 HTML 与组件标签，样式与 `subTitle` 一致；同名插槽优先                                             | string                                        | ''        |
+|          width           | 弹框宽度；当 `mode="drawer"` 时用于控制抽屉宽度                                                                        | string / number                               | ''        |
+|          height          | 整个弹窗或抽屉的高度，数字按 px 处理，内容超出时正文滚动                                                               | string / number                               | -         |
+|          theme           | 弹框样式，可选 `default` / `norm` / `norm16` / `simple` / `chenghua` / `shijingshan` / `sybz`                          | string                                        | `default` |
+|           mode           | 展示形态，可选 `dialog` / `drawer`                                                                                     | string                                        | `dialog`  |
+|           size           | 尺寸，可选 `mini` / `small` / `default` / `large`；控制标题栏、正文和底部间距及按钮尺寸，mini 的底部按钮默认使用 small | string                                        | `default` |
+|         loading          | 是否在内容区域显示加载状态                                                                                             | boolean                                       | `false`   |
+|        bodyStyle         | 内容区样式，可用 `{ padding: 0 }` 取消默认内边距                                                                       | object                                        | `{}`      |
+|         variant          | 语义样式，可选 `default` / `delete` / `warning`                                                                        | string                                        | `default` |
+|          target          | 删除场景中要操作的目标名称                                                                                             | string                                        | -         |
+|      hideHeaderIcon      | 是否隐藏顶部默认icon                                                                                                   | boolean                                       | false     |
+|      headerGradient      | 是否使用主题色渐变标题栏；默认 false 为白色背景                                                                        | boolean                                       | false     |
+|        cancelText        | 取消按钮文本                                                                                                           | string                                        | 取消      |
+|       confirmText        | 确认按钮文本                                                                                                           | string                                        | 确认      |
+|          footer          | 是否显示底部操作按钮                                                                                                   | object                                        | -         |
+|        showFooter        | 是否显示底部操作按钮                                                                                                   | boolean                                       | true      |
+|        showCancel        | 是否显示取消按钮                                                                                                       | boolean <s-tip content="true\|false"></s-tip> | true      |
+|       showConfirm        | 是否显示确认按钮                                                                                                       | boolean                                       | true      |
+|       confirmAttrs       | 确认按钮的属性                                                                                                         | object                                        | {}        |
+|       cancleAttrs        | 取消按钮的属性                                                                                                         | object                                        | {}        |
+|     destroy-on-close     | 当关闭 Dialog 时，销毁其中的元素                                                                                       | boolean                                       | false     |
+|        fullscreen        | 是否为全屏Dialog                                                                                                       | boolean                                       | false     |
+|      maximizeHeight      | 是否尽量占满视口高度，上下各保留16px                                                                                   | boolean                                       | false     |
+|      enableConfirm       | 是否允许使用enter回车键执行confirm事件                                                                                 | boolean                                       | true      |
+|    closeOnClickModal     | 是否允许点击模态框关闭弹框                                                                                             | boolean                                       | true      |
+|         confirm          | 绑定确认按钮的方法, 与方法的区别是, 可以使用属性绑定异步事件而直接让确认按钮加载loading                                | Function                                      | -         |
+|         fillSlot         | 是否让默认slot内容区撑满dialog body高度, 并由slot内部自行处理滚动                                                      | boolean                                       | false     |
 
 回车确认（`enableConfirm` 默认 `true`）在以下场景不会触发，避免误确认：输入法组词中的回车；`textarea`、`contenteditable` 中用于换行的回车；按钮、链接等自身有回车行为的元素上按下回车；`s-select`、日期面板等弹层展开时的回车。业务代码在回车事件上调用 `preventDefault()` 后同样不会触发确认。
 
