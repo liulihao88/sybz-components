@@ -1,6 +1,6 @@
 ---
 name: sybz-components
-description: 在 Vue 项目中接入、使用或迁移到 sybz-components 与 @sybz-components/utils，或应用 chenghua/shijingshan 主题时使用。
+description: 在 Vue 项目中接入、使用或迁移到 sybz-components 与 @sybz-components/utils，应用主题，或维护本组件库文档示例时使用。
 license: MIT
 ---
 
@@ -16,6 +16,7 @@ license: MIT
 
 - 首次接入/全局配置：[references/setup.md](references/setup.md)
 - 组件选择、迁移、示例：[references/components.md](references/components.md)
+- 编写或修改本组件库的 `other.vue` 示例：[references/other-examples.md](references/other-examples.md)，统一 `s-radio` 标题中的属性名、说明和默认值标签。
 - `s-icon`：[references/icon.md](references/icon.md)
 - 工具函数：[references/utils.md](references/utils.md)
 - 样式简写属性（Style Props）：[references/style-props.md](references/style-props.md)

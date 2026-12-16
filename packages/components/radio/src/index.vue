@@ -2,11 +2,19 @@
   <div class="s-radio-box" :class="radioClass" :style="style">
     <span v-if="mergedProps.title || mergedProps.content" class="s-radio-box__title">
       <SCompTitle
+        v-if="mergedProps.title"
         :title="mergedProps.title"
         type="label"
         :required="mergedProps.required"
         :comp-title-style="mergedProps.compTitleStyle"
-      />
+      >
+        <RichTextContent
+          v-if="mergedProps.dangerouslyUseHTMLString"
+          :html="mergedProps.title"
+          :theme="mergedProps.theme"
+        />
+        <template v-else>{{ mergedProps.title }}</template>
+      </SCompTitle>
       <FieldTip
         v-if="mergedProps.content"
         :content="mergedProps.content"
@@ -67,12 +75,14 @@ import type { RadioItem, RadioOption, RadioOptionValue } from './radio'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import FieldTip from '../../common/FieldTip.vue'
+import RichTextContent from '../../utils/RichTextContent.vue'
 
 defineOptions({
   name: 'SRadio',
   inheritAttrs: false,
 })
 interface RadioProps extends SFieldTipProps {
+  /** 左侧标题，默认解析白名单 HTML 和组件标签；dangerouslyUseHTMLString=false 时显示纯文本 */
   title?: string
   required?: boolean
   compTitleStyle?: Record<string, any>

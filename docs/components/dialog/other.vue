@@ -31,28 +31,28 @@ const dialogProps = ref({
         type="boolean"
         variant="button"
         size="small"
-        title="maximizeHeight：true / false，默认 false；全屏时以 fullscreen 为准"
+        title="<s-tag mr='2'>maximizeHeight</s-tag> <s-tag type='info' mr='2'>最大化高度</s-tag> true / <s-text type='primary'>false</s-text>"
       />
       <s-radio
         v-model="dialogProps.fullscreen"
         type="boolean"
         variant="button"
         size="small"
-        title="fullscreen：true / false，默认 false"
+        title="<s-tag mr='2'>fullscreen</s-tag> <s-tag type='info' mr='2'>全屏</s-tag> true / <s-text type='primary'>false</s-text>"
       />
       <s-radio
         v-model="dialogProps.dangerouslyUseHTMLString"
         type="boolean"
         variant="button"
         size="small"
-        title="dangerouslyUseHTMLString：true / false，默认 true"
+        title="<s-tag mr='2'>dangerouslyUseHTMLString</s-tag> <s-tag type='info' mr='2'>解析标题标签</s-tag> <s-text type='primary'>true</s-text> / false"
       />
       <s-radio
         v-model="dialogProps.append"
         :options="[{ label: '无', value: '' }, '草稿', { label: '组件标签', value: '附加 <s-tag>append</s-tag>' }]"
         variant="button"
         size="small"
-        title="append：字符串 / 组件标签，默认空字符串"
+        title="<s-tag mr='2'>append</s-tag> <s-tag type='info' mr='2'>标题追加</s-tag> <s-text type='primary'>空字符串</s-text> / 草稿 / 组件标签"
       />
       <s-radio
         v-model="dialogProps.subTitle"
@@ -63,35 +63,35 @@ const dialogProps = ref({
         ]"
         variant="button"
         size="small"
-        title="subTitle：字符串 / 组件标签，默认空字符串"
+        title="<s-tag mr='2'>subTitle</s-tag> <s-tag type='info' mr='2'>副标题</s-tag> <s-text type='primary'>空字符串</s-text> / 草稿 / 组件标签"
       />
       <s-radio
         v-model="dialogProps.bodyStyle.padding"
         :options="[{ label: '主题默认', value: '' }, '0', '24px']"
         variant="button"
         size="small"
-        title="bodyStyle.padding：CSS 长度，默认主题间距"
+        title="<s-tag mr='2'>bodyStyle.padding</s-tag> <s-tag type='info' mr='2'>正文内边距</s-tag> <s-text type='primary'>主题间距</s-text> / 0 / 24px"
       />
       <s-radio
         v-model="dialogProps.size"
         :options="['mini', 'small', 'default', 'large']"
         variant="button"
         size="small"
-        title="size：mini / small / default / large，默认 default；mini 底部按钮使用 small"
+        title="<s-tag mr='2'>size</s-tag> <s-tag type='info' mr='2'>尺寸，mini 按钮用 small</s-tag> mini / small / <s-text type='primary'>default</s-text> / large"
       />
       <s-radio
         v-model="dialogProps.headerGradient"
         type="boolean"
         variant="button"
         size="small"
-        title="headerGradient：true / false，默认 false"
+        title="<s-tag mr='2'>headerGradient</s-tag> <s-tag type='info' mr='2'>渐变标题栏</s-tag> true / <s-text type='primary'>false</s-text>"
       />
       <s-radio
         v-model="dialogProps.headerActions"
         type="boolean"
         variant="button"
         size="small"
-        title="headerActions：true / false，默认 false"
+        title="<s-tag mr='2'>headerActions</s-tag> <s-tag type='info' mr='2'>最小化与全屏菜单</s-tag> true / <s-text type='primary'>false</s-text>"
       />
     </s-flex>
   </s-dialog>

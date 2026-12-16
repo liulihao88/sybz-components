@@ -32,7 +32,7 @@ compTitle/theme
 
 |      属性名      | 说明                                                    | 类型                                            | 默认值    |
 | :--------------: | ------------------------------------------------------- | ----------------------------------------------- | --------- |
-|     `title`      | 标题文案；为空时不渲染组件                              | string                                          | `''`      |
+|     `title`      | 标题文案，默认插槽优先；两者均为空时不渲染              | string                                          | `''`      |
 |    `required`    | 标题左侧显示红色必填星号                                | boolean                                         | `false`   |
 |      `type`      | 标题样式：`input` 输入框前缀，`label` 普通控件标签      | `input` / `label`                               | `input`   |
 | `compTitleStyle` | 标题容器样式，支持 `width` 并会经过 `processWidth` 处理 | object                                          | `{}`      |
@@ -46,9 +46,8 @@ compTitle/theme
 | `class` | 自定义类名                         | string / object / array       | -         |
 | `style` | 自定义样式                         | string / object / array       | -         |
 
-### 说明
+### 插槽
 
-- `s-comp-title` 默认用于输入类组件的左侧标题区域。
-- 默认内边距为 `0 8px`，可通过 `compTitleStyle.padding` 覆盖。
-- 默认高度为 `var(--el-component-size, 32px)`，`small` 为 `24px`，`large` 为 `40px`。
-- 和输入框拼接时，通常需要把后面的输入框左侧圆角置为 `0`。
+| 插槽名  | 说明                                                   |
+| ------- | ------------------------------------------------------ |
+| default | 自定义标题内容，优先于 `title`，保留必填星号和标题样式 |

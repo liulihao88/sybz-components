@@ -18,7 +18,7 @@ const radioProps = ref({
     v-model="radioProps.required"
     :options="[true, false]"
     simple
-    title="required：true / false，默认 false"
+    title="<s-tag>required</s-tag> <s-tag type='info'>必填星号</s-tag> true / <s-tag>false（默认）</s-tag>"
     variant="button"
     size="small"
   />
@@ -26,7 +26,7 @@ const radioProps = ref({
     v-model="radioProps.clearable"
     :options="[true, false]"
     simple
-    title="clearable：true / false，默认 false"
+    title="<s-tag>clearable</s-tag> <s-tag type='info'>再次点击取消选中</s-tag> true / <s-tag>false（默认）</s-tag>"
     variant="button"
     size="small"
   />
@@ -34,7 +34,7 @@ const radioProps = ref({
     v-model="radioProps.valueOnClear"
     :options="['', '未选择']"
     simple
-    title="valueOnClear：值 / 函数，默认 undefined"
+    title="<s-tag>valueOnClear</s-tag> <s-tag type='info'>清空后的值</s-tag> <s-tag>undefined（默认）</s-tag> / 字符串 / 函数"
     variant="button"
     size="small"
   />
@@ -42,7 +42,7 @@ const radioProps = ref({
     v-model="radioProps.size"
     :options="['mini', 'small', 'default', 'large']"
     simple
-    title="size：mini / small / default / large，默认 default"
+    title="<s-tag>size</s-tag> <s-tag type='info'>尺寸</s-tag> mini / small / <s-tag>default（默认）</s-tag> / large"
     variant="button"
     size="small"
   />
@@ -50,7 +50,7 @@ const radioProps = ref({
     v-model="radioProps.variant"
     :options="['radio', 'button']"
     simple
-    title="variant：radio / button，默认 radio"
+    title="<s-tag>variant</s-tag> <s-tag type='info'>展示形式</s-tag> <s-tag>radio（默认）</s-tag> / button"
     variant="button"
     size="small"
   />
@@ -58,7 +58,7 @@ const radioProps = ref({
     v-model="radioProps.border"
     :options="[true, false]"
     simple
-    title="border：true / false，默认 false"
+    title="<s-tag>border</s-tag> <s-tag type='info'>选项边框</s-tag> true / <s-tag>false（默认）</s-tag>"
     variant="button"
     size="small"
   />

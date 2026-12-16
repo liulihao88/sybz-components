@@ -58,14 +58,14 @@ const compTitleClass = computed(() => [
 <template>
   <component
     :is="mergedProps.type === 'label' ? 'span' : 'div'"
-    v-if="mergedProps.title"
+    v-if="mergedProps.title || $slots.default"
     class="s-comp-title"
     :class="compTitleClass"
     :style="[{ ...computedBoxStyle }, style]"
     v-bind="$attrs"
   >
     <span v-if="mergedProps.required" class="s-comp-title__required" aria-hidden="true">*</span>
-    {{ mergedProps.title }}
+    <slot>{{ mergedProps.title }}</slot>
   </component>
 </template>
 

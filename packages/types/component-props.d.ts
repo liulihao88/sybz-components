@@ -575,6 +575,7 @@ export interface SClickOutsideProps {
 }
 
 export interface SCompTitleProps {
+  /** 标题文本，默认插槽优先；标题与插槽均为空时不渲染 */
   title?: string
   /** 标题左侧显示必填星号；默认 false */
   required?: boolean
@@ -1111,6 +1112,7 @@ export interface SRadioSelfProps<Option = SRadioItem> extends SFieldTipProps {
   clearable?: boolean
   /** 清空时写入的值或返回该值的函数；默认 undefined */
   valueOnClear?: string | number | boolean | null | (() => string | number | boolean | null | undefined)
+  /** 左侧标题，默认解析白名单 HTML 和组件标签；dangerouslyUseHTMLString=false 时显示纯文本 */
   title?: string
   /** 左侧标题前显示必填星号；默认 false */
   required?: boolean

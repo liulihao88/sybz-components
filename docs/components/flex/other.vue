@@ -16,13 +16,13 @@ const flexProps = ref({
       variant="button"
       simple
       :options="[true, false]"
-      title="column"
+      title="<s-tag>column</s-tag> <s-tag type='info'>纵向排列</s-tag> true / <s-tag>false（默认）</s-tag>"
     ></s-radio>
     <s-radio
       v-model="flexProps.wrap"
       :options="['wrap', 'nowrap', 'wrap-reverse']"
       simple
-      title="wrap"
+      title="<s-tag>wrap</s-tag> <s-tag type='info'>换行方式</s-tag> wrap / <s-tag>nowrap（默认）</s-tag> / wrap-reverse"
       size="small"
       variant="button"
     ></s-radio>
@@ -32,7 +32,7 @@ const flexProps = ref({
       simple
       size="small"
       variant="button"
-      title="ac（align=center，默认 false）"
+      title="<s-tag>ac</s-tag> <s-tag type='info'>交叉轴居中</s-tag> true / <s-tag>false（默认）</s-tag>"
     />
     <s-radio
       v-model="flexProps.jsb"
@@ -40,7 +40,7 @@ const flexProps = ref({
       simple
       size="small"
       variant="button"
-      title="jsb（justify=space-between，默认 false）"
+      title="<s-tag>jsb</s-tag> <s-tag type='info'>两端对齐</s-tag> true / <s-tag>false（默认）</s-tag>"
     />
   </s-flex>
   <s-flex h="100" v-bind="flexProps">

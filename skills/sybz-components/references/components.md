@@ -2,6 +2,8 @@
 
 保留业务语义，删除只服务旧写法的 class、插槽、计算属性和 import。API 细节优先检索组件源码、类型与 `docs/components/<name>/home.md`。
 
+维护组件库的 `other.vue` 时，按 [other-examples.md](other-examples.md) 为 `s-radio` 标题依次标记属性名、info 说明和默认值。
+
 ## 映射
 
 | 原写法                                                | 使用                                                         |
