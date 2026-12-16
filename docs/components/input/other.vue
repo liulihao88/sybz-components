@@ -16,13 +16,7 @@
       variant="button"
       size="small"
     />
-    <s-title title="top-title">
-      <s-flex gap>
-        <s-input v-model="maxValue" top-title="X 最大值最大" />
-        <s-input v-model="maxValue" top-title="X 最大值最大" disabled />
-        <s-input v-model="maxValue" top-title="费率" prepend="折扣" append="%" />
-      </s-flex>
-    </s-title>
+
     <s-radio
       v-model="inputProps.suffix"
       :options="[{ label: '无', value: '' }, '%', '元', 0]"
@@ -40,6 +34,13 @@
       size="small"
     />
     <s-input v-model="affixInput" v-bind="inputProps" width="320" placeholder="同名插槽优先于属性" />
+    <s-title title="top-title">
+      <s-flex gap>
+        <s-input v-model="maxValue" top-title="X 最大值最大" />
+        <s-input v-model="maxValue" top-title="X 最大值最大" disabled />
+        <s-input v-model="maxValue" top-title="费率" prepend="折扣" append="%" />
+      </s-flex>
+    </s-title>
     <s-radio v-model="required" :options="[true, false]" simple title="required" variant="button" size="small" />
     <div>debounce（可选 false / true（500ms）/ 300 / 600；默认 0）：</div>
     <s-radio v-model="debounce" :options="[false, true, 300, 600]" />
@@ -142,7 +143,7 @@ const innerInputAttrs = ref({
 })
 const affixInput = ref('')
 const inputProps = ref({
-  prepend: '%',
+  prepend: '',
   prefix: '',
   suffix: '',
   append: '',

@@ -69,8 +69,22 @@
       border-color: transparent;
       background: var(--s-#{$token-prefix}-fill);
       color: var(--s-#{$token-prefix}-text);
-      box-shadow: 0 0 0 1px var(--s-#{$token-prefix}-divider) inset;
       font-weight: 500;
+    }
+
+    // 只绘制外沿和上下边，拼接侧交给输入框自身的 1px 描边，避免连接处出现双线。
+    .el-input-group__prepend {
+      box-shadow:
+        1px 0 0 var(--s-#{$token-prefix}-divider) inset,
+        0 1px 0 var(--s-#{$token-prefix}-divider) inset,
+        0 -1px 0 var(--s-#{$token-prefix}-divider) inset;
+    }
+
+    .el-input-group__append {
+      box-shadow:
+        0 1px 0 var(--s-#{$token-prefix}-divider) inset,
+        0 -1px 0 var(--s-#{$token-prefix}-divider) inset,
+        -1px 0 0 var(--s-#{$token-prefix}-divider) inset;
     }
 
     &.s-input--has-title .el-input-group--prepend .el-input-group__prepend {

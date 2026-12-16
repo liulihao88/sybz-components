@@ -43,6 +43,7 @@
             v-if="inputConfig.type !== 'textarea' && (attrs.title || slots.prepend || hasPrepend)"
             ref="prependRef"
             class="el-input-group__prepend"
+            :class="{ 's-input-group--slot': !!slots.prepend }"
           >
             <slot v-if="slots.prepend || hasPrepend" name="prepend">{{ mergedProps.prepend }}</slot>
             <div v-else :style="computedBoxStyle" class="s-input__title">{{ attrs.title }}</div>
@@ -138,6 +139,7 @@
             v-if="inputConfig.type !== 'textarea' && (slots.append || hasAppend)"
             ref="appendRef"
             class="el-input-group__append"
+            :class="{ 's-input-group--slot': !!slots.append }"
           >
             <slot name="append">{{ mergedProps.append }}</slot>
           </div>
@@ -919,6 +921,54 @@ defineExpose({
   :deep(.el-input-group__append) {
     flex-shrink: 0;
     padding: 0 4px;
+  }
+
+  :deep(.el-input-group__prepend.s-input-group--slot),
+  :deep(.el-input-group__append.s-input-group--slot) {
+    padding: 0 20px;
+  }
+
+  // 插槽内的按钮、选择器贴合 group 外沿，并使用和输入框一致的外侧圆角。
+  :deep(.el-input-group__prepend > .el-button),
+  :deep(.el-input-group__append > .el-button) {
+    border-radius: inherit;
+  }
+
+  :deep(.el-input-group__prepend > .el-select),
+  :deep(.el-input-group__append > .el-select) {
+    border-radius: inherit;
+
+    .el-select__wrapper {
+      border-radius: inherit;
+    }
+  }
+
+  // s-select 自身是 s-input 的插槽根节点，抵消 group 内边距后它才能与输入框无缝拼接。
+  :deep(.el-input-group__prepend > .s-select),
+  :deep(.el-input-group__append > .s-select) {
+    margin: 0 -20px;
+    border-radius: inherit;
+
+    .s-select__row,
+    .s-select__tooltip-trigger,
+    .s-select__select-box {
+      border-radius: inherit;
+    }
+
+    .el-select {
+      margin: 0;
+      border-radius: inherit;
+    }
+
+    .el-select__wrapper {
+      border-radius: inherit;
+    }
+
+    // s-select 有上下快捷按钮时，中间选择框的右侧由快捷按钮收口，不应再继承 group 圆角。
+    &.has-quick .el-select__wrapper {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
   }
 
   &.s-input--has-title :deep(.el-input-group__prepend) {
