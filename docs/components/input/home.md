@@ -28,28 +28,10 @@ input/other
 input/theme
 :::
 
-### size 尺寸
-
-:::demo
-input/size
-:::
-
 ### maxlength 最大长度
 
 :::demo
 input/maxlength
-:::
-
-### 禁用状态
-
-:::demo
-input/disabled
-:::
-
-### 一键清空
-
-:::demo
-input/clearable
 :::
 
 ### 格式化
@@ -74,6 +56,12 @@ input/autocomplete
 
 :::demo `search` 可选 true / false，默认 false；点击按钮、按 Enter 或清空时触发 `search`，`@clear` 可覆盖清空搜索。
 input/search
+:::
+
+### 防抖 `debounce`（默认值 `0`）
+
+:::demo 停止输入后更新防抖值，清空时立即同步。
+input/debounce
 :::
 
 ### 属性
