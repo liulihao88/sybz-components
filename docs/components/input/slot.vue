@@ -10,6 +10,7 @@ const select = ref('')
 
 <template>
   <div class="box">
+    <s-input v-model="input1" prepend="prepend" append="append" suffix="suffix" prefix="prefix" mb w="400"></s-input>
     <div>
       <s-input v-model="input1" style="max-width: 600px" placeholder="Please input">
         <template #prepend>Http://</template>

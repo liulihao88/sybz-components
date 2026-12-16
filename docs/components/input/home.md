@@ -58,7 +58,7 @@ input/clearable
 input/formatter
 :::
 
-### 复合型输入框
+### 插槽
 
 :::demo
 input/slot
@@ -74,12 +74,6 @@ input/autocomplete
 
 :::demo `search` 可选 true / false，默认 false；点击按钮、按 Enter 或清空时触发 `search`，`@clear` 可覆盖清空搜索。
 input/search
-:::
-
-### 上边框标题 `top-title`（默认值：空字符串）
-
-:::demo `top-title` 支持字符串，默认 `''`；标题和 hover/focus 描边仅覆盖输入区，prepend/append 保留普通边框。
-input/top-title
 :::
 
 ### 属性

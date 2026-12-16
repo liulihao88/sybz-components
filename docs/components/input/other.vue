@@ -16,6 +16,13 @@
       variant="button"
       size="small"
     />
+    <s-title title="top-title">
+      <s-flex gap>
+        <s-input v-model="maxValue" top-title="X 最大值最大" />
+        <s-input v-model="maxValue" top-title="X 最大值最大" disabled />
+        <s-input v-model="maxValue" top-title="费率" prepend="折扣" append="%" />
+      </s-flex>
+    </s-title>
     <s-radio
       v-model="inputProps.suffix"
       :options="[{ label: '无', value: '' }, '%', '元', 0]"
@@ -124,6 +131,7 @@
 import { ref } from 'vue'
 
 const attrsInput = ref('')
+const maxValue = ref('25.66736')
 const innerInputAttrs = ref({
   width: 500 as string | number,
   type: 'text',
