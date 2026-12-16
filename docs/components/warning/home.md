@@ -42,8 +42,7 @@ warning/slot
 |         content          | 显示的正文内容                                                                  | string                       | `''`      |
 | dangerouslyUseHTMLString | 是否将 `content` 作为 HTML 片段处理                                             | boolean / string / Component | `true`    |
 |           icon           | true 使用默认图标、false 隐藏，或直接传图标名称 / 组件                          | boolean / string / Component | `true`    |
-|           size           | 组件尺寸，支持 `small/default`                                                  | string                       | `default` |
-|          dotted          | 是否使用虚线边框                                                                | boolean                      | `false`   |
+|           size           | 组件尺寸，支持 `mini/small/default/large`                                       | string                       | `default` |
 |       customStyle        | 自定义样式对象                                                                  | object                       | `{}`      |
 |        iconAttrs         | 图标额外属性，color 优先于图标 type 和提示类型                                  | object                       | `{}`      |
 

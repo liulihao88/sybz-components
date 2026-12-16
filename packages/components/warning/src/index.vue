@@ -18,8 +18,7 @@ interface Props {
   type?: 'primary' | 'success' | 'info' | 'simple' | 'warning' | 'danger'
   dangerouslyUseHTMLString?: boolean
   icon?: boolean | SIconValue
-  size?: 'small' | 'default'
-  dotted?: boolean
+  size?: 'mini' | 'small' | 'default' | 'large'
   customStyle?: Record<string, any>
   iconAttrs?: SIconProps & Record<string, any>
 }
@@ -32,7 +31,6 @@ const props = withDefaults(defineProps<Props>(), {
   dangerouslyUseHTMLString: true,
   icon: true,
   size: 'default',
-  dotted: false,
   customStyle: () => ({}),
   iconAttrs: () => ({}),
 })
@@ -47,17 +45,8 @@ const hasContent = computed(() =>
 )
 const hasHeight = computed(() => Boolean(style.value.height))
 
-const mergedStyle = computed(() => {
-  const obj: Record<string, any> = {}
-  if (mergedProps.value.size === 'small') {
-    obj.paddingTop = 0
-    obj.paddingBottom = 0
-  }
-  if (mergedProps.value.dotted) {
-    obj['border-style'] = 'dotted'
-  }
-  return { ...obj, ...mergedProps.value.customStyle }
-})
+const iconSizeMap = { mini: 14, small: 14, default: 16, large: 18 } as const
+const resolvedIconSize = computed(() => iconSizeMap[mergedProps.value.size] ?? 16)
 
 const resolvedType = computed(() => {
   const type = mergedProps.value.type
@@ -78,7 +67,7 @@ const resolvedIconAttrs = computed<SIconProps>(() => {
         : icon,
     type: type === 'danger' ? 'danger' : type === 'warning' ? 'warning' : type === 'success' ? 'success' : 'primary',
     theme,
-    size: 16,
+    size: resolvedIconSize.value,
     ...iconAttrs,
   }
 })
@@ -92,9 +81,9 @@ function parseClass(): string {
 
 <template>
   <div
-    :class="[parseClass(), { 'is-fixed-height': hasHeight }]"
+    :class="[parseClass(), `s-warning-box--${mergedProps.size}`, { 'is-fixed-height': hasHeight }]"
     class="s-warning-box"
-    :style="[mergedStyle, style]"
+    :style="[mergedProps.customStyle, style]"
     v-bind="attrs"
   >
     <div class="s-warning-box__body">
@@ -151,6 +140,60 @@ function parseClass(): string {
 
   &.is-fixed-height {
     align-items: center;
+  }
+
+  &.s-warning-box--mini {
+    padding: 4px 6px;
+
+    .s-warning-box__title {
+      font-size: 13px;
+    }
+
+    .s-warning-box__content {
+      font-size: 12px;
+    }
+
+    .s-warning-box__icon,
+    .s-warning-box__img {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &.s-warning-box--small {
+    padding: 6px 8px;
+
+    .s-warning-box__title {
+      font-size: 14px;
+    }
+
+    .s-warning-box__content {
+      font-size: 13px;
+    }
+
+    .s-warning-box__icon,
+    .s-warning-box__img {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &.s-warning-box--large {
+    padding: 12px 16px;
+
+    .s-warning-box__title {
+      font-size: 18px;
+    }
+
+    .s-warning-box__content {
+      font-size: 15px;
+    }
+
+    .s-warning-box__icon,
+    .s-warning-box__img {
+      width: 18px;
+      height: 18px;
+    }
   }
 
   .s-warning-box__body {

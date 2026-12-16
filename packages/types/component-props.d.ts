@@ -1527,7 +1527,7 @@ export interface SRowSelfProps {
 export type SRowProps = SRowSelfProps & Partial<Omit<RowPropsPublic, keyof SRowSelfProps>>
 
 export type SWarningType = 'primary' | 'success' | 'info' | 'simple' | 'warning' | 'danger'
-export type SWarningSize = 'small' | 'default'
+export type SWarningSize = 'mini' | 'small' | 'default' | 'large'
 
 export interface SWarningProps extends SHtmlStringProps {
   content?: string
@@ -1537,7 +1537,6 @@ export interface SWarningProps extends SHtmlStringProps {
   /** true 使用默认图标，false 隐藏，或直接传图标名称 / 组件 */
   icon?: boolean | SIconValue
   size?: SWarningSize
-  dotted?: boolean
   customStyle?: SybzRecord
   /** 图标配置；color 优先于图标 type 和提示类型 */
   iconAttrs?: SIconProps & SybzRecord

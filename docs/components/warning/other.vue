@@ -4,8 +4,7 @@ import { ref } from 'vue'
 const warningProps = ref({
   type: 'primary',
   size: 'default',
-  icon: true,
-  dotted: false,
+  icon: true as boolean | string,
   dangerouslyUseHTMLString: true,
 })
 </script>
@@ -21,24 +20,17 @@ const warningProps = ref({
     />
     <s-radio
       v-model="warningProps.size"
-      :options="['small', 'default']"
+      :options="['mini', 'small', 'default', 'large']"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>size</s-tag> <s-tag type='info' mr='2'>尺寸</s-tag> small / <s-text type='primary'>default</s-text>"
+      title="<s-tag mr='2'>size</s-tag> <s-tag type='info' mr='2'>尺寸</s-tag> mini / small / <s-text type='primary'>default</s-text> / large"
     />
     <s-radio
       v-model="warningProps.icon"
-      type="boolean"
+      :options="[true, false, 'mdi:ab-testing', 'tabler:home']"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>icon</s-tag> <s-tag type='info' mr='2'>显示图标</s-tag> <s-text type='primary'>true</s-text> / false"
-    />
-    <s-radio
-      v-model="warningProps.dotted"
-      type="boolean"
-      variant="button"
-      size="small"
-      title="<s-tag mr='2'>dotted</s-tag> <s-tag type='info' mr='2'>虚线边框</s-tag> true / <s-text type='primary'>false</s-text>"
+      title="<s-tag mr='2'>icon</s-tag> <s-tag type='info' mr='2'>图标</s-tag> <s-text type='primary'>true</s-text> / false / 图标名称 / 组件"
     />
     <s-radio
       v-model="warningProps.dangerouslyUseHTMLString"

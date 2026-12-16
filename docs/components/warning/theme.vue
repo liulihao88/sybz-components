@@ -22,7 +22,6 @@ watch(
       <s-warning
         :theme="theme"
         type="warning"
-        dotted
         title="容量预警"
         content="当前资源使用率较高，建议及时扩容或调整任务队列。"
       />
