@@ -192,7 +192,14 @@ interface CopyOptions extends ToastOptions {
   hideToast?: boolean
 }
 
-type WidthInput = string | number | boolean | Ref<string | number | boolean>
+export type CssSizeInput =
+  | string
+  | number
+  | boolean
+  | null
+  | undefined
+  | Ref<string | number | boolean | null | undefined>
+type WidthInput = CssSizeInput
 export type ConfirmMessage = string | VNode | (() => VNode)
 export type ConfirmTheme = UtilsTheme
 type ConfirmAppendTarget = NonNullable<ElMessageBoxOptions['appendTo']>
@@ -1613,6 +1620,77 @@ export function processWidth(initValue: WidthInput, isBase = false): WidthStyleR
   }
 
   return isBase ? res : { width: res }
+}
+
+const _CSS_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)$/
+export interface CssSizeOptions {
+  /** 是否补 px，默认 true；设为 false 时数字返回 number */
+  unit?: boolean
+  /** 输出样式对象时使用的属性名，例如 'width'；设置后返回 { [property]: value } */
+  property?: string
+}
+/**
+ * 将尺寸值规范化成 CSS 字符串或样式对象。
+ *
+ * 数字和数字字符串默认补 `px`，`true` 转成 `100%`，其他非空字符串直接透传；
+ * 不维护 CSS 关键字和单位白名单，具体合法性交由浏览器 CSS 处理。
+ *
+ * @param initValue 尺寸值，支持数字、字符串、布尔值和 `ref`。
+ * @param options 可选配置：`unit: false` 不补 px 并返回数字，`property` 返回 `{ [property]: value }`。
+ * @returns 规范化后的字符串、数字或样式对象；空值返回 `undefined`。
+ *
+ * @example
+ * cssSize(200)
+ * // => '200px'
+ *
+ * @example
+ * cssSize('200')
+ * // => '200px'
+ *
+ * @example
+ * cssSize('200', { unit: false })
+ * // => 200
+ *
+ * @example
+ * cssSize('200', { property: 'width' })
+ * // => { width: '200px' }
+ *
+ * @example
+ * cssSize('max-content')
+ * // => 'max-content'
+ */
+export function cssSize(initValue: CssSizeInput): string | undefined
+export function cssSize(
+  initValue: CssSizeInput,
+  options: CssSizeOptions & { property: string },
+): Record<string, string | number> | undefined
+export function cssSize(initValue: CssSizeInput, options: CssSizeOptions): string | number | undefined
+export function cssSize(
+  initValue: CssSizeInput,
+  options: CssSizeOptions = {},
+): string | number | Record<string, string | number> | undefined {
+  const raw = unref(initValue)
+
+  if (raw === undefined || raw === null || raw === false) return undefined
+  const useUnit = options.unit !== false
+  let value: string | number
+
+  if (raw === true) {
+    value = '100%'
+  } else if (typeof raw === 'number') {
+    if (!Number.isFinite(raw)) return undefined
+    value = useUnit ? `${raw}px` : raw
+  } else {
+    const str = raw.trim()
+    if (!str) return undefined
+    if (_CSS_NUMBER_RE.test(str)) {
+      value = useUnit ? `${str}px` : Number(str)
+    } else {
+      value = str
+    }
+  }
+
+  return options.property ? { [options.property]: value } : value
 }
 
 interface ThrottleOptions {

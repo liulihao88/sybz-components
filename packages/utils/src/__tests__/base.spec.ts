@@ -37,6 +37,7 @@ import {
   log,
   merge,
   processWidth,
+  cssSize,
   random,
   setStorage,
   delay,
@@ -151,6 +152,29 @@ describe('base utils', () => {
     expect(processWidth('min-content', true)).toBe('min-content')
     expect(processWidth('fit-content')).toEqual({ width: 'fit-content' })
     expect(processWidth('stretch', true)).toBe('stretch')
+  })
+
+  it('normalizes css size values without validating css keywords', () => {
+    expect(cssSize(200)).toBe('200px')
+    expect(cssSize('200')).toBe('200px')
+    expect(cssSize(' 200 ')).toBe('200px')
+    expect(cssSize('-12.5')).toBe('-12.5px')
+    expect(cssSize(200, { unit: false })).toBe(200)
+    expect(cssSize('200', { unit: false })).toBe(200)
+    expect(cssSize('200', { property: 'width' })).toEqual({ width: '200px' })
+    expect(cssSize('200', { unit: false, property: 'width' })).toEqual({ width: 200 })
+    expect(cssSize('50%')).toBe('50%')
+    expect(cssSize('calc(100% - 24px)')).toBe('calc(100% - 24px)')
+    expect(cssSize('max-content')).toBe('max-content')
+    expect(cssSize('auto')).toBe('auto')
+    expect(cssSize('some-invalid-value')).toBe('some-invalid-value')
+    expect(cssSize(true)).toBe('100%')
+    expect(cssSize(ref('12rem'))).toBe('12rem')
+    expect(cssSize('')).toBeUndefined()
+    expect(cssSize('  ')).toBeUndefined()
+    expect(cssSize(false)).toBeUndefined()
+    expect(cssSize(undefined)).toBeUndefined()
+    expect(cssSize(Number.NaN)).toBeUndefined()
   })
 
   it('validates values in pure mode and returns rule objects', () => {

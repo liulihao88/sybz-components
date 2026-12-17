@@ -515,6 +515,22 @@ processWidth('max-content', true) // max-content
 processWidth('auto') // { width: 'auto' }
 ```
 
+### cssSize
+
+将尺寸值规范化为 CSS 字符串或样式对象，不做关键字和单位白名单校验。数字和数字字符串默认补 `px`，`true` 转为 `100%`，其他非空字符串直接透传；空值返回 `undefined`。可通过第二个参数关闭 `px`（返回数字），或指定属性名直接返回样式对象。
+
+```ts
+cssSize(200) // 200px
+cssSize('200') // 200px
+cssSize('200', { unit: false }) // 200
+cssSize('200', { property: 'width' }) // { width: '200px' }
+cssSize('200', { unit: false, property: 'width' }) // { width: 200 }
+cssSize('max-content') // max-content
+cssSize('auto') // auto
+cssSize('calc(100% - 24px)') // calc(100% - 24px)
+cssSize('') // undefined
+```
+
 ### random
 
 生成指定范围内的随机整数。
