@@ -65,13 +65,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/button/home.html | 查看文档}
      *
-     * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角、ghost 幽灵按钮和 mini 紧凑尺寸（高度 20px、padding 2px）。
+     * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角和 ghost 幽灵按钮；size 默认 default，常规按钮的 mini / small / default / large 高度为 20 / 24 / 32 / 40px，mini 的 padding 为 2px。
      */
     SButton: (typeof import('./types/components/button'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/button/home.html | 查看文档}
      *
-     * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角、ghost 幽灵按钮和 mini 紧凑尺寸（高度 20px、padding 2px）。
+     * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角和 ghost 幽灵按钮；size 默认 default，常规按钮的 mini / small / default / large 高度为 20 / 24 / 32 / 40px，mini 的 padding 为 2px。
      */
     's-button': (typeof import('./types/components/button'))['default']
     /**

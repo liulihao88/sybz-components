@@ -109,6 +109,9 @@ export default {
       compTitleStyle: {
         // padding: '0 16px',
       },
+      button: {
+        size: 'small',
+      },
 
       title: {
         // theme: 'chenghua',

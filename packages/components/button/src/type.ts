@@ -20,7 +20,7 @@ export interface SButtonSelfProps {
   theme?: SybzComponentTheme
   /** 主题按钮变体 */
   variant?: '' | 'outline' | 'gradient'
-  /** 按钮尺寸 */
+  /** 按钮尺寸，默认 default；常规按钮高度依次为 20 / 24 / 32 / 40px */
   size?: 'mini' | 'small' | 'default' | 'large'
   /** 是否显示为圆角按钮 */
   round?: boolean

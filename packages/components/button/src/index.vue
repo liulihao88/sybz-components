@@ -51,6 +51,7 @@ interface SButtonSelfProps {
   dangerouslyUseHTMLString?: boolean
   theme?: SybzComponentTheme
   variant?: '' | 'outline' | 'gradient'
+  /** 按钮尺寸，默认 default；常规按钮高度依次为 20 / 24 / 32 / 40px */
   size?: 'mini' | 'small' | 'default' | 'large'
   round?: boolean
   width?: string | number | boolean

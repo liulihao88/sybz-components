@@ -85,22 +85,22 @@ button/href
 
 :::
 
-|           属性名           | 说明                                                  | 类型                                                            | 默认值    |
-| :------------------------: | ----------------------------------------------------- | --------------------------------------------------------------- | --------- |
-|           `copy`           | 悬停显示右上角复制图标；true 复制文字，字符串指定内容 | boolean / string                                                | `false`   |
-|         `content`          | tooltip 的提示文字                                    | string                                                          | `''`      |
-|           `time`           | 防抖时长                                              | number(毫秒)                                                    | `0`       |
-|       `tooltipAttrs`       | s-tooltip 组件的属性                                  | Object [去tooltip组件](../tooltip/home)                         | `{}`      |
-| `dangerouslyUseHTMLString` | 是否将 `content` 按 HTML 字符串渲染                   | boolean                                                         | `true`    |
-|          `theme`           | 主题样式                                              | `'default' \| 'chenghua' \| 'shijingshan' \| 'sybz' \| 'gulou'` | `default` |
-|         `variant`          | 主题样式变体                                          | `'' \| 'outline' \| 'gradient'`                                 | `default` |
-|           `size`           | 按钮尺寸；`mini` 高度 20px、padding 2px               | `'mini' \| 'small' \| 'default' \| 'large'`                     | `default` |
-|          `round`           | 是否显示为圆角按钮                                    | boolean                                                         | `false`   |
-|          `width`           | 按钮宽度，支持 `processWidth` 写法                    | string / number                                                 | `''`      |
-|          `height`          | 按钮高度，支持 `processWidth` 写法                    | string / number                                                 | `''`      |
-|      `hoverAnimation`      | 鼠标移入时上移并轻微放大的动效                        | boolean                                                         | `false`   |
-|          `ghost`           | 幽灵按钮，使背景透明                                  | boolean                                                         | `false`   |
-|      `iconPlacement`       | 按钮图标的位置                                        | `'start' \| 'end'`                                              | `start`   |
+|           属性名           | 说明                                                                                            | 类型                                                            | 默认值    |
+| :------------------------: | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------- |
+|           `copy`           | 悬停显示右上角复制图标；true 复制文字，字符串指定内容                                           | boolean / string                                                | `false`   |
+|         `content`          | tooltip 的提示文字                                                                              | string                                                          | `''`      |
+|           `time`           | 防抖时长                                                                                        | number(毫秒)                                                    | `0`       |
+|       `tooltipAttrs`       | s-tooltip 组件的属性                                                                            | Object [去tooltip组件](../tooltip/home)                         | `{}`      |
+| `dangerouslyUseHTMLString` | 是否将 `content` 按 HTML 字符串渲染                                                             | boolean                                                         | `true`    |
+|          `theme`           | 主题样式                                                                                        | `'default' \| 'chenghua' \| 'shijingshan' \| 'sybz' \| 'gulou'` | `default` |
+|         `variant`          | 主题样式变体                                                                                    | `'' \| 'outline' \| 'gradient'`                                 | `default` |
+|           `size`           | 常规按钮的 `mini / small / default / large` 高度为 `20 / 24 / 32 / 40px`；`mini` padding 为 2px | `'mini' \| 'small' \| 'default' \| 'large'`                     | `default` |
+|          `round`           | 是否显示为圆角按钮                                                                              | boolean                                                         | `false`   |
+|          `width`           | 按钮宽度，支持 `processWidth` 写法                                                              | string / number                                                 | `''`      |
+|          `height`          | 按钮高度，支持 `processWidth` 写法                                                              | string / number                                                 | `''`      |
+|      `hoverAnimation`      | 鼠标移入时上移并轻微放大的动效                                                                  | boolean                                                         | `false`   |
+|          `ghost`           | 幽灵按钮，使背景透明                                                                            | boolean                                                         | `false`   |
+|      `iconPlacement`       | 按钮图标的位置                                                                                  | `'start' \| 'end'`                                              | `start`   |
 
 | `href` | 点击跳转地址；仍按普通按钮样式渲染 | string | `''` |
 | `target` | 链接打开目标 | `'_blank' \| '_parent' \| '_self' \| '_top'` | `_self` |
@@ -118,7 +118,3 @@ button/href
 | `default` | 自定义按钮内容      | -    |
 |  `icon`   | 自定义按钮左侧图标  | -    |
 | `loading` | 自定义 loading 图标 | -    |
-
-### 宽高布尔写法
-
-`w` / `width` 裸写或传入 `true` 表示宽度 `100%`；`h` / `height` 裸写或传入 `true` 表示高度 `100%`。传入 `false` 表示不设置该尺寸；也可传数字或 CSS 长度。未传时沿用组件属性表中的默认值。百分比高度需要父容器有明确高度。

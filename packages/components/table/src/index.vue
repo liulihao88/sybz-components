@@ -1694,6 +1694,10 @@ defineExpose({
     box-shadow: none !important;
   }
 
+  :deep(.el-table .el-table__body tr.el-table__row.current-row > td.el-table__cell) {
+    background-color: var(--el-table-current-row-bg-color);
+  }
+
   :deep(.el-table__header),
   :deep(.el-table__body),
   :deep(.el-table__footer) {
