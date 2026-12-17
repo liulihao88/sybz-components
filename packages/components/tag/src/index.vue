@@ -204,11 +204,18 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 <style scoped lang="scss">
 .s-tag {
   max-width: 100%;
+  // 用周围字号计算行内偏移，让不同字号和 height: 100% 下上下间距一致
+  font-size: inherit;
+  vertical-align: max(0px, calc(0.5em - 7px));
 }
 
 .s-tag :deep(.el-tag__content) {
   min-width: 0;
   overflow: hidden;
+}
+
+.s-tag :deep(.el-tag__close) {
+  font-size: var(--el-tag-font-size, 12px);
 }
 
 .s-tag__text {
@@ -217,6 +224,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: var(--el-tag-font-size, 12px);
   // el-tag 默认 line-height: 1，配合 overflow: hidden 会裁掉 g/y 等下伸笔画
   line-height: 1.5;
 }

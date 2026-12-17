@@ -52,7 +52,7 @@ const warningProps = ref({
     <s-warning
       v-bind="warningProps"
       title="服务提示 <s-tag type='success'>新</s-tag>"
-      content="这是 <s-tag h>HTML</s-tag> 内容与 <mark>标记</mark>"
+      content="这是 <s-tag >HTML</s-tag> 内容与 <mark>标记</mark>"
     />
     <div>
       这是
@@ -69,7 +69,7 @@ const warningProps = ref({
     <s-warning
       title="customStyle"
       content="customStyle 默认 {}，可自定义边框和间距"
-      :custom-style="{ borderStyle: 'dotted', paddingLeft: '50px' }"
+      :style="{ borderStyle: 'dotted', paddingLeft: '50px' }"
     />
   </s-flex>
 </template>

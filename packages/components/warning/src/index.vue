@@ -205,6 +205,10 @@ function parseClass(): string {
 
     .s-warning-box__content {
       font-size: 15px;
+
+      :deep(.s-tag) {
+        vertical-align: max(0px, calc(0.5em - 6.5px));
+      }
     }
 
     .s-warning-box__icon,
