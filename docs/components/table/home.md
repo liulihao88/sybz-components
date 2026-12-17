@@ -20,7 +20,7 @@ table/base
 
 ### other
 
-:::demo 展示表格常用属性切换。基础写法：`<s-table :columns="columns" :data="data" :sortable="true" />` 可让有 `prop` 的数据列默认排序。`sortable` 可选 `true / false`，默认 `false`，单列配置优先；示例中的地址列设置 `sortable: false`。`showOverflowTooltip` 可选 `true / false`，默认 `true`；设为 `false` 后所有列默认显示完整内容，单列设置仍优先。`border` 可选 `true / false`，默认 `true`；`simple` 可选 `true / false`，默认 `true`。任一模式生效时，表头列间线平时融入背景，鼠标移入对应表头项才显示 1px 分隔线，仍可拖拽列宽。
+::: other
 table/other
 :::
 

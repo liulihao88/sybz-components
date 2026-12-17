@@ -1,179 +1,117 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const data = ref([
-  { name: '张三', address: '北京市朝阳区', status: 0 },
-  { name: '李四', address: '上海市浦东新区上海市浦东新区上海市浦东新区上海市浦东新区', status: 1 },
-  { name: '李四', address2: '2上海市浦东新区上海市浦东新区上海市浦东新区上海市浦东新区', status: 2 },
-  { name: '王五', address: '河南省项城市', status: 0 },
-  { name: '王五', address: '河南省项城市', status: 0 },
+  { name: '张三', address: '北京市朝阳区', address2: '北京市朝阳区望京街道', status: 0 },
+  {
+    name: '李四',
+    address: '上海市浦东新区上海市浦东新区上海市浦东新区上海市浦东新区上海市浦东新区',
+    address2: '上海市浦东新区张江镇',
+    status: 1,
+  },
+  { name: '王五', address: '河南省项城市', address2: '河南省周口市', status: 2 },
+  { name: '赵六', address: '广东省深圳市南山区', address2: '广东省深圳市福田区', status: 0 },
 ])
-const otherParams = ref({
+
+const tableProps = ref({
+  size: '',
   showPage: true,
-  fixed: false,
   border: true,
-  size: 'default',
   disabled: false,
   simple: true,
-  showOverflowTooltip: true,
   sortable: true,
+  showOverflowTooltip: true,
 })
-const columns = computed(() => {
-  return [
-    {
-      label: '名字',
-      prop: 'name',
-      width: 400,
-    },
-    {
-      label: '地址',
-      prop: 'address',
-      width: 200,
-      sortable: false,
-      fixed: otherParams.value.fixed ? 'left' : false,
-    },
-    {
-      label: '地址2',
-      prop: 'address2',
-      width: 200,
-      fixed: otherParams.value.fixed ? 'left' : false,
-    },
-    {
-      label: '状态',
-      prop: 'status',
-      render: ({ row }) => {
-        return row.status === 0 ? '关闭' : '开启'
-      },
-    },
-    {
-      label: '状态',
-      prop: 'status',
-      render: ({ row }) => {
-        return row.status === 0 ? '关闭' : '开启'
-      },
-    },
-    {
-      label: '状态',
-      prop: 'status',
-      render: ({ row }) => {
-        return row.status === 0 ? '关闭' : '开启'
-      },
-    },
-    {
-      label: '状态',
-      prop: 'status',
-      render: ({ row }) => {
-        return row.status === 0 ? '关闭' : '开启'
-      },
-    },
-    {
-      label: '状态',
-      prop: 'status',
-      render: ({ row }) => {
-        return row.status === 0 ? '关闭' : '开启'
-      },
-    },
-    {
-      label: '状态',
-      prop: 'status',
-      render: ({ row }) => {
-        return row.status === 0 ? '关闭' : '开启'
-      },
-    },
-    {
-      label: '状态',
-      prop: 'status',
-      render: ({ row }) => {
-        return row.status === 0 ? '关闭' : '开启'
-      },
-    },
+const fixed = ref<boolean | 'left'>(false)
 
-    {
-      key: 'operation',
-      label: '操作',
-      btns: [
-        {
-          reConfirm: true,
-          content: ({ scope }) => {
-            if (data.value[scope.$index].status === 0) {
-              return '关闭'
-            } else {
-              return '开启'
-            }
-          },
-          title: ({ scope }) => {
-            return data.value[scope.$index].status === 0 ? '确定开启吗?' : '确定关闭吗?'
-          },
-          handler: ({ scope }) => {
-            data.value[scope.$index].status = data.value[scope.$index].status === 0 ? 1 : 0
-          },
-        },
-      ],
-    },
-  ]
-})
+const columns = computed(() => [
+  {
+    label: '名字',
+    prop: 'name',
+    width: 320,
+    fixed: fixed.value,
+  },
+  {
+    label: '地址',
+    prop: 'address',
+    sortable: false,
+  },
+  {
+    label: '地址2',
+    prop: 'address2',
+  },
+  {
+    label: '状态',
+    prop: 'status',
+    width: 120,
+    render: ({ row }) => ['关闭', '开启', '停用'][row.status] ?? '-',
+  },
+])
 </script>
 
 <template>
-  <div>
-    <s-flex :gap="[20, 8]" wrap bg="white" p br="small" mb>
-      <s-radio
-        v-model="otherParams.size"
-        variant="button"
-        :options="['small', 'default', 'large']"
-        type="simple"
-        title="size"
-      ></s-radio>
-      <s-radio
-        v-model="otherParams.showPage"
-        variant="button"
-        :options="[true, false]"
-        type="simple"
-        title="showPage"
-      ></s-radio>
-      <s-radio
-        v-model="otherParams.fixed"
-        variant="button"
-        :options="[true, false]"
-        type="simple"
-        title="地址固定: fixed"
-      ></s-radio>
-      <s-radio
-        v-model="otherParams.border"
-        variant="button"
-        :options="[true, false]"
-        type="simple"
-        title="border（默认 true）"
-      ></s-radio>
-      <s-radio
-        v-model="otherParams.disabled"
-        variant="button"
-        :options="[true, false]"
-        type="simple"
-        title="disabled"
-      ></s-radio>
-      <s-radio
-        v-model="otherParams.simple"
-        variant="button"
-        :options="[true, false]"
-        type="simple"
-        title="simple（默认 true）"
-      ></s-radio>
-      <s-radio
-        v-model="otherParams.sortable"
-        variant="button"
-        :options="[true, false]"
-        type="simple"
-        title="sortable（默认 false：有 prop 的列统一排序；地址列单独关闭）"
-      ></s-radio>
-      <s-radio
-        v-model="otherParams.showOverflowTooltip"
-        variant="button"
-        :options="[true, false]"
-        type="simple"
-        title="showOverflowTooltip（默认 true：截断并显示提示；false：显示完整内容）"
-      ></s-radio>
-    </s-flex>
-    <s-table :columns="columns" :data="data" v-bind="otherParams" :page-sizes="[10, 20, 30, 50, 100]"></s-table>
-  </div>
+  <s-flex gap="small" column>
+    <s-radio
+      v-model="tableProps.size"
+      :options="[{ label: '默认', value: '' }, 'small', 'default', 'large']"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>size</s-tag> <s-tag type='info' mr='2'>尺寸</s-tag> <s-text type='primary'>''</s-text> / small / default / large"
+    />
+    <s-radio
+      v-model="tableProps.showPage"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>showPage</s-tag> <s-tag type='info' mr='2'>显示分页</s-tag> <s-text type='primary'>true</s-text> / false"
+    />
+    <s-radio
+      v-model="fixed"
+      :options="[
+        { label: 'false', value: false },
+        { label: 'left', value: 'left' },
+      ]"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>fixed</s-tag> <s-tag type='info' mr='2'>首列固定</s-tag> <s-text type='primary'>false</s-text> / left"
+    />
+    <s-radio
+      v-model="tableProps.border"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>border</s-tag> <s-tag type='info' mr='2'>显示边框</s-tag> <s-text type='primary'>true</s-text> / false"
+    />
+    <s-radio
+      v-model="tableProps.disabled"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>disabled</s-tag> <s-tag type='info' mr='2'>禁用分页和操作栏</s-tag> true / <s-text type='primary'>false</s-text>"
+    />
+    <s-radio
+      v-model="tableProps.simple"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>simple</s-tag> <s-tag type='info' mr='2'>简洁样式</s-tag> <s-text type='primary'>true</s-text> / false"
+    />
+    <s-radio
+      v-model="tableProps.sortable"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>sortable</s-tag> <s-tag type='info' mr='2'>数据列排序</s-tag> true / <s-text type='primary'>false</s-text>"
+    />
+    <s-radio
+      v-model="tableProps.showOverflowTooltip"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>showOverflowTooltip</s-tag> <s-tag type='info' mr='2'>溢出显示提示</s-tag> <s-text type='primary'>true</s-text> / false"
+    />
+    <s-table :columns="columns" :data="data" v-bind="tableProps" w />
+  </s-flex>
 </template>
+
+<style scoped lang="scss"></style>
