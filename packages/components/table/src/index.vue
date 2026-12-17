@@ -93,6 +93,7 @@ interface TableProps {
   asyncUpdate?: boolean
   pageAttrs?: Record<string, any>
   modelValue?: TableModelValue
+  /** 内置选中模式；multiple 支持点击行切换选中，交互控件优先，并遵守 selectionAttrs.selectable */
   selectionType?: TableSelectionType
   selectionAttrs?: Record<string, any>
 }
@@ -382,9 +383,61 @@ const handleTableCurrentChange = (currentRow: TableRow | null, oldCurrentRow: Ta
   invokeAttrsListener('onCurrentChange', currentRow, oldCurrentRow)
 }
 
+const rowInteractionSelector = [
+  'a',
+  'button',
+  'input',
+  'select',
+  'textarea',
+  'label',
+  'summary',
+  '[role="button"]',
+  '[role="link"]',
+  '[role="checkbox"]',
+  '[role="radio"]',
+  '[role="switch"]',
+  '[role="combobox"]',
+  '[role="slider"]',
+  '[tabindex]:not([tabindex="-1"])',
+  '[contenteditable]:not([contenteditable="false"])',
+  '.el-input',
+  '.el-select',
+  '.el-cascader',
+  '.el-slider',
+  '.el-rate',
+  '.el-upload',
+  '.el-dropdown',
+  '.el-table__expand-icon',
+  '.s-icon',
+  '.s-table__clickable',
+  '.hide-btns-button',
+].join(',')
+
+const isRowInteraction = (event: Event) => {
+  const target = event.target instanceof Element ? event.target : null
+  if (event.defaultPrevented || !target) return true
+  if (target.closest('.el-table') !== tableRef.value?.$el || target.closest(rowInteractionSelector)) return true
+
+  // 自定义点击区域可能只有手形光标；只识别光标变化处，避免继承行光标时拦截整行。
+  const view = target.ownerDocument.defaultView
+  for (let element: Element | null = target; element && element.tagName !== 'TR'; element = element.parentElement) {
+    if (typeof (element as HTMLElement).onclick === 'function') return true
+    if (
+      view?.getComputedStyle(element).cursor === 'pointer' &&
+      element.parentElement &&
+      view.getComputedStyle(element.parentElement).cursor !== 'pointer'
+    ) {
+      return true
+    }
+  }
+  return false
+}
+
 const handleTableRowClick = (row: TableRow, column: TableColumnCtx<TableRow>, event: Event) => {
   if (isSingleSelection.value) {
     tableRef.value?.setCurrentRow?.(row)
+  } else if (isMultipleSelection.value && !isRowInteraction(event)) {
+    tableRef.value?.toggleRowSelection(row, undefined, false)
   }
 
   invokeAttrsListener('onRowClick', row, column, event)

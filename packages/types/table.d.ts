@@ -174,6 +174,7 @@ export interface STableProps<Row extends TableRow = TableRow> {
   asyncUpdate?: boolean
   pageAttrs?: STablePageAttrs
   modelValue?: TableModelValue<Row>
+  /** 内置选中模式；multiple 支持点击行切换选中，交互控件优先，并遵守 selectionAttrs.selectable */
   selectionType?: TableSelectionType
   selectionAttrs?: Record<string, any>
 }

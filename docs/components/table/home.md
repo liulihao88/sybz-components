@@ -48,7 +48,7 @@ table/click/echo
 
 ### 多选
 
-:::demo 展示多选交互。基础写法：`<s-table v-model="selectedRows" selection-type="multiple" :columns="columns" :data="data" :showPage="false" />`。属性：`selection-type` 可选 `'' / single / multiple`，默认值 `''`。
+:::demo selection-type 可选 `'' / single / multiple`，默认 `''`；multiple 可点击行选中或取消，按钮等交互优先，自定义点击区域可用 `@click.stop`。
 table/select/basic
 :::
 
@@ -134,32 +134,32 @@ table/compact
 
 ### 属性
 
-|        属性名         | 说明                                                             | 类型    | 默认值         |
-| :-------------------: | ---------------------------------------------------------------- | ------- | -------------- |
-|        `data`         | 表格数据源                                                       | array   | `[]`           |
-|       `columns`       | 列配置                                                           | array   | `[]`           |
-|      `disabled`       | 禁用分页和操作栏按钮                                             | boolean | `false`        |
-|      `showPage`       | 是否显示分页                                                     | boolean | `true`         |
-|      `showIndex`      | 是否显示序号列                                                   | boolean | `true`         |
-| `showOverflowTooltip` | 所有列默认是否截断溢出内容并显示 tooltip；单列配置优先           | boolean | `true`         |
-|      `sortable`       | 有 `prop` 的数据列默认开启排序；单列 `sortable` 配置优先         | boolean | `false`        |
-|        `size`         | 表格和分页尺寸，支持 `mini` / `small` / `default` / `large`      | string  | `default`      |
-|        `theme`        | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`   | string  | `default`      |
-|     `background`      | 表格自身及表体背景色，支持 CSS 颜色值                            | string  | -              |
-|       `simple`        | 是否使用简洁表格样式，去除单元格左右边框                         | boolean | `true`         |
-|       `border`        | 是否显示表格及单元格边框；简洁或无边框时表头移入才显示列间分隔线 | boolean | `true`         |
-|      `pageSize`       | 每页条数，支持下拉及上下按钮快速切换                             | number  | `30`           |
-|     `pageNumber`      | 当前页码                                                         | number  | `1`            |
-|      `pageSizes`      | 每页条数候选值，上下按钮按此顺序循环切换                         | array   | `[10, 30, 50]` |
-|        `total`        | 总条数，不传时默认取 `data.length`                               | number  | -              |
-|   `columnEmptyText`   | 单元格空值占位文案                                               | string  | `-`            |
-|       `loading`       | 表格加载状态                                                     | boolean | `false`        |
-|     `indexAttrs`      | 序号列透传给 `el-table-column` 的配置                            | object  | `{}`           |
-|     `modelValue`      | 选中值；单选时为当前行，多选时为选中行数组                       | any     | -              |
-|    `selectionType`    | 内置选中模式，支持 `single` / `multiple`                         | string  | `''`           |
-|   `selectionAttrs`    | 内置单选列/多选列透传配置                                        | object  | `{}`           |
-|     `asyncUpdate`     | 是否由外部异步控制分页状态                                       | boolean | `false`        |
-|      `pageAttrs`      | 分页组件透传配置                                                 | object  | `{}`           |
+|        属性名         | 说明                                                                                        | 类型    | 默认值         |
+| :-------------------: | ------------------------------------------------------------------------------------------- | ------- | -------------- |
+|        `data`         | 表格数据源                                                                                  | array   | `[]`           |
+|       `columns`       | 列配置                                                                                      | array   | `[]`           |
+|      `disabled`       | 禁用分页和操作栏按钮                                                                        | boolean | `false`        |
+|      `showPage`       | 是否显示分页                                                                                | boolean | `true`         |
+|      `showIndex`      | 是否显示序号列                                                                              | boolean | `true`         |
+| `showOverflowTooltip` | 所有列默认是否截断溢出内容并显示 tooltip；单列配置优先                                      | boolean | `true`         |
+|      `sortable`       | 有 `prop` 的数据列默认开启排序；单列 `sortable` 配置优先                                    | boolean | `false`        |
+|        `size`         | 表格和分页尺寸，支持 `mini` / `small` / `default` / `large`                                 | string  | `default`      |
+|        `theme`        | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`                              | string  | `default`      |
+|     `background`      | 表格自身及表体背景色，支持 CSS 颜色值                                                       | string  | -              |
+|       `simple`        | 是否使用简洁表格样式，去除单元格左右边框                                                    | boolean | `true`         |
+|       `border`        | 是否显示表格及单元格边框；简洁或无边框时表头移入才显示列间分隔线                            | boolean | `true`         |
+|      `pageSize`       | 每页条数，支持下拉及上下按钮快速切换                                                        | number  | `30`           |
+|     `pageNumber`      | 当前页码                                                                                    | number  | `1`            |
+|      `pageSizes`      | 每页条数候选值，上下按钮按此顺序循环切换                                                    | array   | `[10, 30, 50]` |
+|        `total`        | 总条数，不传时默认取 `data.length`                                                          | number  | -              |
+|   `columnEmptyText`   | 单元格空值占位文案                                                                          | string  | `-`            |
+|       `loading`       | 表格加载状态                                                                                | boolean | `false`        |
+|     `indexAttrs`      | 序号列透传给 `el-table-column` 的配置                                                       | object  | `{}`           |
+|     `modelValue`      | 选中值；单选时为当前行，多选时为选中行数组                                                  | any     | -              |
+|    `selectionType`    | 内置选中模式；`multiple` 可点击行切换选中，交互控件优先，并遵守 `selectionAttrs.selectable` | string  | `''`           |
+|   `selectionAttrs`    | 内置单选列/多选列透传配置                                                                   | object  | `{}`           |
+|     `asyncUpdate`     | 是否由外部异步控制分页状态                                                                  | boolean | `false`        |
+|      `pageAttrs`      | 分页组件透传配置                                                                            | object  | `{}`           |
 
 ### pageAttrs 内部属性
 
@@ -310,11 +310,3 @@ const callback = ({ row, scope, value, column, action, index, event }) => {}
 - `value` 是当前列或当前按钮 `prop` 对应的值。
 - `event` 仅点击相关回调下存在。
 - `filter` 不再使用旧的位置参数写法；函数形式固定为一个对象参数，和 `render` 保持一致。
-
-### 说明
-
-- 组件底层基于 `el-table` 和 `el-pagination` 封装，未在上表列出的表格属性可继续通过 attrs 透传。
-- 支持 `empty` 插槽自定义无数据时的内容；未传入时继续使用默认的 `s-empty`。
-- 当 `asyncUpdate` 为 `true` 时，分页切换只触发 `page-change` 事件，由外部维护 `pageNumber` 和 `pageSize`。
-- 操作栏 `maxBtns` 默认值为 `4`，表示总共最多显示 `4` 个槽位；当按钮数量超出时，会显示 `maxBtns - 1` 个按钮加一个“更多”入口。
-- 单选推荐直接用 `v-model + selection-type="single"`；多选推荐直接用 `v-model + selection-type="multiple"`，如果要跨页保留选中项，记得传 `row-key`。

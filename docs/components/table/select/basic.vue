@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 
 const selectedRows = ref([])
+const actionCount = ref(0)
 
 const data = [
   { id: 1, name: 'Andy', role: '前端开发', dept: '研发一部' },
@@ -22,6 +23,10 @@ const columns = [
     label: '部门',
     prop: 'dept',
   },
+  {
+    label: '操作',
+    btns: [{ content: '查看', handler: () => actionCount.value++ }],
+  },
 ]
 
 const selectedText = computed(() => {
@@ -31,17 +36,8 @@ const selectedText = computed(() => {
 </script>
 
 <template>
-  <div>
-    <div class="multiple-demo__value">当前选中: {{ selectedText }}</div>
-    <div class="multiple-demo__value">当前选中行: {{ selectedRows }}</div>
+  <s-flex column gap="small">
+    <s-text>当前选中：{{ selectedText }}；操作次数：{{ actionCount }}</s-text>
     <s-table v-model="selectedRows" selection-type="multiple" :columns="columns" :data="data" :show-page="false" />
-  </div>
+  </s-flex>
 </template>
-
-<style scoped lang="scss">
-.multiple-demo__value {
-  margin-bottom: 12px;
-  color: #606266;
-  font-size: 14px;
-}
-</style>
