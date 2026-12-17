@@ -64,9 +64,16 @@
   }
 }
 
-// 分页上边框承担表格与分页之间的唯一分隔线。
-@scope (.s-table:has(> .page-wrap)) to (.s-table) {
-  :scope:scope:scope:scope:scope > .el-table .el-table__body > tbody > tr:last-child > td.el-table__cell {
+// 主题外框或分页上边框负责收底，末行不再重复画线；合计行前保留分隔线。
+@scope (.s-table:is(.s-table--sybz, .s-table--shijingshan, :has(> .page-wrap))) to (.s-table) {
+  :scope:scope:scope:scope:scope
+    > .el-table:not(.has-footer)
+    .el-table__body
+    > tbody
+    > tr:last-child
+    > td.el-table__cell,
+  :scope:scope:scope:scope:scope > .el-table .el-table__footer > tfoot > tr:last-child > td.el-table__cell,
+  :scope:scope:scope:scope:scope > .el-table .el-table__body > tfoot > tr:last-child > td.el-table__cell {
     border-bottom: 0 !important;
   }
 }
