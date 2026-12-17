@@ -9,6 +9,7 @@ const checkboxProps = ref({
   showAll: true,
   size: 'default',
   variant: 'checkbox',
+  border: false,
 })
 </script>
 
@@ -42,10 +43,16 @@ const checkboxProps = ref({
       size="small"
       title="<s-tag mr='2'>variant</s-tag> <s-tag type='info' mr='2'>展示形式</s-tag> <s-text type='primary'>checkbox</s-text> / button"
     />
+    <s-radio
+      v-model="checkboxProps.border"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>border</s-tag> <s-tag type='info' mr='2'>边框优先于 variant</s-tag> true / <s-text type='primary'>false</s-text>"
+    />
     <s-checkbox
       v-model="value"
       v-bind="checkboxProps"
-      :border="true"
       :options="['选项一', '选项二', '选项三', '选项四']"
       type="simple"
     />

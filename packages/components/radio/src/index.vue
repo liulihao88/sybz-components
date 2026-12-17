@@ -97,6 +97,7 @@ interface RadioProps extends SFieldTipProps {
   clearable?: boolean
   /** 清空时写入的值或返回该值的函数；默认 undefined */
   valueOnClear?: string | number | boolean | null | (() => string | number | boolean | null | undefined)
+  /** 显示选项边框；默认 false，开启后优先于 variant，使用普通单选项 */
   border?: boolean
   gap?: string | number | [GapValue, GapValue]
   value?: any
@@ -176,7 +177,7 @@ const groupAttrs = computed(() => ({
 }))
 const defaultRadioGap = 16
 const gapValue = computed(() => {
-  if (mergedProps.value.variant === 'button') return undefined
+  if (effectiveVariant.value === 'button') return undefined
   const gap = mergedProps.value.gap
   if (gap !== undefined && gap !== '') return gap
   return defaultRadioGap
@@ -189,12 +190,13 @@ const groupStyle = computed<CSSProperties | undefined>(() => {
     : { x: processWidth(gapValue.value, true), y: processWidth(gapValue.value, true) }
   return { rowGap: y, '--s-radio-gap-x': x } as CSSProperties
 })
+const effectiveVariant = computed(() => (mergedProps.value.border ? 'radio' : mergedProps.value.variant))
 const radioType = computed(() => {
   const obj = {
     radio: 'el-radio',
     button: 'el-radio-button',
   }
-  return obj[mergedProps.value.variant] ?? 'el-radio'
+  return obj[effectiveVariant.value] ?? 'el-radio'
 })
 const isBaseOption = (option: RadioOption): option is RadioOptionValue => {
   return ['string', 'number', 'boolean'].includes(typeof option)
@@ -255,7 +257,7 @@ const getOptionLabel = (option: RadioItem, index: number) => {
   })
 }
 const isEmptyButtonLabel = (option: RadioItem, index: number) => {
-  if (mergedProps.value.variant !== 'button') return false
+  if (effectiveVariant.value !== 'button') return false
   if ('slot' in option && option.slot) return false
 
   const label = getOptionLabel(option, index)
@@ -293,7 +295,7 @@ const getTypeColors = (type: keyof typeof radioTypeColors) => {
 }
 const getOptionStyle = (option: RadioItem): CSSProperties | undefined => {
   const itemStyle = { ...mergedProps.value.itemAttrs?.style, ...option.style } as CSSProperties
-  if (mergedProps.value.variant !== 'button') return itemStyle
+  if (effectiveVariant.value !== 'button') return itemStyle
   const { padding, ...buttonStyle } = itemStyle
 
   const itemType = option.type ?? mergedProps.value.itemAttrs?.type
@@ -319,7 +321,7 @@ const radioClass = computed(() => {
     's-radio-box--chenghua': mergedProps.value.theme === 'chenghua',
     's-radio-box--shijingshan': mergedProps.value.theme === 'shijingshan',
     's-radio-box--sybz': mergedProps.value.theme === 'sybz',
-    's-radio-box--button': mergedProps.value.variant === 'button',
+    's-radio-box--button': effectiveVariant.value === 'button',
     's-radio-box--mini': mergedProps.value.size === 'mini',
     's-radio-box--border': Boolean(attrs.border ?? mergedProps.value.border),
   }

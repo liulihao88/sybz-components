@@ -41,6 +41,8 @@ interface CheckboxProps extends SFieldTipProps {
   type?: string
   options?: any[]
   variant?: 'checkbox' | 'button'
+  /** 显示选项边框；默认 false，开启后优先于 variant，使用普通多选项；单项 border 优先 */
+  border?: boolean
   modelValue?: any[]
   label?: string
   value?: string
@@ -62,6 +64,7 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
   type: '',
   options: () => [],
   variant: 'checkbox',
+  border: false,
   content: '',
   contentAttrs: () => ({}),
   dangerouslyUseHTMLString: true,
@@ -90,12 +93,13 @@ const emits = defineEmits<{
   'update:modelValue': [value: any[]]
   change: [value: any[]]
 }>()
+const effectiveVariant = computed(() => (mergedProps.value.border ? 'checkbox' : mergedProps.value.variant))
 const checkType = computed(() => {
   const obj = {
     checkbox: 'el-checkbox',
     button: 'el-checkbox-button',
   }
-  return obj[mergedProps.value.variant] ?? 'el-checkbox'
+  return obj[effectiveVariant.value] ?? 'el-checkbox'
 })
 const getOptionValue = (option: any) =>
   slots.default ? option.value : mergedProps.value.type === 'simple' ? option : option[mergedProps.value.value!]
@@ -147,7 +151,7 @@ const checkAllClass = computed(() => ({
   's-checkbox__all--indeterminate': isIndeterminate.value,
   's-checkbox__all--checked': checkAll.value && !isIndeterminate.value,
   [`el-checkbox-button--${normalizedSize.value}`]:
-    mergedProps.value.variant === 'button' && ['small', 'large'].includes(normalizedSize.value || ''),
+    effectiveVariant.value === 'button' && ['small', 'large'].includes(normalizedSize.value || ''),
 }))
 function checkLimit(nextLength: number) {
   const currentLength = selectedValues.value.length
@@ -220,14 +224,14 @@ const checkboxModel = computed({
 
 const gapValues = computed(() => parseGap(mergedProps.value.gap, 8))
 const hasGap = computed(
-  () => mergedProps.value.variant !== 'button' && mergedProps.value.gap !== '' && mergedProps.value.gap !== undefined,
+  () => effectiveVariant.value !== 'button' && mergedProps.value.gap !== '' && mergedProps.value.gap !== undefined,
 )
 const checkboxClass = computed(() => ({
   's-gap-checkbox': hasGap.value,
   's-checkbox--chenghua': mergedProps.value.theme === 'chenghua',
   's-checkbox--shijingshan': mergedProps.value.theme === 'shijingshan',
   's-checkbox--sybz': mergedProps.value.theme === 'sybz',
-  's-checkbox--button': mergedProps.value.variant === 'button',
+  's-checkbox--button': effectiveVariant.value === 'button',
   's-checkbox--mini': mergedProps.value.size === 'mini',
   's-checkbox--show-all': effectiveShowAll.value,
 }))
@@ -266,11 +270,12 @@ const checkboxClass = computed(() => ({
         class="s-checkbox__all"
         :class="checkAllClass"
         :size="normalizedSize"
+        :border="mergedProps.border"
         :indeterminate="isIndeterminate"
         :disabled="isDisabled || !selectableValues.length"
         @change="checkAllChange"
       >
-        <span v-if="mergedProps.variant === 'button'" class="s-checkbox__all-icon" aria-hidden="true">
+        <span v-if="effectiveVariant === 'button'" class="s-checkbox__all-icon" aria-hidden="true">
           <el-icon v-if="isIndeterminate"><Minus /></el-icon>
           <el-icon v-else-if="checkAll"><Check /></el-icon>
         </span>
@@ -296,7 +301,7 @@ const checkboxClass = computed(() => ({
         }"
         class="s-checkbox__wrapper"
       >
-        <CheckboxSlotContent v-if="$slots.default" @options="slotOptions = $event">
+        <CheckboxSlotContent v-if="$slots.default" :border="mergedProps.border" @options="slotOptions = $event">
           <slot />
         </CheckboxSlotContent>
         <template v-else>
@@ -305,6 +310,7 @@ const checkboxClass = computed(() => ({
             v-for="(item, index) in mergedProps.options"
             :key="index"
             :size="normalizedSize"
+            :border="item?.border ?? mergedProps.border"
             :value="getOptionValue(item)"
             :label="mergedProps.type === 'simple' ? item : item[mergedProps.label!]"
             :disabled="getOptionDisabled(item, index)"

@@ -535,6 +535,8 @@ export interface SCheckboxOptionContext<Option = SybzRecord> {
 }
 
 export interface SCheckboxSelfProps<Option = SybzRecord> extends SFieldTipProps {
+  /** 显示选项边框；默认 false，开启后优先于 variant，使用普通多选项；单项 border 优先 */
+  border?: boolean
   /** 最少选择数量；触及限制时默认提示 */
   min?: number
   /** 最多选择数量；触及限制时默认提示 */
@@ -1123,6 +1125,7 @@ export interface SRadioSelfProps<Option = SRadioItem> extends SFieldTipProps {
   type?: '' | 'boolean' | 'simple'
   variant?: 'radio' | 'button'
   options?: SRadioOption[]
+  /** 显示选项边框；默认 false，开启后优先于 variant，使用普通单选项 */
   border?: boolean
   /** 普通 radio 单值设置双向间距、数组按 [水平, 垂直] 设置，默认 16px；button 忽略 gap 并横向滚动 */
   gap?: string | number | [SFlexGapValue, SFlexGapValue]

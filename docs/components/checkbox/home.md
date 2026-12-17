@@ -36,7 +36,7 @@ checkbox/slot
 
 ### 自定义间距 gap（默认未设置）
 
-:::demo 展示自定义配置。基础写法：`<s-checkbox v-model="value" :options="options" :gap="horizontalGap"></s-checkbox>`。属性：`gap` 支持单值或 `[水平, 垂直]` 数组，数组项支持 `true / false / small / default / large / 数字 / 带单位长度`；单值只控制水平间距，垂直间距保持 `8px`，默认值为空字符串（沿用原样式）。`variant="button"` 时按钮水平相连，`gap` 不生效；超出宽度可横向滚动，滚动条隐藏。
+:::demo 展示自定义配置。基础写法：`<s-checkbox v-model="value" :options="options" :gap="horizontalGap"></s-checkbox>`。属性：`gap` 支持单值或 `[水平, 垂直]` 数组，数组项支持 `true / false / small / default / large / 数字 / 带单位长度`；单值只控制水平间距，垂直间距保持 `8px`，默认值为空字符串（沿用原样式）。`variant="button"` 且 `border=false` 时按钮水平相连，`gap` 不生效；超出宽度可横向滚动，滚动条隐藏。
 checkbox/customGap
 :::
 
@@ -67,6 +67,7 @@ checkbox/theme
 | dangerouslyUseHTMLString | 是否将说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本                   | boolean                                         | `true`                             |
 |         options          | checkbox的选项                                                                            | object                                          | {}                                 |
 |         variant          | 展示形式，可选 `checkbox` / `button`                                                      | string                                          | checkbox                           |
+|          border          | 开启后优先于 variant，使用带边框的普通选项和全选项；单项设置优先                          | boolean                                         | `false`                            |
 |          label           | 显示的文本对应的字段                                                                      | string                                          | label                              |
 |          value           | 后台的值需要的字段                                                                        | string                                          | value                              |
 |         showAll          | 是否显示全选/反选；设置 min 或 max 时默认 false，显式值优先；仅操作可选项，保留禁用项原值 | boolean                                         | true（设置 min 或 max 时为 false） |

@@ -97,13 +97,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/checkbox/home.html | 查看文档}
      *
-     * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选和反选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘、全选及反选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选和反选只操作可选项，批量选中、清空或反选保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
+     * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选和反选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘、全选及反选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选和反选只操作可选项，批量选中、清空或反选保留禁用项原值；border 默认 false，普通选项、全选项和默认插槽中的选项支持边框，单项 border 优先，border=true 优先于 variant 并使用普通多选项；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
      */
     SCheckbox: (typeof import('./types/components/checkbox'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/checkbox/home.html | 查看文档}
      *
-     * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选和反选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘、全选及反选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选和反选只操作可选项，批量选中、清空或反选保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
+     * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选和反选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘、全选及反选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选和反选只操作可选项，批量选中、清空或反选保留禁用项原值；border 默认 false，普通选项、全选项和默认插槽中的选项支持边框，单项 border 优先，border=true 优先于 variant 并使用普通多选项；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
      */
     's-checkbox': (typeof import('./types/components/checkbox'))['default']
     /**
@@ -413,13 +413,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/radio/home.html | 查看文档}
      *
-     * clearable 开启后再次点击已选项按 valueOnClear 清空，支持值或函数，默认 undefined；s-radio 单选组件，itemAttrs 统一设置每项属性、class 和 style，支持全局 radio.itemAttrs，单项配置优先；左侧 title 复用 s-comp-title 的 label 样式，默认解析白名单 HTML 和组件标签，dangerouslyUseHTMLString=false 时显示纯文本；required 显示必填星号，title 右侧支持说明提示图标；普通 radio 的 gap 默认 16px，支持单值或 [水平, 垂直] 数组；button 忽略 gap、保持连续单行，超出时横向滚动；size 支持 mini 紧凑尺寸。
+     * clearable 开启后再次点击已选项按 valueOnClear 清空，支持值或函数，默认 undefined；s-radio 单选组件，itemAttrs 统一设置每项属性、class 和 style，支持全局 radio.itemAttrs，单项配置优先；左侧 title 复用 s-comp-title 的 label 样式，默认解析白名单 HTML 和组件标签，dangerouslyUseHTMLString=false 时显示纯文本；required 显示必填星号，title 右侧支持说明提示图标；border=true 优先于 variant 并使用普通带边框单选项；普通 radio 的 gap 默认 16px，支持单值或 [水平, 垂直] 数组；button 忽略 gap、保持连续单行，超出时横向滚动；size 支持 mini 紧凑尺寸。
      */
     SRadio: (typeof import('./types/components/radio'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/radio/home.html | 查看文档}
      *
-     * clearable 开启后再次点击已选项按 valueOnClear 清空，支持值或函数，默认 undefined；s-radio 单选组件，itemAttrs 统一设置每项属性、class 和 style，支持全局 radio.itemAttrs，单项配置优先；左侧 title 复用 s-comp-title 的 label 样式，默认解析白名单 HTML 和组件标签，dangerouslyUseHTMLString=false 时显示纯文本；required 显示必填星号，title 右侧支持说明提示图标；普通 radio 的 gap 默认 16px，支持单值或 [水平, 垂直] 数组；button 忽略 gap、保持连续单行，超出时横向滚动；size 支持 mini 紧凑尺寸。
+     * clearable 开启后再次点击已选项按 valueOnClear 清空，支持值或函数，默认 undefined；s-radio 单选组件，itemAttrs 统一设置每项属性、class 和 style，支持全局 radio.itemAttrs，单项配置优先；左侧 title 复用 s-comp-title 的 label 样式，默认解析白名单 HTML 和组件标签，dangerouslyUseHTMLString=false 时显示纯文本；required 显示必填星号，title 右侧支持说明提示图标；border=true 优先于 variant 并使用普通带边框单选项；普通 radio 的 gap 默认 16px，支持单值或 [水平, 垂直] 数组；button 忽略 gap、保持连续单行，超出时横向滚动；size 支持 mini 紧凑尺寸。
      */
     's-radio': (typeof import('./types/components/radio'))['default']
     /**

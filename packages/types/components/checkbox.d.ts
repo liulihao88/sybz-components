@@ -16,7 +16,7 @@ type ElCheckboxGroupInstance = InstanceType<typeof ElCheckboxGroup>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/checkbox/home.html | 查看文档}
  *
- * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选和反选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘、全选及反选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选和反选只操作可选项，批量选中、清空或反选保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
+ * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选和反选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘、全选及反选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选和反选只操作可选项，批量选中、清空或反选保留禁用项原值；border 默认 false，普通选项、全选项和默认插槽中的选项支持边框，单项 border 优先，border=true 优先于 variant 并使用普通多选项；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus CheckboxGroup 的公开属性。
  */
@@ -36,6 +36,8 @@ export type SCheckboxComponent = {
       content?: string
       /** 说明提示的图标和 tooltip 配置 */
       contentAttrs?: SFieldTipContentAttrs
+      /** 显示选项边框；默认 false，开启后优先于 variant，使用普通多选项；单项 border 优先 */
+      border?: boolean
       /** 最少选择数量；触及限制时默认提示 */
       min?: number
       /** 最多选择数量；触及限制时默认提示 */
@@ -66,6 +68,7 @@ export type SCheckboxComponent = {
       | 'dangerouslyUseHTMLString'
       | 'content'
       | 'contentAttrs'
+      | 'border'
       | 'min'
       | 'max'
       | 'title'

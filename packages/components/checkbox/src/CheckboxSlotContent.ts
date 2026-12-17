@@ -1,4 +1,4 @@
-import { defineComponent, isVNode, onMounted, onUpdated } from 'vue'
+import { cloneVNode, defineComponent, isVNode, onMounted, onUpdated } from 'vue'
 import type { VNode } from 'vue'
 
 export interface CheckboxSlotOption {
@@ -10,8 +10,11 @@ export interface CheckboxSlotOption {
 /** 只解析实际渲染的选项，不执行组件内部插槽；支持 Fragment 和普通容器。 */
 export default defineComponent({
   name: 'SCheckboxSlotContent',
+  props: {
+    border: { type: Boolean, default: false },
+  },
   emits: ['options'],
-  setup(_, { slots, emit }) {
+  setup(props, { slots, emit }) {
     let nodes: VNode[] = []
     let previous: CheckboxSlotOption[] = []
     const publish = () => {
@@ -51,6 +54,21 @@ export default defineComponent({
     }
     onMounted(publish)
     onUpdated(publish)
-    return () => (nodes = slots.default?.() ?? [])
+    const applyBorder = (children: VNode[]): VNode[] =>
+      children.map((node) => {
+        if (!isVNode(node)) return node
+        const type = node.type as { name?: string; __name?: string }
+        const name = typeof node.type === 'string' ? node.type : type?.name || type?.__name
+        if (name === 'ElCheckbox' || name === 'el-checkbox') {
+          return cloneVNode(node, { border: node.props?.border ?? props.border })
+        }
+        if (Array.isArray(node.children)) {
+          const cloned = cloneVNode(node)
+          cloned.children = applyBorder(node.children as VNode[])
+          return cloned
+        }
+        return node
+      })
+    return () => (nodes = applyBorder(slots.default?.() ?? []))
   },
 })

@@ -54,7 +54,7 @@ radio/slot
 
 ### 选项间距（普通 radio 默认 16px，button 连续单行）
 
-:::demo 普通 radio 使用 `gap` 设置选项间距并允许换行；button 始终无间距、单行排列，超出时可横向滚动。基础写法：`<s-radio v-model="value" :options="options" :gap="16" />`。属性：`gap` 支持单值或 `[水平, 垂直]` 数组，数组项支持 `true / false / small / default / large / 数字 / 带单位长度`；数字按 `px` 处理，普通 radio 默认值 `16px`，button 忽略 `gap`。
+:::demo 普通 radio 使用 `gap` 设置选项间距并允许换行；border=false 时 button 无间距、单行排列，超出时可横向滚动。基础写法：`<s-radio v-model="value" :options="options" :gap="16" />`。属性：`gap` 支持单值或 `[水平, 垂直]` 数组，数组项支持 `true / false / small / default / large / 数字 / 带单位长度`；数字按 `px` 处理，普通 radio 默认值 `16px`，button 忽略 `gap`。
 radio/gap
 :::
 
@@ -81,7 +81,7 @@ radio/theme
 |          `theme`           | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`                   | string                                        | `default`                          |
 |         `variant`          | 展示形式，支持 `radio` / `button`                                                | string                                        | `radio`                            |
 |         `options`          | 单选项列表，支持对象数组或基础值数组                                             | RadioItem[] / string[] / number[] / boolean[] | `[]`                               |
-|          `border`          | 是否显示边框                                                                     | boolean                                       | `false`                            |
+|          `border`          | 开启后优先于 variant，使用带边框的普通单选项                                     | boolean                                       | `false`                            |
 |           `gap`            | 普通 radio 单值控制双向间距，数组按 `[x, y]` 分别控制；button 忽略               | string / number / 二元数组                    | 普通 radio：`16px`；button：不生效 |
 |           `size`           | 单选尺寸，支持顶层传入和全局默认配置；`mini` 为紧凑尺寸                          | `''` / `mini` / `large` / `default` / `small` | `''`                               |
 |          `value`           | 选项值字段名                                                                     | string / number / boolean                     | `value`                            |

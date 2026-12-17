@@ -58,7 +58,7 @@ const radioProps = ref({
     v-model="radioProps.border"
     :options="[true, false]"
     simple
-    title="<s-tag mr='2'>border</s-tag> <s-tag type='info' mr='2'>选项边框</s-tag> true / <s-text type='primary'>false</s-text>"
+    title="<s-tag mr='2'>border</s-tag> <s-tag type='info' mr='2'>边框优先于 variant</s-tag> true / <s-text type='primary'>false</s-text>"
     variant="button"
     size="small"
   />
