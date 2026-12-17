@@ -144,8 +144,13 @@ describe('base utils', () => {
     expect(processWidth('max(50vw, 320px)', true)).toBe('max(50vw, 320px)')
     expect(processWidth('clamp(320px, 80vw, 1200px)', true)).toBe('clamp(320px, 80vw, 1200px)')
     expect(processWidth('var(--content-width)', true)).toBe('var(--content-width)')
-    expect(processWidth('auto')).toEqual({})
-    expect(processWidth('auto', true)).toBe('')
+    expect(processWidth('fit-content(240px)', true)).toBe('fit-content(240px)')
+    expect(processWidth('auto')).toEqual({ width: 'auto' })
+    expect(processWidth('auto', true)).toBe('auto')
+    expect(processWidth('max-content', true)).toBe('max-content')
+    expect(processWidth('min-content', true)).toBe('min-content')
+    expect(processWidth('fit-content')).toEqual({ width: 'fit-content' })
+    expect(processWidth('stretch', true)).toBe('stretch')
   })
 
   it('validates values in pure mode and returns rule objects', () => {

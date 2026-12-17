@@ -506,11 +506,13 @@ onlyTest() // test
 
 ### processWidth
 
-把宽度值转换成统一的 CSS 写法。
+把宽度值转换成统一的 CSS 写法，支持数字、CSS 长度、`calc` / `min` / `max` / `clamp` / `var` / `fit-content` 函数，以及 `auto`、`max-content`、`min-content`、`fit-content`、`stretch` 等尺寸关键字。
 
 ```ts
 processWidth(200) // { width: '200px' }
 processWidth('50%', true) // 50%
+processWidth('max-content', true) // max-content
+processWidth('auto') // { width: 'auto' }
 ```
 
 ### random

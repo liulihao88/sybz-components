@@ -1566,11 +1566,13 @@ export function toLine(text: string, connect = '-'): string {
 }
 
 const _CSS_UNIT_RE = /^[0-9]+(\.[0-9]+)?(px|%|em|rem|vw|vh|ch)$/
-const _CSS_LENGTH_FUNCTION_RE = /^(?:calc|min|max|clamp|var)\(.+\)$/
+const _CSS_LENGTH_FUNCTION_RE = /^(?:calc|min|max|clamp|var|fit-content)\(.+\)$/
+const _CSS_SIZE_KEYWORD_RE =
+  /^(?:auto|max-content|min-content|fit-content|stretch|content|none|inherit|initial|unset|revert|revert-layer)$/i
 /**
  * 将宽度值规范化为可直接用于样式的结果。
  *
- * @param initValue 宽度值，支持数字、数字字符串、CSS 长度、CSS 计算函数和 `ref`。
+ * @param initValue 宽度值，支持数字、数字字符串、CSS 长度、CSS 计算函数、`auto` / `max-content` 等尺寸关键字和 `ref`。
  * @param isBase 为 `true` 时直接返回宽度字符串；否则返回 `{ width }` 对象。
  * @returns 宽度字符串或宽度样式对象；无效值返回空字符串或空对象。
  *
@@ -1585,6 +1587,10 @@ const _CSS_LENGTH_FUNCTION_RE = /^(?:calc|min|max|clamp|var)\(.+\)$/
  * @example
  * processWidth('calc(100% - 24px)', true)
  * // => 'calc(100% - 24px)'
+ *
+ * @example
+ * processWidth('max-content', true)
+ * // => 'max-content'
  */
 export function processWidth(initValue: WidthInput, isBase: true): string
 export function processWidth(initValue: WidthInput, isBase?: false): WidthStyleResult | {}
@@ -1600,7 +1606,7 @@ export function processWidth(initValue: WidthInput, isBase = false): WidthStyleR
   let res: string
   if (!isNaN(Number(str))) {
     res = str + 'px'
-  } else if (_CSS_UNIT_RE.test(str) || _CSS_LENGTH_FUNCTION_RE.test(str)) {
+  } else if (_CSS_UNIT_RE.test(str) || _CSS_LENGTH_FUNCTION_RE.test(str) || _CSS_SIZE_KEYWORD_RE.test(str)) {
     res = str
   } else {
     return isBase ? '' : {}
