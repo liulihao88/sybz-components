@@ -366,10 +366,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 32px;
+      min-width: 20px;
       height: 24px;
-      margin: 0 8px;
-      padding: 0 8px;
+      margin: 0 4px;
+      padding: 0 4px;
       border-radius: 999px;
       background: var(--s-#{$token-prefix}-primary-soft-2);
       color: var(--s-#{$token-prefix}-primary);
@@ -409,6 +409,11 @@
         background: var(--s-#{$token-prefix}-control-bg);
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       }
+    }
+
+    .el-pagination .s-select.has-quick .el-select__wrapper {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
     }
 
     @if not $chenghua {

@@ -18,10 +18,10 @@
 table/base
 :::
 
-### 后端返回表头与数据
+### other
 
-:::demo 展示表头配置和表格数据均由后端返回，前端补充列样式、状态插槽和容器样式。基础写法：`<s-table :columns="columns" :data="data" :loading="loading" :show-page="false"></s-table>`。属性：`columns` 类型 `array`，默认值 `[]`；`data` 类型 `array`，默认值 `[]`；`loading` 可选 `true / false`，默认值 `false`；`show-page` 可选 `true / false`，默认值 `true`；列样式使用 `className` 和 `labelClassName`，默认值未设置。
-table/backend
+:::demo 展示表格常用属性切换。基础写法：`<s-table :columns="columns" :data="data" :sortable="true" />` 可让有 `prop` 的数据列默认排序。`sortable` 可选 `true / false`，默认 `false`，单列配置优先；示例中的地址列设置 `sortable: false`。`showOverflowTooltip` 可选 `true / false`，默认 `true`；设为 `false` 后所有列默认显示完整内容，单列设置仍优先。`border` 可选 `true / false`，默认 `true`；`simple` 可选 `true / false`，默认 `true`。任一模式生效时，表头列间线平时融入背景，鼠标移入对应表头项才显示 1px 分隔线，仍可拖拽列宽。
+table/other
 :::
 
 ### 主题（theme 默认值：default）
@@ -30,10 +30,10 @@ table/backend
 table/theme
 :::
 
-### other
+### 后端返回表头与数据
 
-:::demo 展示表格常用属性切换。基础写法：`<s-table :columns="columns" :data="data" :sortable="true" />` 可让有 `prop` 的数据列默认排序。`sortable` 可选 `true / false`，默认 `false`，单列配置优先；示例中的地址列设置 `sortable: false`。`showOverflowTooltip` 可选 `true / false`，默认 `true`；设为 `false` 后所有列默认显示完整内容，单列设置仍优先。`border` 可选 `true / false`，默认 `true`；`simple` 可选 `true / false`，默认 `true`。任一模式生效时，表头列间线平时融入背景，鼠标移入对应表头项才显示 1px 分隔线，仍可拖拽列宽。
-table/other
+:::demo 展示表头配置和表格数据均由后端返回，前端补充列样式、状态插槽和容器样式。基础写法：`<s-table :columns="columns" :data="data" :loading="loading" :show-page="false"></s-table>`。属性：`columns` 类型 `array`，默认值 `[]`；`data` 类型 `array`，默认值 `[]`；`loading` 可选 `true / false`，默认值 `false`；`show-page` 可选 `true / false`，默认值 `true`；列样式使用 `className` 和 `labelClassName`，默认值未设置。
+table/backend
 :::
 
 ### 单选
@@ -148,9 +148,9 @@ table/compact
 |     `background`      | 表格自身及表体背景色，支持 CSS 颜色值                            | string  | -              |
 |       `simple`        | 是否使用简洁表格样式，去除单元格左右边框                         | boolean | `true`         |
 |       `border`        | 是否显示表格及单元格边框；简洁或无边框时表头移入才显示列间分隔线 | boolean | `true`         |
-|      `pageSize`       | 每页条数                                                         | number  | `30`           |
+|      `pageSize`       | 每页条数，支持下拉及上下按钮快速切换                             | number  | `30`           |
 |     `pageNumber`      | 当前页码                                                         | number  | `1`            |
-|      `pageSizes`      | 分页器可选每页条数                                               | array   | `[10, 30, 50]` |
+|      `pageSizes`      | 每页条数候选值，上下按钮按此顺序循环切换                         | array   | `[10, 30, 50]` |
 |        `total`        | 总条数，不传时默认取 `data.length`                               | number  | -              |
 |   `columnEmptyText`   | 单元格空值占位文案                                               | string  | `-`            |
 |       `loading`       | 表格加载状态                                                     | boolean | `false`        |

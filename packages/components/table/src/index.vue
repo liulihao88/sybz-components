@@ -9,6 +9,7 @@ import { ref, watch, computed, useAttrs, nextTick, toRaw, getCurrentInstance } f
 import type { TableColumnCtx, TableInstance } from 'element-plus'
 import RenderComp from './renderComp.vue'
 import HeaderTooltip from './headerTooltip.vue'
+import PaginationSizes from './PaginationSizes.vue'
 import SPopconfirm from '@/components/popconfirm/src/index.vue'
 import SIcon from '@/components/icon/src/index.vue'
 import SEmpty from '@/components/empty/src/index.vue'
@@ -80,8 +81,10 @@ interface TableProps {
   simple?: boolean
   /** 是否显示表格及单元格边框，默认 true；简洁或无边框时鼠标移入表头才显示列间分隔线 */
   border?: boolean
+  /** 每页条数，默认 30；支持下拉及上下按钮快速切换 */
   pageSize?: number
   pageNumber?: number
+  /** 每页条数候选值，默认 [10, 30, 50]；上下按钮按此顺序切换 */
   pageSizes?: number[]
   total?: number
   columnEmptyText?: string
@@ -190,8 +193,30 @@ const indexColumnAttrs = computed<Record<string, any>>(() => {
 const paginationAttrs = computed<Record<string, any>>(() => {
   return (mergedProps.value.pageAttrs as unknown as Record<string, any>) ?? {}
 })
+const paginationSize = computed<'small' | 'default' | 'large' | undefined>(() => {
+  const size = mergedProps.value.size
+  return size === 'small' || size === 'default' || size === 'large' ? size : undefined
+})
+const paginationConfig = computed(() => ({
+  currentPage: sPageNumber.value,
+  pageSize: sPageSize.value,
+  pageSizes: mergedProps.value.pageSizes,
+  layout: 'prev, pager, next, jumper, sizes',
+  total: tableTotal.value,
+  size: paginationSize.value,
+  ...Object.fromEntries(
+    Object.entries(paginationAttrs.value).map(([key, value]) => [
+      key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()),
+      value,
+    ]),
+  ),
+}))
+const paginationItems = computed(() =>
+  (paginationConfig.value.layout ?? 'prev, pager, next, jumper, sizes').split(',').map((item: string) => item.trim()),
+)
 const resolvedPaginationAttrs = computed(() => ({
-  ...paginationAttrs.value,
+  ...paginationConfig.value,
+  layout: paginationItems.value.map((item: string) => (item === 'sizes' ? 'slot' : item)).join(', '),
   disabled: mergedProps.value.disabled || Boolean(paginationAttrs.value.disabled),
 }))
 
@@ -982,11 +1007,6 @@ const tableAttrs = computed(() => {
   }
 })
 
-const paginationSize = computed(() => {
-  const size = mergedProps.value.size
-  return size === 'small' || size === 'default' || size === 'large' ? size : undefined
-})
-
 const getTableRef: STableExpose['getTableRef'] = () => {
   return tableRef.value
 }
@@ -1364,16 +1384,16 @@ defineExpose({
           <el-pagination
             class="tab_pagination"
             background
-            :current-page="sPageNumber"
-            :page-size="sPageSize"
-            :page-sizes="mergedProps.pageSizes"
-            layout="prev, pager, next, jumper, sizes"
-            :total="tableTotal"
-            :size="paginationSize"
             v-bind="resolvedPaginationAttrs"
             @size-change="handleSizeChange"
             @current-change="handleCurrentChange"
-          />
+          >
+            <PaginationSizes
+              v-if="paginationItems.includes('sizes')"
+              :config="paginationConfig"
+              :theme="mergedProps.theme"
+            />
+          </el-pagination>
         </div>
       </div>
     </div>
@@ -1410,7 +1430,7 @@ defineExpose({
 }
 
 .s-table__total {
-  margin: 0 16px;
+  margin: 0 4px;
   font-weight: 900;
 }
 
@@ -1512,6 +1532,8 @@ defineExpose({
   }
 
   .page-wrap .page-left {
+    display: inline-flex;
+    align-items: center;
     flex-shrink: 0;
     color: var(--el-text-color-primary);
   }
@@ -1551,6 +1573,33 @@ defineExpose({
 
   .page-wrap :deep(.el-pagination__editor.el-input) {
     --el-input-height: var(--s-table-pagination-control-height, var(--el-pagination-button-height));
+    width: 44px;
+    margin: 0 4px;
+  }
+
+  .page-wrap :deep(.el-pagination__jump) {
+    margin-left: 8px;
+  }
+
+  .page-wrap :deep(.el-pagination__goto) {
+    margin-right: 0;
+  }
+
+  .page-wrap :deep(.el-pagination__classifier) {
+    margin-left: 0;
+  }
+
+  .page-wrap :deep(.s-table__page-size) {
+    flex: none;
+    width: max-content;
+  }
+
+  .page-wrap :deep(.s-table__page-size .s-select__row) {
+    width: auto;
+  }
+
+  .page-wrap :deep(.s-table__page-size .s-select__tooltip-trigger) {
+    flex: none;
   }
 
   .page-wrap :deep(.el-pagination__jump .el-input__wrapper),
@@ -1632,8 +1681,19 @@ defineExpose({
     border-bottom: none !important;
   }
 
-  :deep(.el-pagination .el-select) {
-    width: 100px;
+  :deep(.el-pagination .s-table__page-size .el-select) {
+    width: max-content;
+  }
+
+  :deep(.el-pagination .s-table__page-size .el-select__selection) {
+    flex: none;
+  }
+
+  :deep(.el-pagination .s-table__page-size .el-select__placeholder) {
+    position: static;
+    width: auto;
+    overflow: visible;
+    transform: none;
   }
 
   // 解决屏幕宽度改变, 可能导致操作那一列的左侧线条不显示的问题

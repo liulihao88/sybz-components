@@ -174,6 +174,6 @@ const columns = computed(() => {
         title="showOverflowTooltip（默认 true：截断并显示提示；false：显示完整内容）"
       ></s-radio>
     </s-flex>
-    <s-table :columns="columns" :data="data" v-bind="otherParams"></s-table>
+    <s-table :columns="columns" :data="data" v-bind="otherParams" :page-sizes="[10, 20, 30, 50, 100]"></s-table>
   </div>
 </template>

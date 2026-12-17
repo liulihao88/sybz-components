@@ -162,8 +162,10 @@ export interface STableProps<Row extends TableRow = TableRow> {
   simple?: boolean
   /** 是否显示表格及单元格边框，默认 false；无边框时保留表头列间分隔线以便拖拽 */
   border?: boolean
+  /** 每页条数，默认 30；支持下拉及上下按钮快速切换 */
   pageSize?: number
   pageNumber?: number
+  /** 每页条数候选值，默认 [10, 30, 50]；上下按钮按此顺序切换 */
   pageSizes?: number[]
   total?: number
   columnEmptyText?: string

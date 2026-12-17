@@ -159,8 +159,10 @@ export interface STableProps<Row extends TableRow = TableRow> {
   sortable?: boolean
   size?: string
   theme?: SybzComponentTheme
+  /** 每页条数，默认 30；支持下拉及上下按钮快速切换 */
   pageSize?: number
   pageNumber?: number
+  /** 每页条数候选值，默认 [10, 30, 50]；上下按钮按此顺序切换 */
   pageSizes?: number[]
   total?: number
   columnEmptyText?: string
