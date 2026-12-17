@@ -1689,6 +1689,7 @@ defineExpose({
 
   :deep(.el-table) {
     --el-table-row-hover-bg-color: var(--el-color-primary-light-9);
+    --el-table-current-row-bg-color: var(--el-color-primary-light-8);
 
     box-shadow: none !important;
   }

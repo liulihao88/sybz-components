@@ -111,8 +111,8 @@
       --el-table-border: 1px solid var(--s-#{$token-prefix}-table-line-soft);
       --el-table-header-text-color: var(--s-#{$token-prefix}-#{if($chenghua, 'text', 'text-regular')});
       --el-table-text-color: var(--s-#{$token-prefix}-#{if($chenghua, 'text', 'text-regular')});
-      --el-table-row-hover-bg-color: var(--s-#{$token-prefix}-row-hover);
-      --el-table-current-row-bg-color: var(--s-#{$token-prefix}-fill);
+      --el-table-row-hover-bg-color: rgba(var(--s-#{$token-prefix}-primary-rgb), 0.04);
+      --el-table-current-row-bg-color: var(--s-#{$token-prefix}-row-hover);
 
       @if not $chenghua {
         --el-table-header-bg-color: var(--s-#{$token-prefix}-table-header-bg);
@@ -272,18 +272,26 @@
       background: var(--s-#{$token-prefix}-table-row-alt) !important;
     }
 
-    .el-table__body tr.el-table__row.current-row,
-    .el-table__body tr.el-table__row.current-row > td.el-table__cell,
     .el-table__body tr.el-table__row:hover,
     .el-table__body tr:hover > td.el-table__cell,
     .el-table__body tr.hover-row,
     .el-table__body tr.hover-row > td.el-table__cell,
-    .el-table__body tr.hover-row.current-row > td.el-table__cell,
     .el-table--striped .el-table__body tr.el-table__row--striped:hover > td.el-table__cell,
     .el-table--striped .el-table__body tr.el-table__row--striped.hover-row > td.el-table__cell {
-      --el-table-tr-bg-color: var(--s-#{$token-prefix}-row-hover);
+      --el-table-tr-bg-color: var(--el-table-row-hover-bg-color);
 
-      background: var(--s-#{$token-prefix}-row-hover) !important;
+      // 使用不透明的底层，避免固定列滚动时透出下方文字。
+      background:
+        linear-gradient(var(--el-table-row-hover-bg-color), var(--el-table-row-hover-bg-color)),
+        var(--s-#{$token-prefix}-table-row-bg) !important;
+    }
+
+    .el-table__body tr.el-table__row.current-row,
+    .el-table__body tr.el-table__row.current-row > td.el-table__cell,
+    .el-table--striped .el-table__body tr.el-table__row--striped.current-row > td.el-table__cell {
+      --el-table-tr-bg-color: var(--el-table-current-row-bg-color);
+
+      background: var(--el-table-current-row-bg-color) !important;
     }
 
     .el-table__body tr.el-table__row.current-row > td.el-table__cell .cell,
