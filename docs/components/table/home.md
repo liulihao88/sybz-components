@@ -126,9 +126,9 @@ table/all
 table/empty
 :::
 
-### 紧凑表格（size 默认值：空字符串）
+### 紧凑表格（size 默认值：default）
 
-:::demo 在窄侧栏展示题型统计。基础写法：`<s-table :columns="columns" :data="data" :show-index="false" :show-page="false" height="100%" size="small" />`，外层容器指定宽高并裁剪横向溢出。属性：`size` 可选 `small / default / large`，默认值 `''`；`show-index`、`show-page` 可选 `true / false`，默认值均为 `true`；`height` 为透传的表格高度，默认值未设置。示例保留纵向滚动和固定表头，并隐藏滚动条及其预留区域。
+:::demo 在窄侧栏展示题型统计。基础写法：`<s-table :columns="columns" :data="data" :show-index="false" :show-page="false" height="100%" size="small" />`，外层容器指定宽高并裁剪横向溢出。属性：`size` 可选 `mini / small / default / large`，默认值 `default`；`show-index`、`show-page` 可选 `true / false`，默认值均为 `true`；`height` 为透传的表格高度，默认值未设置。示例保留纵向滚动和固定表头，并隐藏滚动条及其预留区域。
 table/compact
 :::
 
@@ -143,7 +143,7 @@ table/compact
 |      `showIndex`      | 是否显示序号列                                                   | boolean | `true`         |
 | `showOverflowTooltip` | 所有列默认是否截断溢出内容并显示 tooltip；单列配置优先           | boolean | `true`         |
 |      `sortable`       | 有 `prop` 的数据列默认开启排序；单列 `sortable` 配置优先         | boolean | `false`        |
-|        `size`         | 表格和分页尺寸，支持 `small` / `default` / `large`               | string  | `''`           |
+|        `size`         | 表格和分页尺寸，支持 `mini` / `small` / `default` / `large`      | string  | `default`      |
 |        `theme`        | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`   | string  | `default`      |
 |     `background`      | 表格自身及表体背景色，支持 CSS 颜色值                            | string  | -              |
 |       `simple`        | 是否使用简洁表格样式，去除单元格左右边框                         | boolean | `true`         |
@@ -184,7 +184,7 @@ table/compact
 |      `nextIcon`      | 下一页图标                                                                 | string / Component | Element Plus 默认图标                 |
 |     `teleported`     | 下拉框是否挂载到 body                                                      | boolean            | `true`                                |
 |       `small`        | 是否使用小尺寸，Element Plus 已推荐改用 `size`                             | boolean            | `false`                               |
-|        `size`        | 分页尺寸，支持 `small` / `default` / `large`                               | string             | `size` prop 或 Element Plus 全局尺寸  |
+|        `size`        | 分页尺寸，支持 `small` / `default` / `large`                               | string             | 跟随 `size` prop，默认 `default`      |
 |     `background`     | 是否为分页按钮添加背景色                                                   | boolean            | `true`                                |
 |      `disabled`      | 是否禁用分页                                                               | boolean            | `false`                               |
 |  `hideOnSinglePage`  | 只有一页时是否隐藏分页                                                     | boolean            | `false`                               |

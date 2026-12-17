@@ -14,7 +14,7 @@ const data = ref([
 ])
 
 const tableProps = ref({
-  size: '',
+  size: 'default',
   showPage: true,
   border: true,
   disabled: false,
@@ -53,10 +53,10 @@ const columns = computed(() => [
   <s-flex gap="small" column>
     <s-radio
       v-model="tableProps.size"
-      :options="[{ label: '默认', value: '' }, 'small', 'default', 'large']"
+      :options="['mini', 'small', 'default', 'large']"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>size</s-tag> <s-tag type='info' mr='2'>尺寸</s-tag> <s-text type='primary'>''</s-text> / small / default / large"
+      title="<s-tag mr='2'>size</s-tag> <s-tag type='info' mr='2'>尺寸</s-tag> mini / small / <s-text type='primary'>default</s-text> / large"
     />
     <s-radio
       v-model="tableProps.showPage"

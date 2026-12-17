@@ -152,7 +152,7 @@ export interface STableProps<Row extends TableRow = TableRow> {
   showOverflowTooltip?: boolean
   /** 为有 prop 的数据列默认开启排序；单列 sortable 配置优先，默认 false */
   sortable?: boolean
-  size?: string
+  size?: '' | 'mini' | 'small' | 'default' | 'large'
   theme?: SybzComponentTheme
   /** 表格高度；百分比 / vh / calc 时撑满父级并把分页固定在底部，其余值透传给 el-table */
   height?: string | number

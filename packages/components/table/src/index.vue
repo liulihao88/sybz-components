@@ -71,7 +71,7 @@ interface TableProps {
   sortable?: boolean
   /** 禁用分页和操作栏按钮 */
   disabled?: boolean
-  size?: string
+  size?: '' | 'mini' | 'small' | 'default' | 'large'
   theme?: SybzComponentTheme
   /** 表格高度；百分比 / vh / calc 时撑满父级并把分页固定在底部，其余值透传给 el-table */
   height?: string | number
@@ -105,7 +105,7 @@ const props = withDefaults(defineProps<TableProps>(), {
   showOverflowTooltip: true,
   sortable: false,
   disabled: false,
-  size: '',
+  size: 'default',
   theme: 'default',
   height: undefined,
   background: undefined,
@@ -129,6 +129,10 @@ const { style } = useStyleProps()
 const tableRef = ref<TableInstance | null>(null)
 const tableTotal = computed(() => {
   return mergedProps.value.total ?? mergedProps.value.data.length
+})
+const indexColumnWidth = computed(() => {
+  if (tableTotal.value >= 10000 || mergedProps.value.size === 'large') return 70
+  return mergedProps.value.size === 'mini' ? 50 : 60
 })
 const sPageSize = ref(mergedProps.value.pageSize)
 const sPageNumber = ref(mergedProps.value.pageNumber)
@@ -193,9 +197,10 @@ const indexColumnAttrs = computed<Record<string, any>>(() => {
 const paginationAttrs = computed<Record<string, any>>(() => {
   return (mergedProps.value.pageAttrs as unknown as Record<string, any>) ?? {}
 })
-const paginationSize = computed<'small' | 'default' | 'large' | undefined>(() => {
+const normalizedSize = computed<'small' | 'default' | 'large' | undefined>(() => {
   const size = mergedProps.value.size
-  return size === 'small' || size === 'default' || size === 'large' ? size : undefined
+  if (size === 'mini' || size === 'small') return 'small'
+  return size === 'default' || size === 'large' ? size : undefined
 })
 const paginationConfig = computed(() => ({
   currentPage: sPageNumber.value,
@@ -203,7 +208,7 @@ const paginationConfig = computed(() => ({
   pageSizes: mergedProps.value.pageSizes,
   layout: 'prev, pager, next, jumper, sizes',
   total: tableTotal.value,
-  size: paginationSize.value,
+  size: normalizedSize.value,
   ...Object.fromEntries(
     Object.entries(paginationAttrs.value).map(([key, value]) => [
       key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()),
@@ -958,6 +963,7 @@ const tableClass = computed(() => ({
   's-table--custom-background': !!mergedProps.value.background,
   's-table--simple': mergedProps.value.simple,
   's-table--no-border': !mergedProps.value.border,
+  's-table--mini': mergedProps.value.size === 'mini',
   's-table--small': mergedProps.value.size === 'small',
   's-table--large': mergedProps.value.size === 'large',
   's-table--chenghua': mergedProps.value.theme === 'chenghua',
@@ -971,8 +977,8 @@ const tableAttrs = computed(() => {
     showOverflowTooltip: mergedProps.value.showOverflowTooltip,
   } as Record<string, any>
 
-  if (mergedProps.value.size) {
-    nextAttrs.size = mergedProps.value.size
+  if (normalizedSize.value) {
+    nextAttrs.size = normalizedSize.value
   }
 
   delete nextAttrs.onSelectionChange
@@ -1057,7 +1063,7 @@ defineExpose({
       <el-table-column
         v-if="isSingleSelection && shouldShowIndex"
         type="index"
-        :width="tableTotal >= 10000 || mergedProps.size === 'large' ? 70 : 60"
+        :width="indexColumnWidth"
         align="center"
         :index="indexMethod"
         :fixed="true"
@@ -1072,7 +1078,7 @@ defineExpose({
       <el-table-column
         v-if="!isSingleSelection && shouldShowIndex"
         type="index"
-        :width="tableTotal >= 10000 || mergedProps.size === 'large' ? 70 : 60"
+        :width="indexColumnWidth"
         align="center"
         :index="indexMethod"
         :fixed="true"
@@ -1444,6 +1450,19 @@ defineExpose({
     --s-table-component-size: var(--el-component-size-small);
   }
 
+  &.s-table--mini {
+    --s-table-component-size: 20px;
+
+    :deep(.el-table__cell) {
+      padding: 2px 0;
+    }
+
+    :deep(.cell) {
+      padding: 0 6px;
+      font-size: 12px;
+    }
+  }
+
   &.s-table--large {
     --s-table-component-size: var(--el-component-size-large);
   }
@@ -1563,6 +1582,12 @@ defineExpose({
 
   .page-wrap :deep(.el-pagination--small) {
     --s-table-pagination-control-height: var(--el-pagination-button-height-small);
+  }
+
+  &.s-table--mini :deep(.el-pagination--small) {
+    --el-pagination-button-height: 20px;
+    --el-pagination-button-width: 20px;
+    --s-table-pagination-control-height: 20px;
   }
 
   .page-wrap :deep(.el-pagination--large) {
