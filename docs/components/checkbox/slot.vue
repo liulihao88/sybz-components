@@ -17,7 +17,7 @@
     ></s-checkbox>
   </div>
   <div>
-    <h4>默认插槽支持全选（value 优先，兼容 label 作为值）</h4>
+    <h4>默认插槽支持全选/反选（value 优先，兼容 label 作为值）</h4>
     <s-checkbox v-model="value2" size="small" show-all>
       <el-checkbox label="上海" value="上海" />
       <el-checkbox label="北京" value="北京" />

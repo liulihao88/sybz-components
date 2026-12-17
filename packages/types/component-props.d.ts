@@ -551,7 +551,7 @@ export interface SCheckboxSelfProps<Option = SybzRecord> extends SFieldTipProps 
   modelValue?: any[]
   label?: string
   value?: string
-  /** 是否显示全选；设置 min 或 max 时默认 false，否则默认 true；显式值优先 */
+  /** 是否显示全选和反选；设置 min 或 max 时默认 false，否则默认 true；显式值优先 */
   showAll?: boolean
   attrs?: SybzRecord
   customDisabled?: (context: SCheckboxOptionContext<Option>) => boolean

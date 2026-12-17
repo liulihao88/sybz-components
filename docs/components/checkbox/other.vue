@@ -26,7 +26,7 @@ const checkboxProps = ref({
       type="boolean"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>showAll</s-tag> <s-tag type='info' mr='2'>显示全选</s-tag> <s-text type='primary'>true</s-text> / false"
+      title="<s-tag mr='2'>showAll</s-tag> <s-tag type='info' mr='2'>显示全选与反选</s-tag> <s-text type='primary'>true</s-text> / false"
     />
     <s-radio
       v-model="checkboxProps.size"
@@ -45,6 +45,7 @@ const checkboxProps = ref({
     <s-checkbox
       v-model="value"
       v-bind="checkboxProps"
+      :border="true"
       :options="['选项一', '选项二', '选项三', '选项四']"
       type="simple"
     />

@@ -97,13 +97,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/checkbox/home.html | 查看文档}
      *
-     * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘及全选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选只统计可选项，批量选中或清空保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
+     * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选和反选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘、全选及反选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选和反选只操作可选项，批量选中、清空或反选保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
      */
     SCheckbox: (typeof import('./types/components/checkbox'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/checkbox/home.html | 查看文档}
      *
-     * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘及全选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选只统计可选项，批量选中或清空保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
+     * s-checkbox 多选组件，统一使用全局合并配置；options 与默认插槽均支持全选和反选；每次有效变更只触发一次 update:modelValue 和 change（完整数组）；设置 min 或 max 时 showAll 默认 false（显式值优先），否则默认 true；min/max 由组件统一校验，约束鼠标、键盘、全选及反选操作，触及限制时默认提示最少选/最多选 x 个；左侧 title 复用 s-comp-title 的 label 样式，required 显示必填星号，title 右侧支持说明提示图标；全选和反选只操作可选项，批量选中、清空或反选保留禁用项原值；支持 gap 单值或 [水平, 垂直] 数组、size="mini|small|default|large" 和 variant="checkbox|button"。
      */
     's-checkbox': (typeof import('./types/components/checkbox'))['default']
     /**

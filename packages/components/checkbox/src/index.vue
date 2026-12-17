@@ -132,6 +132,16 @@ function checkAllChange(checked: boolean) {
       : current.filter((value) => !selectableValues.value.includes(value)),
   )
 }
+function invertSelection() {
+  if (isDisabled.value || !selectableValues.value.length) return
+  const current = selectedValues.value
+  const selectedSet = new Set(current)
+  const selectableSet = new Set(selectableValues.value)
+  // 只反选可选项，禁用项和不在当前选项中的原值保持不变。
+  const preserved = current.filter((value) => !selectableSet.has(value))
+  const inverted = selectableValues.value.filter((value) => !selectedSet.has(value))
+  emitValue([...preserved, ...inverted])
+}
 const checkAllClass = computed(() => ({
   's-checkbox__all--none': !checkAll.value && !isIndeterminate.value,
   's-checkbox__all--indeterminate': isIndeterminate.value,
@@ -163,7 +173,7 @@ function guardLimitClick(event: MouseEvent | KeyboardEvent) {
   const item = event.target.closest<HTMLElement>(
     '.s-checkbox__wrapper .el-checkbox, .s-checkbox__wrapper .el-checkbox-button',
   )
-  const all = event.target.closest('.s-checkbox__all')
+  const all = event.target.closest('.s-checkbox__invert') ? null : event.target.closest('.s-checkbox__all')
   let nextLength: number
   if (item) {
     const index = slots.default
@@ -264,7 +274,18 @@ const checkboxClass = computed(() => ({
           <el-icon v-if="isIndeterminate"><Minus /></el-icon>
           <el-icon v-else-if="checkAll"><Check /></el-icon>
         </span>
-        全选
+        <span class="s-checkbox__all-label">
+          <span>全选</span>
+          <span class="s-checkbox__divider" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="s-checkbox__invert"
+            :disabled="isDisabled || !selectableValues.length"
+            @click.stop.prevent="invertSelection"
+          >
+            反选
+          </button>
+        </span>
       </component>
       <el-checkbox-group
         v-model="checkboxModel"
@@ -331,6 +352,51 @@ const checkboxClass = computed(() => ({
     white-space: nowrap;
     margin-right: var(--el-checkbox-margin-right, 24px);
   }
+
+  .s-checkbox__all-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+
+    > span:first-child {
+      color: var(--el-color-primary);
+    }
+  }
+
+  .s-checkbox__divider {
+    flex: none;
+    width: 1px;
+    height: 1em;
+    margin: 0 6px;
+    background: currentColor;
+    color: var(--el-text-color-placeholder);
+    border-radius: 1px;
+  }
+
+  .s-checkbox__invert {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: var(--el-text-color-secondary);
+    font: inherit;
+    font-weight: 400;
+    line-height: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--el-color-primary);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
 }
 
 .s-checkbox--button {
@@ -381,6 +447,8 @@ const checkboxClass = computed(() => ({
     align-items: center;
     border-top-left-radius: var(--s-checkbox-button-radius);
     border-bottom-left-radius: var(--s-checkbox-button-radius);
+    background-color: var(--s-checkbox-button-soft);
+    border-color: var(--s-checkbox-button-primary);
   }
 
   :deep(.s-checkbox__all--indeterminate .el-checkbox-button__inner) {
@@ -388,6 +456,26 @@ const checkboxClass = computed(() => ({
     background: var(--s-checkbox-button-soft);
     color: var(--s-checkbox-button-primary);
     box-shadow: -1px 0 0 0 var(--s-checkbox-button-primary);
+  }
+
+  :deep(.s-checkbox__all--checked .el-checkbox-button__inner) {
+    border-color: var(--s-checkbox-button-primary);
+    background-color: var(--s-checkbox-button-primary);
+    color: var(--el-color-white);
+  }
+
+  .s-checkbox__all--checked {
+    .s-checkbox__all-label > span:first-child {
+      color: var(--el-color-white);
+    }
+
+    .s-checkbox__divider {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .s-checkbox__invert {
+      color: var(--el-color-white);
+    }
   }
 
   .s-checkbox__all-icon {
@@ -398,7 +486,7 @@ const checkboxClass = computed(() => ({
     align-items: center;
     justify-content: center;
     margin-right: 6px;
-    border: 1px solid var(--el-border-color);
+    border: 1px solid var(--s-checkbox-button-primary);
     border-radius: 4px;
     background: var(--el-fill-color-blank);
 
