@@ -21,6 +21,7 @@ const tableProps = ref({
   simple: true,
   sortable: true,
   showOverflowTooltip: true,
+  stripe: true,
 })
 const fixed = ref<boolean | 'left'>(false)
 
@@ -64,6 +65,13 @@ const columns = computed(() => [
       variant="button"
       size="small"
       title="<s-tag mr='2'>showPage</s-tag> <s-tag type='info' mr='2'>显示分页</s-tag> <s-text type='primary'>true</s-text> / false"
+    />
+    <s-radio
+      v-model="tableProps.stripe"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>stripe</s-tag> <s-tag type='info' mr='2'>显示斑马纹</s-tag> <s-text type='primary'>true</s-text> / false"
     />
     <s-radio
       v-model="fixed"
