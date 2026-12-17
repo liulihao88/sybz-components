@@ -14,6 +14,7 @@
     </s-warning>
     <s-warning>
       <template #title>自定义title</template>
+      <template #extra><s-tag type="info">extra 插槽</s-tag></template>
       <template #content>具名 content 插槽优先于默认插槽和 content 属性。</template>
       默认正文
     </s-warning>

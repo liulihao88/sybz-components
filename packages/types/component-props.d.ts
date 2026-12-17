@@ -1533,8 +1533,12 @@ export type SWarningType = 'primary' | 'success' | 'info' | 'simple' | 'warning'
 export type SWarningSize = 'mini' | 'small' | 'default' | 'large'
 
 export interface SWarningProps extends SHtmlStringProps {
+  /** 正文内容；默认解析白名单 HTML 和任意已全局注册的组件（dangerouslyUseHTMLString 默认 true） */
   content?: string
+  /** 标题内容；默认解析白名单 HTML 和任意已全局注册的组件（dangerouslyUseHTMLString 默认 true），title 插槽优先 */
   title?: string
+  /** 标题右侧内容，默认解析白名单 HTML 和任意已全局注册的组件（dangerouslyUseHTMLString 默认 true）；extra 插槽优先，默认空字符串 */
+  extra?: string
   theme?: SybzComponentTheme
   type?: SWarningType
   /** true 使用默认图标，false 隐藏，或直接传图标名称 / 组件 */

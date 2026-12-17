@@ -3,7 +3,7 @@ import { isSybzTheme } from '../../../utils/src/theme'
 import type { SIconValue, SIconProps, SybzComponentTheme } from '../../../types/component-props'
 import { computed, useAttrs, useSlots } from 'vue'
 import SIcon from '@/components/icon/src/index.vue'
-import SafeHtml from '@/components/utils/SafeHtml.vue'
+import RichTextContent from '@/components/utils/RichTextContent.vue'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 
@@ -14,6 +14,8 @@ defineOptions({
 interface Props {
   content?: string
   title?: string
+  /** 标题右侧内容，也可使用 extra 插槽 */
+  extra?: string
   theme?: SybzComponentTheme
   type?: 'primary' | 'success' | 'info' | 'simple' | 'warning' | 'danger'
   dangerouslyUseHTMLString?: boolean
@@ -26,6 +28,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   content: '',
   title: '',
+  extra: '',
   theme: 'default',
   type: 'primary',
   dangerouslyUseHTMLString: true,
@@ -40,6 +43,8 @@ const attrs = useAttrs()
 const slots = useSlots()
 const { style } = useStyleProps()
 const htmlStringEnabled = computed(() => Boolean(mergedProps.value.dangerouslyUseHTMLString))
+const hasTitle = computed(() => Boolean(slots.title || mergedProps.value.title))
+const hasExtra = computed(() => Boolean(slots.extra || mergedProps.value.extra))
 const hasContent = computed(() =>
   Boolean(slots.content || slots.default || String(mergedProps.value.content ?? '').trim()),
 )
@@ -106,18 +111,31 @@ function parseClass(): string {
       </span>
       <div class="s-warning-box__container">
         <div
-          v-if="$slots.title || mergedProps.title"
-          class="s-warning-box__title"
-          :class="[`s-warning-box__title--${resolvedType}`, { 's-warning-box__title--with-content': hasContent }]"
+          v-if="hasTitle || hasExtra"
+          class="s-warning-box__title-row"
+          :class="{ 's-warning-box__title-row--with-content': hasContent }"
         >
-          <slot name="title">
-            {{ mergedProps.title }}
-          </slot>
+          <div v-if="hasTitle" class="s-warning-box__title" :class="`s-warning-box__title--${resolvedType}`">
+            <RichTextContent v-if="htmlStringEnabled" :theme="mergedProps.theme">
+              <slot name="title">
+                {{ mergedProps.title }}
+              </slot>
+            </RichTextContent>
+            <slot v-else name="title">
+              {{ mergedProps.title }}
+            </slot>
+          </div>
+          <div v-if="hasExtra" class="s-warning-box__title-extra">
+            <RichTextContent v-if="htmlStringEnabled" :theme="mergedProps.theme">
+              <slot name="extra">{{ mergedProps.extra }}</slot>
+            </RichTextContent>
+            <slot v-else name="extra">{{ mergedProps.extra }}</slot>
+          </div>
         </div>
         <div v-if="hasContent" class="s-warning-box__content">
           <slot name="content">
             <slot>
-              <SafeHtml v-if="htmlStringEnabled" :html="mergedProps.content" />
+              <RichTextContent v-if="htmlStringEnabled" :html="mergedProps.content" :theme="mergedProps.theme" />
               <span v-else v-text="mergedProps.content" />
             </slot>
           </slot>
@@ -145,7 +163,7 @@ function parseClass(): string {
   &.s-warning-box--mini {
     padding: 4px 6px;
 
-    .s-warning-box__title {
+    .s-warning-box__title-row {
       font-size: 13px;
     }
 
@@ -163,7 +181,7 @@ function parseClass(): string {
   &.s-warning-box--small {
     padding: 6px 8px;
 
-    .s-warning-box__title {
+    .s-warning-box__title-row {
       font-size: 14px;
     }
 
@@ -181,7 +199,7 @@ function parseClass(): string {
   &.s-warning-box--large {
     padding: 12px 16px;
 
-    .s-warning-box__title {
+    .s-warning-box__title-row {
       font-size: 18px;
     }
 
@@ -208,13 +226,21 @@ function parseClass(): string {
     overflow-wrap: anywhere;
   }
 
-  .s-warning-box__title {
+  .s-warning-box__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     font-size: 16px;
     font-weight: 500;
 
-    &.s-warning-box__title--with-content {
+    &.s-warning-box__title-row--with-content {
       margin-bottom: 4px;
     }
+  }
+
+  .s-warning-box__title {
+    min-width: 0;
 
     &.s-warning-box__title--primary,
     &.s-warning-box__title--info {
@@ -236,6 +262,14 @@ function parseClass(): string {
     &.s-warning-box__title--simple {
       color: var(--45);
     }
+  }
+
+  .s-warning-box__title-extra {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--el-text-color-secondary);
+    font-weight: 400;
+    text-align: right;
   }
 
   .s-warning-box__content {

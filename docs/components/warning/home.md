@@ -28,7 +28,7 @@ warning/theme
 
 ### 插槽
 
-:::demo 正文优先级：content 插槽 > 默认插槽 > content 属性（默认空字符串）。
+:::demo 正文优先级：content 插槽 > 默认插槽 > content 属性（默认空字符串）；extra 插槽显示在标题右侧。
 warning/slot
 :::
 
@@ -37,10 +37,11 @@ warning/slot
 |          属性名          | 说明                                                                            | 类型                         | 默认值    |
 | :----------------------: | ------------------------------------------------------------------------------- | ---------------------------- | --------- |
 |          title           | 标题内容                                                                        | string                       | `''`      |
+|          extra           | 标题右侧内容，也可使用 extra 插槽                                               | string                       | `''`      |
 |          theme           | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`                  | string                       | `default` |
 |           type           | 提示类型，未知值回退 primary；支持 `primary/success/info/simple/warning/danger` | string                       | `primary` |
 |         content          | 显示的正文内容                                                                  | string                       | `''`      |
-| dangerouslyUseHTMLString | 是否将 `content` 作为 HTML 片段处理                                             | boolean / string / Component | `true`    |
+| dangerouslyUseHTMLString | 是否将 `title`、`extra`、`content` 作为 HTML 或已注册组件标签处理               | boolean                      | `true`    |
 |           icon           | true 使用默认图标、false 隐藏，或直接传图标名称 / 组件                          | boolean / string / Component | `true`    |
 |           size           | 组件尺寸，支持 `mini/small/default/large`                                       | string                       | `default` |
 |       customStyle        | 自定义样式对象                                                                  | object                       | `{}`      |
@@ -52,6 +53,7 @@ warning/slot
 | :-----: | --------------------------------------------- |
 | default | 正文简写，等同 content 插槽；content 插槽优先 |
 |  title  | 自定义标题内容                                |
+|  extra  | 自定义标题右侧内容，优先于 extra 属性         |
 | content | 自定义正文内容，优先于默认插槽和 content 属性 |
 |  icon   | 自定义图标                                    |
 

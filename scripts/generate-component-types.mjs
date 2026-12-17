@@ -1096,8 +1096,8 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'SWarningProps',
       description:
-        's-warning 提示组件，间距使用通用 ml 等样式属性；type 支持 primary、success、info、simple、warning、danger，默认和未知值回退 primary（不支持 error），icon 可直接指定图标；iconAttrs.color 优先于 type；size 支持 mini、small、default、large；正文优先使用 content 插槽，其次默认插槽，最后 content 属性（默认空字符串）；尺寸统一使用 useStyleProps 的 w/width、h/height，指定高度后内容垂直居中。',
-      slots: ['default', 'title', 'content', 'icon'],
+        's-warning 提示组件，间距使用通用 ml 等样式属性；type 支持 primary、success、info、simple、warning、danger，默认和未知值回退 primary（不支持 error），icon 可直接指定图标；iconAttrs.color 优先于 type；size 支持 mini、small、default、large；title、extra、content 默认解析白名单 HTML 和已注册组件标签，dangerouslyUseHTMLString 设为 false 时显示纯文本；extra 在标题右侧显示，也可使用 extra 插槽；正文优先使用 content 插槽，其次默认插槽，最后 content 属性（默认空字符串）；尺寸统一使用 useStyleProps 的 w/width、h/height，指定高度后内容垂直居中。',
+      slots: ['default', 'title', 'extra', 'content', 'icon'],
       hoverProps: componentHoverProps('SWarningProps', [
         'SIconProps',
         'SIconValue',
