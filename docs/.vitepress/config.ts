@@ -283,15 +283,15 @@ export default defineConfig({
             //   link: '/components/buildTime/home.md',
             // },
             {
-              text: sybzMark('button组件'),
+              text: sybzMark('button'),
               link: '/components/button/home.md',
             },
             {
-              text: sybzMark('checkbox组件'),
+              text: sybzMark('checkbox'),
               link: '/components/checkbox/home.md',
             },
             {
-              text: 'clickOutside外部点击组件',
+              text: 'clickOutside外部点击',
               link: '/components/clickOutside/home.md',
             },
             {
@@ -299,119 +299,115 @@ export default defineConfig({
               link: '/components/compTitle/home.md',
             },
             {
-              text: sybzMark('datePicker组件'),
+              text: sybzMark('datePicker'),
               link: '/components/datePicker/home.md',
             },
             {
-              text: sybzMark('descriptions组件'),
+              text: sybzMark('descriptions'),
               link: '/components/descriptions/home.md',
             },
             {
-              text: sybzMark('json数据查看组件'),
+              text: sybzMark('json数据查看'),
               link: '/components/json/home.md',
             },
             {
-              text: sybzMark('markdown渲染组件'),
+              text: sybzMark('markdown渲染'),
               link: '/components/markdown/home.md',
             },
             {
-              text: sybzMark('dialog组件'),
+              text: sybzMark('dialog'),
               link: '/components/dialog/home.md',
             },
             {
-              text: 'drawer组件',
+              text: 'drawer',
               link: '/components/drawer/home.md',
             },
             {
-              text: sybzMark('empty组件'),
+              text: sybzMark('empty'),
               link: '/components/empty/home.md',
             },
-            // {
-            //   text: 'functionSourceCode源码展示',
-            //   link: '/components/functionSourceCode/home.md',
-            // },
             {
-              text: sybzMark('popconfirm组件'),
+              text: sybzMark('popconfirm'),
               link: '/components/popconfirm/home.md',
             },
             {
-              text: sybzMark('pagination分页组件'),
+              text: sybzMark('pagination分页'),
               link: '/components/pagination/home.md',
             },
             {
-              text: 'progress组件',
+              text: 'progress',
               link: '/components/progress/home.md',
             },
             {
-              text: 'upload上传组件',
+              text: 'upload上传',
               link: '/components/upload/home.md',
             },
             {
-              text: sybzMark('radio组件'),
+              text: sybzMark('radio'),
               link: '/components/radio/home.md',
             },
             {
-              text: sybzMark('row布局组件'),
+              text: sybzMark('row布局'),
               link: '/components/row/home.md',
             },
             {
-              text: sybzMark('select组件'),
+              text: sybzMark('select'),
               link: '/components/select/home.md',
             },
             {
-              text: sybzMark('switch组件'),
+              text: sybzMark('switch'),
               link: '/components/switch/home.md',
             },
             {
-              text: 'svg组件',
+              text: 'svg',
               link: '/components/svg/home.md',
             },
             {
-              text: sybzMark('icon组件'),
+              text: sybzMark('icon'),
               link: '/components/icon/home.md',
             },
             {
-              text: 'image图片组件',
+              text: 'image图片',
               link: '/components/image/home.md',
             },
             {
-              text: sybzMark('input组件'),
+              text: sybzMark('input'),
               link: '/components/input/home.md',
             },
             {
-              text: sybzMark('inputNumber组件'),
+              text: sybzMark('inputNumber'),
               link: '/components/inputNumber/home.md',
             },
             {
-              text: 'inputTag组件',
-              link: '/components/inputTag/home.md',
+              text: 'inputTags',
+              link: '/components/inputTags/home.md',
             },
             {
-              text: sybzMark('menu菜单组件'),
+              text: sybzMark('menu菜单'),
               link: '/components/menu/home.md',
             },
             {
-              text: sybzMark('tabs组件'),
+              text: sybzMark('tabs'),
               link: '/components/tabs/home.md',
             },
             {
-              text: sybzMark('tag组件'),
+              text: sybzMark('tag'),
               link: '/components/tag/home.md',
             },
             {
-              text: sybzMark('text文字组件'),
+              text: sybzMark('text文字'),
               link: '/components/text/home.md',
             },
             {
-              text: sybzMark('title组件'),
+              text: sybzMark('title'),
               link: '/components/title/home.md',
             },
             {
-              text: sybzMark('tooltip组件'),
+              text: sybzMark('tooltip'),
               link: '/components/tooltip/home.md',
             },
             {
-              text: sybzMark('warning组件'),
+              text: sybzMark('warning'),
               link: '/components/warning/home.md',
             },
           ].filter((item) => !isProd || !hiddenDocsInProd.includes(item.link)),
@@ -421,19 +417,19 @@ export default defineConfig({
           collapsed: false,
           items: [
             {
-              text: sybzMark('flex布局组件'),
+              text: sybzMark('flex布局'),
               link: '/components/flex/home.md',
             },
             {
-              text: sybzMark('configProvider配置组件'),
+              text: sybzMark('configProvider配置'),
               link: '/components/configProvider/home.md',
             },
             {
-              text: sybzMark('scroll滚动区域组件'),
+              text: sybzMark('scroll滚动区域'),
               link: '/components/scroll/home.md',
             },
             {
-              text: sybzMark('backtop回到顶部组件'),
+              text: sybzMark('backtop回到顶部'),
               link: '/components/backtop/home.md',
             },
             {
@@ -441,15 +437,15 @@ export default defineConfig({
               link: '/components/splitPane/home.md',
             },
             {
-              text: sybzMark('card基础布局组件'),
+              text: sybzMark('card基础布局'),
               link: '/components/card/home.md',
             },
             {
-              text: sybzMark('item列表组件'),
+              text: sybzMark('item列表'),
               link: '/components/item/home.md',
             },
             {
-              text: 'wrapper包裹列表组件',
+              text: 'wrapper包裹列表',
               link: '/components/wrapper/home.md',
             },
           ],
@@ -459,27 +455,27 @@ export default defineConfig({
           collapsed: false,
           items: [
             {
-              text: sybzMark('form组件'),
+              text: sybzMark('form'),
               link: '/components/form/home.md',
             },
             {
-              text: 'fieldGroup字段分组组件',
+              text: 'fieldGroup字段分组',
               link: '/components/fieldGroup/home.md',
             },
             {
-              text: sybzMark('table组件'),
+              text: sybzMark('table'),
               link: '/components/table/home.md',
             },
             {
-              text: sybzMark('STableSearch表格搜索组件'),
+              text: sybzMark('STableSearch表格搜索'),
               link: '/components/tableSearch/home.md',
             },
             {
-              text: 'preview文件预览组件',
+              text: 'preview文件预览',
               link: '/components/preview/home.md',
             },
             {
-              text: sybzMark('documentPreview文档预览组件'),
+              text: sybzMark('documentPreview文档预览'),
               link: '/components/documentPreview/home.md',
             },
             {
@@ -497,7 +493,7 @@ export default defineConfig({
               link: '/components/company/baseHeader/home.md',
             },
             {
-              text: 'capacityProgress容量组件',
+              text: 'capacityProgress容量',
               link: '/components/company/capacityProgress/home.md',
             },
             {
@@ -507,19 +503,19 @@ export default defineConfig({
           ],
         },
         {
-          text: '业务图表组件（需额外安装插件）',
+          text: '业务图表（需额外安装插件）',
           collapsed: false,
           items: [
             {
-              text: 'chart图表组件',
+              text: 'chart图表',
               link: '/components/chart/home.md',
             },
             {
-              text: 'countBar数量统计柱状图组件',
+              text: 'countBar数量统计柱状图',
               link: '/components/company/countBar/home.md',
             },
             {
-              text: 'countBarOld数量统计柱状图组件',
+              text: 'countBarOld数量统计柱状图',
               link: '/components/company/countBarOld/home.md',
             },
             {
@@ -527,7 +523,7 @@ export default defineConfig({
               link: '/components/company/objectLine/home.md',
             },
             {
-              text: 'quotaPie容量圆环组件',
+              text: 'quotaPie容量圆环',
               link: '/components/company/quotaPie/home.md',
             },
           ],
