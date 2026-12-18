@@ -66,7 +66,7 @@ button/ghost
 
 ### 自定义颜色（color 默认值：''，dark 默认值：false）
 
-:::demo color 默认未设置，dark 默认 false；dark 只调整自定义 color 的交互色，可组合 plain、link、text、disabled。
+:::demo color 默认未设置，dark 默认 false；dark 调整自定义 color 的交互色，可组合 ghost、plain、link、text、disabled。
 button/customColor
 :::
 

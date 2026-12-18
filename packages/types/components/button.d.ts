@@ -7,7 +7,7 @@ type ElButtonInstance = InstanceType<typeof ElButton>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/button/home.html | 查看文档}
  *
- * s-button 按钮组件，bg 布尔值控制 text 按钮常显背景，字符串兼容背景色简写；color 为自定义按钮色，dark 只调整其交互色，文字色使用 c；plain、text、link 和自定义 color 优先于主题 variant；time 为首次立即触发的点击节流，loading=false 只隐藏节流 loading；copy 支持悬停复制，icon 支持组件、图标名和 HTTP 图片；常规按钮 mini / small / default / large 高度为 20 / 24 / 32 / 40px，默认 default。
+ * s-button 按钮组件，bg 布尔值控制 text 按钮常显背景，字符串兼容背景色简写；color 为自定义按钮色，dark 调整其交互色，支持 ghost、plain、text、link 和禁用态，文字色使用 c；plain、text、link 和自定义 color 优先于主题 variant；time 为首次立即触发的点击节流，loading=false 只隐藏节流 loading；copy 支持悬停复制，icon 支持组件、图标名和 HTTP 图片；常规按钮 mini / small / default / large 高度为 20 / 24 / 32 / 40px，默认 default。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Button 的公开属性。
  */
@@ -44,7 +44,7 @@ export type SButtonComponent = {
       bg?: boolean | string
       /** 自定义按钮颜色，自动计算交互色；文字色请使用 c */
       color?: string
-      /** 配合 color 计算深色交互色，不切换页面主题，默认 false */
+      /** 配合 color 计算深色交互色，支持 ghost / plain / text / link；默认 false */
       dark?: boolean
       /** 是否开启 hover 动效 */
       hoverAnimation?: boolean

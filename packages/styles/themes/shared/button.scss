@@ -1,3 +1,6 @@
+@use 'sass:map';
+@use 'sass:list';
+
 .s-button--hover-animation.s-button--hover-animation {
   transform-origin: center;
   transition:
@@ -28,6 +31,251 @@
     margin-left: $gap;
   }
 }
+// 所有主题 class、状态与变体由公共 mixin 维护，主题入口只传名称和 token 前缀。
+@mixin s-button-theme($theme, $prefix, $chenghua: false) {
+  $background: transparent;
+  $border: var(--s-#{$prefix}-primary);
+  $disabled-border: var(--s-#{$prefix}-divider);
+  $disabled-text: var(--s-#{$prefix}-text-muted);
+  $disabled-opacity: 0.36;
+  $duration: 0.2s;
+  $icon-gap: 6px;
+  $shadow: var(--s-#{$prefix}-shadow-soft);
+  $gradient: var(--s-#{$prefix}-primary);
+  $gradient-hover: var(--s-#{$prefix}-primary-hover);
+  $gradient-active: var(--s-#{$prefix}-primary-active);
+  $gradient-disabled: rgba(var(--s-#{$prefix}-primary-rgb), 0.36);
+  @if $chenghua {
+    $background: var(--s-ch-bg);
+    $border: rgba(var(--s-ch-primary-rgb), 0.45);
+    $disabled-border: rgba(151, 151, 151, 0.35);
+    $disabled-text: var(--s-ch-text-secondary);
+    $disabled-opacity: 0.45;
+    $duration: 0.28s;
+    $icon-gap: 8px;
+    $shadow: none;
+    $gradient: linear-gradient(90deg, var(--s-ch-primary-hover) 0%, var(--s-ch-accent) 100%);
+    $gradient-hover: linear-gradient(90deg, var(--s-ch-primary) 0%, var(--s-ch-accent-hover) 100%);
+    $gradient-active: linear-gradient(90deg, var(--s-ch-primary-active) 0%, var(--s-ch-accent-active) 100%);
+    $gradient-disabled: linear-gradient(
+      90deg,
+      rgba(var(--s-ch-primary-hover-rgb), 0.45) 0%,
+      rgba(var(--s-ch-accent-rgb), 0.45) 100%
+    );
+  }
+  .s-button--#{$theme}.s-button--#{$theme} {
+    @each $token
+      in (
+        primary,
+        primary-rgb,
+        primary-hover,
+        primary-active,
+        text-muted,
+        radius,
+        font-family,
+        success,
+        warning,
+        danger,
+        info,
+        success-rgb,
+        warning-rgb,
+        danger-rgb,
+        info-rgb
+      )
+    {
+      --s-theme-#{$token}: var(--s-#{$prefix}-#{$token});
+    }
+    --s-theme-button-active: var(--s-#{$prefix}-button-type-active, var(--s-#{$prefix}-primary-active));
+    @include s-themed-button-transition($duration);
+    &:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(
+        .el-button--info
+      ):not(.is-link):not(.is-text):not(.is-plain) {
+      --el-button-bg-color: #{$background};
+      --el-button-border-color: #{$border};
+      --el-button-text-color: var(--s-#{$prefix}-primary);
+      --el-button-hover-bg-color: rgba(var(--s-#{$prefix}-primary-rgb), 0.06);
+      --el-button-hover-border-color: var(--s-#{$prefix}-#{if($chenghua, 'primary', 'primary-hover')});
+      --el-button-hover-text-color: var(--s-#{$prefix}-primary-hover);
+      --el-button-active-bg-color: rgba(var(--s-#{$prefix}-primary-rgb), 0.1);
+      --el-button-active-border-color: var(--s-#{$prefix}-primary-active);
+      --el-button-active-text-color: var(--s-#{$prefix}-primary-active);
+      --el-button-disabled-bg-color: #{$background};
+      --el-button-disabled-border-color: #{$disabled-border};
+      --el-button-disabled-text-color: #{$disabled-text};
+      @if not $chenghua {
+        box-shadow: none;
+      }
+    }
+    @each $type in (primary, success, warning, danger, info) {
+      &.el-button--#{$type} {
+        @if $type == primary {
+          --s-#{$prefix}-button-type-color: var(--s-#{$prefix}-primary);
+          --s-#{$prefix}-button-type-hover: var(--s-#{$prefix}-primary-hover);
+          --s-#{$prefix}-button-type-active: var(--s-#{$prefix}-primary-active);
+          --s-#{$prefix}-button-type-disabled: rgba(var(--s-#{$prefix}-primary-rgb), #{$disabled-opacity});
+          @if $chenghua {
+            --s-ch-button-type-disabled-border: rgba(var(--s-ch-primary-rgb), 0.12);
+          }
+        } @else if $chenghua {
+          --s-ch-button-type-color: var(--el-color-#{$type});
+          --s-ch-button-type-hover: var(--el-color-#{$type}-light-3);
+          --s-ch-button-type-active: var(--el-color-#{$type}-dark-2);
+          --s-ch-button-type-disabled: var(--el-color-#{$type}-light-5);
+          --s-ch-button-type-disabled-border: var(--el-color-#{$type}-light-7);
+        } @else if $theme == sybz {
+          --s-sybz-button-type-color: var(--s-sybz-#{$type});
+          --s-sybz-button-type-hover: var(--s-sybz-#{if($type == info, 'gray-300', '#{$type}-300')});
+          --s-sybz-button-type-active: var(--s-sybz-#{if($type == info, 'text-regular', '#{$type}-700')});
+          --s-sybz-button-type-disabled: rgba(var(--s-sybz-#{$type}-rgb), 0.36);
+        } @else {
+          $colors: map.get(
+            (
+              success: (
+                  #22c55e,
+                  #059669,
+                  rgba(16, 185, 129, 0.36),
+                ),
+              warning: (
+                  #f8b64a,
+                  #d98b13,
+                  rgba(245, 166, 35, 0.36),
+                ),
+              danger: (
+                  #f87171,
+                  #dc2626,
+                  rgba(239, 68, 68, 0.36),
+                ),
+              info: (
+                  #7b8390,
+                  #4b5563,
+                  rgba(107, 114, 128, 0.36),
+                ),
+            ),
+            $type
+          );
+          --s-#{$prefix}-button-type-color: var(--s-#{$prefix}-#{$type});
+          --s-#{$prefix}-button-type-hover: #{list.nth($colors, 1)};
+          --s-#{$prefix}-button-type-active: #{list.nth($colors, 2)};
+          --s-#{$prefix}-button-type-disabled: #{list.nth($colors, 3)};
+        }
+      }
+    }
+    &.el-button--primary,
+    &.el-button--success,
+    &.el-button--warning,
+    &.el-button--danger,
+    &.el-button--info {
+      --el-button-bg-color: var(--s-#{$prefix}-button-type-color);
+      --el-button-border-color: var(--s-#{$prefix}-button-type-color);
+      --el-button-text-color: #ffffff;
+      --el-button-hover-bg-color: var(--s-#{$prefix}-button-type-hover);
+      --el-button-hover-border-color: var(--s-#{$prefix}-button-type-hover);
+      --el-button-hover-text-color: #ffffff;
+      --el-button-active-bg-color: var(--s-#{$prefix}-button-type-active);
+      --el-button-active-border-color: var(--s-#{$prefix}-button-type-active);
+      --el-button-active-text-color: #ffffff;
+      --el-button-disabled-bg-color: var(--s-#{$prefix}-button-type-disabled);
+      --el-button-disabled-border-color: #{if($chenghua, 'var(--s-ch-button-type-disabled-border)', 'transparent')};
+      --el-button-disabled-text-color: #ffffff;
+      @if not $chenghua {
+        box-shadow: $shadow;
+      }
+    }
+    @include s-themed-button-icon-gap($icon-gap);
+    &.s-button--#{$theme}-outline:not(.is-link):not(.is-text):not(.is-plain):not(.s-button--ghost) {
+      --el-button-bg-color: #{$background};
+      --el-button-border-color: var(--s-#{$prefix}-primary);
+      --el-button-text-color: var(--s-#{$prefix}-primary);
+      --el-button-hover-bg-color: rgba(var(--s-#{$prefix}-primary-rgb), 0.06);
+      --el-button-hover-border-color: var(--s-#{$prefix}-primary-hover);
+      --el-button-hover-text-color: var(--s-#{$prefix}-primary-hover);
+      --el-button-active-bg-color: rgba(var(--s-#{$prefix}-primary-rgb), 0.1);
+      --el-button-active-border-color: var(--s-#{$prefix}-primary-active);
+      --el-button-active-text-color: var(--s-#{$prefix}-primary-active);
+      --el-button-disabled-bg-color: #{$background};
+      --el-button-disabled-border-color: #{$disabled-border};
+      --el-button-disabled-text-color: #{$disabled-text};
+      @if not $chenghua {
+        box-shadow: none;
+      }
+    }
+    &.s-button--#{$theme}-gradient:not(.is-link):not(.is-text):not(.is-plain):not(.s-button--ghost) {
+      --el-button-bg-color: transparent;
+      --el-button-border-color: transparent;
+      --el-button-outline-color: transparent;
+      --el-button-text-color: #ffffff;
+      --el-button-hover-bg-color: transparent;
+      --el-button-hover-border-color: transparent;
+      --el-button-hover-text-color: #ffffff;
+      --el-button-active-bg-color: transparent;
+      --el-button-active-border-color: transparent;
+      --el-button-active-text-color: #ffffff;
+      --el-button-disabled-bg-color: transparent;
+      --el-button-disabled-border-color: transparent;
+      --el-button-disabled-text-color: rgba(255, 255, 255, 0.8);
+      border: 0;
+      outline: none;
+      background: $gradient;
+      color: #ffffff;
+      box-shadow: $shadow;
+      &:hover,
+      &:focus,
+      &:focus-visible {
+        border: 0;
+        outline: none;
+        background: $gradient-hover;
+        color: #ffffff;
+        box-shadow: $shadow;
+      }
+      &:active {
+        border: 0;
+        outline: none;
+        background: $gradient-active;
+        color: #ffffff;
+        box-shadow: $shadow;
+      }
+      &.is-disabled,
+      &.is-disabled:hover,
+      &.is-disabled:focus,
+      &.is-disabled:active {
+        border: 0;
+        outline: none;
+        background: $gradient-disabled;
+        color: rgba(255, 255, 255, 0.8);
+        box-shadow: none;
+      }
+    }
+  }
+  .s-button--ghost.s-button--ghost.s-button--#{$theme} {
+    &:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(
+        .el-button--info
+      ),
+    &.el-button--primary {
+      --el-button-border-color: var(--s-#{$prefix}-primary);
+      --el-button-text-color: var(--s-#{$prefix}-primary);
+      --el-button-hover-border-color: var(--s-#{$prefix}-primary-hover);
+      --el-button-hover-text-color: var(--s-#{$prefix}-primary-hover);
+      --el-button-active-border-color: var(--s-#{$prefix}-primary-active);
+      --el-button-active-text-color: var(--s-#{$prefix}-primary-active);
+    }
+    @if not $chenghua {
+      @each $type in (success, warning, danger, info) {
+        &.el-button--#{$type} {
+          --el-button-border-color: var(--s-#{$prefix}-#{$type});
+          --el-button-text-color: var(--s-#{$prefix}-#{$type});
+        }
+      }
+    }
+    &.is-disabled,
+    &.is-disabled:hover,
+    &.is-disabled:focus,
+    &.is-disabled:active {
+      border-color: $disabled-border;
+      color: $disabled-text;
+    }
+  }
+}
+
 // All themed buttons share this contract. A theme only needs to provide the
 // --s-theme-* tokens; component-specific theme files can add visual variants.
 .s-button--theme.s-button--theme.s-button--theme {
@@ -154,6 +402,17 @@
       --el-button-hover-text-color: var(--s-theme-info-hover, var(--el-color-info-light-3));
       --el-button-active-text-color: var(--s-theme-info-active, var(--el-color-info-dark-2));
     }
+  }
+}
+
+// 自定义色的禁用交互色由 Element Plus 计算，避免被主题的幽灵按钮灰色覆盖。
+.s-button.s-button--custom-color.s-button--custom-color.s-button--ghost.s-button--ghost {
+  &.is-disabled,
+  &.is-disabled:hover,
+  &.is-disabled:focus,
+  &.is-disabled:active {
+    color: var(--el-button-disabled-border-color);
+    border-color: var(--el-button-disabled-border-color);
   }
 }
 

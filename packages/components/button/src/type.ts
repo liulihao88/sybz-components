@@ -28,7 +28,7 @@ export interface SButtonSelfProps {
   bg?: boolean | string
   /** 自定义按钮颜色，自动计算交互色；文字色请使用 c */
   color?: string
-  /** 配合 color 计算深色交互色，不切换页面主题，默认 false */
+  /** 配合 color 计算深色交互色，支持 ghost / plain / text / link；默认 false */
   dark?: boolean
   /** 按钮宽度，数字会按工具方法补单位 */
   width?: string | number | boolean

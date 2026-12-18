@@ -58,7 +58,7 @@ interface SButtonSelfProps {
   bg?: boolean | string
   /** 自定义按钮颜色，自动计算交互色；文字色请使用 c */
   color?: string
-  /** 配合 color 计算深色交互色，不切换页面主题，默认 false */
+  /** 配合 color 计算深色交互色，支持 ghost / plain / text / link；默认 false */
   dark?: boolean
   width?: string | number | boolean
   w?: string | number | boolean
@@ -170,11 +170,9 @@ const buttonAttrs = computed<Record<string, any>>(() => {
               '--el-button-hover-bg-color': 'transparent',
               '--el-button-active-bg-color': 'transparent',
               '--el-button-border-color': mergedProps.value.color,
-              '--el-button-hover-border-color': mergedProps.value.color,
-              '--el-button-active-border-color': mergedProps.value.color,
               '--el-button-text-color': mergedProps.value.color,
-              '--el-button-hover-text-color': mergedProps.value.color,
-              '--el-button-active-text-color': mergedProps.value.color,
+              '--el-button-hover-text-color': 'var(--el-button-hover-border-color)',
+              '--el-button-active-text-color': 'var(--el-button-active-border-color)',
             }
           : {}),
         ...(isMini
@@ -196,6 +194,8 @@ const buttonAttrs = computed<Record<string, any>>(() => {
 
 const buttonClass = computed(() => {
   const native = buttonAttrs.value
+  const theme = mergedProps.value.theme
+  const themed = theme !== 'default'
   const variant =
     [native.link, native.text, native.plain, native.dashed].some(isButtonFlag) ||
     native.color ||
@@ -204,20 +204,14 @@ const buttonClass = computed(() => {
       : mergedProps.value.variant
   return {
     's-button': true,
-    's-button--theme': mergedProps.value.theme !== 'default',
+    's-button--theme': themed,
+    's-button--custom-color': Boolean(mergedProps.value.color),
     's-button--hover-animation': mergedProps.value.hoverAnimation,
     's-button--mini': mergedProps.value.size === 'mini',
     's-button--ghost': mergedProps.value.ghost && !isButtonFlag(native.link) && !isButtonFlag(native.text),
     's-button--icon-end': mergedProps.value.iconPlacement === 'end',
-    's-button--chenghua': mergedProps.value.theme === 'chenghua',
-    's-button--chenghua-outline': mergedProps.value.theme === 'chenghua' && variant === 'outline',
-    's-button--chenghua-gradient': mergedProps.value.theme === 'chenghua' && variant === 'gradient',
-    's-button--shijingshan': mergedProps.value.theme === 'shijingshan',
-    's-button--sybz': mergedProps.value.theme === 'sybz',
-    's-button--shijingshan-outline': mergedProps.value.theme === 'shijingshan' && variant === 'outline',
-    's-button--sybz-outline': mergedProps.value.theme === 'sybz' && variant === 'outline',
-    's-button--shijingshan-gradient': mergedProps.value.theme === 'shijingshan' && variant === 'gradient',
-    's-button--sybz-gradient': mergedProps.value.theme === 'sybz' && variant === 'gradient',
+    [`s-button--${theme}`]: themed,
+    [`s-button--${theme}-${variant}`]: themed && Boolean(variant),
   }
 })
 
