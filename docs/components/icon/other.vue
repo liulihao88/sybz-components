@@ -5,12 +5,12 @@ const iconProps = ref({
   spin: false,
   link: false,
   href: '',
-  br: 12,
+  br: '' as string | number,
 })
 </script>
 
 <template>
-  <s-flex gap="small" column>
+  <s-flex gap="2" column>
     <s-radio
       v-model="iconProps.spin"
       :options="[false, true, 1000, 3000]"
@@ -37,10 +37,10 @@ const iconProps = ref({
     />
     <s-radio
       v-model="iconProps.br"
-      :options="[12, 16, '50%']"
+      :options="[{ label: '无', value: '' }, 0, 8, 16, '50%']"
       variant="button"
       size="small"
-      title="br：12 / 16 / 50%，默认由主题决定"
+      title="br：<s-text type='primary'>无</s-text> / 0 / 8 / 16 / 50%"
     />
     <s-flex gap="small">
       <s-icon icon="refresh" :spin="iconProps.spin" />
@@ -49,6 +49,6 @@ const iconProps = ref({
       <s-icon icon="delete" type="danger" :link="iconProps.link" />
       <s-icon icon="top-right" :href="iconProps.href" target="_blank" :content="iconProps.href ? '打开图标文档' : ''" />
     </s-flex>
-    <s-icon icon="tabler:trash" type="danger" variant="solid" :br="iconProps.br" />
+    <s-icon icon="tabler:trash" type="danger" variant="solid" :br="iconProps.br === '' ? undefined : iconProps.br" />
   </s-flex>
 </template>

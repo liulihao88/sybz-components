@@ -18,9 +18,8 @@ addIconifyIcon('project:rocket', {
     </div>
 
     <div class="iconify-demo__item">
-      <!-- 需要明确指定来源时，可以传 source="iconify"。 -->
-      <s-icon icon="tabler:search" source="iconify" size="28" type="primary" content="Tabler Icons" />
-      <span>指定来源</span>
+      <s-icon icon="tabler:search" size="28" type="primary" content="Tabler Icons" />
+      <span>主题颜色</span>
     </div>
 
     <div class="iconify-demo__item">

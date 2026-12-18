@@ -1,19 +1,6 @@
 <template>
-  <div class="icon-url-demo">
-    <s-icon icon="https://api.iconify.design/mdi/home.svg" size="32" />
-    <s-icon
-      icon="https://api.iconify.design/tabler/trash.svg?color=%232a6df4"
-      source="url"
-      size="32"
-      :attrs="{ alt: '删除' }"
-    />
-  </div>
+  <s-flex gap="small">
+    <s-icon icon="https://api.iconify.design/tabler/home.svg" size="28" :attrs="{ alt: '在线 SVG 图片' }" />
+    <s-icon icon="/img/logo.svg" source="url" size="28" :attrs="{ alt: '本地 SVG 图片' }" />
+  </s-flex>
 </template>
-
-<style scoped>
-.icon-url-demo {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-</style>

@@ -18,7 +18,7 @@ icon/base
 
 ### other
 
-`br` 可选 `12 / 16 / 50%`，默认圆角由主题决定。
+`br` 默认未设置，可选 `0 / 8 / 16 / 50%`；未设置时使用主题圆角。
 
 ::: other
 icon/other
@@ -26,16 +26,14 @@ icon/other
 
 ### 不同图标来源对比
 
-| 来源           | 示例                                                                                                                           | 解析方式                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ------- |
-| `spin`         | 无限旋转；true 为 2000ms，数字为每圈毫秒数，对象支持 duration（2000）、direction（normal / reverse）、timingFunction（linear） | boolean / number / object                            | `false` |
-| Element Plus   | `<s-icon icon="plus" />`                                                                                                       | `plus` 自动解析为 Element Plus 图标                  |
-| Iconify        | `<s-icon icon="tabler:settings" />`                                                                                            | 按 `集合:名称` 格式解析                              |
-| CSS class      | `<s-icon icon="fas fa-home" />`                                                                                                | 含空格的 class 自动渲染为 `<i>`                      |
-| 单个 CSS class | `<s-icon icon="fa-home" />`                                                                                                    | 自动识别为 CSS class；也可用 `source="css"` 显式指定 |
-| Vue 组件       | `<s-icon :icon="Plus" />`                                                                                                      | 直接渲染传入的组件                                   |
+| 来源         | 示例                                | 解析方式                        |
+| ------------ | ----------------------------------- | ------------------------------- |
+| Element Plus | `<s-icon icon="plus" />`            | 自动识别已注册的图标名          |
+| Iconify      | `<s-icon icon="tabler:settings" />` | 按 `集合:名称` 格式识别         |
+| CSS class    | `<s-icon icon="fas fa-home" />`     | 未匹配到图标名时按 CSS 类名渲染 |
+| Vue 组件     | `<s-icon :icon="Plus" />`           | 直接渲染传入的组件              |
 
-单个字符串会优先匹配 Element Plus 图标名，匹配不到时自动按 CSS class 处理。若名称存在歧义，可使用 `source="css"` 或 `source="element-plus"` 显式指定来源。
+单个字符串会优先匹配 Element Plus 图标名，匹配不到时按 CSS class 处理；名称冲突时可用 `source="css"`。
 
 ### Iconify 图标（ https://icon-sets.iconify.design/ ）
 
@@ -107,15 +105,9 @@ Iconify 图标与普通 `s-icon` 使用相同的 `size`、`color`、`type`、`va
 
 大部分线性、单色图标使用 `currentColor`，可以通过 `color` 或 `type` 改色。`logos:vue` 这类品牌图标自身包含多种颜色，通常不会跟随 `color` 改变。
 
-#### 什么时候需要 source="iconify"
+#### source 的使用场景
 
-默认的 `source="auto"` 已经能识别 `tabler:home` 这类带冒号的名称。只有希望明确限定图标来源，或者自定义名称无法被自动识别时，才需要显式设置：
-
-```vue
-<s-icon icon="tabler:search" source="iconify" />
-```
-
-`source` 的全部可选值为 `auto / element-plus / iconify / svg / url`，默认值为 `auto`。
+`source` 可选 `auto / element-plus / iconify / css / svg / url`，默认 `auto`。常见的 Element Plus 名称、`tabler:home` 等 Iconify 名称和 HTTP(S) 图片地址直接传给 `icon` 即可。需要明确渲染本地图片路径时用 `source="url"`，使用已注册的 SVG 图标时用 `source="svg"`；名称与 Element Plus 图标冲突的 CSS 类可用 `source="css"`。
 
 #### 透传 Iconify 专属属性
 
@@ -226,9 +218,9 @@ icon/cursor
 icon/hoverShadow
 :::
 
-### 在线图片（source 默认值：auto）
+### 图片地址
 
-:::demo `icon` 支持传入 `http://`、`https://` 和 `//` 开头的在线图片地址，`source="auto"` 会优先识别 URL，不会因为地址中包含 `:` 而误判为 Iconify 名称。基础写法：`<s-icon icon="https://api.iconify.design/mdi/home.svg" size="32"></s-icon>`。属性：`source` 可选值 `auto / element-plus / iconify / svg / url`，默认值 `auto`；`attrs` 类型 `object`，默认值 `{}`，用于向当前图标节点透传属性，图片可传 `alt / crossorigin / referrerpolicy`；也可以通过 `source="url"` 显式指定图片来源。
+:::demo `icon` 自动识别 HTTP(S) 图片 URL；本地路径使用 `source="url"`。
 icon/url
 :::
 
