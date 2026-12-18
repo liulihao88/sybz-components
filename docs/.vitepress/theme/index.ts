@@ -4,7 +4,7 @@ import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import locale from 'element-plus/es/locale/lang/zh-cn'
-import { h, reactive, watch } from 'vue'
+import { h, reactive, ref, watch } from 'vue'
 import '/public/css/index.css'
 import './assets/styles/index.css'
 
@@ -17,6 +17,7 @@ import ApiIntro from '../../shared/ApiIntro.vue'
 import ComponentQuickSidebar from '../../shared/ComponentQuickSidebar.vue'
 import DocBasicUsage from '../../shared/DocBasicUsage.vue'
 import RouteHistoryControls from '../../shared/RouteHistoryControls.vue'
+import DocRefreshButton from '../../shared/DocRefreshButton.vue'
 import ScrollPositionRestore from '../../shared/ScrollPositionRestore.vue'
 import OverviewDemo from '../../components/overview/OverviewDemo.vue'
 
@@ -34,15 +35,21 @@ import '../../../packages/styles/utilities.scss'
 // import 'virtual:svg-icons-register'
 import 'virtual:svg-icons-register'
 
+const refreshKey = ref(0)
+
 export default {
   ...DefaultTheme,
   Layout() {
-    return h(DefaultTheme.Layout, null, {
-      'nav-bar-title-before': () => h(Logo),
-      'nav-bar-content-before': () => h(RouteHistoryControls),
-      'nav-bar-content-after': () => h(ThemeSelector),
-      'layout-bottom': () => [h(ComponentQuickSidebar), h(ScrollPositionRestore)],
-    })
+    return h(
+      DefaultTheme.Layout,
+      { key: refreshKey.value },
+      {
+        'nav-bar-title-before': () => h(Logo),
+        'nav-bar-content-before': () => h(RouteHistoryControls),
+        'nav-bar-content-after': () => [h(DocRefreshButton, { onRefresh: () => refreshKey.value++ }), h(ThemeSelector)],
+        'layout-bottom': () => [h(ComponentQuickSidebar), h(ScrollPositionRestore)],
+      },
+    )
   },
   async enhanceApp(ctx) {
     let componentModule
