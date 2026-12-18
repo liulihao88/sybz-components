@@ -3,6 +3,7 @@ import { ref } from 'vue'
 
 const iconProps = ref({
   spin: false,
+  preview: false,
   link: false,
   href: '',
   br: '' as string | number,
@@ -16,24 +17,31 @@ const iconProps = ref({
       :options="[false, true, 1000, 3000]"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>spin</s-tag> <s-tag type='info' mr='2'>旋转</s-tag> <s-text type='primary'>false</s-text> / true / 毫秒数 / 对象"
+      title="spin：<s-text type='primary'>false</s-text> / true / 1000 / 3000（毫秒）"
+    />
+    <s-radio
+      v-model="iconProps.preview"
+      :options="[false, true]"
+      variant="button"
+      size="small"
+      title="preview：<s-text type='primary'>false</s-text> / true"
     />
     <s-radio
       v-model="iconProps.link"
-      type="boolean"
+      :options="[false, true]"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>link</s-tag> <s-tag type='info' mr='2'>链接悬浮色</s-tag> true / <s-text type='primary'>false</s-text>"
+      title="link：<s-text type='primary'>false</s-text> / true"
     />
     <s-radio
       v-model="iconProps.href"
       :options="[
         { label: '无', value: '' },
-        { label: '文档链接', value: 'https://element-plus.org/zh-CN/component/icon.html' },
+        { label: '文档链接', value: 'https://www.baidu.com' },
       ]"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>href</s-tag> <s-tag type='info' mr='2'>点击跳转</s-tag> <s-text type='primary'>''</s-text> / URL"
+      title="href：<s-text type='primary'>无</s-text> / 文档链接"
     />
     <s-radio
       v-model="iconProps.br"
@@ -42,13 +50,6 @@ const iconProps = ref({
       size="small"
       title="br：<s-text type='primary'>无</s-text> / 0 / 8 / 16 / 50%"
     />
-    <s-flex gap="small">
-      <s-icon icon="refresh" :spin="iconProps.spin" />
-      <s-icon icon="delete" :link="iconProps.link" />
-      <s-icon icon="delete" type="primary" :link="iconProps.link" />
-      <s-icon icon="delete" type="danger" :link="iconProps.link" />
-      <s-icon icon="top-right" :href="iconProps.href" target="_blank" :content="iconProps.href ? '打开图标文档' : ''" />
-    </s-flex>
-    <s-icon icon="tabler:trash" type="danger" variant="solid" :br="iconProps.br === '' ? undefined : iconProps.br" />
+    <s-icon icon="tabler:trash" type="danger" variant="solid" size="28" v-bind="iconProps" />
   </s-flex>
 </template>

@@ -630,7 +630,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'SIconProps',
       description:
-        'color 支持语义色与 CSS 颜色；spin 支持布尔值、每圈毫秒数或旋转配置对象；Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；href 和 target 控制链接跳转，link 控制鼠标移入配色；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形；背景圆角使用通用 br 属性。',
+        'color 支持语义色与 CSS 颜色；spin 支持布尔值、每圈毫秒数或旋转配置对象；Iconify 图标查询：https://icon-sets.iconify.design/；s-icon 图标组件，支持 Element Plus、Iconify、CSS class、SVG、在线图片和 Vue 图标组件等图标来源；href 和 target 控制链接跳转，link 控制鼠标移入配色；attrs 透传给当前图标节点，普通未声明属性透传给 tooltip；width / height 控制容器宽高，仅设置一边时保持正方形；背景圆角使用通用 br 属性；preview 点击预览图片或 SVG 图标。',
       // 模板悬浮会展开构造签名而省略 JSDoc，把查询地址直接放进签名。
       hoverConstructorTypeParameters: "<Iconify图标查询 = 'https://icon-sets.iconify.design/'>",
       slots: ['default'],

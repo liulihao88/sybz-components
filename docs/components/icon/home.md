@@ -18,6 +18,8 @@ icon/base
 
 ### other
 
+`preview` 可选 `false / true`，默认 `false`；开启后点击图标可预览。
+
 `br` 默认未设置，可选 `0 / 8 / 16 / 50%`；未设置时使用主题圆角。
 
 ::: other
@@ -279,6 +281,7 @@ icon/theme
 |          `width`           | 容器宽度；仅设置宽度时高度与宽度一致，数字自动补 `px`                     | string / number | 未设置    |
 |          `height`          | 容器高度；仅设置高度时宽度与高度一致，支持 `100%`（父容器需有可解析高度） | string / number | 未设置    |
 |          `cursor`          | 鼠标指针样式，支持任意合法的 CSS `cursor` 值                              | SIconCursor     | `pointer` |
+|         `preview`          | 点击预览图片或 SVG 图标                                                   | boolean         | `false`   |
 |      `hoverAnimation`      | 鼠标移入时是否启用轻微上浮动画                                            | boolean         | `false`   |
 |        `highlight`         | 鼠标移入高亮：默认色图标线条变主题色，语义色图标同色系加深                | boolean         | `false`   |
 |           `link`           | 链接图标的鼠标移入配色，与 s-button link 一致                             | boolean         | `false`   |

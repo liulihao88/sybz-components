@@ -38,6 +38,8 @@ declare const SIcon: {
       cursor?: SIconCursor
       /** 鼠标移入时是否启用轻微上浮动画；默认值：false */
       hoverAnimation?: boolean
+      /** 点击预览图片或 SVG 图标；默认 false */
+      preview?: boolean
       /** 鼠标移入高亮：默认色矢量图标线条变主题主色，语义色图标和图片 / Emoji 同色系加深；默认值：false */
       highlight?: boolean
       /** 链接图标的鼠标移入配色，与 s-button link 一致；默认值：false */

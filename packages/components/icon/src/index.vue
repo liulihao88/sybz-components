@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, useAttrs } from 'vue'
+import { computed, nextTick, ref, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
 import type { ElTooltipProps } from 'element-plus'
 import { Icon as IconifyIcon } from '@iconify/vue'
 import { processWidth } from '@sybz-components/utils'
 import SSvg from '@/components/svg'
+import SImage from '@/components/image'
 import {
   isElementPlusIconName,
   isEmojiIcon,
@@ -39,6 +40,7 @@ interface IconProps {
   h?: string | number | boolean
   cursor?: SIconCursor
   hoverAnimation?: boolean
+  preview?: boolean
   highlight?: boolean
   link?: boolean
   href?: string
@@ -62,6 +64,7 @@ const props = withDefaults(defineProps<IconProps>(), {
   height: undefined,
   cursor: 'pointer',
   hoverAnimation: false,
+  preview: false,
   highlight: false,
   link: false,
   href: '',
@@ -78,6 +81,9 @@ const props = withDefaults(defineProps<IconProps>(), {
 })
 const mergedProps = useGlobalComponentConfig('icon', props)
 const tooltipRawAttrs = useAttrs()
+const contentRef = ref<HTMLElement>()
+const previewImageRef = ref<InstanceType<typeof SImage>>()
+const previewSrc = ref('')
 const { style } = useStyleProps()
 const dimensionStyle = computed<CSSProperties>(() => {
   const { width, height } = mergedProps.value
@@ -103,6 +109,24 @@ function handleClick($event) {
     return
   }
   emits('click', $event)
+  if (mergedProps.value.preview) {
+    $event.preventDefault()
+    showPreview()
+  }
+}
+function showPreview() {
+  if (isRemoteImage.value) previewSrc.value = String(mergedProps.value.icon)
+  else {
+    const svg = contentRef.value?.querySelector('svg')
+    if (!svg) return
+    const copy = svg.cloneNode(true) as SVGElement
+    copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    copy.setAttribute('width', svg.getAttribute('width') || '256')
+    copy.setAttribute('height', svg.getAttribute('height') || '256')
+    copy.style.color = getComputedStyle(svg).color
+    previewSrc.value = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`
+  }
+  nextTick(() => previewImageRef.value?.showPreview())
 }
 const parseColor = computed(() => {
   if (mergedProps.value.disabled) return 'var(--el-disabled-text-color)'
@@ -265,6 +289,14 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
         </template>
       </span>
     </el-tooltip>
+    <s-image
+      v-if="mergedProps.preview && previewSrc"
+      ref="previewImageRef"
+      class="s-icon__preview-source"
+      :src="previewSrc"
+      preview
+      preview-teleported
+    />
   </component>
 </template>
 
@@ -381,6 +413,9 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
 }
 .s-icon__not-allowed {
   cursor: not-allowed;
+}
+.s-icon__preview-source {
+  display: none;
 }
 .s-icon__content {
   display: inline-flex;
