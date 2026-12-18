@@ -184,7 +184,10 @@ function waitForDocumentPreview() {
   })
 }
 async function openInNewTab() {
-  if (resolvedType.value === 'pdf') return
+  if (resolvedType.value === 'pdf') {
+    if (props.src) window.setTimeout(close, 0)
+    return
+  }
   const tab = window.open('', '_blank')
   if (!tab) return
   tab.opener = null
@@ -245,12 +248,14 @@ async function openInNewTab() {
     })
     app.mount(mountPoint)
     tab.addEventListener('pagehide', () => app.unmount(), { once: true })
+    close()
     return
   }
   const copy = preview.cloneNode(true) as HTMLElement
   copy.style.width = '100%'
   copy.style.height = '100vh'
   tab.document.body.replaceChildren(copy)
+  close()
 }
 function onFullscreenEscape(event: KeyboardEvent) {
   if (event.key !== 'Escape' || !visible.value || !fullscreenActive.value) return
