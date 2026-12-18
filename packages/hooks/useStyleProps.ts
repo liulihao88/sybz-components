@@ -36,6 +36,7 @@ export const STYLE_PROP_MAP = {
   // 字体与文本
   fs: 'font-size',
   fw: 'font-weight',
+  bold: 'font-weight',
   lh: 'line-height',
   ta: 'text-align',
   tt: 'text-transform',
@@ -305,7 +306,7 @@ export const resolveStyleProps = (
           ? '100%'
           : value === true && key === 'cursor'
             ? 'pointer'
-            : value === true && key === 'fw'
+            : value === true && (key === 'fw' || key === 'bold')
               ? 'bold'
               : value
     for (const target of targets)
@@ -362,7 +363,8 @@ export const styleProps = Object.fromEntries(
         key === 'h' ||
         key === 'width' ||
         key === 'height' ||
-        key === 'fw'
+        key === 'fw' ||
+        key === 'bold'
           ? [Boolean, String, Number]
           : key === 'cursor'
             ? [Boolean, String]

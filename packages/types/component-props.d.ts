@@ -70,7 +70,9 @@ export interface SybzStyleProps {
   py?: SybzSpacing
   // 字体与文本
   fs?: SybzLength
-  fw?: string | number
+  fw?: string | number | boolean
+  /** fw 的别名；裸写时为 bold */
+  bold?: string | number | boolean
   lh?: string | number
   ta?: string
   tt?: string
