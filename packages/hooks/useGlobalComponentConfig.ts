@@ -1,4 +1,4 @@
-import { computed, getCurrentInstance, inject, unref, type ComputedRef } from 'vue'
+import { computed, getCurrentInstance, inject, onBeforeUpdate, ref, unref, type ComputedRef } from 'vue'
 import { resolveSybzComponentTheme } from '../utils/src/theme'
 import { resolveSizeAliases } from './useSizeAliases'
 
@@ -64,8 +64,23 @@ const useGlobalComponentConfig = <T extends Record<string, any>>(componentKey: s
     {},
   )
   const instance = getCurrentInstance()
+  const revision = ref(0)
+  let previousRawProps = { ...instance?.vnode.props }
+  // attrs 和原始 VNode 属性不保证响应式；显式传入默认值也应重新覆盖全局配置。
+  onBeforeUpdate(() => {
+    const rawProps = instance?.vnode.props ?? {}
+    const keys = Object.keys(rawProps)
+    if (
+      keys.length !== Object.keys(previousRawProps).length ||
+      keys.some((key) => rawProps[key] !== previousRawProps[key])
+    ) {
+      previousRawProps = { ...rawProps }
+      revision.value++
+    }
+  })
 
   return computed(() => {
+    revision.value
     const configured = getComponentConfig(unref(globalConfig), componentKey, props)
     const mergedProps = {
       ...props,

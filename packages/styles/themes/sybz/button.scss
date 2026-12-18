@@ -2,6 +2,8 @@
 
 .s-button--sybz.s-button--sybz {
   --s-theme-primary: var(--s-sybz-primary);
+  --s-theme-primary-rgb: var(--s-sybz-primary-rgb);
+  --s-theme-button-active: var(--s-sybz-button-type-active, var(--s-sybz-primary-active));
   --s-theme-primary-hover: var(--s-sybz-primary-hover);
   --s-theme-primary-active: var(--s-sybz-primary-active);
   --s-theme-text-muted: var(--s-sybz-text-muted);
@@ -11,11 +13,15 @@
   --s-theme-warning: var(--s-sybz-warning);
   --s-theme-danger: var(--s-sybz-danger);
   --s-theme-info: var(--s-sybz-info);
+  --s-theme-success-rgb: var(--s-sybz-success-rgb);
+  --s-theme-warning-rgb: var(--s-sybz-warning-rgb);
+  --s-theme-danger-rgb: var(--s-sybz-danger-rgb);
+  --s-theme-info-rgb: var(--s-sybz-info-rgb);
   @include s-themed-button-transition(0.2s);
 
   &:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(
       .el-button--info
-    ):not(.is-link):not(.is-text) {
+    ):not(.is-link):not(.is-text):not(.is-plain) {
     --el-button-bg-color: transparent;
     --el-button-border-color: var(--s-sybz-primary);
     --el-button-text-color: var(--s-sybz-primary);
@@ -90,7 +96,7 @@
 
   @include s-themed-button-icon-gap(6px);
 
-  &.s-button--sybz-outline {
+  &.s-button--sybz-outline:not(.is-link):not(.is-text):not(.is-plain):not(.s-button--ghost) {
     --el-button-bg-color: transparent;
     --el-button-border-color: var(--s-sybz-primary);
     --el-button-text-color: var(--s-sybz-primary);
@@ -107,7 +113,7 @@
     box-shadow: none;
   }
 
-  &.s-button--sybz-gradient {
+  &.s-button--sybz-gradient:not(.is-link):not(.is-text):not(.is-plain):not(.s-button--ghost) {
     --el-button-bg-color: transparent;
     --el-button-border-color: transparent;
     --el-button-outline-color: transparent;

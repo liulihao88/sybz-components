@@ -10,8 +10,8 @@ const handleClick = () => {
 
 <template>
   <div>
-    <s-switch v-model="timeValue" active-text="防抖" inactive-text="防抖" :active-value="1000" :inactive-value="0" />
-    <s-button :time="timeValue" icon="plus" @click="handleClick">1秒防抖</s-button>
-    <s-button :loading="false" :time="timeValue" @click="handleClick">一秒防抖, 但不显示loading</s-button>
+    <s-switch v-model="timeValue" active-text="节流" inactive-text="节流" :active-value="1000" :inactive-value="0" />
+    <s-button :time="timeValue" icon="plus" @click="handleClick">1秒点击节流</s-button>
+    <s-button :loading="false" :time="timeValue" @click="handleClick">1秒节流，不显示 loading</s-button>
   </div>
 </template>

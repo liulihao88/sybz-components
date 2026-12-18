@@ -5,10 +5,15 @@ const isDark = ref(false)
 </script>
 
 <template>
-  <s-title title="是否使用深色模式" mb="24">
-    <s-radio v-model="isDark" :options="[true, false]" />
-  </s-title>
-  <el-space wrap>
+  <s-radio
+    v-model="isDark"
+    type="boolean"
+    title="dark 仅调整自定义 color 的交互色（默认 false），不切换页面主题"
+    variant="button"
+    size="small"
+    mb
+  />
+  <s-flex wrap gap="small">
     <s-button color="red" :dark="isDark" disabled>red</s-button>
     <s-button color="yellow" :dark="isDark">yellow</s-button>
     <s-button color="blue" :dark="isDark">blue</s-button>
@@ -25,5 +30,5 @@ const isDark = ref(false)
     <s-button color="#626aef" :dark="isDark" disabled link>Disabled Link</s-button>
     <s-button color="#626aef" :dark="isDark" disabled text>Disabled Text</s-button>
     <s-button color="#626aef" :dark="isDark" disabled text bg>Disabled Text BG</s-button>
-  </el-space>
+  </s-flex>
 </template>

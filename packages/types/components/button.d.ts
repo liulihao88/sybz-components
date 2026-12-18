@@ -7,7 +7,7 @@ type ElButtonInstance = InstanceType<typeof ElButton>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/button/home.html | 查看文档}
  *
- * s-button 按钮组件，copy 支持悬停复制，icon 支持 Element Plus 图标组件、图标名称、Iconify 名称和 HTTP 图片，并支持链接、主题、图标位置、round 圆角和 ghost 幽灵按钮；size 默认 default，常规按钮的 mini / small / default / large 高度为 20 / 24 / 32 / 40px，mini 的 padding 为 2px。
+ * s-button 按钮组件，bg 布尔值控制 text 按钮常显背景，字符串兼容背景色简写；color 为自定义按钮色，dark 只调整其交互色，文字色使用 c；plain、text、link 和自定义 color 优先于主题 variant；time 为首次立即触发的点击节流，loading=false 只隐藏节流 loading；copy 支持悬停复制，icon 支持组件、图标名和 HTTP 图片；常规按钮 mini / small / default / large 高度为 20 / 24 / 32 / 40px，默认 default。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Button 的公开属性。
  */
@@ -22,11 +22,11 @@ export type SButtonComponent = {
     $props: {
       /** 悬停显示复制图标；true 复制文字，字符串指定内容，默认 false */
       copy?: boolean | string
-      /** 链接地址，设置后按钮会渲染为可直接打开 URL 的链接 */
+      /** 点击跳转地址；保持 button 渲染，click.prevent 可阻止跳转 */
       href?: string
       /** 链接打开目标 */
       target?: '_blank' | '_parent' | '_self' | '_top'
-      /** 点击后进入 loading 状态的毫秒数，0 表示不启用点击节流 loading */
+      /** 首次点击立即触发，time 毫秒内忽略重复点击；默认 0，loading=false 只隐藏节流 loading */
       time?: number
       /** 按钮提示内容，设置后会用 s-tooltip 包裹按钮 */
       content?: string
@@ -40,6 +40,12 @@ export type SButtonComponent = {
       size?: 'mini' | 'small' | 'default' | 'large'
       /** 是否显示为圆角按钮 */
       round?: boolean
+      /** 文字按钮是否常显背景；字符串兼容背景色简写，默认 false */
+      bg?: boolean | string
+      /** 自定义按钮颜色，自动计算交互色；文字色请使用 c */
+      color?: string
+      /** 配合 color 计算深色交互色，不切换页面主题，默认 false */
+      dark?: boolean
       /** 是否开启 hover 动效 */
       hoverAnimation?: boolean
       /** 幽灵按钮，使背景透明并反转文字和边框颜色 */
@@ -59,6 +65,9 @@ export type SButtonComponent = {
       | 'variant'
       | 'size'
       | 'round'
+      | 'bg'
+      | 'color'
+      | 'dark'
       | 'width'
       | 'w'
       | 'height'
@@ -67,7 +76,7 @@ export type SButtonComponent = {
       | 'ghost'
       | 'iconPlacement'
     > &
-      SybzStyleProps &
+      Omit<SybzStyleProps, 'bg'> &
       SybzDimensionProps<SButtonSelfProps> &
       SybzThemeProps<SButtonSelfProps>
     $emit: ElButtonInstance['$emit']

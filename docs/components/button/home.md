@@ -46,9 +46,9 @@ button/iconPlacement
 button/content
 :::
 
-### 防抖
+### 点击节流（time 默认值：0）
 
-:::demo 展示点击防抖。基础写法：`<s-button :time="timeValue" icon="plus" @click="handleClick">1秒防抖</s-button>`。属性：`time` 类型 `number`，单位毫秒，默认值 `0`。
+:::demo time 为节流间隔，默认 0；首次立即触发，间隔内忽略重复点击，loading=false 仅隐藏节流 loading。
 button/throttle
 :::
 
@@ -66,7 +66,7 @@ button/ghost
 
 ### 自定义颜色（color 默认值：''，dark 默认值：false）
 
-:::demo 展示自定义颜色及深色模式下的颜色适配。基础写法：`<s-button color="#626aef">自定义颜色</s-button>`。属性：`color` 类型 `string`，默认值 `''`；`dark` 可选 `true / false`，默认值 `false`；可与 `plain`、`disabled` 组合使用。
+:::demo color 默认未设置，dark 默认 false；dark 只调整自定义 color 的交互色，可组合 plain、link、text、disabled。
 button/customColor
 :::
 
@@ -76,40 +76,40 @@ button/customColor
 button/theme
 :::
 
-### 属性
-
-其他属性默认继承 `el-button`
-
 :::demo 展示链接按钮。设置 `href` 后点击会打开链接，仍按普通按钮样式渲染。基础写法：`<s-button href="https://element-plus.org" target="_blank">在新窗口打开文档</s-button>`。属性：`href` 类型 `string`，默认值 `''`；`target` 可选 `_blank / _parent / _self / _top`，默认值 `_self`。
 button/href
 
 :::
 
+### 属性
+
 |           属性名           | 说明                                                                                            | 类型                                                            | 默认值    |
 | :------------------------: | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------- |
 |           `copy`           | 悬停显示右上角复制图标；true 复制文字，字符串指定内容                                           | boolean / string                                                | `false`   |
 |         `content`          | tooltip 的提示文字                                                                              | string                                                          | `''`      |
-|           `time`           | 防抖时长                                                                                        | number(毫秒)                                                    | `0`       |
+|           `time`           | 点击节流间隔；首次立即触发，loading=false 仅隐藏节流 loading                                    | number(毫秒)                                                    | `0`       |
 |       `tooltipAttrs`       | s-tooltip 组件的属性                                                                            | Object [去tooltip组件](../tooltip/home)                         | `{}`      |
 | `dangerouslyUseHTMLString` | 是否将 `content` 按 HTML 字符串渲染                                                             | boolean                                                         | `true`    |
 |          `theme`           | 主题样式                                                                                        | `'default' \| 'chenghua' \| 'shijingshan' \| 'sybz' \| 'gulou'` | `default` |
-|         `variant`          | 主题样式变体                                                                                    | `'' \| 'outline' \| 'gradient'`                                 | `default` |
+|         `variant`          | 主题变体；plain、text、link、自定义 color 和 ghost 优先                                         | `'' \| 'outline' \| 'gradient'`                                 | `''`      |
+|            `bg`            | 布尔值控制 text 常显背景；字符串兼容 CSS 背景简写                                               | boolean / string                                                | `false`   |
+|          `color`           | 自定义按钮颜色，自动计算交互色；文字颜色使用 c                                                  | string                                                          | `''`      |
+|           `dark`           | 仅配合 color 调整深色交互色，不切换页面主题                                                     | boolean                                                         | `false`   |
 |           `size`           | 常规按钮的 `mini / small / default / large` 高度为 `20 / 24 / 32 / 40px`；`mini` padding 为 2px | `'mini' \| 'small' \| 'default' \| 'large'`                     | `default` |
 |          `round`           | 是否显示为圆角按钮                                                                              | boolean                                                         | `false`   |
-|          `width`           | 按钮宽度，支持 `processWidth` 写法                                                              | string / number                                                 | `''`      |
-|          `height`          | 按钮高度，支持 `processWidth` 写法                                                              | string / number                                                 | `''`      |
+|        `width / w`         | 按钮宽度；裸写或 true 表示 100%，false 不设置                                                   | string / number / boolean                                       | `''`      |
+|        `height / h`        | 按钮高度；裸写或 true 表示 100%，false 不设置                                                   | string / number / boolean                                       | `''`      |
 |      `hoverAnimation`      | 鼠标移入时上移并轻微放大的动效                                                                  | boolean                                                         | `false`   |
 |          `ghost`           | 幽灵按钮，使背景透明                                                                            | boolean                                                         | `false`   |
 |      `iconPlacement`       | 按钮图标的位置                                                                                  | `'start' \| 'end'`                                              | `start`   |
-
-| `href` | 点击跳转地址；仍按普通按钮样式渲染 | string | `''` |
-| `target` | 链接打开目标 | `'_blank' \| '_parent' \| '_self' \| '_top'` | `_self` |
+|           `href`           | 点击跳转地址；保持 button 渲染，可用 click.prevent 阻止跳转                                     | string                                                          | `''`      |
+|          `target`          | 链接打开目标                                                                                    | `'_blank' \| '_parent' \| '_self' \| '_top'`                    | `_self`   |
 
 ### 事件
 
-| 事件名  | 说明                                         |
-| :-----: | -------------------------------------------- |
-| `click` | 按钮点击事件，设置 `time` 后会按防抖逻辑触发 |
+| 事件名  | 说明                                           |
+| :-----: | ---------------------------------------------- |
+| `click` | 按钮点击事件，设置 `time` 后按点击节流逻辑触发 |
 
 ### 插槽
 

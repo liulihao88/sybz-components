@@ -274,7 +274,11 @@ export interface SBuildTimeProps {
 export interface SButtonSelfProps extends SHtmlStringProps {
   /** 悬停显示复制图标；true 复制文字，字符串指定内容，默认 false */
   copy?: boolean | string
-  /** 点击后进入 loading 状态的毫秒数，0 表示不启用点击节流 loading */
+  /** 点击跳转地址；保持 button 渲染，click.prevent 可阻止跳转 */
+  href?: string
+  /** 链接打开目标 */
+  target?: '_blank' | '_parent' | '_self' | '_top'
+  /** 首次点击立即触发，time 毫秒内忽略重复点击；默认 0，loading=false 只隐藏节流 loading */
   time?: number
   /** 按钮提示内容，设置后会用 s-tooltip 包裹按钮 */
   content?: string
@@ -282,12 +286,18 @@ export interface SButtonSelfProps extends SHtmlStringProps {
   tooltipAttrs?: SybzRecord
   /** 组件主题 */
   theme?: SybzComponentTheme
-  shadow?: 'always' | 'never' | 'hover'
-  hoverAnimation?: boolean
   /** 主题按钮变体 */
   variant?: '' | 'outline' | 'gradient'
-  /** 按钮尺寸；mini 为紧凑尺寸 */
+  /** 按钮尺寸，默认 default；常规按钮高度依次为 20 / 24 / 32 / 40px */
   size?: SybzComponentSize | 'mini'
+  /** 是否显示为圆角按钮；未设置时继承 Element Plus 配置 */
+  round?: boolean
+  /** 文字按钮是否常显背景；字符串兼容背景色简写，默认 false */
+  bg?: boolean | string
+  /** 自定义按钮颜色，自动计算交互色；文字色请使用 c */
+  color?: string
+  /** 配合 color 计算深色交互色，不切换页面主题，默认 false */
+  dark?: boolean
   /** 按钮宽度，数字会按工具方法补单位 */
   width?: string | number | boolean
   w?: string | number | boolean

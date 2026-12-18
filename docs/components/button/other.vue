@@ -9,7 +9,10 @@ const buttonProps = ref({
   circle: false,
   link: false,
   text: false,
-  bg: false,
+  bg: '',
+  color: '',
+  dark: false,
+  loading: false,
   disabled: false,
   copy: false,
 })
@@ -68,10 +71,10 @@ const buttonProps = ref({
     />
     <s-radio
       v-model="buttonProps.bg"
-      type="boolean"
+      :options="['', 'blue', '#e4393c']"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>bg</s-tag> <s-tag type='info' mr='2'>文字按钮带背景</s-tag> true / <s-text type='primary'>false</s-text>"
+      title="<s-tag mr='2'>bg</s-tag> <s-tag type='info' mr='2'>文字按钮带背景</s-tag> blue / <s-text >e4393c</s-text> / <s-text type='primary'>''</s-text>"
     />
     <s-radio
       v-model="buttonProps.disabled"
@@ -85,8 +88,31 @@ const buttonProps = ref({
       type="boolean"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>copy</s-tag> <s-tag type='info' mr='2'>点击复制</s-tag> true / 字符串 / <s-text type='primary'>false</s-text>"
+      title="<s-tag mr='2'>copy</s-tag> <s-tag type='info' mr='2'>悬停显示复制入口</s-tag> true / 字符串 / <s-text type='primary'>false</s-text>"
+    />
+    <s-radio
+      v-model="buttonProps.color"
+      :options="[{ label: '主题默认', value: '' }, '#626aef', '#e76f51']"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>color</s-tag> <s-tag type='info' mr='2'>自定义按钮色</s-tag> <s-text type='primary'>''</s-text> / #626aef / #e76f51"
+    />
+    <s-radio
+      v-model="buttonProps.dark"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>dark</s-tag> <s-tag type='info' mr='2'>调整 color 的交互色</s-tag> true / <s-text type='primary'>false</s-text>"
+    />
+    <s-radio
+      v-model="buttonProps.loading"
+      type="boolean"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>loading</s-tag> <s-tag type='info' mr='2'>加载中禁用点击</s-tag> true / <s-text type='primary'>false</s-text>"
     />
     <s-button v-bind="buttonProps" icon="search">{{ buttonProps.circle ? '' : '按钮' }}</s-button>
+
+    <el-button>halo</el-button>
   </s-flex>
 </template>

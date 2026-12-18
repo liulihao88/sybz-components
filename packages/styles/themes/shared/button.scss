@@ -34,6 +34,8 @@
   --el-button-size: 32px;
   --el-button-font-weight: var(--s-theme-button-font-weight, 500);
   --el-button-border-radius: var(--s-theme-radius, 8px);
+  --s-theme-button-color: var(--s-theme-primary);
+  --s-theme-button-rgb: var(--s-theme-primary-rgb);
   border-radius: var(--s-theme-radius, 8px);
   font-family: var(--s-theme-font-family, inherit);
   transition:
@@ -69,17 +71,41 @@
   &.is-circle {
     width: var(--el-button-size);
     padding: 0;
+    border-radius: 50%;
   }
 
   &.is-round {
     border-radius: var(--el-border-radius-round, 20px);
   }
 
+  @each $type in (success, warning, danger, info) {
+    &.el-button--#{$type} {
+      --s-theme-button-color: var(--s-theme-#{$type});
+      --s-theme-button-rgb: var(--s-theme-#{$type}-rgb);
+    }
+  }
+
+  &.is-plain:not(.is-link):not(.is-text):not(.s-button--ghost) {
+    --el-button-bg-color: rgba(var(--s-theme-button-rgb), 0.08);
+    --el-button-border-color: rgba(var(--s-theme-button-rgb), 0.3);
+    --el-button-text-color: var(--s-theme-button-color);
+    --el-button-hover-bg-color: var(--s-theme-button-color);
+    --el-button-hover-border-color: var(--s-theme-button-color);
+    --el-button-hover-text-color: var(--el-color-white);
+    --el-button-active-bg-color: var(--s-theme-button-active);
+    --el-button-active-border-color: var(--s-theme-button-active);
+    --el-button-active-text-color: var(--el-color-white);
+    --el-button-disabled-bg-color: rgba(var(--s-theme-button-rgb), 0.04);
+    --el-button-disabled-border-color: rgba(var(--s-theme-button-rgb), 0.15);
+    --el-button-disabled-text-color: rgba(var(--s-theme-button-rgb), 0.4);
+    box-shadow: none;
+  }
+
   &.is-link,
   &.is-text {
     --el-button-bg-color: transparent;
     --el-button-border-color: transparent;
-    --el-button-outline-color: transparent;
+    --el-button-outline-color: var(--s-theme-primary);
     --el-button-text-color: var(--s-theme-primary);
     --el-button-hover-bg-color: transparent;
     --el-button-hover-border-color: transparent;
@@ -91,14 +117,15 @@
     --el-button-disabled-bg-color: transparent;
     --el-button-disabled-border-color: transparent;
     --el-button-disabled-text-color: var(--s-theme-text-muted, #9ca3af);
-    height: auto;
-    min-height: auto;
-    padding: 0 8px;
-    border-radius: 0;
-    font-size: 14px;
     font-weight: 400;
-    line-height: 20px;
     box-shadow: none;
+
+    &.is-link {
+      height: auto;
+      min-height: 0;
+      padding: 2px;
+      border-radius: 0;
+    }
 
     &.el-button--success {
       --el-button-hover-link-text-color: var(--s-theme-success-hover, var(--s-theme-success));
@@ -132,12 +159,12 @@
 
 // Keep themed buttons compatible with Element Plus button groups.
 .el-button-group {
-  > .s-button--theme.s-button--theme.s-button--theme:first-child {
+  > .s-button--theme.s-button--theme.s-button--theme:first-child:not(:last-child) {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
 
-  > .s-button--theme.s-button--theme.s-button--theme:last-child {
+  > .s-button--theme.s-button--theme.s-button--theme:last-child:not(:first-child) {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
   }
