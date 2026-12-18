@@ -54,6 +54,17 @@ const mergedProps = useGlobalComponentConfig('tabs', props)
 const { style } = useStyleProps()
 const extraRef = ref<HTMLElement>()
 const extraWidth = ref(0)
+const capsuleReady = ref(false)
+let capsuleFrame = 0
+function scheduleCapsuleTransition() {
+  cancelAnimationFrame(capsuleFrame)
+  capsuleReady.value = false
+  capsuleFrame = requestAnimationFrame(() => {
+    capsuleFrame = requestAnimationFrame(() => {
+      capsuleReady.value = true
+    })
+  })
+}
 const hasExtra = computed(() =>
   Boolean(slots.extra || (mergedProps.value.extra !== undefined && mergedProps.value.extra !== '')),
 )
@@ -71,8 +82,12 @@ function observeExtra() {
   extraObserver.observe(extraRef.value)
 }
 onMounted(observeExtra)
+onMounted(scheduleCapsuleTransition)
 watch(hasExtra, () => nextTick(observeExtra))
-onBeforeUnmount(() => extraObserver?.disconnect())
+onBeforeUnmount(() => {
+  extraObserver?.disconnect()
+  cancelAnimationFrame(capsuleFrame)
+})
 
 const isCapsuleType = computed(() => ['capsule', 'capsule-theme'].includes(mergedProps.value.type as string))
 const isThemeRadiusCapsule = computed(() => mergedProps.value.type === 'capsule-theme')
@@ -84,6 +99,13 @@ const hasActiveTab = computed(
     mergedProps.value.modelValue !== '' &&
     mergedProps.value.modelValue !== undefined &&
     mergedProps.value.modelValue !== null,
+)
+watch(
+  hasActiveTab,
+  (active, previous) => {
+    if (active && !previous) scheduleCapsuleTransition()
+  },
+  { flush: 'sync' },
 )
 
 const forwardedAttrs = computed(() => {
@@ -113,6 +135,7 @@ const tabsValue = computed({
 const boxClass = computed(() => [
   {
     's-tabs-box--capsule': isCapsuleType.value,
+    's-tabs-box--capsule-ready': capsuleReady.value,
     's-tabs-box--capsule-theme': isThemeRadiusCapsule.value,
     's-tabs-box--no-active': isCapsuleType.value && !hasActiveTab.value,
     's-tabs-box--has-width': Boolean(mergedProps.value.width),
@@ -474,6 +497,10 @@ const handleMouseEnter = (tabVal: string) => {
       width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: width, transform;
+  }
+
+  &:not(.s-tabs-box--capsule-ready) :deep(.el-tabs__active-bar) {
+    transition: none;
   }
 
   :deep(.el-tabs__active-bar::before) {
