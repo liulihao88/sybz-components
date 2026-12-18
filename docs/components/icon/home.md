@@ -18,6 +18,8 @@ icon/base
 
 ### other
 
+`br` 可选 `12 / 16 / 50%`，默认圆角由主题决定。
+
 ::: other
 icon/other
 :::
@@ -218,12 +220,6 @@ icon/all
 icon/cursor
 :::
 
-### 背景圆角（borderRadius 默认值：8px）
-
-:::demo 展示 `light / solid` 背景的圆角设置。基础写法：`<s-icon icon="tabler:trash" type="danger" variant="solid" border-radius="12"></s-icon>`。属性：`borderRadius` 类型 `string / number`，默认值 `8px`，数字和数字字符串自动补 `px`，也支持 `rem / em / %` 等 CSS 单位；`variant` 可选值 `plain / light / solid`，默认值 `plain`。成华和石景山主题默认使用各自的常规圆角 token，显式设置 `borderRadius` 时优先。
-icon/borderRadius
-:::
-
 ### 阴影和 Hover 动画（shadow 默认值：never，hoverAnimation 默认值：false）
 
 :::demo 展示图标阴影和鼠标移入上浮动画。基础写法：`<s-icon icon="tabler:trash" shadow="hover" hover-animation></s-icon>`。属性：`shadow` 可选值 `always / never / hover`，默认值 `never`；`hoverAnimation` 可选值 `true / false`，默认值 `false`。两个属性可以单独使用，也可以组合使用；禁用状态下不会触发 Hover 效果。
@@ -290,7 +286,6 @@ icon/theme
 |           `size`           | 内部图案尺寸                                                              | string / number | `16px`    |
 |          `width`           | 容器宽度；仅设置宽度时高度与宽度一致，数字自动补 `px`                     | string / number | 未设置    |
 |          `height`          | 容器高度；仅设置高度时宽度与高度一致，支持 `100%`（父容器需有可解析高度） | string / number | 未设置    |
-|       `borderRadius`       | 背景圆角，数字自动补 `px`，显式设置时覆盖主题圆角                         | string / number | `8px`     |
 |          `cursor`          | 鼠标指针样式，支持任意合法的 CSS `cursor` 值                              | SIconCursor     | `pointer` |
 |      `hoverAnimation`      | 鼠标移入时是否启用轻微上浮动画                                            | boolean         | `false`   |
 |        `highlight`         | 鼠标移入高亮：默认色图标线条变主题色，语义色图标同色系加深                | boolean         | `false`   |

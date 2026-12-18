@@ -37,7 +37,6 @@ interface IconProps {
   w?: string | number | boolean
   height?: string | number | boolean
   h?: string | number | boolean
-  borderRadius?: string | number
   cursor?: SIconCursor
   hoverAnimation?: boolean
   highlight?: boolean
@@ -61,7 +60,6 @@ const props = withDefaults(defineProps<IconProps>(), {
   size: '16px', // 1em, 10px 10, 100%,
   width: undefined,
   height: undefined,
-  borderRadius: '',
   cursor: 'pointer',
   hoverAnimation: false,
   highlight: false,
@@ -219,7 +217,6 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
         color: parseColor,
         ...dimensionStyle,
         cursor: mergedProps.disabled ? 'not-allowed' : mergedProps.cursor,
-        borderRadius: mergedProps.borderRadius ? processWidth(mergedProps.borderRadius, true) : undefined,
         transform: parseRotate ? `rotate(${parseRotate})` : undefined,
       },
       style,

@@ -5,6 +5,7 @@ const iconProps = ref({
   spin: false,
   link: false,
   href: '',
+  br: 12,
 })
 </script>
 
@@ -34,6 +35,13 @@ const iconProps = ref({
       size="small"
       title="<s-tag mr='2'>href</s-tag> <s-tag type='info' mr='2'>点击跳转</s-tag> <s-text type='primary'>''</s-text> / URL"
     />
+    <s-radio
+      v-model="iconProps.br"
+      :options="[12, 16, '50%']"
+      variant="button"
+      size="small"
+      title="br：12 / 16 / 50%，默认由主题决定"
+    />
     <s-flex gap="small">
       <s-icon icon="refresh" :spin="iconProps.spin" />
       <s-icon icon="delete" :link="iconProps.link" />
@@ -41,5 +49,6 @@ const iconProps = ref({
       <s-icon icon="delete" type="danger" :link="iconProps.link" />
       <s-icon icon="top-right" :href="iconProps.href" target="_blank" :content="iconProps.href ? '打开图标文档' : ''" />
     </s-flex>
+    <s-icon icon="tabler:trash" type="danger" variant="solid" :br="iconProps.br" />
   </s-flex>
 </template>
