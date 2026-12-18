@@ -64,9 +64,9 @@ button/slots
 button/ghost
 :::
 
-### 自定义颜色（color 默认值：''，dark 默认值：false）
+### 自定义颜色（color 默认值：''）
 
-:::demo color 默认未设置，dark 默认 false；dark 调整自定义 color 的交互色，可组合 ghost、plain、link、text、disabled。
+:::demo color 默认未设置；自定义颜色可组合 ghost、plain、link、text、disabled。
 button/customColor
 :::
 
@@ -94,7 +94,6 @@ button/href
 |         `variant`          | 主题变体；plain、text、link、自定义 color 和 ghost 优先                                         | `'' \| 'outline' \| 'gradient'`                                 | `''`      |
 |            `bg`            | 布尔值控制 text 常显背景；字符串兼容 CSS 背景简写                                               | boolean / string                                                | `false`   |
 |          `color`           | 自定义按钮颜色，自动计算交互色；文字颜色使用 c                                                  | string                                                          | `''`      |
-|           `dark`           | 仅配合 color 调整深色交互色，不切换页面主题                                                     | boolean                                                         | `false`   |
 |           `size`           | 常规按钮的 `mini / small / default / large` 高度为 `20 / 24 / 32 / 40px`；`mini` padding 为 2px | `'mini' \| 'small' \| 'default' \| 'large'`                     | `default` |
 |          `round`           | 是否显示为圆角按钮                                                                              | boolean                                                         | `false`   |
 |        `width / w`         | 按钮宽度；裸写或 true 表示 100%，false 不设置                                                   | string / number / boolean                                       | `''`      |

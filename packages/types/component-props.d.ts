@@ -296,8 +296,6 @@ export interface SButtonSelfProps extends SHtmlStringProps {
   bg?: boolean | string
   /** 自定义按钮颜色，自动计算交互色；文字色请使用 c */
   color?: string
-  /** 配合 color 计算深色交互色，支持 ghost / plain / text / link；默认 false */
-  dark?: boolean
   /** 按钮宽度，数字会按工具方法补单位 */
   width?: string | number | boolean
   w?: string | number | boolean
@@ -312,7 +310,7 @@ export interface SButtonSelfProps extends SHtmlStringProps {
   iconPlacement?: 'start' | 'end'
 }
 
-export type SButtonProps = SButtonSelfProps & Partial<Omit<ButtonPropsPublic, keyof SButtonSelfProps>>
+export type SButtonProps = SButtonSelfProps & Partial<Omit<ButtonPropsPublic, keyof SButtonSelfProps | 'dark'>>
 
 export type SButtonEmits = {
   click: (evt: MouseEvent) => boolean

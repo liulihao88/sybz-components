@@ -11,7 +11,6 @@ const buttonProps = ref({
   text: false,
   bg: '',
   color: '',
-  dark: false,
   loading: false,
   disabled: false,
   copy: false,
@@ -96,13 +95,6 @@ const buttonProps = ref({
       variant="button"
       size="small"
       title="<s-tag mr='2'>color</s-tag> <s-tag type='info' mr='2'>自定义按钮色</s-tag> <s-text type='primary'>''</s-text> / #626aef / #e76f51"
-    />
-    <s-radio
-      v-model="buttonProps.dark"
-      type="boolean"
-      variant="button"
-      size="small"
-      title="<s-tag mr='2'>dark</s-tag> <s-tag type='info' mr='2'>调整 color 的交互色</s-tag> true / <s-text type='primary'>false</s-text>"
     />
     <s-radio
       v-model="buttonProps.loading"

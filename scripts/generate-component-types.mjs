@@ -259,7 +259,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       exportedComponentTypeName: 'SButtonComponent',
       tagName: 's-button',
       description:
-        's-button 按钮组件，bg 布尔值控制 text 按钮常显背景，字符串兼容背景色简写；color 为自定义按钮色，dark 调整其交互色，支持 ghost、plain、text、link 和禁用态，文字色使用 c；plain、text、link 和自定义 color 优先于主题 variant；time 为首次立即触发的点击节流，loading=false 只隐藏节流 loading；copy 支持悬停复制，icon 支持组件、图标名和 HTTP 图片；常规按钮 mini / small / default / large 高度为 20 / 24 / 32 / 40px，默认 default。',
+        's-button 按钮组件，bg 布尔值控制 text 按钮常显背景，字符串兼容背景色简写；color 为自定义按钮色，自动计算交互色，支持 ghost、plain、text、link 和禁用态，文字色使用 c；plain、text、link 和自定义 color 优先于主题 variant；time 为首次立即触发的点击节流，loading=false 只隐藏节流 loading；copy 支持悬停复制，icon 支持组件、图标名和 HTTP 图片；常规按钮 mini / small / default / large 高度为 20 / 24 / 32 / 40px，默认 default。',
       publicPropsTypeName: 'SButtonPublicProps',
       useDefaultExportForGlobal: true,
       explicitComponentType: 'button',
@@ -268,6 +268,7 @@ const TYPED_COMPONENT_PROPS = new Map([
         sourcePath: resolve(rootDir, 'packages/components/button/src/type.ts'),
         interfaceName: 'SButtonSelfProps',
         excludeStylePropKeys: ['bg'],
+        excludedInheritedPropKeys: ['dark'],
       },
     },
   ],
@@ -1395,6 +1396,9 @@ const getExpandedPropsLines = ({ hoverProps, inheritedProps }) => {
     extraOmitKeys.forEach((key) => {
       lines.push(`  | ${key}`)
     })
+    hoverProps.excludedInheritedPropKeys?.forEach((key) => {
+      lines.push(`  | '${key}'`)
+    })
     lines.push('>')
   })
 
@@ -1584,7 +1588,11 @@ const pushPublicPropsTypeLines = (wrapperLines, typedComponent, inheritedProps) 
   const selfPropsType = typedComponent.hoverProps.interfaceName
   wrapperLines.push(`export type ${typedComponent.publicPropsTypeName} = ${selfPropsType} &`)
   inheritedProps.forEach(({ type, extraOmitKeys = [] }, index) => {
-    const omitKeys = [`keyof ${selfPropsType}`, ...extraOmitKeys].join(' | ')
+    const omitKeys = [
+      `keyof ${selfPropsType}`,
+      ...extraOmitKeys,
+      ...(typedComponent.hoverProps.excludedInheritedPropKeys ?? []).map((key) => `'${key}'`),
+    ].join(' | ')
     const suffix = index === inheritedProps.length - 1 ? '' : ' &'
     wrapperLines.push(`  Omit<${type}, ${omitKeys}>${suffix}`)
   })

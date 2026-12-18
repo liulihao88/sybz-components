@@ -58,8 +58,6 @@ interface SButtonSelfProps {
   bg?: boolean | string
   /** 自定义按钮颜色，自动计算交互色；文字色请使用 c */
   color?: string
-  /** 配合 color 计算深色交互色，支持 ghost / plain / text / link；默认 false */
-  dark?: boolean
   width?: string | number | boolean
   w?: string | number | boolean
   height?: string | number | boolean
@@ -82,7 +80,6 @@ const props = withDefaults(defineProps<SButtonSelfProps>(), {
   round: undefined,
   bg: false,
   color: '',
-  dark: false,
   width: '',
   height: '',
   hoverAnimation: false,
@@ -123,11 +120,13 @@ const buttonAttrs = computed<Record<string, any>>(() => {
   const normalizedAttrs = {
     ...Object.fromEntries(
       Object.keys(elementButtonProps)
+        .filter((key) => key !== 'dark')
         .filter((key) => key in mergedProps.value)
         .map((key) => [key, mergedProps.value[key]]),
     ),
     ...attrs,
   }
+  delete normalizedAttrs.dark
   const isMini = mergedProps.value.size === 'mini'
   if (callerScopeId) normalizedAttrs[callerScopeId] = ''
   if (ownScopeId) normalizedAttrs[ownScopeId] = ''
