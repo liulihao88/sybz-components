@@ -92,7 +92,7 @@ button/href
 | `dangerouslyUseHTMLString` | 是否将 `content` 按 HTML 字符串渲染                                                             | boolean                                                         | `true`    |
 |          `theme`           | 主题样式                                                                                        | `'default' \| 'chenghua' \| 'shijingshan' \| 'sybz' \| 'gulou'` | `default` |
 |         `variant`          | 主题变体；plain、text、link、自定义 color 和 ghost 优先                                         | `'' \| 'outline' \| 'gradient'`                                 | `''`      |
-|            `bg`            | 布尔值控制 text 常显背景；字符串兼容 CSS 背景简写                                               | boolean / string                                                | `false`   |
+|            `bg`            | 是否让文字按钮常显背景                                                                          | boolean                                                         | `false`   |
 |          `color`           | 自定义按钮颜色，自动计算交互色；文字颜色使用 c                                                  | string                                                          | `''`      |
 |           `size`           | 常规按钮的 `mini / small / default / large` 高度为 `20 / 24 / 32 / 40px`；`mini` padding 为 2px | `'mini' \| 'small' \| 'default' \| 'large'`                     | `default` |
 |          `round`           | 是否显示为圆角按钮                                                                              | boolean                                                         | `false`   |

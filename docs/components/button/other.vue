@@ -9,7 +9,7 @@ const buttonProps = ref({
   circle: false,
   link: false,
   text: false,
-  bg: '',
+  bg: false,
   color: '',
   loading: false,
   disabled: false,
@@ -70,10 +70,10 @@ const buttonProps = ref({
     />
     <s-radio
       v-model="buttonProps.bg"
-      :options="['', 'blue', '#e4393c']"
+      type="boolean"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>bg</s-tag> <s-tag type='info' mr='2'>文字按钮带背景</s-tag> blue / <s-text >e4393c</s-text> / <s-text type='primary'>''</s-text>"
+      title="<s-tag mr='2'>bg</s-tag> <s-tag type='info' mr='2'>text=true 时常显背景</s-tag> true / <s-text type='primary'>false</s-text>"
     />
     <s-radio
       v-model="buttonProps.disabled"

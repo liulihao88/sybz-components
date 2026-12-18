@@ -292,8 +292,8 @@ export interface SButtonSelfProps extends SHtmlStringProps {
   size?: SybzComponentSize | 'mini'
   /** 是否显示为圆角按钮；未设置时继承 Element Plus 配置 */
   round?: boolean
-  /** 文字按钮是否常显背景；字符串兼容背景色简写，默认 false */
-  bg?: boolean | string
+  /** 文字按钮是否常显背景，默认 false */
+  bg?: boolean
   /** 自定义按钮颜色，自动计算交互色；文字色请使用 c */
   color?: string
   /** 按钮宽度，数字会按工具方法补单位 */

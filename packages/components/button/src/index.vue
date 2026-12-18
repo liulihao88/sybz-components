@@ -54,8 +54,8 @@ interface SButtonSelfProps {
   /** 按钮尺寸，默认 default；常规按钮高度依次为 20 / 24 / 32 / 40px */
   size?: 'mini' | 'small' | 'default' | 'large'
   round?: boolean
-  /** 文字按钮是否常显背景；字符串兼容背景色简写，默认 false */
-  bg?: boolean | string
+  /** 文字按钮是否常显背景，默认 false */
+  bg?: boolean
   /** 自定义按钮颜色，自动计算交互色；文字色请使用 c */
   color?: string
   width?: string | number | boolean
@@ -149,7 +149,7 @@ const buttonAttrs = computed<Record<string, any>>(() => {
     loading: normalizedAttrs.loading ?? loading.value,
     size: isMini ? 'small' : mergedProps.value.size || undefined,
     round: mergedProps.value.round,
-    bg: mergedProps.value.bg === true,
+    bg: mergedProps.value.bg,
     // 默认仍渲染成普通 button，href 只负责点击跳转。
     role: normalizedAttrs.role ?? (mergedProps.value.href ? 'link' : undefined),
     style: [
@@ -158,7 +158,6 @@ const buttonAttrs = computed<Record<string, any>>(() => {
         height: buttonHeight,
         minHeight: buttonHeight,
         '--el-button-size': buttonHeight || undefined,
-        background: typeof mergedProps.value.bg === 'string' ? mergedProps.value.bg : undefined,
         '--s-button-focus-color': mergedProps.value.color || undefined,
         ...(mergedProps.value.ghost &&
         mergedProps.value.color &&
