@@ -4,7 +4,7 @@
 
 ## 使用说明
 
-`s-preview` 支持 TXT、CSV、TSV、Markdown、PDF、Word 和 Excel 预览。弹窗模式的“全屏显示”按钮切换全屏，右侧小图标在新标签页显示当前预览；Markdown 在新标签页挂载可交互预览，PDF 直接打开原始文件地址。
+`s-preview` 支持 TXT、CSV、TSV、Markdown、PDF、Word 和 Excel 预览。Markdown 弹窗及新标签页默认隐藏原始代码，可用工具栏切换。弹窗模式的“全屏显示”按钮切换全屏，右侧小图标在新标签页显示当前预览；PDF 直接打开原始文件地址。
 
 ### 基础用法（mode 默认 inline，download 默认 true）
 

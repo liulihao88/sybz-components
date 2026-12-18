@@ -6,6 +6,7 @@ import useSizeAliases from '@/hooks/useSizeAliases'
 import SDialog from '@/components/dialog/src/index.vue'
 import SDocumentPreview from '@/components/documentPreview/src/index.vue'
 import SMarkdown from '@/components/markdown/src/index.vue'
+import type { MarkdownExposed } from '@/components/markdown/src/types'
 import type { PreviewProps, PreviewType } from './types'
 
 const props = withDefaults(defineProps<PreviewProps>(), {
@@ -27,6 +28,8 @@ const error = ref('')
 const content = ref('')
 const contentType = ref('')
 const dialogPreviewRef = ref<HTMLElement>()
+const dialogMarkdownRef = ref<MarkdownExposed>()
+watch(dialogMarkdownRef, (markdown) => markdown?.togglePreviewOnly(true), { flush: 'post' })
 let controller: AbortController | undefined
 const textLimit = 2 * 1024 * 1024
 const tableRowLimit = 1000
@@ -225,15 +228,20 @@ async function openInNewTab() {
       }
     }
     const app = createApp({
-      render: () =>
-        h(SMarkdown, {
-          source: content.value,
-          editable: true,
-          disabled: true,
-          allowHtml: false,
-          height: '100vh',
-          breaks: true,
-        }),
+      setup() {
+        const markdownRef = ref<MarkdownExposed>()
+        onMounted(() => markdownRef.value?.togglePreviewOnly(true))
+        return () =>
+          h(SMarkdown, {
+            ref: markdownRef,
+            source: content.value,
+            editable: true,
+            disabled: true,
+            allowHtml: false,
+            height: '100vh',
+            breaks: true,
+          })
+      },
     })
     app.mount(mountPoint)
     tab.addEventListener('pagehide', () => app.unmount(), { once: true })
@@ -348,6 +356,7 @@ onBeforeUnmount(() => {
         </div>
         <s-markdown
           v-else-if="resolvedType === 'md'"
+          ref="dialogMarkdownRef"
           class="s-preview__markdown"
           :source="content"
           :editable="true"
