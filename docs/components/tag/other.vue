@@ -4,6 +4,7 @@ import { ref } from 'vue'
 const tagProps = ref({
   type: '',
   effect: 'light',
+  size: 'default',
   tooltipAttrs: {
     placement: 'top',
     showAfter: 0,
@@ -26,6 +27,13 @@ const tagProps = ref({
       variant="button"
       size="small"
       title="<s-tag mr='2'>effect</s-tag> <s-tag type='info' mr='2'>标签主题</s-tag> <s-text type='primary'>light</s-text> / dark / plain"
+    />
+    <s-radio
+      v-model="tagProps.size"
+      :options="['mini', 'small', 'default', 'large']"
+      variant="button"
+      size="small"
+      title="<s-tag mr='2'>size</s-tag> <s-tag type='info' mr='2'>标签尺寸</s-tag> mini / small / <s-text type='primary'>default</s-text> / large"
     />
     <s-radio
       v-model="tagProps.tooltipAttrs.placement"

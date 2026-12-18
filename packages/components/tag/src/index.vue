@@ -22,7 +22,8 @@ interface TagProps extends SCommonProps {
   other?: TagType
   type?: TagType
   theme?: SybzComponentTheme
-  size?: SybzComponentSize
+  /** 标签尺寸，mini 为 16px 高的紧凑标签，默认 default */
+  size?: SybzComponentSize | 'mini'
   config?: Record<string, any>
   /** 透传给内部 s-tooltip 的属性，优先于溢出提示默认配置 */
   tooltipAttrs?: STooltipProps & Record<string, any>
@@ -144,6 +145,7 @@ const parseType = computed(() => {
 
 const tagClass = computed(() => ({
   's-tag': true,
+  's-tag--mini': mergedProps.value.size === 'mini',
   's-tag--chenghua': mergedProps.value.theme === 'chenghua',
   's-tag--shijingshan': mergedProps.value.theme === 'shijingshan',
   's-tag--sybz': mergedProps.value.theme === 'sybz',
@@ -179,7 +181,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   <el-tag
     v-bind="$attrs"
     :type="parseType"
-    :size="mergedProps.size || undefined"
+    :size="mergedProps.size === 'mini' ? 'small' : mergedProps.size || undefined"
     :class="[tagClass, commonClass]"
     :style="[commonStyle, style]"
   >
@@ -207,6 +209,23 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   // 用周围字号计算行内偏移，让不同字号和 height: 100% 下上下间距一致
   font-size: inherit;
   vertical-align: max(0px, calc(0.5em - 7px));
+}
+
+.s-tag.s-tag--mini {
+  --el-tag-font-size: 11px;
+  --el-icon-size: 10px;
+
+  height: 16px;
+  padding: 0 2px;
+  font-size: 11px;
+}
+
+.s-tag.s-tag--mini.is-closable {
+  padding-right: 2px;
+}
+
+.s-tag.s-tag--mini :deep(.el-tag__close) {
+  margin-left: 2px;
 }
 
 .s-tag :deep(.el-tag__content) {

@@ -1448,7 +1448,8 @@ export interface STagSelfProps extends SCommonProps {
   other?: string
   type?: TagPropsPublic['type']
   theme?: SybzComponentTheme
-  size?: SybzComponentSize
+  /** 标签尺寸，mini 为 16px 高的紧凑标签，默认 default */
+  size?: SybzComponentSize | 'mini'
   config?: SybzRecord
   /** 透传给内部 s-tooltip 的属性，优先于溢出提示默认配置 */
   tooltipAttrs?: STooltipProps & SybzRecord

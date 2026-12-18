@@ -79,7 +79,7 @@ tag/commonProps
 |     `value`      | 当前值；未传默认插槽时会作为标签内容或映射源                   | string / number                                       | -         |
 |      `type`      | 直接指定标签类型                                               | `primary` / `success` / `info` / `warning` / `danger` | -         |
 |     `theme`      | 标签主题，支持 `default` / `chenghua` / `shijingshan` / `sybz` | `default` / `chenghua` / `shijingshan` / `sybz`       | `default` |
-|      `size`      | 标签尺寸                                                       | `''` / `large` / `default` / `small`                  | `''`      |
+|      `size`      | 标签尺寸；mini 高度为 16px                                     | `mini` / `small` / `default` / `large`                | `default` |
 |    `options`     | 映射数据源，支持“平铺数组 + config”和“分组映射数组”两种写法    | array                                                 | `[]`      |
 |     `config`     | 平铺数组模式下的字段映射配置                                   | `{ label?: string, value?: string }`                  | `{}`      |
 |    `primary`     | 匹配为主色标签的规则                                           | boolean / string / number / array                     | -         |
@@ -98,13 +98,12 @@ tag/commonProps
 
 ### 常用透传属性
 
-|   属性名   | 说明             | 类型                          | 默认值    |
-| :--------: | ---------------- | ----------------------------- | --------- |
-|  `effect`  | 标签主题         | `dark` / `light` / `plain`    | `light`   |
-|   `size`   | 标签尺寸         | `large` / `default` / `small` | `default` |
-| `closable` | 是否显示关闭按钮 | boolean                       | `false`   |
-|  `round`   | 是否使用圆角样式 | boolean                       | `false`   |
-|   `hit`    | 是否有描边效果   | boolean                       | `false`   |
+|   属性名   | 说明             | 类型                       | 默认值  |
+| :--------: | ---------------- | -------------------------- | ------- |
+|  `effect`  | 标签主题         | `dark` / `light` / `plain` | `light` |
+| `closable` | 是否显示关闭按钮 | boolean                    | `false` |
+|  `round`   | 是否使用圆角样式 | boolean                    | `false` |
+|   `hit`    | 是否有描边效果   | boolean                    | `false` |
 
 ### 事件
 

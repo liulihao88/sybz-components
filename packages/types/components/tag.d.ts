@@ -15,7 +15,7 @@ type ElTagInstance = InstanceType<typeof ElTag>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/tag/home.html | 查看文档}
  *
- * s-tag 标签组件，支持状态映射、主题、尺寸，并在文本溢出时自动省略和显示完整提示；tooltipAttrs 可透传并覆盖内部 s-tooltip 属性。
+ * s-tag 标签组件，支持状态映射、主题和 mini / small / default / large 尺寸，mini 高度为 16px；文本溢出时自动省略并显示完整提示；tooltipAttrs 可透传并覆盖内部 s-tooltip 属性。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Tag 的公开属性。
  */
@@ -40,7 +40,8 @@ export type STagComponent = {
       info?: string | number | boolean | any[]
       other?: string
       type?: TagPropsPublic['type']
-      size?: SybzComponentSize
+      /** 标签尺寸，mini 为 16px 高的紧凑标签，默认 default */
+      size?: SybzComponentSize | 'mini'
       config?: SybzRecord
       /** 透传给内部 s-tooltip 的属性，优先于溢出提示默认配置 */
       tooltipAttrs?: STooltipProps & SybzRecord
