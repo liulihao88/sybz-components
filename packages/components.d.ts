@@ -393,13 +393,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/preview/home.html | 查看文档}
      *
-     * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；Markdown 弹窗和新标签页默认启用编辑器的仅预览视图，工具栏仍可切换原始代码；在新标签页打开文件后关闭原弹窗，并转发额外属性给 s-dialog。默认插件在首次渲染时加载此组件。
+     * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；Markdown 弹窗和新标签页默认启用编辑器的仅预览视图，工具栏仍可切换原始代码；弹窗标题栏使用统一图标操作并提供悬停提示；打开新标签页时立即关闭原弹窗，并转发额外属性给 s-dialog。默认插件在首次渲染时加载此组件。
      */
     SPreview: (typeof import('./types/components/preview'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/preview/home.html | 查看文档}
      *
-     * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；Markdown 弹窗和新标签页默认启用编辑器的仅预览视图，工具栏仍可切换原始代码；在新标签页打开文件后关闭原弹窗，并转发额外属性给 s-dialog。默认插件在首次渲染时加载此组件。
+     * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；Markdown 弹窗和新标签页默认启用编辑器的仅预览视图，工具栏仍可切换原始代码；弹窗标题栏使用统一图标操作并提供悬停提示；打开新标签页时立即关闭原弹窗，并转发额外属性给 s-dialog。默认插件在首次渲染时加载此组件。
      */
     's-preview': (typeof import('./types/components/preview'))['default']
     /**
