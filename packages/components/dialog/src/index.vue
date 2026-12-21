@@ -80,7 +80,7 @@
               aria-label="恢复弹框"
               @click="restoreDialog"
             >
-              <SIcon icon="CopyDocument" :size="dialogIconSize" color="inherit" />
+              <SIcon icon="mdi:fullscreen" :size="dialogIconSize + 6" color="inherit" />
             </button>
             <template v-else>
               <button
@@ -99,7 +99,11 @@
                 :aria-label="isFullscreen ? '还原窗口' : '全屏'"
                 @click="fullscreenOverride = !isFullscreen"
               >
-                <SIcon :icon="isFullscreen ? 'CopyDocument' : 'FullScreen'" :size="dialogIconSize" color="inherit" />
+                <SIcon
+                  :icon="isFullscreen ? 'mdi:fullscreen-exit' : 'mdi:fullscreen'"
+                  :size="dialogIconSize + 6"
+                  color="inherit"
+                />
               </button>
             </template>
           </div>
