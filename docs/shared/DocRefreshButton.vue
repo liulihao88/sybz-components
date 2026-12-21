@@ -1,28 +1,23 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount } from 'vue'
-import { $toast } from '@sybz-components/utils'
+import { getCurrentInstance, onMounted, onBeforeUnmount } from 'vue'
 
 const emit = defineEmits<{ refresh: [] }>()
+const toast = getCurrentInstance()!.appContext.config.globalProperties.$toast
 
 function refresh() {
   emit('refresh')
-  $toast('已刷新')
+  toast('已刷新')
 }
 
 function onKeydown(event: KeyboardEvent) {
   if (!event.metaKey || event.key !== 'Enter' || event.repeat) return
-  const target = event.target
-  if (
-    target instanceof HTMLElement &&
-    (target.isContentEditable || target.closest('input, textarea, select, [contenteditable]'))
-  )
-    return
   event.preventDefault()
+  event.stopPropagation()
   refresh()
 }
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
+onMounted(() => window.addEventListener('keydown', onKeydown, true))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown, true))
 </script>
 
 <template>

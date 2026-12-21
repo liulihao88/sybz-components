@@ -33,6 +33,9 @@ declare global {
 }
 
 declare module 'vue' {
+  interface ComponentCustomProperties {
+    $toast: typeof import('@sybz-components/utils').$toast
+  }
   export interface GlobalComponents {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/backtop/home.html | 查看文档}

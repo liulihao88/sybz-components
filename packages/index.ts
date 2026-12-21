@@ -14,6 +14,7 @@ export { addIcon as addIconifyIcon, addCollection as addIconifyCollection } from
 export type { IconifyIcon } from '@iconify/vue'
 import { GLOBAL_COMPONENT_COMMON_PROPS_KEY, GLOBAL_COMPONENT_CONFIG_KEY } from './hooks/useGlobalComponentConfig'
 import { stylePropsMixin } from './hooks/useStyleProps'
+import { $toast } from '@sybz-components/utils'
 import { applySybzThemeColors } from './theme.ts'
 
 export { resetSybzThemeColors, setSybzThemeColors } from './theme.ts'
@@ -161,6 +162,7 @@ const resolveGlobalComponentConfig = (options: SybzComponentsInstallOptions = {}
 }
 
 const install = (app: App, options: SybzComponentsInstallOptions = {}) => {
+  app.config.globalProperties.$toast = $toast
   applySybzThemeColors(options.theme, options.themeColors)
   const componentDefaults = reactive(resolveGlobalComponentConfig(options))
 

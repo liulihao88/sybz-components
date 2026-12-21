@@ -20,6 +20,8 @@ utils/$toast/other
 
 `$toast` 用于触发 Element Plus 的全局消息提示，适合保存成功、接口失败、普通反馈等场景。它在 `ElMessage` 的基础上增加了类型简写、默认样式和可选的关闭全部旧消息能力。鼠标停在右上角关闭区域时，才会出现不占布局空间的圆形关闭按钮。
 
+安装组件库后，Vue 模板和 Options API 的 `this.$toast` 可直接调用；`<script setup>` 中仍需从 `@sybz-components/utils` 导入，或通过组件实例的 `appContext.config.globalProperties.$toast` 获取。
+
 应用入口可通过 `configureUtils({ theme: 'shijingshan' })` 设置全局默认主题。单次调用的 `theme` 会覆盖全局配置。
 
 已在 Vue 应用中全局注册的组件可以直接写进字符串：

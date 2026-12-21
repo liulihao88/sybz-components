@@ -1849,6 +1849,9 @@ const buildComponentDeclarationLines = (componentEntries, { declarationDir, incl
   }
 
   lines.push("declare module 'vue' {")
+  lines.push('  interface ComponentCustomProperties {')
+  lines.push("    $toast: typeof import('@sybz-components/utils').$toast")
+  lines.push('  }')
   lines.push('  export interface GlobalComponents {')
   componentEntries.forEach(({ componentName, componentPath, tagName, wrapperFilePath, docsUrl }) => {
     const typedComponent = TYPED_COMPONENT_PROPS.get(componentName)
