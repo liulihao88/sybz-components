@@ -91,7 +91,7 @@ const dialogProps = ref({
         type="boolean"
         variant="button"
         size="small"
-        title="<s-tag mr='2'>headerActions</s-tag> <s-tag type='info' mr='2'>最小化与全屏菜单</s-tag> true / <s-text type='primary'>false</s-text>"
+        title="<s-tag mr='2'>headerActions</s-tag> <s-tag type='info' mr='2'>关闭按钮左侧平铺最小化与全屏</s-tag> true / <s-text type='primary'>false</s-text>"
       />
     </s-flex>
   </s-dialog>

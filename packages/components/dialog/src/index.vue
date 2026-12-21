@@ -82,17 +82,26 @@
             >
               <SIcon icon="CopyDocument" :size="dialogIconSize" color="inherit" />
             </button>
-            <ElDropdown v-else trigger="click" @command="handleWindowCommand">
-              <button type="button" class="s-dialog__window-button" title="更多操作" aria-label="弹框更多操作">
-                <SIcon icon="MoreFilled" :size="dialogIconSize" color="inherit" />
+            <template v-else>
+              <button
+                type="button"
+                class="s-dialog__window-button"
+                title="最小化"
+                aria-label="最小化弹框"
+                @click="minimizeDialog"
+              >
+                <SIcon icon="Minus" :size="dialogIconSize" color="inherit" />
               </button>
-              <template #dropdown>
-                <ElDropdownMenu>
-                  <ElDropdownItem command="minimize">最小化</ElDropdownItem>
-                  <ElDropdownItem command="fullscreen">{{ isFullscreen ? '还原窗口' : '全屏' }}</ElDropdownItem>
-                </ElDropdownMenu>
-              </template>
-            </ElDropdown>
+              <button
+                type="button"
+                class="s-dialog__window-button"
+                :title="isFullscreen ? '还原窗口' : '全屏'"
+                :aria-label="isFullscreen ? '还原窗口' : '全屏'"
+                @click="fullscreenOverride = !isFullscreen"
+              >
+                <SIcon :icon="isFullscreen ? 'CopyDocument' : 'FullScreen'" :size="dialogIconSize" color="inherit" />
+              </button>
+            </template>
           </div>
         </div>
       </template>
@@ -148,7 +157,6 @@ import { getType, processWidth } from '@sybz-components/utils'
 import { resolveConfirmSemantic } from '@/utils/src/confirmSemantic'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
-import { ElDropdown, ElDropdownMenu, ElDropdownItem } from 'element-plus'
 import SIcon from '@/components/icon/src/index.vue'
 import SButton from '@/components/button/src/index.vue'
 import STag from '@/components/tag/src/index.vue'
@@ -189,7 +197,7 @@ function handleHeaderTextMouseDown(event: MouseEvent) {
   }
 }
 interface DialogProps {
-  /** 标题栏更多操作：最小化 / 全屏；默认 false，仅 dialog 模式 */
+  /** 关闭按钮左侧平铺最小化 / 全屏操作；默认 false，仅 dialog 模式 */
   headerActions?: boolean
   /** 标题区域解析 HTML 和已注册组件标签，默认 true */
   dangerouslyUseHTMLString?: boolean
@@ -368,7 +376,7 @@ function minimizeDialog() {
   savedScroll = Array.from(panel.querySelectorAll<HTMLElement>('.el-dialog__body, .el-dialog__body *'))
     .filter((element) => element.scrollTop !== 0 || element.scrollLeft !== 0)
     .map((element) => ({ element, top: element.scrollTop, left: element.scrollLeft }))
-  // 最小化后收成紧凑的悬浮条，停在原窗口右上角（更多操作/最小化按钮附近），
+  // 最小化后收成紧凑的悬浮条，停在原窗口右上角（最小化按钮附近），
   // 这样恢复按钮仍在鼠标附近，不会跑到窗口另一侧。
   const width = Math.min(240, rect.width, window.innerWidth - 32)
   const maxLeft = Math.max(0, window.innerWidth - width - 16)
@@ -398,10 +406,6 @@ function restoreDialog() {
     savedScroll = []
     headerRef.value?.querySelector<HTMLButtonElement>('.s-dialog__window-button')?.focus()
   })
-}
-function handleWindowCommand(command: string) {
-  if (command === 'minimize') minimizeDialog()
-  else if (command === 'fullscreen') fullscreenOverride.value = !isFullscreen.value
 }
 function resetHeaderState() {
   stopMinimizedDrag?.()
@@ -1212,14 +1216,16 @@ onBeforeUnmount(() => {
 
 .s-dialog__panel.s-dialog--window-actions {
   --s-dialog-header-right-padding: calc(
-    var(--s-dialog-close-button-size, 45px) + 2 * var(--s-dialog-close-inset, 4px) +
-      var(--s-dialog-window-button-size, 40px) + 4px
+    var(--s-dialog-close-button-size, 45px) + 2 * var(--s-dialog-window-button-size, 40px) + 2 *
+      var(--s-dialog-close-inset, 4px) + 8px
   );
 }
 .s-dialog__panel > .el-dialog__header {
   position: relative;
 }
 .s-dialog__window-actions {
+  display: flex;
+  gap: 4px;
   position: absolute;
   top: calc(
     var(--s-dialog-close-inset, 4px) +

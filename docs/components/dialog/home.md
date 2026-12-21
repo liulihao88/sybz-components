@@ -119,7 +119,7 @@ dialog/height
 
 |          属性名          | 说明                                                                                                                   | 类型                                          | 默认值    |
 | :----------------------: | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | --------- |
-|      headerActions       | 关闭按钮左侧显示更多菜单：最小化 / 全屏；最小化保留遮罩和内容状态，仅 dialog 模式                                      | boolean                                       | false     |
+|      headerActions       | 关闭按钮左侧平铺最小化 / 全屏按钮；最小化保留遮罩和内容状态，仅 dialog 模式                                            | boolean                                       | false     |
 | dangerouslyUseHTMLString | title、append、subTitle 统一解析 HTML 和已注册组件标签；false 显示纯文本                                               | boolean                                       | true      |
 |          title           | 顶部title                                                                                                              | string                                        | 提示      |
 |         subTitle         | 顶部二级标题，显示在 title 下方，支持白名单 HTML 与已注册组件标签                                                      | string                                        | ''        |
