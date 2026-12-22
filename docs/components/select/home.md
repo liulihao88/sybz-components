@@ -116,9 +116,9 @@ select/multipleTableSelect
 select/inlineOptions
 :::
 
-### 快速切换按钮（showQuick 默认值：true）
+### 快速切换按钮（showQuick 默认值：true，移动端默认 false）
 
-`showQuick` 可选 `true / false`，默认 `true`，空选项时也显示上下按钮。未选中值时，向上按钮从最后一个可选项开始，向下按钮从第一个开始；循环切换并跳过禁用项。
+`showQuick` 可选 `true / false`，默认 `true`，移动端未指定时默认 `false`，空选项时也显示上下按钮。未选中值时，向上按钮从最后一个可选项开始，向下按钮从第一个开始；循环切换并跳过禁用项。
 
 :::demo 按钮显示与选项数量无关；没有可切换选项时，点击按钮不会改变当前值。
 select/quick
@@ -159,7 +159,7 @@ select/top-title
 |         `loading`          | 在选择框显示加载图标，下拉层显示加载提示，并禁用右侧快速选择按钮                  | boolean                              | `false`                 |
 |         `showAll`          | 多选时是否显示全选/反选                                                           | boolean                              | `true`                  |
 |        `showPrefix`        | 是否显示前缀数量信息                                                              | boolean                              | `false`                 |
-|        `showQuick`         | 是否显示上下快速切换按钮，仅由 showQuick 控制，空选项时仍显示                     | boolean                              | `true`                  |
+|        `showQuick`         | 是否显示上下快速切换按钮，仅由 showQuick 控制，空选项时仍显示；移动端默认 false   | boolean                              | `true`                  |
 |           `size`           | 选择器尺寸，支持 `small` / `default` / `large`                                    | string                               | `''`                    |
 |          `theme`           | 选择器主题，支持 `default` / `chenghua` / `shijingshan` / `sybz`                  | string                               | `default`               |
 |          `title`           | 左侧标题文案                                                                      | string                               | `''`                    |

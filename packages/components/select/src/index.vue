@@ -10,7 +10,7 @@
         'is-required': mergedProps.required,
         's-select--theme': !!themeClass,
         'has-title': mergedProps.title,
-        'has-quick': mergedProps.showQuick,
+        'has-quick': resolvedShowQuick,
         'is-disabled': parseDisabled,
         'is-loading': isLoading,
         'is-multiple': multiple,
@@ -50,7 +50,7 @@
             v-if="mergedProps.topTitle"
             :title="mergedProps.topTitle"
             :square-left="Boolean(mergedProps.title)"
-            :square-right="mergedProps.showQuick"
+            :square-right="resolvedShowQuick"
           />
           <el-select
             ref="selectRef"
@@ -122,7 +122,7 @@
         </div>
       </el-tooltip>
 
-      <span v-if="mergedProps.showQuick" class="s-select__select-box" @mousedown.prevent>
+      <span v-if="resolvedShowQuick" class="s-select__select-box" @mousedown.prevent>
         <span class="s-select__select-box__inner">
           <s-icon icon="ArrowUp" :size="quickIconSize" :disabled="quickDisabled" @click="quickSelect(false)" />
           <div class="s-select__divider" />
@@ -224,7 +224,7 @@ interface SelectProps extends SFieldTipProps, SQuickFillProps {
   multiple?: boolean
   showAll?: boolean
   showPrefix?: boolean
-  /** 是否显示上下快速切换按钮，默认 true；空选项时仍显示 */
+  /** 是否显示上下快速切换按钮，默认 true；移动端未指定时默认 false，空选项时仍显示 */
   showQuick?: boolean
   size?: string
   theme?: SybzComponentTheme
@@ -271,7 +271,7 @@ const props = withDefaults(defineProps<SelectProps>(), {
   multiple: false,
   showAll: true,
   showPrefix: false,
-  showQuick: true,
+  showQuick: undefined,
   size: '',
   theme: 'default',
   title: '',
@@ -305,6 +305,7 @@ const { isMobile } = useMobile()
 const inputWidthStyle = useInputWidth(() => mergedProps.value.inputWidth)
 const isLoading = computed(() => mergedProps.value.loading === true)
 const isSimple = computed(() => props.simple || props.type === 'simple')
+const resolvedShowQuick = computed(() => mergedProps.value.showQuick ?? !isMobile.value)
 
 const quickOptions = computed<SQuickFillOption[]>(() =>
   (mergedProps.value.quickOptions ?? []).map((item: SQuickFillValue) => {

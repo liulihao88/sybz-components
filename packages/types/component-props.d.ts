@@ -1179,7 +1179,7 @@ export interface SSelectSelfProps<Option = SybzRecord> extends SFieldTipProps, S
   loading?: boolean
   showAll?: boolean
   showPrefix?: boolean
-  /** 是否显示上下快速切换按钮，默认 true；空选项时仍显示 */
+  /** 是否显示上下快速切换按钮，默认 true；移动端未指定时默认 false，空选项时仍显示 */
   showQuick?: boolean
   size?: SybzComponentSize
   theme?: SybzComponentTheme
