@@ -39,7 +39,7 @@
 <s-date-picker v-model="date" />
 <s-descriptions :options="infoOptions" />
 <s-empty title="暂无数据" />
-<s-image src="tenant/a.png" w="240" height="150" fit="cover" />
+<s-image src="tenant/a.png" w="240" h="150" fit="cover" />
 <s-tooltip w="120" content="完整提示" />
 <s-title title="企业经营数据" />
 <s-card title="基础信息"><s-descriptions :options="infoOptions" /></s-card>
