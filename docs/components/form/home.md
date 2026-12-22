@@ -149,7 +149,7 @@ form/multi
 |      fieldList      | 表单 schema 配置                                                              | array / object                            | -                                                      |
 |        model        | 表单数据对象                                                                  | object                                    | -                                                      |
 |        theme        | 主题，传递给 `s-*` 控件和分组标题                                             | `default / chenghua / shijingshan / sybz` | `default`                                              |
-|       column        | 默认每行展示几项                                                              | `1 / 2 / 3 / 4 / 5 / 6`                   | `1`                                                    |
+|       column        | 默认每行展示几项；移动端强制单列并默认顶部标签                                | `1 / 2 / 3 / 4 / 5 / 6`                   | `1`                                                    |
 |         gap         | 多列表单项左右间距，仅 `column > 1` 时生效                                    | string / number                           | `16px`                                                 |
 |        align        | 表单项垂直对齐                                                                | `center / top / flex-end`                 | `top`                                                  |
 |     showFooter      | 是否显示调试按钮                                                              | boolean                                   | 开发环境为 `true`                                      |

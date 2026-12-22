@@ -70,7 +70,7 @@ inputNumber/usually
 |         `content`          | 鼠标移入右侧说明图标时显示的提示内容                                              | string                                          | `''`                            |
 |       `contentAttrs`       | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`                 | object                                          | `{}`                            |
 | `dangerouslyUseHTMLString` | 是否将说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本           | boolean                                         | `true`                          |
-|          `width`           | 组件总宽度                                                                        | string / number                                 | `''`                            |
+|          `width`           | 组件总宽度；移动端未指定时默认 100%                                               | string / number                                 | `''`                            |
 |          `height`          | 组件总高度                                                                        | string / number                                 | `''`                            |
 |          `theme`           | 主题样式                                                                          | `default` / `chenghua` / `shijingshan` / `sybz` | `default`                       |
 |           `size`           | 输入框尺寸                                                                        | `''` / `large` / `default` / `small`            | `''`                            |

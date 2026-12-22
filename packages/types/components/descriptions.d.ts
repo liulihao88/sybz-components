@@ -15,7 +15,7 @@ type ElDescriptionsInstance = InstanceType<typeof ElDescriptions>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/descriptions/home.html | 查看文档}
  *
- * s-descriptions 描述列表，支持每项配置 column、showAll 和 tooltipAttrs，单项 showAll/tooltipAttrs 优先于组件级配置。
+ * s-descriptions 描述列表，支持每项配置 column、showAll 和 tooltipAttrs，单项 showAll/tooltipAttrs 优先于组件级配置；移动端未指定 column 时默认单列。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Descriptions, supports custom width 的公开属性。
  */
@@ -32,6 +32,7 @@ export type SDescriptionsComponent = {
       options: SDescriptionsItemOption[]
       /** 尺寸，控制描述项单元格内边距与字体大小 */
       size?: SybzComponentSize
+      /** 每行描述项数量，默认 3；移动端未指定时默认 1 */
       column?: number
       labelWidth?: string | number
       showAll?: boolean

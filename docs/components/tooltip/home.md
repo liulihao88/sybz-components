@@ -52,7 +52,7 @@ tooltip/lineClamp
 
 ### 触发方式
 
-:::demo 展示触发方式配置。基础写法：`<s-tooltip content="默认使用 hover 触发" trigger="hover"></s-tooltip>`。属性：`trigger` 继承弹层触发方式配置。
+:::demo 展示触发方式配置。基础写法：`<s-tooltip content="默认使用 hover 触发" trigger="hover"></s-tooltip>`。属性：`trigger` 继承弹层触发方式配置；移动端未显式指定时默认点击触发。
 tooltip/trigger
 :::
 

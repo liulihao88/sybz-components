@@ -2,6 +2,7 @@
 import { computed, ref, useAttrs, watch } from 'vue'
 import type { StyleValue } from 'vue'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import type { SPaginationEmits, SPaginationSelfProps } from '@/types/component-props'
 
@@ -14,13 +15,12 @@ const props = withDefaults(defineProps<SPaginationSelfProps>(), {
   currentPage: 1,
   total: 0,
   pageSize: 10,
-  pagerCount: 7,
   theme: 'default',
   background: true,
   disabled: false,
   showTotal: true,
-  showJumper: true,
-  showSizes: true,
+  showJumper: undefined,
+  showSizes: undefined,
   pageSizes: () => [10, 20, 30, 50],
   hideOnSinglePage: false,
   totalText: '共',
@@ -31,8 +31,12 @@ const props = withDefaults(defineProps<SPaginationSelfProps>(), {
 const emit = defineEmits<SPaginationEmits>()
 const attrs = useAttrs()
 const mergedProps = useGlobalComponentConfig('pagination', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 const rootStyle = computed(() => attrs.style as StyleValue)
+const showJumper = computed(() => mergedProps.value.showJumper ?? !isMobile.value)
+const showSizes = computed(() => mergedProps.value.showSizes ?? !isMobile.value)
+const resolvedPagerCount = computed(() => mergedProps.value.pagerCount ?? (isMobile.value ? 5 : 7))
 
 const normalizePageSize = (value: unknown) => {
   const numericPageSize = Number(value)
@@ -58,9 +62,7 @@ const visible = computed(() => {
   if (mergedProps.value.total <= 0) return false
   return !(mergedProps.value.hideOnSinglePage && resolvedPageCount.value <= 1)
 })
-const paginationLayout = computed(() =>
-  mergedProps.value.showSizes ? 'prev, pager, next, sizes' : 'prev, pager, next',
-)
+const paginationLayout = computed(() => (showSizes.value ? 'prev, pager, next, sizes' : 'prev, pager, next'))
 const paginationAttrs = computed(() => {
   const paginationAttrs = { ...attrs }
   delete paginationAttrs.class
@@ -122,7 +124,7 @@ const handleNextClick = (page: number) => emit('next-click', page)
   <div
     v-if="visible"
     class="s-pagination"
-    :class="[$attrs.class, `s-pagination--${mergedProps.theme}`]"
+    :class="[$attrs.class, `s-pagination--${mergedProps.theme}`, { 's-is-mobile': isMobile }]"
     :style="[rootStyle, style]"
   >
     <div class="s-pagination__scroll">
@@ -142,7 +144,7 @@ const handleNextClick = (page: number) => emit('next-click', page)
           :layout="paginationLayout"
           :page-size="activePageSize"
           :page-sizes="mergedProps.pageSizes"
-          :pager-count="mergedProps.pagerCount"
+          :pager-count="resolvedPagerCount"
           :size="mergedProps.size || undefined"
           :total="mergedProps.total"
           @current-change="changePage"
@@ -151,7 +153,7 @@ const handleNextClick = (page: number) => emit('next-click', page)
           @size-change="handleSizeChange"
         />
 
-        <div v-if="mergedProps.showJumper && resolvedPageCount > 1" class="s-pagination__jumper">
+        <div v-if="showJumper && resolvedPageCount > 1" class="s-pagination__jumper">
           <span>{{ mergedProps.jumpText }}</span>
           <s-input-number
             v-model="jumpPage"
@@ -211,6 +213,17 @@ const handleNextClick = (page: number) => emit('next-click', page)
 .s-pagination__total-value {
   margin: 0 4px;
   font-weight: 900;
+}
+
+.s-pagination.s-is-mobile {
+  .s-pagination__content {
+    gap: 4px;
+  }
+
+  .s-pagination__total,
+  .s-pagination__jumper {
+    font-size: 12px;
+  }
 }
 
 .s-pagination__jumper {

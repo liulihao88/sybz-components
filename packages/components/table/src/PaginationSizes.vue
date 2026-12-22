@@ -26,6 +26,7 @@ const changeSize = (value: unknown) => {
     :disabled="pagination.disabled?.value"
     :clearable="false"
     :filterable="false"
+    width="max-content"
     show-quick
     h="var(--s-table-pagination-control-height, var(--el-pagination-button-height))"
     :popper-class="config.popperClass"

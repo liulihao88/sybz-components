@@ -15,6 +15,7 @@ import SIcon from '@/components/icon/src/index.vue'
 import SEmpty from '@/components/empty/src/index.vue'
 import { getType } from '@sybz-components/utils'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import { createRenderContext } from '@/components/common/render'
 
@@ -126,6 +127,7 @@ const props = withDefaults(defineProps<TableProps>(), {
   selectionAttrs: () => ({}),
 })
 const mergedProps = useGlobalComponentConfig('table', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 const tableRef = ref<TableInstance | null>(null)
 const tableTotal = computed(() => {
@@ -207,7 +209,8 @@ const paginationConfig = computed(() => ({
   currentPage: sPageNumber.value,
   pageSize: sPageSize.value,
   pageSizes: mergedProps.value.pageSizes,
-  layout: 'prev, pager, next, jumper, sizes',
+  layout: isMobile.value ? 'prev, pager, next' : 'prev, pager, next, jumper, sizes',
+  pagerCount: isMobile.value ? 5 : 7,
   total: tableTotal.value,
   size: normalizedSize.value,
   ...Object.fromEntries(
@@ -1022,6 +1025,7 @@ const tableClass = computed(() => ({
   's-table--chenghua': mergedProps.value.theme === 'chenghua',
   's-table--shijingshan': mergedProps.value.theme === 'shijingshan',
   's-table--sybz': mergedProps.value.theme === 'sybz',
+  's-is-mobile': isMobile.value,
 }))
 
 const tableAttrs = computed(() => {
@@ -1787,6 +1791,22 @@ defineExpose({
 
   :deep(.el-button) {
     margin-left: 0 !important;
+  }
+
+  &.s-is-mobile {
+    .page-wrap {
+      gap: 8px;
+      padding: 0 12px;
+    }
+
+    .page-wrap .page-left {
+      font-size: 12px;
+    }
+
+    // 分页器内的每页条数选择器保持自适应宽度，避免被移动端 100% 宽度覆盖。
+    .page-wrap :deep(.s-table__page-size.s-is-mobile) {
+      width: max-content;
+    }
   }
 }
 </style>

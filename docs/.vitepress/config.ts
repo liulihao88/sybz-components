@@ -587,6 +587,10 @@ export default defineConfig({
               text: 'useClickOutside 外部点击',
               link: '/components/hooks/useClickOutside/home.md',
             },
+            {
+              text: sybzMark('useMobile 移动端状态'),
+              link: '/components/hooks/useMobile/home.md',
+            },
           ],
         },
       ],

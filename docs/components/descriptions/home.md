@@ -81,7 +81,7 @@ descriptions/other
 |   `options`   | 描述项配置列表                                                       | `ItemOptions[]` | -         |
 |    `theme`    | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`       | string          | `default` |
 |    `size`     | 尺寸，控制单元格内边距与字体大小，可选 `small` / `default` / `large` | string          | `default` |
-|   `column`    | 一行展示的描述项数量                                                 | number          | `3`       |
+|   `column`    | 一行展示的描述项数量；移动端未指定时默认 1                           | number          | `3`       |
 |    `width`    | 描述列表容器宽度                                                     | string / number | -         |
 | `labelWidth`  | label 宽度，传 `auto` 时会按最长 label 自动计算                      | string / number | `auto`    |
 |   `showAll`   | 是否完整展示文本；单项 `showAll` 可覆盖此设置                        | boolean         | `false`   |

@@ -54,29 +54,29 @@ menu/other
 
 ### API
 
-| 属性名            | 说明                                                                  | 类型                                   | 可选值                                            | 默认值      |
-| ----------------- | --------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------- | ----------- |
-| `modelValue`      | 当前激活菜单的 index/path                                             | string                                 | -                                                 | `''`        |
-| `options`         | 菜单配置，children 可循环嵌套                                         | `SMenuItem[]`                          | -                                                 | `[]`        |
-| `fieldNames`      | 自定义数据字段名                                                      | `SMenuFieldNames`                      | -                                                 | `{}`        |
-| `router`          | 点击菜单时启用 Vue Router 跳转                                        | boolean                                | `true / false`                                    | `true`      |
-| `defaultOpenAll`  | 默认展开所有含 children 的菜单                                        | boolean                                | `true / false`                                    | `true`      |
-| `defaultOpeneds`  | 额外指定默认展开项                                                    | string[]                               | -                                                 | `[]`        |
-| `width`           | 菜单宽度，数字按 px 处理                                              | string / number                        | -                                                 | `256`       |
-| `height`          | 菜单高度，数字按 px 处理                                              | string / number                        | -                                                 | `100%`      |
-| `size`            | 菜单尺寸：预设或对象配置字号、宽高、行高、内边距和图标                | `SybzComponentSize \| SMenuSizeConfig` | `small / default / large` 或配置对象              | `default`   |
-| `autoHeight`      | 是否按可用高度自适应缩放菜单项                                        | boolean                                | `true / false`                                    | `false`     |
-| `backgroundColor` | 深色模式背景色                                                        | string                                 | CSS 颜色                                          | `#1d293b`   |
-| `textColor`       | 深色模式文字颜色                                                      | string                                 | CSS 颜色                                          | `#cbd5e1`   |
-| `activeTextColor` | 深色模式激活文字颜色                                                  | string                                 | CSS 颜色                                          | `#ffffff`   |
-| `collapse`        | 是否折叠菜单，支持 `v-model:collapse`；收起后列表 padding 为 4px      | boolean                                | `true / false`                                    | `false`     |
-| `collapsible`     | 是否允许收起；关闭后保持展开并隐藏切换按钮                            | boolean                                | `true / false`                                    | `true`      |
-| `expandOnHover`   | 收起后鼠标移入是否临时悬浮展开；展开宽度不挤占布局，移出恢复收起      | boolean                                | `true / false`                                    | `true`      |
-| `variant`         | 明暗外观：light 固定白色背景，dark 使用深色背景；仅颜色不同，尺寸一致 | string                                 | `dark / light`                                    | `dark`      |
-| `theme`           | 主题强调色，不改变明暗外观                                            | string                                 | `default / chenghua / shijingshan / sybz / gulou` | `default`   |
-| `header`          | 内置头部配置，可传点击回调、class/style 和折叠悬浮文案                | `SMenuHeaderConfig`                    | -                                                 | `undefined` |
-| `headerConfig`    | `header` 的兼容属性，已废弃                                           | `SMenuHeaderConfig`                    | -                                                 | `undefined` |
-| `footer`          | 内置底部账号配置，可传点击回调和 class/style                          | `SMenuFooterConfig`                    | -                                                 | `undefined` |
+| 属性名            | 说明                                                                           | 类型                                   | 可选值                                            | 默认值      |
+| ----------------- | ------------------------------------------------------------------------------ | -------------------------------------- | ------------------------------------------------- | ----------- |
+| `modelValue`      | 当前激活菜单的 index/path                                                      | string                                 | -                                                 | `''`        |
+| `options`         | 菜单配置，children 可循环嵌套                                                  | `SMenuItem[]`                          | -                                                 | `[]`        |
+| `fieldNames`      | 自定义数据字段名                                                               | `SMenuFieldNames`                      | -                                                 | `{}`        |
+| `router`          | 点击菜单时启用 Vue Router 跳转                                                 | boolean                                | `true / false`                                    | `true`      |
+| `defaultOpenAll`  | 默认展开所有含 children 的菜单                                                 | boolean                                | `true / false`                                    | `true`      |
+| `defaultOpeneds`  | 额外指定默认展开项                                                             | string[]                               | -                                                 | `[]`        |
+| `width`           | 菜单宽度，数字按 px 处理；移动端未指定时默认 `100%`                            | string / number                        | -                                                 | `256`       |
+| `height`          | 菜单高度，数字按 px 处理                                                       | string / number                        | -                                                 | `100%`      |
+| `size`            | 菜单尺寸：预设或对象配置字号、宽高、行高、内边距和图标                         | `SybzComponentSize \| SMenuSizeConfig` | `small / default / large` 或配置对象              | `default`   |
+| `autoHeight`      | 是否按可用高度自适应缩放菜单项                                                 | boolean                                | `true / false`                                    | `false`     |
+| `backgroundColor` | 深色模式背景色                                                                 | string                                 | CSS 颜色                                          | `#1d293b`   |
+| `textColor`       | 深色模式文字颜色                                                               | string                                 | CSS 颜色                                          | `#cbd5e1`   |
+| `activeTextColor` | 深色模式激活文字颜色                                                           | string                                 | CSS 颜色                                          | `#ffffff`   |
+| `collapse`        | 是否折叠菜单，支持 `v-model:collapse`；收起后列表 padding 为 4px               | boolean                                | `true / false`                                    | `false`     |
+| `collapsible`     | 是否允许收起；关闭后保持展开并隐藏切换按钮                                     | boolean                                | `true / false`                                    | `true`      |
+| `expandOnHover`   | 收起后鼠标移入是否临时悬浮展开；展开宽度不挤占布局，移出恢复收起；移动端不生效 | boolean                                | `true / false`                                    | `true`      |
+| `variant`         | 明暗外观：light 固定白色背景，dark 使用深色背景；仅颜色不同，尺寸一致          | string                                 | `dark / light`                                    | `dark`      |
+| `theme`           | 主题强调色，不改变明暗外观                                                     | string                                 | `default / chenghua / shijingshan / sybz / gulou` | `default`   |
+| `header`          | 内置头部配置，可传点击回调、class/style 和折叠悬浮文案                         | `SMenuHeaderConfig`                    | -                                                 | `undefined` |
+| `headerConfig`    | `header` 的兼容属性，已废弃                                                    | `SMenuHeaderConfig`                    | -                                                 | `undefined` |
+| `footer`          | 内置底部账号配置，可传点击回调和 class/style                                   | `SMenuFooterConfig`                    | -                                                 | `undefined` |
 
 深色与浅色只切换颜色，尺寸一致；`size` 默认 56px 高 / 16px 字 / 4px 间距。`size` 传对象时支持 `fontSize / height / width / lineHeight / padding / levelPadding / margin / iconSize / listPadding`，数字按 px 处理；`padding` 取左右方向的值，子级默认按 `padding` 缩进。`small` 预设为 40px 高 / 14px 字 / 12px 内边距，`large` 预设为 64px 高 / 18px 字 / 24px 内边距。
 

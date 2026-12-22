@@ -167,7 +167,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       exportedComponentTypeName: 'SPaginationComponent',
       tagName: 's-pagination',
       description:
-        's-pagination 分页组件，支持主题、页码切换、每页条数选择、单页隐藏、回车跳页、总数展示以及内容超宽时横向滚动。',
+        's-pagination 分页组件，支持主题、页码切换、每页条数选择、单页隐藏、回车跳页、总数展示以及内容超宽时横向滚动；移动端默认隐藏跳页和每页条数选择器，页码按钮数量默认为 5。',
       publicPropsTypeName: 'SPaginationPublicProps',
       useDefaultExportForGlobal: true,
       instanceMembers: [
@@ -225,13 +225,13 @@ const TYPED_COMPONENT_PROPS = new Map([
       publicPropsTypeName: 'SConfigProviderPublicProps',
       explicitComponentType: 'configProvider',
       description:
-        's-config-provider 为子树提供 Element Plus 配置及 sybz 组件默认值，并支持在自身容器使用样式简写属性。',
+        's-config-provider 为子树提供 Element Plus 配置及 sybz 组件默认值，支持通过 device 配置设备适配（pc 默认、mobile 强制移动端、auto 按 768px 视口自动判断），并支持在自身容器使用样式简写属性。',
       slots: ['default'],
       hoverProps: {
         sourcePath: resolve(rootDir, 'packages/components/configProvider/src/types.ts'),
         interfaceName: 'SConfigProviderSelfProps',
         importTypeNames: ['SConfigProviderSelfProps', 'SConfigProviderProps', 'SConfigProviderComponentDefaults'],
-        extraImportLines: ["import type { SybzComponentTheme } from '../component-props'"],
+        extraImportLines: ["import type { SybzComponentTheme, SybzDeviceMode } from '../component-props'"],
       },
     },
   ],
@@ -241,7 +241,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: componentPropsPath,
       typeName: 'SCardProps',
       description:
-        's-card 卡片组件，title、subTitle、append 和 extra 支持直接传入字符串；subTitle 经 s-title 的 SafeHtml 渲染并支持 sub-title 插槽；append 显示在主标题右侧，并支持区块合并、展开收起、阴影、透明背景和主题样式。',
+        's-card 卡片组件，title、subTitle、append 和 extra 支持直接传入字符串；subTitle 经 s-title 的 SafeHtml 渲染并支持 sub-title 插槽；append 显示在主标题右侧，并支持区块合并、展开收起、阴影、透明背景和主题样式；移动端默认使用更紧凑的内边距。',
       slots: ['default', 'header', 'footer', 'icon', { name: "'sub-title'" }],
       hoverProps: componentHoverProps('SCardProps', [
         'SCardProps',
@@ -368,7 +368,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       explicitComponentType: 'datePicker',
       allowAnySlots: true,
       description:
-        's-date-picker 日期选择组件，required 仅在左侧显示必填星号、不触发校验；支持标题、宽高、主题、内置快捷项、右侧说明提示图标，以及通过 futureOnly 限制只能选择当前日期或周期之后的值。',
+        's-date-picker 日期选择组件，required 仅在左侧显示必填星号、不触发校验；支持标题、宽高、主题、内置快捷项、右侧说明提示图标，以及通过 futureOnly 限制只能选择当前日期或周期之后的值；移动端未指定宽度时默认 100%。',
       instanceMembers: [
         'validate: (options?: { showMessage?: boolean }) => Promise<boolean>',
         'clearValidate: () => void',
@@ -398,7 +398,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       explicitComponentType: 'descriptions',
       allowAnySlots: true,
       description:
-        's-descriptions 描述列表，支持每项配置 column、showAll 和 tooltipAttrs，单项 showAll/tooltipAttrs 优先于组件级配置。',
+        's-descriptions 描述列表，支持每项配置 column、showAll 和 tooltipAttrs，单项 showAll/tooltipAttrs 优先于组件级配置；移动端未指定 column 时默认单列。',
       hoverProps: componentHoverProps(
         'SDescriptionsOwnProps',
         [
@@ -421,7 +421,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       exportedComponentTypeName: 'SDialogComponent',
       tagName: 's-dialog',
       description:
-        's-dialog 弹框组件，headerActions 默认 false，启用后在关闭按钮左侧平铺最小化和全屏按钮，可原位最小化（保留遮罩与正文状态，最小化标题栏可拖拽）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；size 支持 mini / small / default / large，控制标题栏、正文和底部间距及按钮尺寸，mini 的底部按钮默认使用 small；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性。',
+        's-dialog 弹框组件，headerActions 默认 false，启用后在关闭按钮左侧平铺最小化和全屏按钮，可原位最小化（保留遮罩与正文状态）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；size 支持 mini / small / default / large，控制标题栏、正文和底部间距及按钮尺寸，mini 的底部按钮默认使用 small；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性；移动端顶部间距收紧、面板接近全屏宽并禁用拖拽。',
       publicPropsTypeName: 'SDialogPublicProps',
       useDefaultExportForGlobal: true,
       explicitComponentType: 'dialog',
@@ -446,6 +446,7 @@ const TYPED_COMPONENT_PROPS = new Map([
     {
       importPath: componentPropsPath,
       typeName: 'SDrawerProps',
+      description: 's-drawer 抽屉组件，移动端未指定 size 时默认占满屏幕宽度。',
       exportedComponentTypeName: 'SDrawerComponent',
       publicPropsTypeName: 'SDrawerPublicProps',
       useDefaultExportForGlobal: true,
@@ -520,7 +521,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       useDefaultExportForGlobal: true,
       explicitComponentType: 'form',
       description:
-        's-form 表单组件，支持 schema 字段编排、最后一个字段 grow 填充剩余高度、字段控件 slots 配置、动态配置、标签主副文本、字段标签 tooltip 提示（dangerouslyUseHTMLString 默认 true）、可选的 tooltip 文本复制（copy 默认 false），tooltip 可与 labelRender 或标签插槽同时使用。',
+        's-form 表单组件，支持 schema 字段编排、最后一个字段 grow 填充剩余高度、字段控件 slots 配置、动态配置、标签主副文本、字段标签 tooltip 提示（dangerouslyUseHTMLString 默认 true）、可选的 tooltip 文本复制（copy 默认 false），tooltip 可与 labelRender 或标签插槽同时使用；移动端强制单列并默认顶部标签。',
       allowAnySlots: true,
       hoverProps: componentHoverProps('SFormProps', [
         'SFormContext',
@@ -674,7 +675,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       useDefaultExportForGlobal: true,
       explicitComponentType: 'input',
       description:
-        's-input 输入框组件，设置 maxlength 后默认显示已输入字数 / 最大字数，showWordLimit 可显式关闭统计；prepend / prefix / suffix / append 支持字符串或数字属性简写及同名插槽，插槽优先，prepend 优先于 title；inputAttrs 可配置内部输入组件的属性、事件和样式，同名配置优先于外层；inputAttrs.width 仅控制中间输入区宽度，不包含 title、prepend 和 append；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。',
+        's-input 输入框组件，移动端未指定宽度时默认 100%；设置 maxlength 后默认显示已输入字数 / 最大字数，showWordLimit 可显式关闭统计；prepend / prefix / suffix / append 支持字符串或数字属性简写及同名插槽，插槽优先，prepend 优先于 title；inputAttrs 可配置内部输入组件的属性、事件和样式，同名配置优先于外层；inputAttrs.width 仅控制中间输入区宽度，不包含 title、prepend 和 append；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖。',
       slots: ['default', 'prepend', 'prefix', 'suffix', 'append'],
       emitsMember:
         "ElInputInstance['$emit'] & (<Event extends keyof SInputEmits>(event: Event, ...args: SInputEmits[Event]) => void)",
@@ -729,7 +730,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       explicitComponentType: 'inputNumber',
       allowAnySlots: true,
       description:
-        's-input-number 数字输入框组件，inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值；同时设置 min 和 max 时默认启用 loop，显式传入 loop 优先。',
+        's-input-number 数字输入框组件，移动端未指定宽度时默认 100%；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值；同时设置 min 和 max 时默认启用 loop，显式传入 loop 优先。',
       emitsMember:
         "ElInputNumberInstance['$emit'] & (<Event extends keyof SInputNumberEmits>(event: Event, ...args: SInputNumberEmits[Event]) => void)",
       instanceMembers: [
@@ -888,7 +889,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       emitsMember:
         "ElSelectInstance['$emit'] & (<Event extends keyof SSelectEmits>(event: Event, ...args: SSelectEmits[Event]) => void)",
       description:
-        's-select 下拉选择组件，inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；trigger 支持 click / hover / focus，hover 时鼠标移入展开、移出收起，focus 时聚焦展开；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持 quickOptions 快速填充（多选时暂不显示）和右侧说明提示图标。',
+        's-select 下拉选择组件，移动端未指定宽度时默认 100%；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；trigger 支持 click / hover / focus，hover 时鼠标移入展开、移出收起，focus 时聚焦展开；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持 quickOptions 快速填充（多选时暂不显示）和右侧说明提示图标。',
       instanceMembers: [
         'validate: (options?: { showMessage?: boolean }) => Promise<boolean>',
         'clearValidate: () => void',
@@ -948,7 +949,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       useDefaultExportForGlobal: true,
       explicitComponentType: 'table',
       description:
-        's-table 表格组件，size 支持 mini、small、default、large，默认 default；sortable 可为有 prop 的数据列默认开启排序，columns 中单列 sortable（包括 false 和 custom）优先；列配置支持用 w 简写 width，同时设置时 w 优先；分页每页条数支持下拉及上下按钮快速切换，沿用 pageSizes 候选值和 page-change 事件；selectionType="multiple" 支持点击行切换选中，交互控件优先，并遵守 selectionAttrs.selectable。',
+        's-table 表格组件，移动端默认使用更紧凑的分页；size 支持 mini、small、default、large，默认 default；sortable 可为有 prop 的数据列默认开启排序，columns 中单列 sortable（包括 false 和 custom）优先；列配置支持用 w 简写 width，同时设置时 w 优先；分页每页条数支持下拉及上下按钮快速切换，沿用 pageSizes 候选值和 page-change 事件；selectionType="multiple" 支持点击行切换选中，交互控件优先，并遵守 selectionAttrs.selectable。',
       allowAnySlots: true,
       slots: ['empty'],
       hoverProps: {
@@ -971,7 +972,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       importPath: resolve(rootDir, 'packages/components/menu/src/types.ts'),
       typeName: 'SMenuProps',
       description:
-        's-menu 递归菜单组件，支持路由、图标、分组、默认展开、collapsible 控制是否允许收起、expandOnHover 控制收起后鼠标移入是否临时悬浮展开（展开宽度不挤占布局），header/footer 头尾配置及 header 内的 append 插槽（支持响应式对象、handler 点击回调、class/style 和折叠悬浮文案），默认插槽可在菜单列表下方放项目、最近记录等自定义内容，以及由 variant 控制的明暗外观和由 theme 控制的强调色（light 始终为白色背景）。size 支持 small / default / large 预设或配置对象，可统一设置字号、宽高、行高、内边距、图标和列表内边距；autoHeight 从顶部排列菜单，仅空间不足时压缩菜单项尺寸。',
+        's-menu 递归菜单组件，移动端未指定宽度时默认 100%，且不使用悬停展开；支持路由、图标、分组、默认展开、collapsible 控制是否允许收起、expandOnHover 控制收起后鼠标移入是否临时悬浮展开（展开宽度不挤占布局），header/footer 头尾配置及 header 内的 append 插槽（支持响应式对象、handler 点击回调、class/style 和折叠悬浮文案），默认插槽可在菜单列表下方放项目、最近记录等自定义内容，以及由 variant 控制的明暗外观和由 theme 控制的强调色（light 始终为白色背景）。size 支持 small / default / large 预设或配置对象，可统一设置字号、宽高、行高、内边距、图标和列表内边距；autoHeight 从顶部排列菜单，仅空间不足时压缩菜单项尺寸。',
       slots: ['default', 'header', 'append', 'footer'],
       instanceMembers: ["$emit: (event: 'update:modelValue' | 'update:collapse' | 'select', ...args: any[]) => void"],
       hoverProps: {
@@ -1004,7 +1005,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       allowAnySlots: true,
       slots: ['extra'],
       description:
-        's-tabs 标签页组件，modelValue 支持 string / number / boolean / null / undefined，并支持 capsule、capsule-theme 类型、主题、mini/small/default/large 尺寸、width/height 及其 w/h 缩写、headerMargin，以及头部右侧的 extra 属性和插槽。',
+        's-tabs 标签页组件，移动端默认尺寸更紧凑；modelValue 支持 string / number / boolean / null / undefined，并支持 capsule、capsule-theme 类型、主题、mini/small/default/large 尺寸、width/height 及其 w/h 缩写、headerMargin，以及头部右侧的 extra 属性和插槽。',
       hoverProps: componentHoverProps(
         'STabsSelfProps',
         ['STabsSelfProps', 'SybzRecord'],
@@ -1085,7 +1086,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       typeName: 'STooltipProps',
       exportedComponentTypeName: 'STooltipComponent',
       description:
-        's-tooltip 文字提示组件，支持文本溢出提示与多行省略；class/style 应用在外层，设置外层样式时按内部内容的可见范围定位，排除外层 margin/padding。',
+        's-tooltip 文字提示组件，移动端未显式指定 trigger 时默认点击触发；支持文本溢出提示与多行省略；class/style 应用在外层，设置外层样式时按内部内容的可见范围定位，排除外层 margin/padding。',
       publicPropsTypeName: 'STooltipPublicProps',
       useDefaultExportForGlobal: true,
       explicitComponentType: 'tooltip',

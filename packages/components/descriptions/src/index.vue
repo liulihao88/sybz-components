@@ -89,6 +89,7 @@ import { ElDescriptions, ElDescriptionsItem } from 'element-plus'
 import { processWidth } from '@sybz-components/utils'
 import STooltip from '@/components/tooltip/src/index.vue'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import type { ComponentPublicInstance, PropType, VNodeChild } from 'vue'
 
@@ -102,6 +103,7 @@ type DescriptionsProps = {
   options: ItemOptions[]
   theme?: SybzComponentTheme
   size?: SybzComponentSize
+  /** 每行描述项数量，默认 3；移动端未指定时默认 1 */
   column?: number
   width?: string | number | boolean
   w?: string | number | boolean
@@ -158,13 +160,13 @@ const DescriptionsRender = defineComponent({
 const props = withDefaults(defineProps<DescriptionsProps>(), {
   theme: 'default',
   size: 'default',
-  column: 3,
   labelWidth: 'auto',
   showAll: false,
   label: 'label',
   value: 'value',
 })
 const mergedProps = useGlobalComponentConfig('descriptions', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 
 const getTooltipAttrs = (option: ItemOptions) => ({
@@ -351,7 +353,7 @@ const descriptionsStyle = computed(() => {
   }
 })
 
-const descriptionColumn = computed(() => mergedProps.value.column)
+const descriptionColumn = computed(() => mergedProps.value.column ?? (isMobile.value ? 1 : 3))
 
 const itemColumns = computed(() => {
   const totalColumns = Math.max(Math.floor(Number(descriptionColumn.value)) || 1, 1)
@@ -407,11 +409,12 @@ const descriptionsClass = computed(() => ({
   's-descriptions--chenghua': mergedProps.value.theme === 'chenghua',
   's-descriptions--shijingshan': mergedProps.value.theme === 'shijingshan',
   's-descriptions--sybz': mergedProps.value.theme === 'sybz',
+  's-is-mobile': isMobile.value,
   [`s-descriptions--size-${mergedProps.value.size}`]: !!mergedProps.value.size,
 }))
 
 watch(
-  () => [mergedProps.value.options, mergedProps.value.label, mergedProps.value.labelWidth, mergedProps.value.column],
+  () => [mergedProps.value.options, mergedProps.value.label, mergedProps.value.labelWidth, descriptionColumn.value],
   updateAutoLabelWidth,
   {
     deep: true,

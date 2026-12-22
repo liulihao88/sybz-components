@@ -1,6 +1,6 @@
 # Config Provider 局部配置
 
-`s-config-provider` 以与 [Element Plus Config Provider](https://element-plus.org/zh-CN/component/config-provider) 相同的用法为子树提供语言、尺寸、层级、命名空间以及按钮、弹窗、消息等配置。它同时把 `theme`、`size`、`clearable`、`disabled` 和组件名配置作为 `s-*` 组件的局部默认值；子级显式传入的属性优先，嵌套 Provider 可以覆盖父级配置。`clearable` 仅作用于支持清空的组件（如 `s-input`、`s-select`、`s-date-picker`）；`s-input-number` 不支持清空按钮。
+`s-config-provider` 以与 [Element Plus Config Provider](https://element-plus.org/zh-CN/component/config-provider) 相同的用法为子树提供语言、尺寸、层级、命名空间以及按钮、弹窗、消息等配置。它同时把 `theme`、`size`、`device`、`clearable`、`disabled` 和组件名配置作为 `s-*` 组件的局部默认值；子级显式传入的属性优先，嵌套 Provider 可以覆盖父级配置。`clearable` 仅作用于支持清空的组件（如 `s-input`、`s-select`、`s-date-picker`）；`s-input-number` 不支持清空按钮。`device` 可选 `pc / auto / mobile`，默认 `pc`；只有 `auto` 才会按 `(max-width: 768px)` 视口宽度自动判断，`mobile` 强制移动端。
 
 Provider 自身支持 `useStyleProps` 样式简写（如 `p`、`m`、`bg`、`w`），样式作用于包裹子树的容器，不会作为子组件的默认样式传播。基础写法：`<s-config-provider p="small" bg="var(--el-fill-color-light)">...</s-config-provider>`。
 
@@ -26,7 +26,7 @@ configProvider/theme
 
 ### 其他配置
 
-:::demo 基础写法：`<s-config-provider p="small" :button="{ plain: true }"><s-button>按钮</s-button></s-config-provider>`。`button`、`table` 等对象属性提供对应组件默认值；`p` 等样式简写作用于 Provider 容器。示例展示 `locale` 的 `zh-cn / en`、`size` 和 `p` 的 `small / default / large`（`p` 默认不设置）、`clearable` 和 `disabled` 的 `true / false`、`button.plain` 的 `true / false`、`table.showPage` 的 `true / false`，以及嵌套覆盖。
+:::demo 基础写法：`<s-config-provider p="small" :button="{ plain: true }"><s-button>按钮</s-button></s-config-provider>`。`button`、`table` 等对象属性提供对应组件默认值；`p` 等样式简写作用于 Provider 容器。示例展示 `locale` 的 `zh-cn / en`、`size` 和 `p` 的 `small / default / large`（`p` 默认不设置）、`device` 的 `pc / auto / mobile`（默认 `pc`）、`clearable` 和 `disabled` 的 `true / false`、`button.plain` 的 `true / false`、`table.showPage` 的 `true / false`，以及嵌套覆盖。
 configProvider/other
 :::
 
@@ -43,6 +43,7 @@ configProvider/other
 | `link` / `message` / `experimentalFeatures` | Element Plus 对应功能配置                     | `object`                                               | 继承父级              |
 | `emptyValues` / `valueOnClear`              | Element Plus 输入类组件的空值与清空值         | `array` / `string` / `number` / `boolean` / `Function` | Element Plus 默认值   |
 | `theme`                                     | sybz 子组件的主题                             | `SybzComponentTheme`                                   | 继承父级或组件默认值  |
+| `device`                                    | 设备适配模式                                  | `pc` / `auto` / `mobile`                               | 继承父级，默认 `pc`   |
 | `clearable`                                 | 支持清空的 sybz 子组件是否显示清空按钮        | `boolean`                                              | 继承父级或组件默认值  |
 | `disabled`                                  | sybz 子组件是否禁用                           | `boolean`                                              | 继承父级或组件默认值  |
 | `p` / `m` / `bg` 等                         | Provider 容器的样式简写，参见 `useStyleProps` | `string` / `number`                                    | 不设置                |

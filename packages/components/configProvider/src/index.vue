@@ -21,10 +21,11 @@ import {
   type StyleValue,
 } from 'vue'
 import { ElConfigProvider, configProviderProps } from 'element-plus'
-import type { SybzComponentTheme } from '../../../types/component-props'
+import type { SybzComponentTheme, SybzDeviceMode } from '../../../types/component-props'
 import { componentKeys, componentProps } from './props'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import { GLOBAL_COMPONENT_COMMON_PROPS_KEY, GLOBAL_COMPONENT_CONFIG_KEY } from '@/hooks/useGlobalComponentConfig'
+import { GLOBAL_COMPONENT_DEVICE_KEY } from '@/hooks/useMobile'
 
 defineOptions({ name: 'SConfigProvider', inheritAttrs: false })
 
@@ -32,6 +33,7 @@ const props = defineProps({
   ...configProviderProps,
   ...componentProps,
   theme: { type: String as PropType<SybzComponentTheme> },
+  device: { type: String as PropType<SybzDeviceMode>, default: undefined },
   clearable: { type: Boolean, default: undefined },
   disabled: { type: Boolean, default: undefined },
 })
@@ -43,6 +45,10 @@ const containerStyle = computed<StyleValue>(() => [attrs.style as StyleValue, st
 const parent = inject<Record<string, Record<string, unknown>> | ComputedRef<Record<string, Record<string, unknown>>>>(
   GLOBAL_COMPONENT_CONFIG_KEY,
   {},
+)
+const parentDevice = inject<SybzDeviceMode | ComputedRef<SybzDeviceMode | undefined> | undefined>(
+  GLOBAL_COMPONENT_DEVICE_KEY,
+  undefined,
 )
 const elementProps = computed(() =>
   Object.fromEntries(
@@ -68,4 +74,8 @@ const scopedConfig = computed(() => {
 })
 
 provide(GLOBAL_COMPONENT_CONFIG_KEY, scopedConfig)
+provide(
+  GLOBAL_COMPONENT_DEVICE_KEY,
+  computed(() => props.device ?? unref(parentDevice) ?? 'pc'),
+)
 </script>

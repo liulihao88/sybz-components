@@ -4,6 +4,7 @@ import SInput from '@/components/input'
 import SIcon from '@/components/icon'
 import STag from '@/components/tag'
 import { $toast, isEmpty } from '@sybz-components/utils'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 
 defineOptions({
@@ -73,6 +74,7 @@ const emit = defineEmits<{
 }>()
 
 const { style } = useStyleProps()
+const { isMobile } = useMobile()
 const containerRef = ref<HTMLElement>()
 const tagListRef = ref<HTMLElement>()
 const inputValue = ref('')
@@ -442,7 +444,7 @@ defineExpose({
   <div
     ref="containerRef"
     class="s-input-tags"
-    :class="{ 'is-focus': focused, 'is-disabled': isDisabled, 'has-clear': showClear }"
+    :class="{ 'is-focus': focused, 'is-disabled': isDisabled, 'has-clear': showClear, 's-is-mobile': isMobile }"
     :style="style"
     @click="handleContainerClick"
     @mousedown.capture="handleRootMouseDown"

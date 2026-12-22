@@ -3,6 +3,7 @@ import type { SybzComponentTheme } from '../../../types/component-props'
 import { ref, computed, watch, useSlots } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 
 defineOptions({
@@ -65,6 +66,7 @@ defineSlots<{
   'sub-title'?: () => any
 }>()
 const mergedProps = useGlobalComponentConfig('card', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 
 const hasHeader = computed(() =>
@@ -116,6 +118,12 @@ const boxMergedStyle = computed(() => {
 
 const compPadding = computed(() => {
   const { size } = mergedProps.value
+  if (isMobile.value) {
+    if (size === 'large') return '16px'
+    if (size === 'small') return '8px'
+    if (size === 'default' || size === '') return '12px'
+    return processWidth(size, true) || '12px'
+  }
   if (size === 'large') return '24px'
   if (size === 'small') return '8px'
   if (size === 'default' || size === '') return '16px'
@@ -238,6 +246,7 @@ const cardClass = computed(() => ({
   's-card--shadow-hover': mergedProps.value.shadow === 'hover',
   'is-collapsed': isCollapsed.value,
   'is-collapsible': mergedProps.value.collapsible,
+  's-is-mobile': isMobile.value,
 }))
 
 watch(

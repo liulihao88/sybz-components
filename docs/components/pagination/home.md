@@ -1,6 +1,6 @@
 # Pagination 分页组件
 
-`s-pagination` 基于 Element Plus Pagination 封装，根据 `total / pageSize` 自动计算总页数，并支持每页条数选择、页码切换、单页隐藏、手动输入回车跳页、主题样式和窄容器横向滚动。
+`s-pagination` 基于 Element Plus Pagination 封装，根据 `total / pageSize` 自动计算总页数，并支持每页条数选择、页码切换、单页隐藏、手动输入回车跳页、主题样式和窄容器横向滚动。移动端默认隐藏跳页和每页条数选择器，页码按钮数量默认为 5；显式传入对应属性可覆盖。
 
 ## Hidden Title {.md-hidden}
 
@@ -62,13 +62,13 @@ pagination/hideOnSinglePage
 | `total`            | 数据总条数                                                  | number   | 非负整数                                  | `0`                |
 | `pageSize`         | 每页条数，总页数按照 `Math.ceil(total / pageSize)` 自动计算 | number   | 正整数                                    | `10`               |
 | `pageSizes`        | 每页条数选择器的选项                                        | number[] | 正整数数组                                | `[10, 20, 30, 50]` |
-| `pagerCount`       | 页码按钮数量                                                | number   | Element Plus 支持的奇数                   | `7`                |
+| `pagerCount`       | 页码按钮数量；移动端默认 5                                  | number   | Element Plus 支持的奇数                   | `7`                |
 | `theme`            | 主题样式                                                    | string   | `default / chenghua / shijingshan / sybz` | `default`          |
 | `background`       | 是否显示分页按钮背景                                        | boolean  | `true / false`                            | `true`             |
 | `disabled`         | 是否禁用分页和跳页输入                                      | boolean  | `true / false`                            | `false`            |
 | `showTotal`        | 是否显示总条数                                              | boolean  | `true / false`                            | `true`             |
-| `showJumper`       | 是否显示回车跳页输入框                                      | boolean  | `true / false`                            | `true`             |
-| `showSizes`        | 是否显示“X 条/页”选择器                                     | boolean  | `true / false`                            | `true`             |
+| `showJumper`       | 是否显示回车跳页输入框；移动端默认 false                    | boolean  | `true / false`                            | `true`             |
+| `showSizes`        | 是否显示“X 条/页”选择器；移动端默认 false                   | boolean  | `true / false`                            | `true`             |
 | `hideOnSinglePage` | 只有一页时是否隐藏整个分页器                                | boolean  | `true / false`                            | `false`            |
 | `totalText`        | 总条数前缀文字                                              | string   | 任意文本                                  | `共`               |
 | `jumpText`         | 跳页输入框前缀文字                                          | string   | 任意文本                                  | `跳至`             |

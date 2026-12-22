@@ -10,6 +10,7 @@ const buttonPlain = ref(false)
 const tablePage = ref(true)
 const clearable = ref(true)
 const disabled = ref(false)
+const device = ref<'pc' | 'auto' | 'mobile'>('pc')
 const inputValue = ref('可清空的内容')
 const padding = ref<'small' | 'default' | 'large'>('small')
 </script>
@@ -28,6 +29,12 @@ const padding = ref<'small' | 'default' | 'large'>('small')
     <s-switch v-model="clearable" title="clearable：输入类组件清空按钮（true / false；默认继承组件自身）" />
     <s-switch v-model="disabled" title="disabled：禁用子组件（true / false；默认 false）" />
     <s-radio
+      v-model="device"
+      :options="['pc', 'auto', 'mobile']"
+      type="simple"
+      title="device：设备适配模式（pc 默认 / auto 按 768px 视口 / mobile 强制移动端）"
+    />
+    <s-radio
       v-model="padding"
       :options="['small', 'default', 'large']"
       type="simple"
@@ -40,6 +47,7 @@ const padding = ref<'small' | 'default' | 'large'>('small')
     :size="size"
     :clearable="clearable"
     :disabled="disabled"
+    :device="device"
     :p="padding"
     bg="var(--el-fill-color-light)"
     :button="{ plain: buttonPlain }"

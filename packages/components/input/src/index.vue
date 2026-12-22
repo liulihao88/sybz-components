@@ -201,6 +201,7 @@ import { processWidth, getType, $toast } from '@sybz-components/utils'
 import { inputProps } from 'element-plus/es/components/input/src/input'
 import type { InputPropsPublic } from 'element-plus/es/components/input/src/input'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import useFieldValidate from '@/hooks/useFieldValidate'
 import { resolveStyleProps, STYLE_PROP_MAP, useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
@@ -305,6 +306,7 @@ const emits = defineEmits<{
   'quick-select': [value: any, option: SQuickFillOption, index: number]
 }>()
 const mergedProps = useGlobalComponentConfig('input', props)
+const { isMobile } = useMobile()
 const normalizeInputAttrs = (source: Record<string, any>) =>
   Object.fromEntries(
     Object.entries(source).map(([key, value]) => [
@@ -449,6 +451,7 @@ const inputClass = computed(() => [
     's-input--sybz': mergedProps.value.theme === 'sybz',
     's-input--search': showSearchButton.value,
     's-input--textarea': inputConfig.value.type === 'textarea',
+    's-is-mobile': isMobile.value,
   },
 ])
 
@@ -711,6 +714,13 @@ defineExpose({
   position: relative;
   display: inline-block;
   width: 100%;
+
+  // 移动端默认占满一行，显式传入的 width / w 仍以内联样式为准。
+  &.s-is-mobile {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
 
   @include field.s-field-required;
 

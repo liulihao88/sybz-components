@@ -8,7 +8,7 @@ type ElTabsInstance = InstanceType<typeof ElTabs>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/tabs/home.html | 查看文档}
  *
- * s-tabs 标签页组件，modelValue 支持 string / number / boolean / null / undefined，并支持 capsule、capsule-theme 类型、主题、mini/small/default/large 尺寸、width/height 及其 w/h 缩写、headerMargin，以及头部右侧的 extra 属性和插槽。
+ * s-tabs 标签页组件，移动端默认尺寸更紧凑；modelValue 支持 string / number / boolean / null / undefined，并支持 capsule、capsule-theme 类型、主题、mini/small/default/large 尺寸、width/height 及其 w/h 缩写、headerMargin，以及头部右侧的 extra 属性和插槽。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Tabs 的公开属性。
  */

@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useAttrs, watch } 
 import { Expand, Fold } from '@element-plus/icons-vue'
 import { processWidth } from '@sybz-components/utils'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import MenuNode from './MenuNode.vue'
 import SIcon from '@/components/icon'
@@ -23,7 +24,6 @@ const props = withDefaults(defineProps<SMenuSelfProps>(), {
   router: true,
   defaultOpenAll: true,
   defaultOpeneds: () => [],
-  width: 256,
   height: '100%',
   size: 'default',
   autoHeight: false,
@@ -47,6 +47,7 @@ defineSlots<{ default?: () => any; header?: () => any; append?: () => any; foote
 const attrs = useAttrs()
 const iconProp = (value: SMenuIcon) => value as any
 const mergedProps = useGlobalComponentConfig('menu', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 const MENU_MOTION_DURATION = 280
 // 宽度动画前 160ms 已完成约 98%，此时再接文字淡入，既不会挤压也不会等太久。
@@ -166,7 +167,10 @@ const baseRowHeight = computed(() => {
 })
 // 悬停临时展开时视觉上按展开态处理，但 isCollapsed 仍是真实的收起状态。
 const menuCollapsed = computed(() => isCollapsed.value && !isHoverExpanded.value)
-const expandedMenuWidth = computed(() => processWidth(mergedProps.value.width, true) || '256px')
+const expandedMenuWidth = computed(
+  () => processWidth(mergedProps.value.width, true) || (isMobile.value ? '100%' : '256px'),
+)
+const canExpandOnHover = computed(() => mergedProps.value.expandOnHover && !isMobile.value)
 
 const updateMenuScale = () => {
   if (resizeFrame || !mergedProps.value.autoHeight) return
@@ -268,7 +272,7 @@ const setCollapsed = (value: boolean) => {
 // 收起状态下移入：临时展开成完整菜单，并用负外边距抵消多出的宽度，不挤占布局。
 const handleMenuEnter = () => {
   clearHoverLeaveTimer()
-  if (!mergedProps.value.expandOnHover || !mergedProps.value.collapsible || !isCollapsed.value) return
+  if (!canExpandOnHover.value || !mergedProps.value.collapsible || !isCollapsed.value) return
   if (isHoverExpanded.value) return
   clearCollapseTimer()
   isHoverExpanded.value = true
@@ -341,8 +345,8 @@ watch(menuCollapsed, () => nextTick(updateMenuScale))
 watch([() => mergedProps.value.collapse, () => mergedProps.value.collapsible], ([collapse, collapsible]) => {
   setCollapsed(collapsible && collapse)
 })
-watch([() => mergedProps.value.expandOnHover, () => mergedProps.value.collapsible], () => {
-  if (isHoverExpanded.value && (!mergedProps.value.expandOnHover || !mergedProps.value.collapsible)) handleMenuLeave()
+watch([() => mergedProps.value.expandOnHover, () => mergedProps.value.collapsible, isMobile], () => {
+  if (isHoverExpanded.value && (!canExpandOnHover.value || !mergedProps.value.collapsible)) handleMenuLeave()
 })
 const fields = computed<Required<SMenuFieldNames>>(() => ({
   index: 'index',
@@ -426,6 +430,7 @@ const handleSelect = (...args: any[]) => {
         'is-expanding': isExpanding,
         'is-hover-expanded': isHoverFloating,
         'is-auto-height': mergedProps.autoHeight,
+        's-is-mobile': isMobile,
       },
     ]"
     :style="[rootStyle, menuSizeStyle, style]"

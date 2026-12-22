@@ -4,6 +4,9 @@ type ComponentInstance<T> = T extends new (...args: any[]) => infer R ? R : neve
 type JSXComponentProps<Props> = Props & VNodeProps & AllowedComponentProps & ComponentCustomProps & { children?: any }
 
 declare module 'vue' {
+  interface ComponentCustomProperties {
+    $toast: typeof import('@sybz-components/utils').$toast
+  }
   export interface GlobalComponents {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/chart/home.html | 查看文档}

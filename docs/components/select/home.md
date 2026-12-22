@@ -167,7 +167,7 @@ select/top-title
 |      `compTitleStyle`      | 左侧标题组件样式；默认内边距为 `0 8px`                                            | object                               | `{}`                    |
 |         `connect`          | 多字段 label 拼接符                                                               | string                               | `/`                     |
 |       `customLabel`        | 自定义 label，参数为 `{ option, index, value }`                                   | function                             | -                       |
-|          `width`           | 组件宽度                                                                          | string / number                      | `''`                    |
+|          `width`           | 组件宽度；默认 316px，移动端未指定时默认 100%                                     | string / number                      | `''`                    |
 |          `height`          | 组件高度，支持数字、px、百分比等；百分比需要父容器具有可计算的高度                | string / number                      | `''`                    |
 |     `emptyPlaceholder`     | 没有选项时的占位文案，优先于 placeholder 和 disPlaceholder                        | string                               | `暂无数据`              |
 |      `disPlaceholder`      | 禁用态占位文案                                                                    | string                               | `''`                    |

@@ -72,7 +72,7 @@ card/titleExtra
 
 ### 其他属性：size 与 append（默认值分别为 `default`、`''`）
 
-`size` 控制内边距，基础写法：`<SCard :size="20"></SCard>`。可选 `small / default / large`，也支持数字和 CSS 长度，默认 `default`。`append` 显示在主标题右侧，样式与 `s-title` 的追加内容一致；基础写法：`<SCard title="服务概览" append="草稿">卡片内容</SCard>`，类型为字符串，默认 `''`。设置了 `append` 时，即使没有 `title` 也会显示默认头部。
+`size` 控制内边距，基础写法：`<SCard :size="20"></SCard>`。可选 `small / default / large`，也支持数字和 CSS 长度，默认 `default`；移动端默认内边距更紧凑。`append` 显示在主标题右侧，样式与 `s-title` 的追加内容一致；基础写法：`<SCard title="服务概览" append="草稿">卡片内容</SCard>`，类型为字符串，默认 `''`。设置了 `append` 时，即使没有 `title` 也会显示默认头部。
 
 :::demo 在同一示例中切换 `size` 与 `append` 文本。`append` 可传任意字符串，默认 `''`；示例可选空字符串、`草稿`、`已发布`。
 card/other

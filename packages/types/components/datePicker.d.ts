@@ -15,7 +15,7 @@ type ElDatePickerInstance = InstanceType<typeof ElDatePicker>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/datePicker/home.html | 查看文档}
  *
- * s-date-picker 日期选择组件，required 仅在左侧显示必填星号、不触发校验；支持标题、宽高、主题、内置快捷项、右侧说明提示图标，以及通过 futureOnly 限制只能选择当前日期或周期之后的值。
+ * s-date-picker 日期选择组件，required 仅在左侧显示必填星号、不触发校验；支持标题、宽高、主题、内置快捷项、右侧说明提示图标，以及通过 futureOnly 限制只能选择当前日期或周期之后的值；移动端未指定宽度时默认 100%。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus DatePicker 的公开属性。
  */

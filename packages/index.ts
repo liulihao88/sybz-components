@@ -2,7 +2,7 @@
 import './compat/polyfills'
 import './styles/index.scss'
 
-import { defineAsyncComponent, isReactive, reactive, watch, type App, type Component } from 'vue'
+import { computed, defineAsyncComponent, isReactive, reactive, watch, type App, type Component } from 'vue'
 
 import registerDirectives from './directives/gDirectives.js'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
@@ -13,6 +13,7 @@ export { createImageResolver } from './components/image'
 export { addIcon as addIconifyIcon, addCollection as addIconifyCollection } from '@iconify/vue'
 export type { IconifyIcon } from '@iconify/vue'
 import { GLOBAL_COMPONENT_COMMON_PROPS_KEY, GLOBAL_COMPONENT_CONFIG_KEY } from './hooks/useGlobalComponentConfig'
+import { GLOBAL_COMPONENT_DEVICE_KEY } from './hooks/useMobile'
 import { stylePropsMixin } from './hooks/useStyleProps'
 import { $toast } from '@sybz-components/utils'
 import { applySybzThemeColors } from './theme.ts'
@@ -129,7 +130,7 @@ const componentConfigKeys = new Set([
   'quickFill',
 ])
 
-const installOptionKeys = new Set(['registerDirectives', 'registerElementPlusIcons', 'themeColors'])
+const installOptionKeys = new Set(['registerDirectives', 'registerElementPlusIcons', 'themeColors', 'device'])
 
 const shouldInstallOption = (value: boolean | undefined) => value !== false
 
@@ -169,6 +170,12 @@ const install = (app: App, options: SybzComponentsInstallOptions = {}) => {
   if (Object.keys(componentDefaults).length) {
     app.provide(GLOBAL_COMPONENT_CONFIG_KEY, componentDefaults)
   }
+
+  // 默认 PC；auto 才按视口宽度自动判断，mobile 强制移动端。
+  app.provide(
+    GLOBAL_COMPONENT_DEVICE_KEY,
+    computed(() => options.device ?? 'pc'),
+  )
 
   // 全局注册样式简写属性（m / p / fs / bg / w / h 等），所有组件自动接受，无需逐个声明
   app.mixin(stylePropsMixin)

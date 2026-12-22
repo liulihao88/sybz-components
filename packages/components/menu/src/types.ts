@@ -84,6 +84,7 @@ export interface SMenuSelfProps {
   router?: boolean
   defaultOpenAll?: boolean
   defaultOpeneds?: string[]
+  /** 展开后的菜单宽度，默认 256px；移动端未指定时默认 100% */
   width?: string | number | boolean
   w?: string | number | boolean
   height?: string | number | boolean
@@ -102,7 +103,7 @@ export interface SMenuSelfProps {
   collapse?: boolean
   /** 是否允许收起；设为 false 时保持展开并隐藏收缩按钮 */
   collapsible?: boolean
-  /** 收起后鼠标移入是否临时展开，默认 true；展开宽度用负外边距抵消，不挤占布局（悬浮覆盖），移出后恢复收起 */
+  /** 收起后鼠标移入是否临时展开，默认 true；展开宽度用负外边距抵消，不挤占布局（悬浮覆盖），移出后恢复收起；移动端不生效 */
   expandOnHover?: boolean
   /** 明暗外观：light 为白色背景，dark 为深色背景 */
   variant?: 'dark' | 'light'

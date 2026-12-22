@@ -277,16 +277,47 @@ app.use(SybzComponents, {
 
 常用全局配置：
 
-| 配置项    | 说明             | 示例                  |
-| --------- | ---------------- | --------------------- |
-| `theme`   | 组件主题         | `'chenghua'`          |
-| `size`    | 组件尺寸         | `'default'`           |
-| `button`  | Button 默认属性  | `{ type: 'primary' }` |
-| `table`   | Table 默认属性   | `{ stripe: true }`    |
-| `dialog`  | Dialog 默认属性  | `{ width: '520px' }`  |
-| `tooltip` | Tooltip 默认属性 | `{ effect: 'light' }` |
+| 配置项    | 说明                                            | 示例                  |
+| --------- | ----------------------------------------------- | --------------------- |
+| `theme`   | 组件主题                                        | `'chenghua'`          |
+| `size`    | 组件尺寸                                        | `'default'`           |
+| `device`  | 设备适配模式；默认 `pc`，可选 `auto` / `mobile` | `'mobile'`            |
+| `button`  | Button 默认属性                                 | `{ type: 'primary' }` |
+| `table`   | Table 默认属性                                  | `{ stripe: true }`    |
+| `dialog`  | Dialog 默认属性                                 | `{ width: '520px' }`  |
+| `tooltip` | Tooltip 默认属性                                | `{ effect: 'light' }` |
 
 更多配置请查看 [类型定义](./packages/types/index.ts)。
+
+## 移动端适配
+
+默认按 PC 端展示，不会随视口宽度自动切换。通过 `device` 配置适配模式：
+
+- `pc`：默认，PC 端
+- `auto`：按 `(max-width: 768px)` 视口宽度自动判断
+- `mobile`：强制移动端
+
+```ts
+app.use(SybzComponents, {
+  device: 'mobile',
+})
+```
+
+也可以在局部子树配置，或通过 `useMobile()` 读取当前状态：
+
+```vue
+<s-config-provider device="mobile">
+  <s-input v-model="value" />
+</s-config-provider>
+```
+
+```ts
+import { useMobile } from 'sybz-components'
+
+const { isMobile } = useMobile()
+```
+
+移动端默认行为包括：输入类组件宽度 100%、表单单列并默认顶部标签、弹框顶部间距收紧且禁用拖拽、抽屉默认占满宽度、表格/分页使用紧凑分页、描述列表默认单列、标签页与卡片间距收紧、菜单占满宽度且不启用悬停展开、tooltip 未显式指定 trigger 时点击触发。显式传入的 `width` 等属性仍优先。
 
 ## 可选全局能力
 

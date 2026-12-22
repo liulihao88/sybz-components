@@ -8,8 +8,9 @@
         bodyClass: drawerBodyClass,
         closeOnClickModal: true,
         destroyOnClose: true,
-        draggable: true,
+        draggable: !isMobile,
         ...$attrs,
+        ...(isMobile ? { draggable: false } : {}),
         class: panelClass,
         style: [attrs.style, panelHeightStyle, minimizedStyle],
         fullscreen: isFullscreen,
@@ -160,6 +161,7 @@ import type { CSSProperties, Directive } from 'vue'
 import { getType, processWidth } from '@sybz-components/utils'
 import { resolveConfirmSemantic } from '@/utils/src/confirmSemantic'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import SIcon from '@/components/icon/src/index.vue'
 import SButton from '@/components/button/src/index.vue'
@@ -274,6 +276,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   headerActions: false,
 })
 const mergedProps = useGlobalComponentConfig('dialog', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 // 默认插槽紧贴 Element Plus 的 body，内联样式可覆盖各主题的默认 padding。
 const bodyStyleKeys = new WeakMap<HTMLElement, string[]>()
@@ -325,6 +328,7 @@ const componentClass = computed(() => {
     getThemeClass.value,
     `s-dialog--${mergedProps.value.variant}`,
     `s-dialog--size-${dialogSize.value}`,
+    isMobile.value ? 's-is-mobile' : '',
     ...confirmSemantic.value.classNames,
   ]
     .filter(Boolean)
@@ -343,7 +347,7 @@ let savedTransform = ''
 let savedScroll: { element: HTMLElement; top: number; left: number }[] = []
 let stopMinimizedDrag: (() => void) | undefined
 function handleMinimizedDrag(event: MouseEvent) {
-  if (!isMinimized.value || event.button !== 0 || attrs.draggable === false) return
+  if (isMobile.value || !isMinimized.value || event.button !== 0 || attrs.draggable === false) return
   if (!(event.target instanceof Element) || event.target.closest('button, a, input, select, textarea, [role="button"]'))
     return
   const panel = headerRef.value?.closest<HTMLElement>('.el-dialog')
@@ -446,7 +450,7 @@ const drawerPanelSize = computed(() => {
   if (panelWidth.value) return panelWidth.value
   const size = mergedProps.value.size
   if ((typeof size === 'string' || typeof size === 'number') && !isDialogSize(size)) return size
-  return 'min(480px, calc(100vw - 32px))'
+  return isMobile.value ? '100vw' : 'min(480px, calc(100vw - 32px))'
 })
 
 const defaultPanelAttrs = computed(() => {
@@ -455,7 +459,7 @@ const defaultPanelAttrs = computed(() => {
         size: drawerPanelSize.value,
       }
     : {
-        width: panelWidth.value || '640px',
+        width: panelWidth.value || (isMobile.value ? 'calc(100vw - 16px)' : '640px'),
         ...(hasPanelHeight.value ? { alignCenter: true } : {}),
       }
 })
@@ -1002,6 +1006,42 @@ onBeforeUnmount(() => {
     --s-dialog-drawer-footer-min-height: 64px;
     --s-dialog-drawer-close-size: 36px;
     --s-dialog-drawer-close-icon-size: 22px;
+  }
+
+  // 移动端：标题栏、正文和底栏都收紧，顶部只保留 16px 间距，不占用过多视口高度。
+  &.s-is-mobile {
+    --s-dialog-header-padding-y: 8px;
+    --s-dialog-header-padding-x: 12px;
+    --s-dialog-header-min-height: 22px;
+    --s-dialog-header-font-size: 15px;
+    --s-dialog-header-icon-size: 16px;
+    --s-dialog-header-icon-box-height: 22px;
+    --s-dialog-header-subtitle-font-size: 12px;
+    --s-dialog-body-padding: 12px;
+    --s-dialog-footer-padding-y: 8px;
+    --s-dialog-footer-padding-x: 12px;
+    --s-dialog-close-size: 36px;
+    --s-dialog-close-icon-size: 16px;
+    --s-dialog-window-button-size: 32px;
+    --s-dialog-drawer-header-padding-y: 10px;
+    --s-dialog-drawer-header-padding-x: 12px;
+    --s-dialog-drawer-header-min-height: 44px;
+    --s-dialog-drawer-body-padding: 12px;
+    --s-dialog-drawer-footer-padding-x: 12px;
+    --s-dialog-drawer-footer-min-height: 44px;
+    --s-dialog-drawer-close-size: 28px;
+    --s-dialog-drawer-close-icon-size: 18px;
+
+    &.el-dialog {
+      --el-dialog-margin-top: 16px;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    &.el-dialog:not(.is-fullscreen, .s-dialog__fixed-height, .s-dialog__maximize-height) {
+      max-width: calc(100vw - 16px);
+      max-height: calc(100dvh - 32px);
+    }
   }
 
   .s-dialog__header {

@@ -50,6 +50,7 @@ import {
 import type { CSSProperties } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 
 defineOptions({
@@ -80,10 +81,11 @@ const props = withDefaults(defineProps<TooltipProps>(), {
   dangerouslyUseHTMLString: true,
 })
 const mergedProps = useGlobalComponentConfig('tooltip', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 const ownPropKeys = ['width', 'lineClamp', 'showSlot', 'effect', 'dangerouslyUseHTMLString']
 
-const mergedTooltipAttrs = computed(() => {
+const mergedTooltipAttrs = computed<Record<string, any>>(() => {
   const tooltipAttrs = Object.keys(mergedProps.value).reduce<Record<string, any>>((attrs, key) => {
     if (!ownPropKeys.includes(key)) {
       attrs[key] = mergedProps.value[key]
@@ -103,8 +105,11 @@ const mergedTooltipAttrs = computed(() => {
     attrs['raw-content'] ||
     tooltipAttrs.rawContent ||
     tooltipAttrs['raw-content']
+  // 移动端没有 hover，未显式指定 trigger 时改用点击触发。
+  const triggerConfigured = 'trigger' in forwardedAttrs || 'trigger' in tooltipAttrs
 
   return {
+    ...(isMobile.value && !triggerConfigured ? { trigger: 'click' } : {}),
     ...forwardedAttrs,
     ...tooltipAttrs,
     rawContent: Boolean(rawContent),

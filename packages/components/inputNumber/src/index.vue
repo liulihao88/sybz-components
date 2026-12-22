@@ -79,6 +79,7 @@ import { computed, ref, useAttrs } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import { useFormSize } from 'element-plus'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import useFieldValidate from '@/hooks/useFieldValidate'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
@@ -135,6 +136,7 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
   errorMode: 'inline',
 })
 const mergedProps = useGlobalComponentConfig('inputNumber', props)
+const { isMobile } = useMobile()
 const inputWidthStyle = useInputWidth(() => mergedProps.value.inputWidth)
 const { style } = useStyleProps()
 const fieldValue = computed(() => mergedProps.value.modelValue)
@@ -319,6 +321,7 @@ const inputNumberClass = computed(() => [
     'has-title': !!mergedProps.value.title,
     'is-disabled': isDisabled.value,
     'is-loop': canLoop.value,
+    's-is-mobile': isMobile.value,
     ...fieldClass.value,
   },
 ])
@@ -380,6 +383,13 @@ defineExpose({
   flex-direction: column;
   align-items: stretch;
   vertical-align: middle;
+
+  // 移动端默认占满一行，显式传入的 width / w 仍以内联样式为准。
+  &.s-is-mobile {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
 
   .s-input-number__row {
     display: flex;

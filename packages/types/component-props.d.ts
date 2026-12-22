@@ -34,6 +34,8 @@ import type { SElementPlusIconName } from './element-plus-icon-names'
 /** 组件主题：default（默认）、chenghua、shijingshan、sybz（思云博智）、gulou（福州鼓楼）。 */
 export type { SybzComponentTheme } from '@sybz-components/utils'
 export type SybzComponentSize = 'small' | 'default' | 'large'
+/** 移动端适配模式：pc 默认 PC 端，mobile 强制移动端，auto 按视口宽度自动判断。 */
+export type SybzDeviceMode = 'pc' | 'mobile' | 'auto'
 export type SybzRecord = Record<string, any>
 
 /** 长度类样式值：尺寸 token（`small` / `default` / `large`）、数字（自动补 `px`）或任意 CSS 长度字符串。 */
@@ -324,6 +326,7 @@ export interface SDatePickerSelfProps extends SFieldTipProps, SFieldValidateProp
   required?: boolean
   /** 嵌在日期选择框上边框的标题，与左侧标题 title 区分；默认空字符串 */
   topTitle?: string
+  /** 组件宽度，默认 300px；移动端未指定时默认 100% */
   width?: string | number | boolean
   w?: string | number | boolean
   height?: string | number | boolean
@@ -370,6 +373,7 @@ export interface SDescriptionsOwnProps {
   theme?: SybzComponentTheme
   /** 尺寸，控制描述项单元格内边距与字体大小 */
   size?: SybzComponentSize
+  /** 每行描述项数量，默认 3；移动端未指定时默认 1 */
   column?: number
   width?: string | number | boolean
   w?: string | number | boolean
@@ -1245,7 +1249,7 @@ export interface SPaginationSelfProps {
   total?: number
   /** 每页条数，用于根据 total 计算总页数；默认值：10 */
   pageSize?: number
-  /** 页码按钮数量；默认值：7 */
+  /** 页码按钮数量；默认值：7，移动端默认 5 */
   pagerCount?: number
   /** 主题；默认值：default */
   theme?: SybzComponentTheme
@@ -1255,9 +1259,9 @@ export interface SPaginationSelfProps {
   disabled?: boolean
   /** 是否显示总条数；默认值：true */
   showTotal?: boolean
-  /** 是否显示手动跳页；默认值：true */
+  /** 是否显示手动跳页；默认值：true，移动端默认 false */
   showJumper?: boolean
-  /** 是否显示每页条数选择器；默认值：true */
+  /** 是否显示每页条数选择器；默认值：true，移动端默认 false */
   showSizes?: boolean
   /** 每页条数选择器的选项；默认值：[10, 20, 30, 50] */
   pageSizes?: number[]
@@ -1392,6 +1396,7 @@ export interface SMenuSelfProps {
   router?: boolean
   defaultOpenAll?: boolean
   defaultOpeneds?: string[]
+  /** 展开后的菜单宽度，默认 256px；移动端未指定时默认 100% */
   width?: string | number | boolean
   w?: string | number | boolean
   height?: string | number | boolean

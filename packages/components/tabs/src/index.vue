@@ -28,6 +28,7 @@ import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import type { TabsPropsPublic } from 'element-plus'
 import { processWidth } from '@sybz-components/utils'
+import { useMobile } from '@/hooks/useMobile'
 
 defineOptions({
   name: 'STabs',
@@ -51,6 +52,7 @@ const props = withDefaults(defineProps<STabsSelfProps>(), {
 })
 const emits = defineEmits(['update:modelValue'])
 const mergedProps = useGlobalComponentConfig('tabs', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 const extraRef = ref<HTMLElement>()
 const extraWidth = ref(0)
@@ -145,6 +147,7 @@ const boxClass = computed(() => [
     's-tabs-box--shijingshan': isShijingshanTheme.value,
     's-tabs-box--sybz': isSybzTheme.value,
     's-tabs-box--has-extra': hasExtra.value,
+    's-is-mobile': isMobile.value,
   },
   `s-tabs-box--size-${mergedProps.value.size || 'default'}`,
 ])
@@ -228,6 +231,15 @@ const handleMouseEnter = (tabVal: string) => {
     --s-tabs-font-size: 18px;
     --s-tabs-icon-size: 22px;
     --s-tabs-label-gap: 8px;
+  }
+
+  // 移动端默认尺寸更紧凑，显式传入 mini / small / large 时仍沿用对应尺寸。
+  &.s-is-mobile:not(.s-tabs-box--size-mini):not(.s-tabs-box--size-small):not(.s-tabs-box--size-large) {
+    --s-tabs-item-height: 36px;
+    --s-tabs-item-padding-x: 14px;
+    --s-tabs-font-size: 14px;
+    --s-tabs-icon-size: 16px;
+    --s-tabs-label-gap: 4px;
   }
 
   &.s-tabs-box--has-height {
@@ -411,6 +423,15 @@ const handleMouseEnter = (tabVal: string) => {
     --s-tabs-capsule-icon-size: 22px;
     --s-tabs-capsule-label-gap: 8px;
     --s-tabs-capsule-item-gap: 4px;
+  }
+
+  &.s-is-mobile:not(.s-tabs-box--size-mini):not(.s-tabs-box--size-small):not(.s-tabs-box--size-large) {
+    --s-tabs-capsule-height: 34px;
+    --s-tabs-capsule-padding-x: 12px;
+    --s-tabs-capsule-font-size: 13px;
+    --s-tabs-capsule-icon-size: 16px;
+    --s-tabs-capsule-label-gap: 4px;
+    --s-tabs-capsule-item-gap: 2px;
   }
 
   &.s-tabs-box--has-height {

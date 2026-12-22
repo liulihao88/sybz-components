@@ -7,6 +7,7 @@ import STooltip from '@/components/tooltip/src/index.vue'
 import STitle from '@/components/title/src/index.vue'
 import SafeHtml from '@/components/utils/SafeHtml.vue'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import {
   callEventHandler,
@@ -97,6 +98,7 @@ const props = withDefaults(defineProps<SFormProps>(), {
   trim: true,
 })
 const mergedProps = useGlobalComponentConfig('form', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 
 const sFormRef = ref<FormInstance>()
@@ -108,7 +110,9 @@ const formItems = computed<FormField[]>(() => {
 const shouldShowFooter = computed(() => mergedProps.value.footer ?? mergedProps.value.showFooter)
 const formGap = computed(() => getFormGap(mergedProps.value.gap))
 const hasMultipleColumns = computed(
-  () => Number(mergedProps.value.column) > 1 || formItems.value.some((item) => Number(item.column) > 1),
+  () =>
+    !isMobile.value &&
+    (Number(mergedProps.value.column) > 1 || formItems.value.some((item) => Number(item.column) > 1)),
 )
 const useGap = computed(() => Boolean(formGap.value) && hasMultipleColumns.value)
 const visibleItems = computed(() => formItems.value.filter((item, index) => parseIsShow(item, index)))
@@ -120,7 +124,8 @@ const fixedRowCount = computed(() => {
   let rows = 0
   let used = 0
   for (const item of visibleItems.value.slice(0, -1)) {
-    const span = 60 / Number(isTitleItem(item) ? 1 : item.column || mergedProps.value.column)
+    const column = isMobile.value ? 1 : item.column || mergedProps.value.column
+    const span = 60 / Number(isTitleItem(item) ? 1 : column)
     if (used + span > 60) {
       rows += 1
       used = 0
@@ -138,12 +143,18 @@ const formStyle = computed(() => [
   useGap.value ? { '--s-form-gap': formGap.value } : undefined,
   hasGrowField.value ? { '--s-form-fixed-rows': fixedRowCount.value } : undefined,
 ])
+const formAttrs = computed(() => ({
+  'label-width': 'auto',
+  ...(isMobile.value ? { 'label-position': 'top' } : {}),
+  ...attrs,
+}))
 const formClass = computed(() => ({
   's-form--gap': useGap.value,
   's-form--grow': hasGrowField.value,
   's-form--chenghua': mergedProps.value.theme === 'chenghua',
   's-form--shijingshan': mergedProps.value.theme === 'shijingshan',
   's-form--sybz': mergedProps.value.theme === 'sybz',
+  's-is-mobile': isMobile.value,
 }))
 const formAlign = computed(() => mergedProps.value.align)
 
@@ -293,7 +304,7 @@ const mergeRules = (item: FormField, index: number) => {
 }
 
 const getChildStyle = (item: FormField) => {
-  const column = item.column || mergedProps.value.column
+  const column = isMobile.value ? 1 : item.column || mergedProps.value.column
 
   if (hasGrowField.value) {
     return {
@@ -605,7 +616,7 @@ defineExpose({
   <el-form
     ref="sFormRef"
     :model="formModel"
-    v-bind="{ 'label-width': 'auto', ...$attrs }"
+    v-bind="formAttrs"
     class="s-form"
     :class="formClass"
     :style="[formStyle, style]"

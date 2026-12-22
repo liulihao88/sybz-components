@@ -26,6 +26,9 @@ export {
 export { default as useLoading } from './useLoading'
 export type { UseLoadingReturn } from './useLoading'
 
+export { default as useMobile, useIsMobile, GLOBAL_COMPONENT_DEVICE_KEY, MOBILE_MEDIA_QUERY } from './useMobile'
+export type { UseMobileReturn } from './useMobile'
+
 export { default as usePagination } from './usePagination'
 export type { UsePaginationOptions, UsePaginationReturn } from './usePagination'
 

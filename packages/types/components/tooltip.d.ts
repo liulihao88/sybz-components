@@ -7,7 +7,7 @@ type ElTooltipInstance = InstanceType<typeof ElTooltip>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/tooltip/home.html | 查看文档}
  *
- * s-tooltip 文字提示组件，支持文本溢出提示与多行省略；class/style 应用在外层，设置外层样式时按内部内容的可见范围定位，排除外层 margin/padding。
+ * s-tooltip 文字提示组件，移动端未显式指定 trigger 时默认点击触发；支持文本溢出提示与多行省略；class/style 应用在外层，设置外层样式时按内部内容的可见范围定位，排除外层 margin/padding。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Tooltip 的公开属性。
  */

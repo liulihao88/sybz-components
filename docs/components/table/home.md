@@ -163,32 +163,32 @@ table/compact
 
 ### pageAttrs 内部属性
 
-`pageAttrs` 会透传给内部 `el-pagination`。`s-table` 默认会先设置 `current-page`、`page-size`、`page-sizes`、`layout`、`total`、`size` 等分页属性，再合并 `pageAttrs`；所以 `pageAttrs` 中同名属性会覆盖默认值。分页事件仍统一由 `s-table` 处理并触发 `page-change`。
+`pageAttrs` 会透传给内部 `el-pagination`。`s-table` 默认会先设置 `current-page`、`page-size`、`page-sizes`、`layout`、`total`、`size` 等分页属性，再合并 `pageAttrs`；所以 `pageAttrs` 中同名属性会覆盖默认值。移动端默认使用 `prev, pager, next` 布局且页码按钮数量为 `5`。分页事件仍统一由 `s-table` 处理并触发 `page-change`。
 
-|        字段名        | 说明                                                                       | 类型               | 默认值                                |
-| :------------------: | -------------------------------------------------------------------------- | ------------------ | ------------------------------------- |
-|      `pageSize`      | 每页条数；覆盖内部根据 `pageSize` prop 维护的值                            | number             | `pageSize` prop，默认 `30`            |
-|  `defaultPageSize`   | 非受控模式下的默认每页条数                                                 | number             | -                                     |
-|       `total`        | 总条数；覆盖内部根据 `total` / `data.length` 计算的值                      | number             | `total ?? data.length`                |
-|     `pageCount`      | 总页数；设置后 `el-pagination` 可不依赖 `total`                            | number             | -                                     |
-|     `pagerCount`     | 页码按钮数量，需要大于 `4` 小于 `22` 的奇数                                | number             | `7`                                   |
-|    `currentPage`     | 当前页码；覆盖内部根据 `pageNumber` prop 维护的值                          | number             | `pageNumber` prop，默认 `1`           |
-| `defaultCurrentPage` | 非受控模式下的默认当前页码                                                 | number             | -                                     |
-|       `layout`       | 分页布局，可包含 `prev`、`pager`、`next`、`jumper`、`sizes`、`total`、`->` | string             | `prev, pager, next, jumper, sizes`    |
-|     `pageSizes`      | 每页条数选项；覆盖 `pageSizes` prop                                        | number[]           | `pageSizes` prop，默认 `[10, 30, 50]` |
-|    `popperClass`     | 每页条数下拉框的 class                                                     | string             | `''`                                  |
-|    `popperStyle`     | 每页条数下拉框样式                                                         | string / object    | -                                     |
-|      `prevText`      | 替代上一页图标的文字                                                       | string             | `''`                                  |
-|      `prevIcon`      | 上一页图标                                                                 | string / Component | Element Plus 默认图标                 |
-|      `nextText`      | 替代下一页图标的文字                                                       | string             | `''`                                  |
-|      `nextIcon`      | 下一页图标                                                                 | string / Component | Element Plus 默认图标                 |
-|     `teleported`     | 下拉框是否挂载到 body                                                      | boolean            | `true`                                |
-|       `small`        | 是否使用小尺寸，Element Plus 已推荐改用 `size`                             | boolean            | `false`                               |
-|        `size`        | 分页尺寸，支持 `small` / `default` / `large`                               | string             | 跟随 `size` prop，默认 `default`      |
-|     `background`     | 是否为分页按钮添加背景色                                                   | boolean            | `true`                                |
-|      `disabled`      | 是否禁用分页                                                               | boolean            | `false`                               |
-|  `hideOnSinglePage`  | 只有一页时是否隐藏分页                                                     | boolean            | `false`                               |
-|    `appendSizeTo`    | 每页条数下拉框挂载目标                                                     | string             | -                                     |
+|        字段名        | 说明                                                                                                       | 类型               | 默认值                                |
+| :------------------: | ---------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------- |
+|      `pageSize`      | 每页条数；覆盖内部根据 `pageSize` prop 维护的值                                                            | number             | `pageSize` prop，默认 `30`            |
+|  `defaultPageSize`   | 非受控模式下的默认每页条数                                                                                 | number             | -                                     |
+|       `total`        | 总条数；覆盖内部根据 `total` / `data.length` 计算的值                                                      | number             | `total ?? data.length`                |
+|     `pageCount`      | 总页数；设置后 `el-pagination` 可不依赖 `total`                                                            | number             | -                                     |
+|     `pagerCount`     | 页码按钮数量，需要大于 `4` 小于 `22` 的奇数；移动端默认 `5`                                                | number             | `7`                                   |
+|    `currentPage`     | 当前页码；覆盖内部根据 `pageNumber` prop 维护的值                                                          | number             | `pageNumber` prop，默认 `1`           |
+| `defaultCurrentPage` | 非受控模式下的默认当前页码                                                                                 | number             | -                                     |
+|       `layout`       | 分页布局，可包含 `prev`、`pager`、`next`、`jumper`、`sizes`、`total`、`->`；移动端默认 `prev, pager, next` | string             | `prev, pager, next, jumper, sizes`    |
+|     `pageSizes`      | 每页条数选项；覆盖 `pageSizes` prop                                                                        | number[]           | `pageSizes` prop，默认 `[10, 30, 50]` |
+|    `popperClass`     | 每页条数下拉框的 class                                                                                     | string             | `''`                                  |
+|    `popperStyle`     | 每页条数下拉框样式                                                                                         | string / object    | -                                     |
+|      `prevText`      | 替代上一页图标的文字                                                                                       | string             | `''`                                  |
+|      `prevIcon`      | 上一页图标                                                                                                 | string / Component | Element Plus 默认图标                 |
+|      `nextText`      | 替代下一页图标的文字                                                                                       | string             | `''`                                  |
+|      `nextIcon`      | 下一页图标                                                                                                 | string / Component | Element Plus 默认图标                 |
+|     `teleported`     | 下拉框是否挂载到 body                                                                                      | boolean            | `true`                                |
+|       `small`        | 是否使用小尺寸，Element Plus 已推荐改用 `size`                                                             | boolean            | `false`                               |
+|        `size`        | 分页尺寸，支持 `small` / `default` / `large`                                                               | string             | 跟随 `size` prop，默认 `default`      |
+|     `background`     | 是否为分页按钮添加背景色                                                                                   | boolean            | `true`                                |
+|      `disabled`      | 是否禁用分页                                                                                               | boolean            | `false`                               |
+|  `hideOnSinglePage`  | 只有一页时是否隐藏分页                                                                                     | boolean            | `false`                               |
+|    `appendSizeTo`    | 每页条数下拉框挂载目标                                                                                     | string             | -                                     |
 
 ### 事件
 

@@ -7,6 +7,8 @@ type ElDrawerInstance = InstanceType<typeof ElDrawer>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/drawer/home.html | 查看文档}
  *
+ * s-drawer 抽屉组件，移动端未指定 size 时默认占满屏幕宽度。
+ *
  * 先提示 sybz 自身属性，再提示 Element Plus Drawer 的公开属性。
  */
 export type SDrawerPublicProps = SDrawerSelfProps & Omit<ElDrawerInstance['$props'], keyof SDrawerSelfProps>

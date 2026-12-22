@@ -100,3 +100,13 @@ export interface UseCommonPropsReturn {
 }
 
 export declare function useCommonProps(source: MaybeRefOrGetter<SCommonProps>): UseCommonPropsReturn
+
+export declare const GLOBAL_COMPONENT_DEVICE_KEY = 'GLOBAL_COMPONENT_DEVICE'
+export declare const MOBILE_MEDIA_QUERY = '(max-width: 768px)'
+
+export interface UseMobileReturn {
+  isMobile: ComputedRef<boolean>
+}
+
+export declare function useIsMobile(): ComputedRef<boolean>
+export declare function useMobile(): UseMobileReturn

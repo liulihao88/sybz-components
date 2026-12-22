@@ -4,6 +4,7 @@ import { computed, ref, useAttrs } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import SCompTitle from '@/components/compTitle'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { useMobile } from '@/hooks/useMobile'
 import useFieldValidate from '@/hooks/useFieldValidate'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import TopTitleOutline from '../../common/TopTitleOutline.vue'
@@ -22,6 +23,7 @@ interface DatePickerProps extends SFieldTipProps {
   required?: boolean
   /** 嵌在日期选择框上边框的标题，与左侧标题 title 区分 */
   topTitle?: string
+  /** 组件宽度，默认 300px；移动端未指定时默认 100% */
   width?: string | number | boolean
   w?: string | number | boolean
   height?: string | number | boolean
@@ -40,7 +42,6 @@ const props = withDefaults(defineProps<DatePickerProps>(), {
   title: '',
   required: false,
   topTitle: '',
-  width: '300px',
   height: '',
   futureOnly: false,
   compTitleStyle: undefined,
@@ -53,6 +54,7 @@ const props = withDefaults(defineProps<DatePickerProps>(), {
   errorMode: 'inline',
 })
 const mergedProps = useGlobalComponentConfig('datePicker', props)
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 const fieldValue = computed(() => attrs.modelValue ?? attrs['model-value'])
 const fieldValidatorRef = ref<InstanceType<typeof FieldValidator>>()
@@ -442,11 +444,13 @@ const disabledSeconds = (hour: number, minute: number, role: string, comparingDa
   return mergeDisabledTime(customValues, futureValues)
 }
 
+const resolvedWidth = computed(() => mergedProps.value.width || (isMobile.value ? '100%' : '300px'))
+
 const datePickerStyle = computed(() => {
   const style: Record<string, any> = {}
 
-  if (mergedProps.value.width) {
-    style.width = processWidth(mergedProps.value.width, true)
+  if (resolvedWidth.value) {
+    style.width = processWidth(resolvedWidth.value, true)
   }
 
   if (mergedProps.value.height) {
@@ -470,6 +474,7 @@ const datePickerClass = computed(() => ({
   's-date-picker--top-title': Boolean(mergedProps.value.topTitle),
   'has-title': !!mergedProps.value.title,
   'is-disabled': isDisabled.value,
+  's-is-mobile': isMobile.value,
 }))
 const rootClass = computed<any>(() => [
   datePickerClass.value,
@@ -496,7 +501,9 @@ const inheritedPopperClass = computed(() => {
 })
 const datePickerPopperClass = computed(() => {
   return [
+    's-date-picker__popper',
     inheritedPopperClass.value,
+    isMobile.value ? 's-is-mobile' : '',
     mergedProps.value.theme === 'chenghua' ? 's-date-picker__popper--chenghua' : '',
     mergedProps.value.theme === 'shijingshan' ? 's-date-picker__popper--shijingshan' : '',
     mergedProps.value.theme === 'sybz' ? 's-date-picker__popper--sybz' : '',
@@ -743,5 +750,18 @@ defineExpose({
   &.is-error.s-date-picker--top-title {
     --s-top-title-border-color: var(--el-color-danger);
   }
+
+  &.s-is-mobile {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+:global(.s-date-picker__popper.s-is-mobile) {
+  max-width: calc(100vw - 16px);
+}
+
+:global(.s-date-picker__popper.s-is-mobile .el-picker-panel) {
+  max-width: 100%;
 }
 </style>

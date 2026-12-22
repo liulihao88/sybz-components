@@ -2,6 +2,8 @@
 
 [https://element-plus.org/zh-CN/component/dialog.html](https://element-plus.org/zh-CN/component/dialog.html)
 
+移动端默认收紧顶部间距和标题栏内边距，弹框宽度接近视口，并禁用拖拽。
+
 ## Hidden Title {.md-hidden}
 
 <DocBasicUsage code='<s-dialog v-model="isShow">内容</s-dialog>' />
@@ -24,7 +26,7 @@ dialog/other
 
 ### 抽屉式(drawer)用法
 
-设置 `mode="drawer"` 时，`s-dialog` 会按抽屉方式展示。`mode` 的可选值是 `dialog` 和 `drawer`，默认值是 `dialog`。设置 `width` 可以控制抽屉宽度，`width` 支持 `string` 和 `number`，默认值是 `''`。
+设置 `mode="drawer"` 时，`s-dialog` 会按抽屉方式展示。`mode` 的可选值是 `dialog` 和 `drawer`，默认值是 `dialog`。设置 `width` 可以控制抽屉宽度，`width` 支持 `string` 和 `number`，默认值是 `''`；移动端未设置时默认 `100vw`。
 
 :::demo 展示抽屉式用法配置。基础写法：`<s-dialog v-model="isShow" title="抽屉式 dialog" mode="drawer" width="1200"></s-dialog>`。属性：`mode` 可选 `dialog / drawer`，默认值 `dialog`；`width` 类型 `string / number`，默认值 `''`。
 dialog/drawer

@@ -10,7 +10,7 @@ import type { SybzThemeProps, SybzStyleProps } from '../component-props'
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/pagination/home.html | 查看文档}
  *
- * s-pagination 分页组件，支持主题、页码切换、每页条数选择、单页隐藏、回车跳页、总数展示以及内容超宽时横向滚动。
+ * s-pagination 分页组件，支持主题、页码切换、每页条数选择、单页隐藏、回车跳页、总数展示以及内容超宽时横向滚动；移动端默认隐藏跳页和每页条数选择器，页码按钮数量默认为 5。
  *
  * 先提示 sybz 自身属性。
  */
@@ -26,7 +26,7 @@ export type SPaginationComponent = {
       total?: number
       /** 每页条数，用于根据 total 计算总页数；默认值：10 */
       pageSize?: number
-      /** 页码按钮数量；默认值：7 */
+      /** 页码按钮数量；默认值：7，移动端默认 5 */
       pagerCount?: number
       /** 是否使用带背景色的分页按钮；默认值：true */
       background?: boolean
@@ -34,9 +34,9 @@ export type SPaginationComponent = {
       disabled?: boolean
       /** 是否显示总条数；默认值：true */
       showTotal?: boolean
-      /** 是否显示手动跳页；默认值：true */
+      /** 是否显示手动跳页；默认值：true，移动端默认 false */
       showJumper?: boolean
-      /** 是否显示每页条数选择器；默认值：true */
+      /** 是否显示每页条数选择器；默认值：true，移动端默认 false */
       showSizes?: boolean
       /** 每页条数选择器的选项；默认值：[10, 20, 30, 50] */
       pageSizes?: number[]

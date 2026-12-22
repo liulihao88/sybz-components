@@ -9,6 +9,7 @@
 */
 import { computed, useAttrs } from 'vue'
 import type { ButtonProps } from 'element-plus'
+import { useMobile } from '@/hooks/useMobile'
 import { useStyleProps } from '@/hooks/useStyleProps'
 
 defineOptions({
@@ -44,6 +45,7 @@ const props = withDefaults(defineProps<DrawerProps>(), {
 })
 
 const attrs = useAttrs()
+const { isMobile } = useMobile()
 const { style } = useStyleProps()
 const mergeAttrs = computed<{
   size: string | number
@@ -52,9 +54,9 @@ const mergeAttrs = computed<{
   wrapperClosable: boolean
   destroyOnClose: boolean
 }>(() => {
-  // 如果type不是detail, 走默认的逻辑
+  // 如果type不是detail, 走默认的逻辑；移动端默认占满屏幕宽度
   let changeAttrs = {
-    size: (attrs.size as string | number | undefined) || 640,
+    size: (attrs.size as string | number | undefined) || (isMobile.value ? '100%' : 640),
     confirmText: props.confirmText,
     showCancel: props.showCancel,
     wrapperClosable: props.wrapperClosable,
@@ -63,7 +65,7 @@ const mergeAttrs = computed<{
   if (props.type === 'detail') {
     changeAttrs = Object.assign(
       {
-        size: 400,
+        size: isMobile.value ? '100%' : 400,
         confirmText: '关闭',
         showCancel: false,
         wrapperClosable: true,

@@ -1,4 +1,4 @@
-import type { SybzComponentTheme } from './component-props'
+import type { SybzComponentTheme, SybzDeviceMode } from './component-props'
 
 export type SybzComponentInstallConfig = Record<string, any>
 export type SybzThemeName = Exclude<SybzComponentTheme, 'default'>
@@ -62,6 +62,8 @@ export interface SybzComponentsInstallOptions {
   theme?: SybzComponentTheme
   themeColors?: SybzThemeColorsConfig
   size?: string
+  /** 设备适配模式：pc 默认 PC，mobile 强制移动端，auto 按视口宽度（<=768px）自动判断 */
+  device?: SybzDeviceMode
   /** 全局透传给组件的 HTML 字符串解析开关，默认 true */
   dangerouslyUseHTMLString?: boolean
   button?: SybzComponentInstallConfig
