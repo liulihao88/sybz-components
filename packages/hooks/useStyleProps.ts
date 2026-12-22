@@ -229,7 +229,7 @@ export type SybzTextColor =
   | (string & {})
 
 const getThemePrefix = (theme: unknown): keyof typeof TEXT_COLOR_TOKENS =>
-  theme === 'chenghua' ? 'ch' : theme === 'shijingshan' || theme === 'gulou' ? 'sjs' : 'sybz'
+  theme === 'chenghua' ? 'ch' : theme === 'shijingshan' ? 'sjs' : 'sybz'
 
 const hasOwn = (source: object, key: string) => Object.prototype.hasOwnProperty.call(source, key)
 

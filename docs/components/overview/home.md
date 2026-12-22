@@ -11,9 +11,7 @@ const overviewDemoUrl = sourceDir
 
 ## Hidden Title {.md-hidden}
 
-组件总览用于集中查看常用组件在不同业务主题及移动端适配下的展示效果。默认主题为 `default`，可以切换到 `chenghua`、`shijingshan`、`sybz` 和 `gulou`；工具栏的“预览端”可切换 `pc / auto / mobile`，默认 `pc`，选择 `mobile` 时会以手机宽度模拟移动端效果。
-
-`gulou` 是颜色预设，复用 `shijingshan` 的组件结构，只替换鼓楼品牌色、文本色、状态色和背景色。
+组件总览用于集中查看常用组件在不同业务主题及移动端适配下的展示效果。默认主题为 `default`，可以切换到 `chenghua`、`shijingshan` 和 `sybz`；工具栏的“预览端”可切换 `pc / auto / mobile`，默认 `pc`，选择 `mobile` 时会以手机宽度模拟移动端效果。
 
 <!-- prettier-ignore-start -->
 <s-button

@@ -18,7 +18,7 @@ pagination/base
 
 ### 主题（theme 默认值：default）
 
-切换主题查看分页组件样式。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz / gulou`，默认值 `default`。
+切换主题查看分页组件样式。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz`，默认值 `default`。
 
 :::demo
 pagination/theme

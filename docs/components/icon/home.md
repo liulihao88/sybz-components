@@ -250,7 +250,7 @@ icon/highlight
 | 已设置语义色（`primary / success / warning / danger / info`） | 保持自己的颜色，只做同色系加深，`warning` 还是警告色、`danger` 还是错误色 | `--s-icon-hover-filter` |
 | 在线图片、Emoji（`color` 对它们无效）                         | 同色系加深                                                                | `--s-icon-hover-filter` |
 
-`--s-icon-hover-color` 默认取主题主色：Element Plus 下是 `--el-color-primary`，成华、石景山、sybz 会替换为各自的品牌主色，鼓楼主题取 `--s-gl-primary`。`--s-icon-hover-filter` 默认是 `brightness(0.85)`，觉得加深不够明显可以改成 `brightness(0.75)` 或 `saturate(1.3) brightness(0.9)`：
+`--s-icon-hover-color` 默认取主题主色：Element Plus 下是 `--el-color-primary`，成华、石景山、sybz 会替换为各自的品牌主色。`--s-icon-hover-filter` 默认是 `brightness(0.85)`，觉得加深不够明显可以改成 `brightness(0.75)` 或 `saturate(1.3) brightness(0.9)`：
 
 ```vue
 <s-icon icon="tabler:trash" highlight style="--s-icon-hover-color: var(--el-color-danger)" />
@@ -265,7 +265,7 @@ icon/highlight
 
 ### 主题（theme 默认值：default）
 
-切换主题查看不同类型和变体图标的颜色。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz / gulou`，默认值 `default`。
+切换主题查看不同类型和变体图标的颜色。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz`，默认值 `default`。
 
 :::demo
 icon/theme

@@ -83,26 +83,26 @@ button/href
 
 ### 属性
 
-|           属性名           | 说明                                                                                            | 类型                                                            | 默认值    |
-| :------------------------: | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------- |
-|           `copy`           | 悬停显示右上角复制图标；true 复制文字，字符串指定内容                                           | boolean / string                                                | `false`   |
-|         `content`          | tooltip 的提示文字                                                                              | string                                                          | `''`      |
-|           `time`           | 点击节流间隔；首次立即触发，loading=false 仅隐藏节流 loading                                    | number(毫秒)                                                    | `0`       |
-|       `tooltipAttrs`       | s-tooltip 组件的属性                                                                            | Object [去tooltip组件](../tooltip/home)                         | `{}`      |
-| `dangerouslyUseHTMLString` | 是否将 `content` 按 HTML 字符串渲染                                                             | boolean                                                         | `true`    |
-|          `theme`           | 主题样式                                                                                        | `'default' \| 'chenghua' \| 'shijingshan' \| 'sybz' \| 'gulou'` | `default` |
-|         `variant`          | 主题变体；plain、text、link、自定义 color 和 ghost 优先                                         | `'' \| 'outline' \| 'gradient'`                                 | `''`      |
-|            `bg`            | 是否让文字按钮常显背景                                                                          | boolean                                                         | `false`   |
-|          `color`           | 自定义按钮颜色，自动计算交互色；文字颜色使用 c                                                  | string                                                          | `''`      |
-|           `size`           | 常规按钮的 `mini / small / default / large` 高度为 `20 / 24 / 32 / 40px`；`mini` padding 为 2px | `'mini' \| 'small' \| 'default' \| 'large'`                     | `default` |
-|          `round`           | 是否显示为圆角按钮                                                                              | boolean                                                         | `false`   |
-|        `width / w`         | 按钮宽度；裸写或 true 表示 100%，false 不设置                                                   | string / number / boolean                                       | `''`      |
-|        `height / h`        | 按钮高度；裸写或 true 表示 100%，false 不设置                                                   | string / number / boolean                                       | `''`      |
-|      `hoverAnimation`      | 鼠标移入时上移并轻微放大的动效                                                                  | boolean                                                         | `false`   |
-|          `ghost`           | 幽灵按钮，使背景透明                                                                            | boolean                                                         | `false`   |
-|      `iconPlacement`       | 按钮图标的位置                                                                                  | `'start' \| 'end'`                                              | `start`   |
-|           `href`           | 点击跳转地址；保持 button 渲染，可用 click.prevent 阻止跳转                                     | string                                                          | `''`      |
-|          `target`          | 链接打开目标                                                                                    | `'_blank' \| '_parent' \| '_self' \| '_top'`                    | `_self`   |
+|           属性名           | 说明                                                                                            | 类型                                                 | 默认值    |
+| :------------------------: | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------- | --------- |
+|           `copy`           | 悬停显示右上角复制图标；true 复制文字，字符串指定内容                                           | boolean / string                                     | `false`   |
+|         `content`          | tooltip 的提示文字                                                                              | string                                               | `''`      |
+|           `time`           | 点击节流间隔；首次立即触发，loading=false 仅隐藏节流 loading                                    | number(毫秒)                                         | `0`       |
+|       `tooltipAttrs`       | s-tooltip 组件的属性                                                                            | Object [去tooltip组件](../tooltip/home)              | `{}`      |
+| `dangerouslyUseHTMLString` | 是否将 `content` 按 HTML 字符串渲染                                                             | boolean                                              | `true`    |
+|          `theme`           | 主题样式                                                                                        | `'default' \| 'chenghua' \| 'shijingshan' \| 'sybz'` | `default` |
+|         `variant`          | 主题变体；plain、text、link、自定义 color 和 ghost 优先                                         | `'' \| 'outline' \| 'gradient'`                      | `''`      |
+|            `bg`            | 是否让文字按钮常显背景                                                                          | boolean                                              | `false`   |
+|          `color`           | 自定义按钮颜色，自动计算交互色；文字颜色使用 c                                                  | string                                               | `''`      |
+|           `size`           | 常规按钮的 `mini / small / default / large` 高度为 `20 / 24 / 32 / 40px`；`mini` padding 为 2px | `'mini' \| 'small' \| 'default' \| 'large'`          | `default` |
+|          `round`           | 是否显示为圆角按钮                                                                              | boolean                                              | `false`   |
+|        `width / w`         | 按钮宽度；裸写或 true 表示 100%，false 不设置                                                   | string / number / boolean                            | `''`      |
+|        `height / h`        | 按钮高度；裸写或 true 表示 100%，false 不设置                                                   | string / number / boolean                            | `''`      |
+|      `hoverAnimation`      | 鼠标移入时上移并轻微放大的动效                                                                  | boolean                                              | `false`   |
+|          `ghost`           | 幽灵按钮，使背景透明                                                                            | boolean                                              | `false`   |
+|      `iconPlacement`       | 按钮图标的位置                                                                                  | `'start' \| 'end'`                                   | `start`   |
+|           `href`           | 点击跳转地址；保持 button 渲染，可用 click.prevent 阻止跳转                                     | string                                               | `''`      |
+|          `target`          | 链接打开目标                                                                                    | `'_blank' \| '_parent' \| '_self' \| '_top'`         | `_self`   |
 
 ### 事件
 

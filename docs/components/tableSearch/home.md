@@ -18,7 +18,7 @@ tableSearch/base
 
 ### 主题（theme 默认值：default）
 
-切换主题查看搜索项、生成字段组件和内置按钮的联动样式。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz / gulou`，默认值 `default`。
+切换主题查看搜索项、生成字段组件和内置按钮的联动样式。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz`，默认值 `default`。
 
 :::demo
 tableSearch/theme

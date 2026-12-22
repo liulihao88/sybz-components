@@ -18,7 +18,7 @@ form/base
 
 ### 主题（theme 默认值：default）
 
-切换主题查看表单及其 schema 控件的联动样式，单项 `attrs.theme` 可覆盖表单主题。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz / gulou`，默认值 `default`。
+切换主题查看表单及其 schema 控件的联动样式，单项 `attrs.theme` 可覆盖表单主题。基础用法：通过顶部选项切换主题。`theme` 可选值 `default / chenghua / shijingshan / sybz`，默认值 `default`。
 
 :::demo
 form/theme

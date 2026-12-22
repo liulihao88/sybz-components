@@ -254,7 +254,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   append: '',
   width: '',
   height: undefined,
-  theme: 'default', // 弹框样式: default, norm, norm16, simple, chenghua, shijingshan, sybz, gulou
+  theme: 'default', // 弹框样式: default, norm, norm16, simple, chenghua, shijingshan, sybz
   size: 'default',
   cancel: '',
   cancelText: '取消',

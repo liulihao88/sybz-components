@@ -4,7 +4,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { MOBILE_MEDIA_QUERY } from '@/index.ts'
 import { docThemeState, setDocTheme } from '../../.vitepress/theme/theme'
 
-type ThemeName = 'default' | 'chenghua' | 'shijingshan' | 'sybz' | 'gulou'
+type ThemeName = 'default' | 'chenghua' | 'shijingshan' | 'sybz'
 type SizeName = 'small' | 'default' | 'large'
 type DeviceMode = 'pc' | 'auto' | 'mobile'
 type RadioVariant = 'radio' | 'button'
@@ -38,7 +38,6 @@ const themes: Array<{ label: string; value: ThemeName }> = [
   { label: 'chenghua', value: 'chenghua' },
   { label: 'shijingshan', value: 'shijingshan' },
   { label: 'sybz', value: 'sybz' },
-  { label: 'gulou', value: 'gulou' },
 ]
 
 const sizes: Array<{ label: string; value: SizeName }> = [
@@ -118,10 +117,6 @@ const navList = [
   {
     label: 'sybz',
     value: 'sybz',
-  },
-  {
-    label: 'gulou',
-    value: 'gulou',
   },
 ]
 

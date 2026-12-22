@@ -344,8 +344,8 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
 
     // 默认色矢量图标：线条变成主题色，类似把 type 从 default 换成 primary。
     &.s-icon--highlight-color:hover {
-      --s-icon-color: var(--s-icon-hover-color, var(--s-gl-primary, var(--el-color-primary)));
-      color: var(--s-icon-hover-color, var(--s-gl-primary, var(--el-color-primary)));
+      --s-icon-color: var(--s-icon-hover-color, var(--el-color-primary));
+      color: var(--s-icon-hover-color, var(--el-color-primary));
       filter: none;
     }
   }
