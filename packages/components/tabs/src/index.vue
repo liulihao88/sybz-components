@@ -377,7 +377,6 @@ const handleMouseEnter = (tabVal: string) => {
   --s-tabs-capsule-hover-color: var(--el-color-primary);
   --s-tabs-capsule-color: #1f2937;
   --s-tabs-capsule-muted-color: #7b8190;
-  --s-tabs-capsule-active-shadow: rgba(64, 158, 255, 0.22);
   --s-tabs-capsule-height: 40px;
   --s-tabs-capsule-padding-x: 14px;
   --s-tabs-capsule-font-size: 14px;
@@ -387,6 +386,10 @@ const handleMouseEnter = (tabVal: string) => {
   --s-tabs-capsule-outer-gap: 4px;
   --s-tabs-capsule-border-width: 1px;
   --s-tabs-capsule-radius: 999px;
+  --s-tabs-capsule-inner-radius: max(
+    0px,
+    calc(var(--s-tabs-capsule-radius) - var(--s-tabs-capsule-outer-gap) - var(--s-tabs-capsule-border-width))
+  );
   --s-tabs-arrow-color: var(--s-tabs-capsule-active-color);
   --s-tabs-arrow-hover-color: var(--s-tabs-capsule-active-color);
   --s-tabs-arrow-inset: var(--s-tabs-capsule-outer-gap);
@@ -453,18 +456,6 @@ const handleMouseEnter = (tabVal: string) => {
       height: 100% !important;
       line-height: normal;
     }
-
-    :deep(.el-tabs__nav-wrap) {
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.78),
-        0 1px 4px rgba(17, 24, 39, 0.08);
-    }
-
-    :deep(.el-tabs__active-bar::before) {
-      box-shadow:
-        0 0 0 1px var(--s-tabs-capsule-active-shadow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72);
-    }
   }
 
   :deep(.el-tabs) {
@@ -498,9 +489,6 @@ const handleMouseEnter = (tabVal: string) => {
     border: var(--s-tabs-capsule-border-width) solid var(--s-tabs-capsule-border-color);
     border-radius: var(--s-tabs-capsule-radius);
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.28)), var(--s-tabs-capsule-bg);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.78),
-      0 4px 18px rgba(17, 24, 39, 0.08);
   }
 
   :deep(.el-tabs__nav-wrap::after) {
@@ -529,11 +517,8 @@ const handleMouseEnter = (tabVal: string) => {
     inset: 0 calc(var(--s-tabs-capsule-padding-x) * -1);
     box-sizing: border-box;
     border: 1px solid var(--s-tabs-capsule-active-border-color);
-    border-radius: var(--s-tabs-capsule-radius);
+    border-radius: var(--s-tabs-capsule-inner-radius);
     background: var(--s-tabs-capsule-active-bg);
-    box-shadow:
-      0 2px 14px var(--s-tabs-capsule-active-shadow),
-      inset 0 0px 0 rgba(255, 255, 255, 0.72);
     content: '';
   }
 
@@ -586,27 +571,24 @@ const handleMouseEnter = (tabVal: string) => {
     height: var(--s-tabs-capsule-height);
     padding: 0 var(--s-tabs-capsule-padding-x) !important;
     border: 0;
-    border-radius: var(--s-tabs-capsule-radius);
+    border-radius: var(--s-tabs-capsule-inner-radius);
     color: var(--s-tabs-capsule-color);
     font-size: var(--s-tabs-capsule-font-size);
     font-weight: 700;
     line-height: var(--s-tabs-capsule-height);
     transition:
       background-color 0.2s,
-      color 0.2s,
-      box-shadow 0.2s;
+      color 0.2s;
   }
 
   :deep(.el-tabs__item:not(.is-active):hover) {
     background: var(--s-tabs-capsule-hover-bg);
-    box-shadow: inset 0 0 0 1px rgba(16, 24, 40, 0.035);
     color: var(--s-tabs-capsule-hover-color);
   }
 
   :deep(.el-tabs__item.is-active) {
     border-color: transparent;
     background: transparent;
-    box-shadow: none;
     color: var(--s-tabs-capsule-active-color);
   }
 
