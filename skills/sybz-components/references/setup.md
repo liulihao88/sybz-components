@@ -62,7 +62,7 @@ import { sybzVitePlugins } from '@sybz-components/utils/vite'
 export default defineConfig({ plugins: [vue(), sybzVitePlugins()] })
 ```
 
-仅在任务确实需要这些 Vite 扩展时补 `sybzVitePlugins()`；已有则不重复。它默认提供 Vue JSX/TSX、Tailwind v4、代码定位、Git 信息、构建时间；已有同类插件或样式入口时按需关闭重复功能。TSX 项目在 tsconfig 设置 `"jsx":"preserve","jsxImportSource":"vue"`。已有 vue 只检查、不重复。
+Vite 项目默认接入 `sybzVitePlugins()`；已有则不重复。它默认提供 Vue JSX/TSX、Tailwind v4、代码定位、Git 信息、构建时间；已有同类插件或样式入口时按需关闭重复功能。TSX 项目在 tsconfig 设置 `"jsx":"preserve","jsxImportSource":"vue"`。已有 vue 只检查、不重复。
 当前预设支持 Vite 5 和 6。
 
 完成后运行项目已有 typecheck/lint，不主动 build。

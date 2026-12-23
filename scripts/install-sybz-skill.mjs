@@ -13,12 +13,19 @@ if (!homeDir) {
   process.exit(1)
 }
 
-const targetRoot = process.argv[2] ? resolve(process.argv[2]) : resolve(homeDir, '.codex/skills')
+const installIfMissing = process.argv.includes('--if-missing')
+const explicitTarget = process.argv.slice(2).find((arg) => arg !== '--if-missing' && !arg.startsWith('--'))
+const targetRoot = explicitTarget ? resolve(explicitTarget) : resolve(homeDir, '.codex/skills')
 const targetDir = resolve(targetRoot, 'sybz-components')
 
 if (!existsSync(sourceDir)) {
   console.error(`Skill source not found: ${sourceDir}`)
   process.exit(1)
+}
+
+if (installIfMissing && existsSync(targetDir)) {
+  console.log(`Skipped sybz-components skill because it already exists at ${targetDir}`)
+  process.exit(0)
 }
 
 mkdirSync(targetRoot, { recursive: true })

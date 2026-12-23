@@ -89,6 +89,7 @@
     "check:compat": "node ./scripts/check-compat.mjs",
     "docsbuild": "vitepress build docs",
     "preinstall": "npx only-allow pnpm",
+    "postinstall": "node ./scripts/install-sybz-skill.mjs --if-missing",
     "prepare": "husky",
     "buildAll": "pnpm build && pnpm run -C packages/utils build",
     "check:components": "pnpm typecheck && pnpm typecheck:sfc && pnpm test",
