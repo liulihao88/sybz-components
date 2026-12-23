@@ -6,21 +6,45 @@
 
 ## 入口
 
+首次接入或需要集中管理全局主题、组件默认属性、Element Plus locale、工具函数全局属性时，将接入代码放入独立的 `installSybz.ts`（按项目惯例命名/放置），再由应用 `main.ts` 引入并调用。不要把这组注册和配置散落在 `main.ts`。例如：
+
 ```ts
+import type { App } from 'vue'
+import SybzComponents from 'sybz-components'
+import * as sybzUtils from '@sybz-components/utils'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
-import SybzComponents from 'sybz-components'
 import 'sybz-components/style.css'
+import 'sybz-components/charts/style.css'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
 
-app.use(ElementPlus)
-app.use(SybzComponents, {
-  theme: 'sybz',
-})
+sybzUtils.configureUtils({ theme: 'sybz' })
+
+export default function installSybz(app: App): void {
+  app.use(ElementPlus, {
+    locale: zhCn,
+  })
+  app.use(SybzComponents, {
+    theme: 'sybz',
+    button: { round: true },
+  })
+
+  Object.entries(sybzUtils).forEach(([key, value]) => {
+    app.config.globalProperties[key] = value
+  })
+}
 ```
 
-合并进现有入口，不替换应用创建、路由或其他插件代码。样式仅入口导入一次；Element Plus 在 Sybz 前注册。业务代码用到工具函数时按需 `import { $toast } from '@sybz-components/utils'`，无需把整个 utils 包挂到全局属性。已有全局主题时保留；用户要求主题时才传对应主题配置。图表按需加入 `SybzChartComponents from 'sybz-components/charts'`、`sybz-components/charts/style.css` 和 `app.use(SybzChartComponents)`。需要移动端适配时可在安装配置或 `s-config-provider` 上传 `device: 'pc' | 'auto' | 'mobile'`，默认 `pc`；只有 `auto` 按 768px 视口自动判断。
+在 `main.ts` 中导入默认函数，并在创建应用后调用：
 
-项目只使用少量组件且明确要求按需引入时，优先 `import { SButton, STable } from 'sybz-components'` 并逐个 `app.use`。具名导出指向独立组件入口，自动引入组件样式和共用基础样式；不导入 `sybz-components/style.css`，也不注册全量插件。Element Plus 样式仍按项目现有方式引入。业务组件也可按名称导入；需要直达路径时支持 `sybz-components/components/company/baseHeader` 等子路径。
+```ts
+import installSybz from './installSybz'
+
+const app = createApp(App)
+installSybz(app)
+```
+
+按目标项目的实际需求调整 locale、主题、默认组件属性和图表样式；未使用图表时省略 charts 样式。工具函数需要挂载全局属性时使用上述 `configureUtils` 与 `Object.entries` 方式；若只在业务代码中使用少量工具函数，则按需从 `@sybz-components/utils` 导入，不必全局挂载。合并现有接入时保留应用创建、路由和其他插件代码，避免重复注册；Element Plus 在 Sybz Components 前注册。
 
 ## 自定义主题色
 
