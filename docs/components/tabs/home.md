@@ -36,19 +36,19 @@ tabs/size
 
 ### 胶囊类型
 
-:::demo 展示胶囊类型切换，激活胶囊会从当前项平滑滑动到目标项。基础写法：`<s-tabs v-model="defaultActiveTab" :options="navList" type="capsule"></s-tabs>`。属性：`type` 可选 `'' / capsule / card / border-card`，默认值 `''`；`size` 可选 `mini / small / default / large`，默认值 `default`。
+:::demo 展示胶囊类型切换，激活胶囊会从当前项平滑滑动到目标项。基础写法：`<s-tabs v-model="defaultActiveTab" :options="navList" type="capsule"></s-tabs>`。属性：`type` 可选 `'' / capsule / card / border-card`
 tabs/capsule
 :::
 
 ### 胶囊类型内容过多
 
-:::demo 当页签内容超过容器宽度时，左右箭头覆盖在标签栏两端。小图标没有底色，周围有轻微阴影；对应箭头隐藏时，标签文字会重新显示到边缘。胶囊类型保留激活项的平滑滑动效果。基础写法：`<s-tabs type="capsule" :options="options" header-margin="0" />`。属性：`type` 可选值 `capsule`，默认值 `''`；`options` 类型 `array`，默认值 `[]`；`headerMargin` 类型 `string / number`，默认值 `undefined`，数字按 px 处理。
+:::demo 当页签内容超过容器宽度时，左右箭头覆盖在标签栏两端。小图标没有底色，周围有轻微阴影；对应箭头隐藏时，标签文字会重新显示到边缘。胶囊类型保留激活项的平滑滑动效果。基础写法：`<s-tabs type="capsule" :options="options" header-margin="0" />`。
 tabs/capsuleOverflow
 :::
 
 ### 胶囊类型主题圆角
 
-:::demo `capsule-theme` 保持胶囊类型的布局和交互，仅将圆角改为跟随当前主题的基础圆角。基础写法：`<s-tabs :options="navList" type="capsule-theme"></s-tabs>`。属性：`type` 可选 `capsule / capsule-theme`，默认值 `''`。
+:::demo `capsule-theme` 保持胶囊类型的布局和交互，仅将圆角改为跟随当前主题的基础圆角。基础写法：`<s-tabs :options="navList" type="capsule-theme"></s-tabs>`。
 tabs/capsuleTheme
 :::
 
@@ -72,7 +72,7 @@ tabs/trigger
 
 ### children `支持嵌套 el-tab-pane`
 
-:::demo 展示children `支持嵌套 el-tab-pane`配置。基础写法：`<s-tabs v-model="activeName" class="demo-tabs" default-value="third" @tab-click="handleClick" :options="tabs"></s-tabs>`。属性：`options` 类型 `array`，默认值 `[]`。
+:::demo 展示children `支持嵌套 el-tab-pane`配置。基础写法：`<s-tabs v-model="activeName" class="demo-tabs" default-value="third" @tab-click="handleClick" :options="tabs"></s-tabs>`。
 tabs/children
 :::
 
@@ -88,14 +88,8 @@ tabs/addRemove
 
 标签一共有四个方向的设置 tabPosition="left|right|top|bottom"
 
-:::demo 展示位置配置。基础写法：`<s-tabs :options="navList" :tab-position="tabPosition"></s-tabs>`。属性：`options` 类型 `array`，默认值 `[]`。
+:::demo 展示位置配置。基础写法：`<s-tabs :options="navList" :tab-position="tabPosition"></s-tabs>`。
 tabs/location
-:::
-
-### 自定义高度
-
-:::demo 展示组件完整跟随父容器高度。基础写法：`<s-tabs height="100%" type="capsule" :options="navList"></s-tabs>`。属性：`height` 类型 `string / number`，默认值 `''`；数字按 px 处理，字符串支持 `100%` 等 CSS 高度。胶囊外框使用固定的 `4px` 内边距，上下左右始终一致，不随组件高度变化。
-tabs/height
 :::
 
 ### 属性
