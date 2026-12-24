@@ -18,7 +18,7 @@ tabs/base
 
 ### other
 
-:::demo 展示 Element Plus Tabs 属性透传及右侧文字。基础写法：`<s-tabs :options="navList" :type="type" :stretch="stretch" extra="右侧说明"></s-tabs>`。`extra` 类型为 `string / number`，默认无内容；`type`、`stretch` 等继承 `el-tabs`。
+::: other
 tabs/other
 :::
 

@@ -4,7 +4,7 @@
 
 1. 属性名用 `<s-tag>属性名</s-tag>` 高亮。
 2. 紧接一句简短的属性含义，用 `<s-tag type='info'>说明</s-tag>` 展示。使用实际的 `type="info"` 属性。
-3. 然后列出可选值，真正的默认值用 `<s-text type='primary'></s-tag>` 高亮，其他值使用普通文本。默认值始终以组件实现为准，不跟随当前选中项变化。
+3. 然后列出可选值，真正的默认值用 `<s-text type='primary'>默认值</s-text>` 高亮，其他值使用普通文本。默认值始终以组件实现为准，不跟随当前选中项变化。
 
 标题只保留这一行，不在示例前后重复解释属性。`s-radio` 的 `title` 默认支持上述组件标签；不要为了标签高亮额外创建包装组件、转换函数或配置数组。
 
@@ -24,14 +24,14 @@ const flexProps = ref({ column: false, wrap: 'nowrap' })
       type="boolean"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>column</s-tag> <s-tag type='info' mr='2'>纵向排列</s-tag> true / <s-text type='primary'>false</s-tag>"
+      title="<s-tag mr='2'>column</s-tag> <s-tag type='info' mr='2'>纵向排列</s-tag> true / <s-text type='primary'>false</s-text>"
     />
     <s-radio
       v-model="flexProps.wrap"
       :options="['wrap', 'nowrap', 'wrap-reverse']"
       variant="button"
       size="small"
-      title="<s-tag mr='2'>wrap</s-tag> <s-tag type='info' mr='2'>换行方式</s-tag> wrap / <s-text type='primary'>nowrap</s-tag> / wrap-reverse"
+      title="<s-tag mr='2'>wrap</s-tag> <s-tag type='info' mr='2'>换行方式</s-tag> wrap / <s-text type='primary'>nowrap</s-text> / wrap-reverse"
     />
     <s-flex v-bind="flexProps">
       <div>1</div>
