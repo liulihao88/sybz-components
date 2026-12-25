@@ -18,7 +18,7 @@ utils/$toast/other
 
 ### 说明
 
-`$toast` 用于触发 Element Plus 的全局消息提示，适合保存成功、接口失败、普通反馈等场景。它在 `ElMessage` 的基础上增加了类型简写、默认样式和可选的关闭全部旧消息能力。鼠标停在右上角关闭区域时，才会出现不占布局空间的圆形关闭按钮。
+`$toast` 用于触发 Element Plus 的全局消息提示，适合保存成功、接口失败、普通反馈等场景。它在 `ElMessage` 的基础上增加了类型简写、默认样式和可选的关闭全部旧消息能力。鼠标停在右上角关闭区域时，才会出现不占布局空间的圆形关闭按钮。传入 `showProgress: true` 可在消息底部显示关闭倒计时进度条，鼠标移入时回到 100% 并暂停，移出后重新计时。
 
 安装组件库后，Vue 模板和 Options API 的 `this.$toast` 可直接调用；`<script setup>` 中仍需从 `@sybz-components/utils` 导入，或通过组件实例的 `appContext.config.globalProperties.$toast` 获取。
 
@@ -80,16 +80,17 @@ $toast.warning(message, options)
 
 `ToastOptions` 的常用属性（其余属性沿用 Element Plus `MessageOptions`）：
 
-| 字段                       | 类型                                       | 默认值               | 说明                                                                                      |
-| -------------------------- | ------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------- |
-| `theme`                    | `'default' \| 'chenghua' \| 'shijingshan'` | 全局主题或 `default` | 消息主题；单次设置会覆盖 `configureUtils` 的全局主题。                                    |
-| `dangerouslyUseHTMLString` | `boolean`                                  | `true`               | 解析 HTML 字符串，并渲染已全局注册的组件标签；设为 `false` 时按纯文本输出。仅传可信内容。 |
-| `closeAll`                 | `boolean`                                  | `false`              | 显示当前消息前是否先关闭页面上已有的全部消息。                                            |
-| `showClose`                | `boolean`                                  | `true`               | 鼠标停在右上角关闭区域或键盘聚焦按钮时显示；传 `false` 则不渲染。                         |
-| `customClass`              | `string`                                   | `'s-antd-message'`   | 自定义消息类名。传 `'el'` 时使用 Element Plus 原生外观。                                  |
-| `icon`                     | `string \| Component`                      | 按消息类型           | 字符串按全局 `SIcon` 的自动识别规则渲染，也可传 Vue 图标组件。                            |
-| `iconAttrs`                | `object`                                   | -                    | 传给 `SIcon` 或自定义图标组件的属性和样式。                                               |
-| `handlers`                 | `Record<string, Function>`                 | -                    | 字符串组件标签中 `@click` 等事件对应的处理函数。                                          |
+| 字段                       | 类型                                       | 默认值               | 说明                                                                                                                           |
+| -------------------------- | ------------------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `theme`                    | `'default' \| 'chenghua' \| 'shijingshan'` | 全局主题或 `default` | 消息主题；单次设置会覆盖 `configureUtils` 的全局主题。                                                                         |
+| `dangerouslyUseHTMLString` | `boolean`                                  | `true`               | 解析 HTML 字符串，并渲染已全局注册的组件标签；设为 `false` 时按纯文本输出。仅传可信内容。                                      |
+| `closeAll`                 | `boolean`                                  | `false`              | 显示当前消息前是否先关闭页面上已有的全部消息。                                                                                 |
+| `showClose`                | `boolean`                                  | `true`               | 鼠标停在右上角关闭区域或键盘聚焦按钮时显示；传 `false` 则不渲染。                                                              |
+| `showProgress`             | `boolean`                                  | `false`              | 在消息底部显示自动关闭倒计时进度条；鼠标移入时回到 100% 并暂停，移出后按完整 `duration` 重新计时。`duration` 为 `0` 时不显示。 |
+| `customClass`              | `string`                                   | `'s-antd-message'`   | 自定义消息类名。传 `'el'` 时使用 Element Plus 原生外观。                                                                       |
+| `icon`                     | `string \| Component`                      | 按消息类型           | 字符串按全局 `SIcon` 的自动识别规则渲染，也可传 Vue 图标组件。                                                                 |
+| `iconAttrs`                | `object`                                   | -                    | 传给 `SIcon` 或自定义图标组件的属性和样式。                                                                                    |
+| `handlers`                 | `Record<string, Function>`                 | -                    | 字符串组件标签中 `@click` 等事件对应的处理函数。                                                                               |
 
 ### 返回值
 

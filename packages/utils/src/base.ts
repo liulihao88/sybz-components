@@ -71,6 +71,8 @@ export interface ToastOptions extends Omit<Partial<MessageOptions>, 'icon' | 'ty
   handlers?: Record<string, (...args: any[]) => void>
   /** 是否启用仅在悬停关闭区域时出现的关闭按钮，默认 `true`。 */
   showClose?: boolean
+  /** 是否在消息底部显示自动关闭倒计时进度条，默认 `false`；鼠标移入时回到 100% 并暂停，移出后重新计时。 */
+  showProgress?: boolean
   /**
    * 调用前是否先关闭全部消息提示。
    */
@@ -419,12 +421,15 @@ export function $toast(
       iconAttrs,
       handlers,
       dangerouslyUseHTMLString = true,
+      showProgress = false,
       ...messageOptions
     } = options
     if (messageOptions.type === 'danger' || messageOptions.type === 'd') messageOptions.type = 'error'
     let htmlStringEnabled = dangerouslyUseHTMLString
     const appContext = _resolveAppContext(null)
     const appComponents = appContext?.components
+    const progressDuration = messageOptions.duration ?? 3000
+    const showProgressBar = showProgress && progressDuration > 0
 
     if (typeof messageOptions.icon === 'string') {
       const icon = appComponents?.SIcon ?? appComponents?.['s-icon']
@@ -451,6 +456,7 @@ export function $toast(
 
     const resolvedCustomClass = _mergeClassNames(
       's-toast',
+      showProgressBar && 's-toast--progress',
       customClass !== 'el' && 's-antd-message',
       customClass !== 'el' && theme !== 'default' && `s-antd-message--${theme}`,
       customClass !== 'el' && customClass,
@@ -461,6 +467,7 @@ export function $toast(
       dangerouslyUseHTMLString: htmlStringEnabled,
       showClose: options.showClose ?? true,
       customClass: resolvedCustomClass,
+      ...(showProgressBar ? { style: { '--s-toast-duration': `${progressDuration}ms` } } : {}),
     } as MessageOptions
     if (appContext) ElMessage(resolvedMessageOptions, appContext)
     else ElMessage(resolvedMessageOptions)

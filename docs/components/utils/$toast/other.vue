@@ -3,8 +3,8 @@ import { ref, h } from 'vue'
 import * as utils from '@/utils/src/index'
 import hot from '../../../.vitepress/theme/assets/svg/hot.svg?component'
 import { ElMessage } from 'element-plus'
-// const { $toast, delay } = utils
-import { $toast, delay } from '@sybz-components/utils'
+const { $toast, delay } = utils
+// import { $toast, delay } from '@sybz-components/utils'
 const showComponent = () => {
   $toast(
     '文件<s-tag>你好</s-tag> 上传 <s-button type="danger" size="small" @click="showButtonTip" >点我试试</s-button>成功',
@@ -183,6 +183,9 @@ const showBigObject = () => {
       <s-button type="primary" content="dangerouslyUseHTMLString" @click="showComponent">内置组件</s-button>
       <s-button type="primary" @click="elBase">element-plus风格</s-button>
       <s-button type="primary" @click="duration5000">持续5秒</s-button>
+      <s-button type="primary" @click="$toast('5秒后关闭', { duration: 5000, showProgress: true })">
+        显示关闭进度条（showProgress 默认 false）
+      </s-button>
       <s-button type="primary" @click="noClose">永不关闭</s-button>
       <s-button type="primary" @click="$toast('悬停可关闭')">悬停可关闭（默认）</s-button>
       <s-button type="primary" @click="$toast('无关闭按钮', { showClose: false })">无关闭按钮</s-button>
