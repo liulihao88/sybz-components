@@ -53,19 +53,12 @@ const backtopRef = ref<HTMLElement | null>(null)
 const dragging = ref(false)
 const dragPosition = ref<{ right: number; bottom: number } | null>(null)
 let dragStart: { x: number; y: number; right: number; bottom: number } | null = null
-let pressTimer: ReturnType<typeof setTimeout> | undefined
 let suppressClick = false
 let container: HTMLElement | Window | undefined
 let frame = 0
 
-function clearPressTimer() {
-  if (pressTimer) clearTimeout(pressTimer)
-  pressTimer = undefined
-}
-
 function handlePointerDown(event: PointerEvent) {
   if (event.button !== 0 || !event.isPrimary || !backtopRef.value) return
-  clearPressTimer()
   const rect = backtopRef.value.getBoundingClientRect()
   dragStart = {
     x: event.clientX,
@@ -73,12 +66,8 @@ function handlePointerDown(event: PointerEvent) {
     right: window.innerWidth - rect.right,
     bottom: window.innerHeight - rect.bottom,
   }
+  dragging.value = false
   backtopRef.value.setPointerCapture(event.pointerId)
-  pressTimer = setTimeout(() => {
-    dragging.value = true
-    suppressClick = true
-    pressTimer = undefined
-  }, 350)
 }
 
 function handlePointerMove(event: PointerEvent) {
@@ -86,11 +75,9 @@ function handlePointerMove(event: PointerEvent) {
   const dx = event.clientX - dragStart.x
   const dy = event.clientY - dragStart.y
   if (!dragging.value) {
-    if (Math.hypot(dx, dy) > 6) {
-      clearPressTimer()
-      suppressClick = true
-    }
-    return
+    if (Math.hypot(dx, dy) <= 6) return
+    dragging.value = true
+    suppressClick = true
   }
   event.preventDefault()
   const rect = backtopRef.value?.getBoundingClientRect()
@@ -101,7 +88,6 @@ function handlePointerMove(event: PointerEvent) {
 }
 
 function endPointer(event: PointerEvent) {
-  clearPressTimer()
   dragStart = null
   dragging.value = false
   if (backtopRef.value?.hasPointerCapture(event.pointerId)) backtopRef.value.releasePointerCapture(event.pointerId)
@@ -177,7 +163,6 @@ watch(
   () => (dragPosition.value = null),
 )
 onBeforeUnmount(() => {
-  clearPressTimer()
   container?.removeEventListener('scroll', updateVisibility)
   if (frame) cancelAnimationFrame(frame)
 })

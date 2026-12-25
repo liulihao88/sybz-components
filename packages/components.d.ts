@@ -40,13 +40,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/backtop/home.html | 查看文档}
      *
-     * s-backtop 原生回到顶部组件，支持长按拖动位置、目标容器、显示阈值、滚动时长和 useStyleProps 样式简写。
+     * s-backtop 原生回到顶部组件，支持拖动位置、目标容器、显示阈值、滚动时长和 useStyleProps 样式简写。
      */
     SBacktop: (typeof import('./types/components/backtop'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/backtop/home.html | 查看文档}
      *
-     * s-backtop 原生回到顶部组件，支持长按拖动位置、目标容器、显示阈值、滚动时长和 useStyleProps 样式简写。
+     * s-backtop 原生回到顶部组件，支持拖动位置、目标容器、显示阈值、滚动时长和 useStyleProps 样式简写。
      */
     's-backtop': (typeof import('./types/components/backtop'))['default']
     /**
