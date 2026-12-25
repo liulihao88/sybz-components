@@ -14,6 +14,8 @@ type ElUploadInstance = InstanceType<typeof ElUpload>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/upload/home.html | 查看文档}
  *
+ * s-upload 上传组件；选中文件后立即拦截空文件、读取失败和常见图片解码失败（手动上传同样生效），请求前等待校验完成，通过 validation-error 返回 integrity 原因；普通文档不保证内容完整性。
+ *
  * 先提示 sybz 自身属性，再提示 Element Plus Upload 的公开属性。
  */
 export type SUploadPublicProps = SUploadSelfProps &

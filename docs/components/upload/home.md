@@ -46,13 +46,15 @@ upload/request
 
 其余属性继承 Element Plus Upload。
 
+选择文件后立即检查并移除空文件、读取失败的文件，以及无法解码的 PNG / JPEG / GIF / WebP / BMP / ICO / SVG 图片；`auto-upload=false` 时同样生效，上传请求前会等待校验完成，业务 `before-upload` 返回的替换文件也会检查。失败时提示并触发 `validation-error`，`reason` 为 `integrity`；`showValidationMessage=false` 仅关闭提示，不关闭校验。图片是否可解码取决于浏览器，能解码不代表无局部损坏；其他格式仅检查可读性，PDF、Office、压缩包等内部结构仍需服务端验证。
+
 ### 事件
 
-| 事件名              | 说明                           | 参数                          |
-| ------------------- | ------------------------------ | ----------------------------- |
-| `update:modelValue` | 文件列表更新                   | `(files)`                     |
-| `change`            | 文件状态变化                   | `(file, files)`               |
-| `validation-error`  | 类型、大小或自定义前置校验失败 | `({ file, reason, message })` |
+| 事件名              | 说明                                   | 参数                                                                               |
+| ------------------- | -------------------------------------- | ---------------------------------------------------------------------------------- |
+| `update:modelValue` | 文件列表更新                           | `(files)`                                                                          |
+| `change`            | 文件状态变化                           | `(file, files)`                                                                    |
+| `validation-error`  | 类型、大小、完整性或自定义前置校验失败 | `({ file, reason, message })`，reason 为 `type / size / integrity / before-upload` |
 
 ### 实例方法
 

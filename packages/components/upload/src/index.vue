@@ -2,8 +2,8 @@
   <el-upload
     ref="uploadRef"
     v-bind="uploadAttrs"
+    v-model:file-list="internalFiles"
     :style="style"
-    :file-list="modelValue"
     :http-request="requestHandler"
     :before-upload="handleBeforeUpload"
     @change="handleChange"
@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useAttrs, useSlots } from 'vue'
+import { computed, ref, useAttrs, useSlots, watch } from 'vue'
 import { ElMessage, ElUpload } from 'element-plus'
 import { UploadFilled } from '@element-plus/icons-vue'
 import { ajaxUpload } from 'element-plus/es/components/upload/src/ajax'
@@ -36,6 +36,7 @@ import type {
 } from 'element-plus'
 import type { SUploadCancel, SUploadRequest, SUploadValidationError } from './type'
 import { useStyleProps } from '@/hooks/useStyleProps'
+import { validateFile } from './validateFile'
 
 defineOptions({
   name: 'SUpload',
@@ -72,6 +73,13 @@ const attrs = useAttrs()
 const slots = useSlots()
 const { style } = useStyleProps()
 const uploadRef = ref<UploadInstance>()
+const internalFiles = ref<UploadUserFile[]>([...props.modelValue])
+watch(
+  () => props.modelValue,
+  (files) => {
+    internalFiles.value = [...files]
+  },
+)
 
 const forwardedSlots = computed(() => Object.fromEntries(Object.entries(slots).filter(([name]) => name !== 'default')))
 
@@ -122,6 +130,20 @@ const rejectFile = (error: SUploadValidationError) => {
   return false
 }
 
+// 选择与上传流程共用同一校验任务，避免自动上传时重复读取和重复提示。
+const fileChecks = new WeakMap<UploadRawFile, Promise<boolean>>()
+const checkFile = (file: UploadRawFile) => {
+  const existing = fileChecks.get(file)
+  if (existing) return existing
+  const task = (async () => {
+    const invalidReason = await validateFile(file, file.name)
+    if (!invalidReason) return true
+    return rejectFile({ file, reason: 'integrity', message: `文件 ${file.name}：${invalidReason}` })
+  })()
+  fileChecks.set(file, task)
+  return task
+}
+
 const handleBeforeUpload = async (file: UploadRawFile) => {
   if (!isAccepted(file)) {
     return rejectFile({ file, reason: 'type', message: `文件 ${file.name} 的类型不符合要求` })
@@ -134,11 +156,19 @@ const handleBeforeUpload = async (file: UploadRawFile) => {
     })
   }
 
+  if (!(await checkFile(file))) return false
+
   const beforeUpload = attrs.beforeUpload ?? attrs['before-upload']
   if (typeof beforeUpload !== 'function') return true
   const result = await beforeUpload(file)
   if (result === false) {
     emit('validation-error', { file, reason: 'before-upload', message: `文件 ${file.name} 未通过上传校验` })
+  }
+  if (result instanceof Blob && result !== file) {
+    const invalidReason = await validateFile(result, result instanceof File ? result.name : file.name)
+    if (invalidReason) {
+      return rejectFile({ file, reason: 'integrity', message: `文件 ${file.name}：${invalidReason}` })
+    }
   }
   return result
 }
@@ -153,9 +183,27 @@ const requestHandler: UploadRequestHandler = (options) => {
   return ajaxUpload(options)
 }
 
-const handleChange = (file: UploadFile, files: UploadFiles) => {
-  emit('update:modelValue', files)
-  emit('change', file, files)
+const pendingFiles = new Set<UploadRawFile>()
+const handleChange = async (file: UploadFile, files: UploadFiles) => {
+  if (file.status === 'ready' && file.raw) {
+    pendingFiles.add(file.raw)
+    const valid = await checkFile(file.raw)
+    pendingFiles.delete(file.raw)
+    const currentFiles = internalFiles.value
+    // 文件可能在异步校验期间被用户移除或清空，不再将它加回列表。
+    if (!currentFiles?.some((item) => item.uid === file.uid)) return
+    if (!valid) {
+      internalFiles.value = currentFiles.filter((item) => item.uid !== file.uid)
+      if (file.url?.startsWith('blob:')) URL.revokeObjectURL(file.url)
+      if (!pendingFiles.size) emit('update:modelValue', internalFiles.value)
+      return
+    }
+    files = currentFiles as UploadFiles
+  }
+  if (pendingFiles.size) return
+  const validatedFiles = files
+  emit('update:modelValue', validatedFiles)
+  emit('change', file, validatedFiles)
 }
 
 const cancel = async (file?: UploadFile | UploadRawFile, remove = true) => {
