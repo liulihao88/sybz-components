@@ -383,6 +383,7 @@ const themeAccent = computed(
       chenghua: '#165dff',
       shijingshan: '#2a6df4',
       sybz: 'var(--s-sybz-primary)',
+      gulou: '#2477f3',
     })[mergedProps.value.theme] || '#2f6fed',
 )
 const menuColors = computed(() =>

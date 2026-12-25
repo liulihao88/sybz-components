@@ -225,7 +225,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       publicPropsTypeName: 'SConfigProviderPublicProps',
       explicitComponentType: 'configProvider',
       description:
-        's-config-provider 为子树提供 Element Plus 配置及 sybz 组件默认值，支持通过 device 配置设备适配（pc 默认、mobile 强制移动端、auto 按 768px 视口自动判断），并支持在自身容器使用样式简写属性。',
+        's-config-provider 为子树提供 Element Plus 配置及 sybz 组件默认值，theme 支持 default / chenghua / shijingshan / sybz / gulou（鼓楼配色预设），支持通过 device 配置设备适配（pc 默认、mobile 强制移动端、auto 按 768px 视口自动判断），并支持在自身容器使用样式简写属性。',
       slots: ['default'],
       hoverProps: {
         sourcePath: resolve(rootDir, 'packages/components/configProvider/src/types.ts'),

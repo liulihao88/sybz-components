@@ -3,6 +3,8 @@ export const SYBZ_THEME_PREFIX = {
   chenghua: '--s-ch-',
   shijingshan: '--s-sjs-',
   sybz: '--s-sybz-',
+  // 鼓楼是石景山布局主题的换色预设，共用组件结构和 token 前缀。
+  gulou: '--s-sjs-',
 } as const
 
 export type SybzThemeName = keyof typeof SYBZ_THEME_PREFIX
@@ -15,5 +17,5 @@ export const isSybzTheme = (theme: unknown): theme is SybzThemeName =>
 export function resolveSybzComponentTheme(theme: SybzComponentTheme): SybzComponentTheme
 export function resolveSybzComponentTheme(theme: unknown): unknown
 export function resolveSybzComponentTheme(theme: unknown) {
-  return theme
+  return theme === 'gulou' ? 'shijingshan' : theme
 }
