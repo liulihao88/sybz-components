@@ -21,7 +21,7 @@ export interface STextProps {
   lineClamp?: number
   /** 斜体；默认 false */
   italic?: boolean
-  /** 高亮标记；默认 false，开启后使用高亮底色并继承文字颜色 */
+  /** 高亮标记；默认 false，开启后使用主题浅主色底并继承文字颜色；type 控制文字色，bg 可覆盖背景 */
   mark?: boolean
   /** 代码片段；默认 false，开启后默认根元素为 code，并使用 code 的等宽字体与语义配色 */
   code?: boolean

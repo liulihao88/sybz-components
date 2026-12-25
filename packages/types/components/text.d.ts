@@ -7,7 +7,7 @@ import type { SybzThemeProps, SybzStyleProps } from '../component-props'
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/text/home.html | 查看文档}
  *
- * s-text 文字组件，copy 支持悬停复制，支持语义色、常用颜色、文字渐变、行数省略、根元素，以及 mark 高亮、loading 等待流光和 code 代码片段；disabled 禁止点击，loading 高光从左到右斜向扫过，link 使用链接文字样式，默认均为 false。dangerouslyUseHTMLString 默认 true，可解析插槽字符串中的白名单 HTML 和已全局注册的组件标签。可通过 fs/fw/td 等样式简写设置排版；span 等行内标签在使用纵向间距或宽高简写时会自动切换为 inline-block 显示。
+ * s-text 文字组件，copy 支持悬停复制，支持语义色、常用颜色、文字渐变、行数省略、根元素，以及 mark 高亮（主题浅主色底、默认继承文字色，bg 可覆盖背景）、loading 等待流光和 code 代码片段；disabled 禁止点击，loading 高光从左到右斜向扫过，link 使用链接文字样式，默认均为 false。dangerouslyUseHTMLString 默认 true，可解析插槽字符串中的白名单 HTML 和已全局注册的组件标签。可通过 fs/fw/td 等样式简写设置排版；span 等行内标签在使用纵向间距或宽高简写时会自动切换为 inline-block 显示。
  *
  * 先提示 sybz 自身属性。
  */
@@ -29,7 +29,7 @@ export type STextComponent = {
       lineClamp?: number
       /** 斜体；默认 false */
       italic?: boolean
-      /** 高亮标记；默认 false，开启后使用高亮底色并继承文字颜色 */
+      /** 高亮标记；默认 false，开启后使用主题浅主色底并继承文字颜色；type 控制文字色，bg 可覆盖背景 */
       mark?: boolean
       /** 代码片段；默认 false，开启后默认根元素为 code，并使用 code 的等宽字体与语义配色 */
       code?: boolean

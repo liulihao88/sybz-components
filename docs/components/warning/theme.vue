@@ -29,7 +29,7 @@ watch(
         :theme="theme"
         type="danger"
         title="审核失败"
-        content="请检查任务配置后重新提交，错误字段会在表单中高亮。"
+        content="请检查任务配置后重新提交， <mark type='danger'>错误字段</mark>会在表单中高亮。"
       />
       <s-warning :theme="theme" type="simple" size="small" content="simple 类型会保持轻量文本提示，不展示边框背景。" />
       <s-warning type="simple" content="警告"></s-warning>
