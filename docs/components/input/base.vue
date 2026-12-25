@@ -5,5 +5,5 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 
-const name = ref(' loremloremloremloremloremloremloremloremloremloremloremloremloremloremlorem   ')
+const name = ref(' 哈哈哈   ')
 </script>

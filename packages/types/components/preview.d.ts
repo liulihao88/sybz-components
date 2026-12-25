@@ -1,10 +1,10 @@
-import type { PreviewProps, PreviewType } from '../../components/preview/src/types'
+import type { PreviewOnlyofficeConfig, PreviewProps, PreviewType } from '../../components/preview/src/types'
 import type { SybzDimensionProps, SybzStyleProps } from '../component-props'
 
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/preview/home.html | 查看文档}
  *
- * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；Markdown 弹窗和新标签页默认启用编辑器的仅预览视图，工具栏仍可切换原始代码；弹窗标题栏使用统一图标操作并提供悬停提示；打开新标签页时立即关闭原弹窗，并转发额外属性给 s-dialog。
+ * s-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel，以及基于 s-markdown 的 Markdown 预览；容器内及弹窗中的 Word 预览优先尝试只读 OnlyOffice，不可用时自动回退浏览器端预览，新标签页使用浏览器端预览；Markdown 弹窗和新标签页默认启用编辑器的仅预览视图，工具栏仍可切换原始代码；弹窗标题栏使用统一图标操作并提供悬停提示；打开新标签页时立即关闭原弹窗，并转发额外属性给 s-dialog。
  *
  * 先提示 sybz 自身属性。
  */
@@ -28,6 +28,8 @@ export type SPreviewComponent = {
       fullscreen?: boolean
       /** 禁用弹窗触发按钮，默认 false */
       disabled?: boolean
+      /** 容器内及弹窗中的 Word 预览优先使用 OnlyOffice（只读），加载失败时回退；传 false 禁用，传对象配置 Document Server；默认 true */
+      onlyoffice?: boolean | PreviewOnlyofficeConfig
     } & SybzStyleProps &
       SybzDimensionProps<PreviewProps>
     $slots: {

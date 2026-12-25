@@ -1,5 +1,18 @@
 export type PreviewType = 'auto' | 'txt' | 'csv' | 'tsv' | 'pdf' | 'md' | 'word' | 'excel'
 
+export interface PreviewOnlyofficeConfig {
+  /** OnlyOffice Document Server 地址，默认 http://localhost:38080 */
+  documentServerUrl?: string
+  /** 与 Document Server 的 JWT_SECRET 一致；不传 token 时用于浏览器端签发 */
+  jwtSecret?: string
+  /** 已签发的 JWT，传入后优先于 jwtSecret */
+  token?: string
+  /** src 为 localhost 时替换成的主机名，默认 host.docker.internal */
+  serverHost?: string
+  /** 编辑器语言，默认 zh-CN */
+  lang?: string
+}
+
 export interface PreviewProps {
   /** 文件地址 */
   src: string
@@ -17,6 +30,8 @@ export interface PreviewProps {
   fullscreen?: boolean
   /** 禁用弹窗触发按钮，默认 false */
   disabled?: boolean
+  /** 容器内及弹窗中的 Word 预览优先使用 OnlyOffice（只读），加载失败时回退；传 false 禁用，传对象配置 Document Server；默认 true */
+  onlyoffice?: boolean | PreviewOnlyofficeConfig
   width?: string | number | boolean
   w?: string | number | boolean
   height?: string | number | boolean

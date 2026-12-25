@@ -7,6 +7,7 @@ import SDialog from '@/components/dialog/src/index.vue'
 import SDocumentPreview from '@/components/documentPreview/src/index.vue'
 import SMarkdown from '@/components/markdown/src/index.vue'
 import type { MarkdownExposed } from '@/components/markdown/src/types'
+import SPreviewWord from './wordPreview.vue'
 import type { PreviewProps, PreviewType } from './types'
 
 const props = withDefaults(defineProps<PreviewProps>(), {
@@ -15,6 +16,7 @@ const props = withDefaults(defineProps<PreviewProps>(), {
   download: true,
   fullscreen: true,
   disabled: false,
+  onlyoffice: true,
   width: '100%',
   height: '600',
 })
@@ -414,8 +416,15 @@ onBeforeUnmount(() => {
           h
           breaks
         />
+        <s-preview-word
+          v-else-if="resolvedType === 'word'"
+          :src="src"
+          :name="displayName"
+          :onlyoffice="onlyoffice"
+          h="100%"
+        />
         <s-document-preview v-else :src="src" :type="resolvedType" h="100%" :download="false">
-          <template v-if="resolvedType !== 'word'" #fallback>当前环境无法在线预览，请下载文件后查看。</template>
+          <template #fallback>当前环境无法在线预览，请下载文件后查看。</template>
         </s-document-preview>
       </template>
     </div>
@@ -448,8 +457,15 @@ onBeforeUnmount(() => {
         :allow-html="false"
         breaks
       />
+      <s-preview-word
+        v-else-if="resolvedType === 'word'"
+        :src="src"
+        :name="displayName"
+        :onlyoffice="onlyoffice"
+        h="100%"
+      />
       <s-document-preview v-else :src="src" :type="resolvedType" h="100%" :download="false">
-        <template v-if="resolvedType !== 'word'" #fallback>当前环境无法在线预览，请下载文件后查看。</template>
+        <template #fallback>当前环境无法在线预览，请下载文件后查看。</template>
       </s-document-preview>
     </template>
   </div>
