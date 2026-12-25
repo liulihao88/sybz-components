@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import SDocumentPreview from '@/components/documentPreview/src/index.vue'
+import { useStyleProps } from '@/hooks/useStyleProps'
 import type { PreviewOnlyofficeConfig } from './types'
 
 const SOnlyoffice = defineAsyncComponent(() => import('@/components/onlyoffice/src/index.vue'))
@@ -10,10 +11,10 @@ const props = withDefaults(
     src: string
     name?: string
     onlyoffice?: boolean | PreviewOnlyofficeConfig
-    height?: string | number | boolean
   }>(),
-  { onlyoffice: true, height: '100%' },
+  { onlyoffice: true },
 )
+const { style } = useStyleProps()
 
 const onlyofficeConfig = computed<PreviewOnlyofficeConfig>(() =>
   props.onlyoffice && typeof props.onlyoffice === 'object' ? props.onlyoffice : {},
@@ -37,8 +38,8 @@ watch([() => props.src, () => props.onlyoffice], () => {
     :token="onlyofficeConfig.token"
     :server-host="onlyofficeConfig.serverHost"
     :lang="onlyofficeConfig.lang"
-    :h="height"
+    :style="style"
     @error="onlyofficeFailed = true"
   />
-  <s-document-preview v-else :src="src" type="word" :h="height" :download="false" />
+  <s-document-preview v-else :src="src" type="word" :download="false" :style="style" />
 </template>
