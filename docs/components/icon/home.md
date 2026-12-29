@@ -103,6 +103,7 @@ Iconify 图标与普通 `s-icon` 使用相同的 `size`、`color`、`type`、`va
 <s-icon icon="tabler:circle-check" type="success" size="28" />
 <s-icon icon="tabler:alert-triangle" type="warning" variant="light" size="24" />
 <s-icon icon="tabler:search" color="#165dff" content="搜索" placement="top" />
+<s-icon icon="tabler:search" content="搜索" :tooltip-attrs="{ showAfter: 1000 }" />
 ```
 
 大部分线性、单色图标使用 `currentColor`，可以通过 `color` 或 `type` 改色。`logos:vue` 这类品牌图标自身包含多种颜色，通常不会跟随 `color` 改变。
@@ -295,6 +296,7 @@ icon/theme
 |           `type`           | 语义类型，可选 `default / primary / success / warning / danger / info`    | string          | -         |
 |         `variant`          | 视觉样式，可选 `plain / light / solid`                                    | string          | `plain`   |
 |          `attrs`           | 透传给当前图标来源的内部节点，如图片的 `alt` 或 Iconify 的 `flip`         | object          | `{}`      |
+|       `tooltipAttrs`       | 透传给内部 tooltip 的属性，例如 `showAfter`、`placement`、`effect`        | object          | `{}`      |
 | `dangerouslyUseHTMLString` | 是否将 tooltip 的 `content` 按 HTML 字符串渲染                            | boolean         | `true`    |
 
 ### 事件
@@ -305,7 +307,7 @@ icon/theme
 
 ### 说明
 
-- 组件底层使用 `el-icon`，tooltip 相关属性如 `content`、`placement`、`effect` 可直接透传。
+- 组件底层使用 `el-icon`，tooltip 相关属性如 `content`、`placement`、`effect` 可直接透传，也可以通过 `tooltipAttrs` 统一传入，例如 `:tooltip-attrs="{ showAfter: 1000 }"`。
 - 在支持 Vue 模板类型提示的编辑器中，输入 `icon` 会提示 Element Plus 图标名；同时仍可传入 Vue 图标组件、小写、短横线、自定义 SVG 或 Iconify 名称。
 - `source="auto"` 会先识别在线图片 URL，再按 `图标集前缀:图标名称` 格式识别 Iconify；完整用法见上方“Iconify 图标”和“在线图片”章节。
 

@@ -52,6 +52,8 @@ interface IconProps {
   type?: SIconType
   variant?: SIconVariant
   attrs?: Record<string, any>
+  /** 透传给内部 tooltip 的属性，例如 showAfter、placement、effect */
+  tooltipAttrs?: Record<string, any>
   dangerouslyUseHTMLString?: boolean
   rotate?: string | number
 }
@@ -76,6 +78,7 @@ const props = withDefaults(defineProps<IconProps>(), {
   type: 'default',
   variant: 'plain',
   attrs: () => ({}),
+  tooltipAttrs: () => ({}),
   dangerouslyUseHTMLString: true,
   rotate: '',
 })
@@ -212,14 +215,14 @@ const parseRotate = computed(() => {
   return ''
 })
 
-const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() => {
-  const restAttrs = { ...tooltipRawAttrs }
-  delete restAttrs.dangerouslyUseHTMLString
+const resolvedTooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() => {
+  const attrs = { ...tooltipRawAttrs, ...mergedProps.value.tooltipAttrs }
+  delete attrs.dangerouslyUseHTMLString
   const htmlStringEnabled = mergedProps.value.dangerouslyUseHTMLString
 
   return {
-    ...restAttrs,
-    rawContent: Boolean(htmlStringEnabled || restAttrs.rawContent || restAttrs['raw-content']),
+    ...attrs,
+    rawContent: Boolean(htmlStringEnabled || attrs.rawContent || attrs['raw-content']),
   }
 })
 </script>
@@ -232,7 +235,7 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
     :href="mergedProps.href && !mergedProps.disabled ? mergedProps.href : undefined"
     :target="mergedProps.href && !mergedProps.disabled ? mergedProps.target : undefined"
     :rel="mergedProps.href && mergedProps.target === '_blank' ? 'noopener noreferrer' : undefined"
-    :aria-label="mergedProps.href ? String(tooltipAttrs.content || mergedProps.icon || '打开链接') : undefined"
+    :aria-label="mergedProps.href ? String(resolvedTooltipAttrs.content || mergedProps.icon || '打开链接') : undefined"
     :aria-disabled="mergedProps.disabled ? true : undefined"
     :style="[
       {
@@ -247,7 +250,7 @@ const tooltipAttrs = computed<Partial<ElTooltipProps> & Record<string, any>>(() 
     ]"
     @click="handleClick"
   >
-    <el-tooltip :disabled="!tooltipAttrs.content" v-bind="tooltipAttrs">
+    <el-tooltip :disabled="!resolvedTooltipAttrs.content" v-bind="resolvedTooltipAttrs">
       <span
         ref="contentRef"
         class="s-icon__content"

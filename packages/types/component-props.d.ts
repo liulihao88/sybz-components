@@ -945,6 +945,8 @@ export interface SIconProps extends SHtmlStringProps {
   variant?: SIconVariant
   /** 透传给当前图标来源对应的内部节点；默认插槽内容由调用方自行设置属性 */
   attrs?: SybzRecord
+  /** 透传给内部 tooltip 的属性，例如 showAfter、placement、effect；默认 {} */
+  tooltipAttrs?: SybzRecord
 }
 
 export interface SImageSelfProps {
