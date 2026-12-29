@@ -891,6 +891,13 @@ defineExpose({
     margin-right: 22px;
   }
 
+  // clear 图标和自定义后缀排在同一个容器里，补间距避免两者贴在一起。
+  :deep(.el-input__suffix-inner) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   &.s-input--search {
     :deep(.el-input__wrapper) {
       padding: 0 4px 0 11px;
@@ -903,12 +910,6 @@ defineExpose({
 
     :deep(.el-input__inner) {
       margin-right: 0;
-    }
-
-    :deep(.el-input__suffix-inner) {
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     :deep(.el-input__clear) {

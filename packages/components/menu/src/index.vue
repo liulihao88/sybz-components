@@ -49,9 +49,9 @@ const iconProp = (value: SMenuIcon) => value as any
 const mergedProps = useGlobalComponentConfig('menu', props)
 const { isMobile } = useMobile()
 const { style } = useStyleProps()
-const MENU_MOTION_DURATION = 280
-// 宽度动画前 160ms 已完成约 98%，此时再接文字淡入，既不会挤压也不会等太久。
-const MENU_EXPAND_TEXT_DELAY = 160
+const MENU_MOTION_DURATION = 160
+// 宽度动画前 90ms 已完成约 98%，此时再接文字淡入，既不会挤压也不会等太久。
+const MENU_EXPAND_TEXT_DELAY = 90
 // 收起宽度固定 64px；悬停临时展开时用负外边距抵消多出的宽度，布局始终按 64px 占位。
 const MENU_COLLAPSED_WIDTH = 64
 const isCollapsed = ref(mergedProps.value.collapsible && mergedProps.value.collapse)
@@ -155,11 +155,11 @@ const menuPopperClass = computed(() => {
 // Element Plus 默认 hover 300ms 才弹出一级子菜单，收起状态会明显“顿一下”。
 const menuShowTimeout = computed(() => {
   const value = attrs['show-timeout'] ?? attrs.showTimeout
-  return value === undefined ? 100 : Number(value)
+  return value === undefined ? 3 : Number(value)
 })
 const menuHideTimeout = computed(() => {
   const value = attrs['hide-timeout'] ?? attrs.hideTimeout
-  return value === undefined ? 150 : Number(value)
+  return value === undefined ? 3 : Number(value)
 })
 const baseRowHeight = computed(() => {
   const { height, margin } = resolvedMenuSize.value.pixels
@@ -314,7 +314,7 @@ const handleMenuLeave = () => {
   hoverLeaveTimer = setTimeout(() => {
     hoverLeaveTimer = undefined
     closeHoverMenu()
-  }, 100)
+  }, 3)
 }
 
 onMounted(() => {
@@ -528,7 +528,7 @@ const handleSelect = (...args: any[]) => {
 
 <style scoped lang="scss">
 .s-menu {
-  --s-menu-motion-duration: 280ms;
+  --s-menu-motion-duration: 160ms;
   --s-menu-motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
   --s-menu-submenu-duration: 200ms;
   --s-menu-submenu-easing: cubic-bezier(0, 0, 0.58, 1);

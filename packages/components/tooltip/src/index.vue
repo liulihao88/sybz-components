@@ -64,7 +64,6 @@ const hasDefaultSlot = computed(() => Boolean(slots.default))
 
 interface TooltipProps {
   width?: string | boolean
-  w?: string | boolean
   lineClamp?: string | number
   showSlot?: boolean
   effect?: string
