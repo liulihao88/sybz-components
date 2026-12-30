@@ -120,10 +120,10 @@ interface ContainerOpts {
   validate?(params: string): boolean
   render?(tokens: Token[], index: number): string
 }
-const renderDemoContainer = (tokens: Token[], idx: number) => {
+const renderDemoContainer = (tokens: Token[], idx: number, local = false) => {
   if (tokens[idx].nesting !== 1) return '</Demo>\n'
 
-  const description = tokens[idx].info.trim().replace(/^(?:demo|other)\s*/, '')
+  const description = tokens[idx].info.trim().replace(/^(?:demo|other|test-demo)\s*/, '')
   const sourceFileToken = tokens[idx + 2]
   const sourceFile = sourceFileToken.children?.[0].content ?? ''
   const source =
@@ -131,7 +131,7 @@ const renderDemoContainer = (tokens: Token[], idx: number) => {
       ? fs.readFileSync(path.resolve(docRoot, 'components', `${sourceFile}.vue`), 'utf-8')
       : ''
   if (!source) throw new Error(`Incorrect source file: ${sourceFile}`)
-  return `<Demo
+  return `<Demo${local ? ' local' : ''}
             source="${encodeURIComponent(highlight(source, 'vue'))}"
             path="${sourceFile}"
             raw-source="${encodeURIComponent(source)}"
@@ -156,13 +156,20 @@ export const mdPlugin = (md: MarkdownIt) => {
     validate(params) {
       return !!params.trim().match(/^demo\s*(.*)$/)
     },
-    render: renderDemoContainer,
+    render: (tokens, idx) => renderDemoContainer(tokens, idx),
   } as ContainerOpts)
 
   md.use(mdContainer, 'other', {
     validate(params) {
       return /^other(?:\s|$)/.test(params.trim())
     },
-    render: renderDemoContainer,
+    render: (tokens, idx) => renderDemoContainer(tokens, idx),
+  } as ContainerOpts)
+
+  md.use(mdContainer, 'test-demo', {
+    validate(params) {
+      return /^test-demo(?:\s|$)/.test(params.trim())
+    },
+    render: (tokens, idx) => renderDemoContainer(tokens, idx, true),
   } as ContainerOpts)
 }

@@ -1,5 +1,5 @@
 <template>
-  <ClientOnly>
+  <ClientOnly v-if="!local || isDev">
     <!-- danger here DO NOT USE INLINE SCRIPT TAG -->
     <SafeHtml
       tag="div"
@@ -57,6 +57,7 @@ const props = defineProps<{
   source: string
   path: string
   description?: string
+  local?: boolean
 }>()
 
 const { copy, isSupported } = useClipboard({

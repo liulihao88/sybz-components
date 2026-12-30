@@ -12,6 +12,10 @@
 
 <ApiIntro />
 
+:::test-demo **测试示例**：异步确认/取消、错误事件、嵌套回车与窗口状态事件。
+dialog/local
+:::
+
 ### 基础用法
 
 :::demo 展示基础用法。基础写法：`<s-dialog title="基础dialog" sub-title="这是一段颜色稍淡的二级标题" v-model="isShow">内容</s-dialog>`。属性：`title` 类型 `string`，默认值 `'提示'`；`subTitle` 类型 `string`，默认值 `''`。
