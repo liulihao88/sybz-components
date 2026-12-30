@@ -80,7 +80,7 @@ radio/theme
 |           `type`           | 数据类型，支持 `''` / `simple` / `boolean`                                       | string                                        | `''`                               |
 |          `theme`           | 主题样式，支持 `default` / `chenghua` / `shijingshan` / `sybz`                   | string                                        | `default`                          |
 |         `variant`          | 展示形式，支持 `radio` / `button`                                                | string                                        | `radio`                            |
-|         `options`          | 单选项列表，支持对象数组或基础值数组                                             | RadioItem[] / string[] / number[] / boolean[] | `[]`                               |
+|         `options`          | 单选项列表，支持对象数组或基础值数组；对象项支持 `icon` / `iconAttrs`            | RadioItem[] / string[] / number[] / boolean[] | `[]`                               |
 |          `border`          | 开启后优先于 variant，使用带边框的普通单选项                                     | boolean                                       | `false`                            |
 |           `gap`            | 普通 radio 单值控制双向间距，数组按 `[x, y]` 分别控制；button 忽略               | string / number / 二元数组                    | 普通 radio：`16px`；button：不生效 |
 |           `size`           | 单选尺寸，支持顶层传入和全局默认配置；`mini` 为紧凑尺寸                          | `''` / `mini` / `large` / `default` / `small` | `''`                               |

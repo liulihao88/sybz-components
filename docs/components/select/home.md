@@ -177,7 +177,7 @@ select/top-title
 |    `optionsExpression`     | 远程结果取值表达式                                                                | string                               | `''`                    |
 |        `emptyColor`        | 选项为空时是否高亮边框                                                            | boolean                              | `false`                 |
 |       `showTooltip`        | 选中项文本溢出时是否显示 tooltip                                                  | boolean                              | `true`                  |
-|       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled }`                       | array                                | `[]`                    |
+|       `quickOptions`       | 快速填充的候选值，支持基础值或 `{ label, value, disabled, icon, iconAttrs }`      | array                                | `[]`                    |
 |      `quickPosition`       | 快速填充组位置，`left` / `right` / `top` / `bottom`                               | string                               | `left`                  |
 |        `quickAttrs`        | 透传给快速填充按钮组；itemAttrs 覆盖全局 quickFill.itemAttrs，clearable 默认 true | object                               | `{}`                    |
 |       `tooltipAttrs`       | 选中项溢出提示 tooltip 额外属性                                                   | object                               | `{}`                    |

@@ -65,7 +65,7 @@ checkbox/theme
 |         content          | 鼠标移入标题右侧说明图标时显示的提示内容                                                  | string                                          | `''`                               |
 |      `contentAttrs`      | 说明提示的图标和 tooltip 配置，形如 `{ iconAttrs, tooltipAttrs }`                         | object                                          | `{}`                               |
 | dangerouslyUseHTMLString | 是否将说明提示的 `content` 按白名单 HTML 字符串渲染，`false` 时按纯文本                   | boolean                                         | `true`                             |
-|         options          | checkbox的选项                                                                            | object                                          | {}                                 |
+|         options          | checkbox 的选项；对象项支持 `label`、`value`、`disabled`、`slot`、`icon`、`iconAttrs`     | object                                          | {}                                 |
 |         variant          | 展示形式，可选 `checkbox` / `button`                                                      | string                                          | checkbox                           |
 |          border          | 开启后优先于 variant，使用带边框的普通选项和全选项；单项设置优先                          | boolean                                         | `false`                            |
 |          label           | 显示的文本对应的字段                                                                      | string                                          | label                              |

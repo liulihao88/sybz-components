@@ -195,6 +195,8 @@ const quickOptions = computed<SQuickFillOption[]>(() => {
         label: config?.label ?? String(rawValue),
         value,
         disabled: Boolean(config?.disabled || outOfRange),
+        icon: config?.icon,
+        iconAttrs: config?.iconAttrs,
       }
     })
     .filter((option): option is SQuickFillOption => option !== null)

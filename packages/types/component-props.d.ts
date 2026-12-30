@@ -440,7 +440,7 @@ export type SDialogProps = SDialogSelfProps & SDialogPanelProps
 export type SInputAttrs = Partial<InstanceType<typeof ElInput>['$props']> & SybzStyleProps & SybzRecord
 
 export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps {
-  /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
+  /** 快速填充的候选值，支持基础值或 { label, value, disabled, icon, iconAttrs } */
   quickOptions?: SQuickFillValue[]
   /** 快速填充组位置，默认 left */
   quickPosition?: 'left' | 'right' | 'top' | 'bottom'
@@ -501,6 +501,10 @@ export interface SQuickFillOption {
   label?: string | number
   value: any
   disabled?: boolean
+  /** 选项图标，支持 SIconValue */
+  icon?: SIconValue
+  /** 透传给选项图标的属性，例如 size、color、type */
+  iconAttrs?: SybzRecord
 }
 
 export type SQuickFillValue = string | number | SQuickFillOption
@@ -508,7 +512,7 @@ export type SQuickFillValue = string | number | SQuickFillOption
 export interface SQuickFillProps {
   /** 输入区宽度，不包含标题、说明和快捷选项；默认自适应 */
   inputWidth?: string | number
-  /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
+  /** 快速填充的候选值，支持基础值或 { label, value, disabled, icon, iconAttrs } */
   quickOptions?: SQuickFillValue[]
   /** 快速填充组位置，默认 left */
   quickPosition?: 'left' | 'right' | 'top' | 'bottom'
@@ -562,6 +566,7 @@ export interface SCheckboxSelfProps<Option = SybzRecord> extends SFieldTipProps 
   /** 标题样式 */
   compTitleStyle?: SybzRecord
   type?: '' | 'simple'
+  /** 选项，支持基础值或对象；对象支持 label、value、disabled、slot、icon、iconAttrs */
   options?: any[]
   variant?: 'checkbox' | 'button'
   modelValue?: any[]
@@ -1112,6 +1117,10 @@ export interface SRadioItem {
   type?: SRadioItemType
   /** button 模式下当前项选中时的背景色 */
   color?: string
+  /** 选项图标，支持 SIconValue */
+  icon?: SIconValue
+  /** 透传给选项图标的属性，例如 size、color、type */
+  iconAttrs?: SybzRecord
   [key: string]: any
 }
 

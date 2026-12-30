@@ -14,6 +14,7 @@ import { computed, ref, useAttrs, useSlots } from 'vue'
 import { $toast } from '@sybz-components/utils'
 import { Check, Minus } from '@element-plus/icons-vue'
 import SCompTitle from '@/components/compTitle/src/index.vue'
+import SIcon from '@/components/icon/src/index.vue'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import { parseGap, type Gap } from '@/hooks/parseGap'
@@ -39,6 +40,7 @@ interface CheckboxProps extends SFieldTipProps {
   required?: boolean
   compTitleStyle?: Record<string, any>
   type?: string
+  /** 选项，支持基础值或对象；对象支持 label、value、disabled、slot、icon、iconAttrs */
   options?: any[]
   variant?: 'checkbox' | 'button'
   /** 显示选项边框；默认 false，开启后优先于 variant，使用普通多选项；单项 border 优先 */
@@ -321,7 +323,11 @@ const checkboxClass = computed(() => ({
               :name="mergedProps.type === 'simple' ? item : item.slot"
               v-bind="mergedProps.type === 'simple' ? {} : item"
             >
-              {{ handleLabel(item, index) }}
+              <span v-if="item?.icon" class="s-checkbox-item-content">
+                <s-icon :icon="item.icon" size="1em" cursor="inherit" v-bind="item.iconAttrs" />
+                <span>{{ handleLabel(item, index) }}</span>
+              </span>
+              <template v-else>{{ handleLabel(item, index) }}</template>
             </slot>
           </component>
         </template>
@@ -334,6 +340,12 @@ const checkboxClass = computed(() => ({
 .s-checkbox {
   display: flex;
   align-items: flex-start;
+
+  .s-checkbox-item-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
 
   .s-checkbox__title {
     display: inline-flex;

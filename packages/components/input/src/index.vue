@@ -400,6 +400,8 @@ const quickOptions = computed<SQuickFillOption[]>(() =>
       label: config?.label ?? String(rawValue),
       value: rawValue,
       disabled: Boolean(config?.disabled),
+      icon: config?.icon,
+      iconAttrs: config?.iconAttrs,
     }
   }),
 )

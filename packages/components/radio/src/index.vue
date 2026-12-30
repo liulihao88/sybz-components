@@ -56,7 +56,11 @@
           :style="getOptionStyle(item)"
         >
           <slot :name="'slot' in item ? item.slot : undefined" v-bind="item">
-            {{ getOptionLabel(item, index) }}
+            <span v-if="item.icon" class="s-radio-item-content">
+              <s-icon :icon="item.icon" size="1em" cursor="inherit" v-bind="item.iconAttrs" />
+              <span>{{ getOptionLabel(item, index) }}</span>
+            </span>
+            <template v-else>{{ getOptionLabel(item, index) }}</template>
           </slot>
         </component>
       </slot>
@@ -70,6 +74,7 @@ import { computed, nextTick, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import SCompTitle from '@/components/compTitle/src/index.vue'
+import SIcon from '@/components/icon/src/index.vue'
 import { parseGap, type GapValue } from '@/hooks/parseGap'
 import type { RadioItem, RadioOption, RadioOptionValue } from './radio'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
@@ -229,6 +234,8 @@ const getOptionAttrs = (option: RadioItem) => {
     class: _class,
     color: _color,
     disabled: _disabled,
+    icon: _icon,
+    iconAttrs: _iconAttrs,
     label: _label,
     slot: _slot,
     style: _style,
@@ -259,6 +266,7 @@ const getOptionLabel = (option: RadioItem, index: number) => {
 const isEmptyButtonLabel = (option: RadioItem, index: number) => {
   if (effectiveVariant.value !== 'button') return false
   if ('slot' in option && option.slot) return false
+  if (option.icon) return false
 
   const label = getOptionLabel(option, index)
   return label === null || label === undefined || String(label).trim() === ''
@@ -331,6 +339,12 @@ const radioClass = computed(() => {
 <style lang="scss" scoped>
 .s-radio-box {
   display: flex;
+
+  .s-radio-item-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
 
   :deep(.s-radio-item--width .el-radio-button__inner) {
     width: 100%;

@@ -17,7 +17,7 @@ type ElInputNumberInstance = InstanceType<typeof ElInputNumber>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/inputNumber/home.html | 查看文档}
  *
- * s-input-number 数字输入框组件，移动端未指定宽度时默认 100%；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值；同时设置 min 和 max 时默认启用 loop，显式传入 loop 优先。
+ * s-input-number 数字输入框组件，移动端未指定宽度时默认 100%；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值；同时设置 min 和 max 时默认启用 loop，显式传入 loop 优先；quickOptions 对象项支持 icon、iconAttrs。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus InputNumber 的公开属性。
  */
@@ -46,7 +46,7 @@ export type SInputNumberComponent = {
       errorMode?: SFieldErrorMode
       /** 输入区宽度，不包含标题、说明和快捷选项；默认自适应 */
       inputWidth?: string | number
-      /** 快速填充的候选值，支持基础值或 { label, value, disabled } */
+      /** 快速填充的候选值，支持基础值或 { label, value, disabled, icon, iconAttrs } */
       quickOptions?: SQuickFillValue[]
       /** 快速填充组位置，默认 left */
       quickPosition?: 'left' | 'right' | 'top' | 'bottom'
