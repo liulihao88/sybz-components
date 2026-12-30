@@ -284,25 +284,25 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/input/home.html | 查看文档}
      *
-     * s-input 输入框组件，移动端未指定宽度时默认 100%；设置 maxlength 后默认显示已输入字数 / 最大字数，showWordLimit 可显式关闭统计；prepend / prefix / suffix / append 支持字符串或数字属性简写及同名插槽，插槽优先，prepend 优先于 title；inputAttrs 可配置内部输入组件的属性、事件和样式，同名配置优先于外层；inputAttrs.width 仅控制中间输入区宽度，不包含 title、prepend 和 append；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖；quickOptions 对象项支持 icon、iconAttrs。
+     * s-input 输入框组件，移动端未指定宽度时默认 100%；设置 maxlength 后默认显示已输入字数 / 最大字数，showWordLimit 可显式关闭统计；prepend / prefix / suffix / append 支持字符串或数字属性简写及同名插槽，插槽优先，prepend 优先于 title；inputAttrs 可配置内部输入组件的属性、事件和样式，同名配置优先于外层；inputAttrs.width 仅控制中间输入区宽度，不包含 title、prepend 和 append；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖；quickOptions 对象项支持 icon、iconAttrs，并支持长按连续触发。
      */
     SInput: (typeof import('./types/components/input'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/input/home.html | 查看文档}
      *
-     * s-input 输入框组件，移动端未指定宽度时默认 100%；设置 maxlength 后默认显示已输入字数 / 最大字数，showWordLimit 可显式关闭统计；prepend / prefix / suffix / append 支持字符串或数字属性简写及同名插槽，插槽优先，prepend 优先于 title；inputAttrs 可配置内部输入组件的属性、事件和样式，同名配置优先于外层；inputAttrs.width 仅控制中间输入区宽度，不包含 title、prepend 和 append；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖；quickOptions 对象项支持 icon、iconAttrs。
+     * s-input 输入框组件，移动端未指定宽度时默认 100%；设置 maxlength 后默认显示已输入字数 / 最大字数，showWordLimit 可显式关闭统计；prepend / prefix / suffix / append 支持字符串或数字属性简写及同名插槽，插槽优先，prepend 优先于 title；inputAttrs 可配置内部输入组件的属性、事件和样式，同名配置优先于外层；inputAttrs.width 仅控制中间输入区宽度，不包含 title、prepend 和 append；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；宽高由通用样式属性 width / w / height / h 控制；支持上边框嵌入标题、一键清空、溢出提示、自动补全、输入防抖事件、快捷搜索按钮、quickOptions 快速填充和右侧说明提示图标；v-model 始终立即更新，debounce 控制 debounced-input 事件的延迟，true 为 500ms，开启 search 后清空默认触发空值搜索，@clear 可覆盖；quickOptions 对象项支持 icon、iconAttrs，并支持长按连续触发。
      */
     's-input': (typeof import('./types/components/input'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/inputNumber/home.html | 查看文档}
      *
-     * s-input-number 数字输入框组件，移动端未指定宽度时默认 100%；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值；同时设置 min 和 max 时默认启用 loop，显式传入 loop 优先；quickOptions 对象项支持 icon、iconAttrs。
+     * s-input-number 数字输入框组件，移动端未指定宽度时默认 100%；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值；同时设置 min 和 max 时默认启用 loop，显式传入 loop 优先；右侧增减按钮长按 300ms 后按 50ms 间隔连续步进；quickOptions 对象项支持 icon、iconAttrs，并支持长按连续触发。
      */
     SInputNumber: (typeof import('./types/components/inputNumber'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/inputNumber/home.html | 查看文档}
      *
-     * s-input-number 数字输入框组件，移动端未指定宽度时默认 100%；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值；同时设置 min 和 max 时默认启用 loop，显式传入 loop 优先；quickOptions 对象项支持 icon、iconAttrs。
+     * s-input-number 数字输入框组件，移动端未指定宽度时默认 100%；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；支持上边框嵌入标题、右侧说明提示图标、quickOptions 快速填充值；同时设置 min 和 max 时默认启用 loop，显式传入 loop 优先；右侧增减按钮长按 300ms 后按 50ms 间隔连续步进；quickOptions 对象项支持 icon、iconAttrs，并支持长按连续触发。
      */
     's-input-number': (typeof import('./types/components/inputNumber'))['default']
     /**
@@ -460,13 +460,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/select/home.html | 查看文档}
      *
-     * s-select 下拉选择组件，移动端未指定宽度时默认 100%，上下快速切换按钮 showQuick 默认关闭；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；trigger 支持 click / hover / focus，hover 时鼠标移入展开、移出收起，focus 时聚焦展开；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持 quickOptions 快速填充（多选时暂不显示）和右侧说明提示图标；quickOptions 对象项支持 icon、iconAttrs。
+     * s-select 下拉选择组件，移动端未指定宽度时默认 100%，上下快速切换按钮 showQuick 默认关闭；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；trigger 支持 click / hover / focus，hover 时鼠标移入展开、移出收起，focus 时聚焦展开；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持 quickOptions 快速填充（多选时暂不显示）和右侧说明提示图标；quickOptions 对象项支持 icon、iconAttrs，并支持长按连续触发。
      */
     SSelect: (typeof import('./types/components/select'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/select/home.html | 查看文档}
      *
-     * s-select 下拉选择组件，移动端未指定宽度时默认 100%，上下快速切换按钮 showQuick 默认关闭；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；trigger 支持 click / hover / focus，hover 时鼠标移入展开、移出收起，focus 时聚焦展开；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持 quickOptions 快速填充（多选时暂不显示）和右侧说明提示图标；quickOptions 对象项支持 icon、iconAttrs。
+     * s-select 下拉选择组件，移动端未指定宽度时默认 100%，上下快速切换按钮 showQuick 默认关闭；inputWidth 单独控制输入区宽度；quickFill.itemAttrs 可全局配置快捷项，局部 quickAttrs.itemAttrs 优先；quickOptions 默认可再次点击取消（quickAttrs.clearable 可关闭），清空值默认 undefined；required 仅在左侧显示必填星号、不触发校验；loading 仅接受 boolean，显示选择框旋转图标和下拉层加载提示，并禁用右侧快速选择按钮，默认 false；trigger 支持 click / hover / focus，hover 时鼠标移入展开、移出收起，focus 时聚焦展开；支持上边框嵌入标题；全局 select 配置中的 Element Plus 属性自动透传给内部选择器，局部属性优先；空选项时占位文案默认为“暂无数据”，支持 emptyPlaceholder 自定义；height 支持数字、px 和百分比，百分比需要父容器具有可计算的高度；支持 options 配置和默认插槽直接传入 el-option，两种模式均支持快速切换，按钮仅由 showQuick 控制，空选项时仍显示；options 模式额外支持全选、反选和完整选项上下文，点击全选栏中除反选按钮外的任意位置可切换全选状态；支持 quickOptions 快速填充（多选时暂不显示）和右侧说明提示图标；quickOptions 对象项支持 icon、iconAttrs，并支持长按连续触发。
      */
     's-select': (typeof import('./types/components/select'))['default']
     /**

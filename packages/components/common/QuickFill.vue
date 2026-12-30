@@ -1,5 +1,10 @@
 <template>
-  <span v-if="mergedProps.options.length" class="s-quick-fill">
+  <span
+    v-if="mergedProps.options.length"
+    class="s-quick-fill"
+    @mousedown.capture="handleQuickMouseDown"
+    @click.capture="handleQuickClick"
+  >
     <s-radio
       clearable
       v-bind="mergedProps.quickAttrs"
@@ -17,6 +22,7 @@
 
 <script setup lang="ts">
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
+import { usePressRepeat } from '@/hooks/usePressRepeat'
 import SRadio from '@/components/radio/src/index.vue'
 import type { SQuickFillOption, SybzRecord } from '../../types/component-props'
 
@@ -48,6 +54,40 @@ const emits = defineEmits<{
   'update:modelValue': [value: any]
   select: [value: any, option: SQuickFillOption | undefined, index: number]
 }>()
+const { start: startOptionRepeat } = usePressRepeat()
+let activeOptionIndex = -1
+let suppressClick = false
+
+const getOptionElements = (container: HTMLElement) =>
+  Array.from(container.querySelectorAll<HTMLElement>('.el-radio-button, .el-radio'))
+
+const handleQuickMouseDown = (event: MouseEvent) => {
+  if (event.button !== 0 || mergedProps.value.disabled) return
+  if (!(event.target instanceof Element) || !(event.currentTarget instanceof HTMLElement)) return
+  const optionEl = event.target.closest<HTMLElement>('.el-radio-button, .el-radio')
+  if (!optionEl) return
+  const index = getOptionElements(event.currentTarget).indexOf(optionEl)
+  const option = mergedProps.value.options[index]
+  if (index < 0 || !option || option.disabled) return
+
+  activeOptionIndex = index
+  suppressClick = false
+  startOptionRepeat(() => {
+    if (mergedProps.value.disabled) return
+    const currentOption = mergedProps.value.options[activeOptionIndex]
+    if (!currentOption || currentOption.disabled) return
+    suppressClick = true
+    emits('update:modelValue', currentOption.value)
+    emits('select', currentOption.value, currentOption, activeOptionIndex)
+  })
+}
+
+const handleQuickClick = (event: MouseEvent) => {
+  if (!suppressClick) return
+  event.preventDefault()
+  event.stopPropagation()
+  suppressClick = false
+}
 
 const handleUpdate = (value: any) => {
   emits('update:modelValue', value)

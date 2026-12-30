@@ -76,6 +76,7 @@ import type {
   SybzComponentTheme,
 } from '../../../types/component-props'
 import { computed, ref, useAttrs } from 'vue'
+import { usePressRepeat } from '@/hooks/usePressRepeat'
 import { processWidth } from '@sybz-components/utils'
 import { useFormSize } from 'element-plus'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
@@ -140,6 +141,7 @@ const { isMobile } = useMobile()
 const inputWidthStyle = useInputWidth(() => mergedProps.value.inputWidth)
 const { style } = useStyleProps()
 const fieldValue = computed(() => mergedProps.value.modelValue)
+const { start: startStepRepeat } = usePressRepeat()
 const emits = defineEmits<{
   'update:modelValue': [value: number | undefined]
   'quick-select': [value: number | undefined, option: SQuickFillOption, index: number]
@@ -236,7 +238,7 @@ const handleModelUpdate = (value: number | undefined) => {
   emits('update:modelValue', value)
 }
 
-const loopTo = (direction: 'increase' | 'decrease', event: Event) => {
+const loopTo = (direction: 'increase' | 'decrease', event?: Event) => {
   if (
     !canLoop.value ||
     isDisabled.value ||
@@ -244,19 +246,20 @@ const loopTo = (direction: 'increase' | 'decrease', event: Event) => {
     attrs.readonly === '' ||
     attrs.controls === false
   )
-    return
+    return false
   const min = readBound('min')
   const max = readBound('max')
   const value = fieldValue.value
-  if (min === undefined || max === undefined || value === undefined) return
+  if (min === undefined || max === undefined || value === undefined) return false
   const next =
     direction === 'decrease' && value <= min ? max : direction === 'increase' && value >= max ? min : undefined
-  if (next === undefined) return
-  event.preventDefault()
-  event.stopPropagation()
+  if (next === undefined) return false
+  event?.preventDefault()
+  event?.stopPropagation()
   emits('update:modelValue', next)
   handleChange()
   callChangeListener(next, value)
+  return true
 }
 
 const handleLoopButton = (event: MouseEvent) => {
@@ -266,9 +269,36 @@ const handleLoopButton = (event: MouseEvent) => {
   else if (target.closest('.el-input-number__increase')) loopTo('increase', event)
 }
 
-// Element Plus 在 mousedown 时已经增减数值，必须在同一阶段判断循环边界。
+const triggerStep = (button: HTMLElement, direction: 'increase' | 'decrease') => {
+  if (loopTo(direction)) return
+  button.dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 'Enter',
+      code: 'Enter',
+      bubbles: false,
+      cancelable: true,
+    }),
+  )
+}
+
+// 接管 Element Plus 原生重复点击，保留其步进/精度逻辑，同时把长按速度提高一倍。
 const handleLoopMouseDown = (event: MouseEvent) => {
-  if (event.button === 0) handleLoopButton(event)
+  if (event.button !== 0 || !(event.target instanceof Element)) return
+  const button = event.target.closest<HTMLElement>('.el-input-number__decrease, .el-input-number__increase')
+  if (!button) return
+  event.preventDefault()
+  event.stopPropagation()
+  if (isDisabled.value || attrs.readonly === true || attrs.readonly === '' || attrs.controls === false) return
+  if (button.classList.contains('is-disabled') && !canLoop.value) return
+
+  const direction = button.classList.contains('el-input-number__decrease') ? 'decrease' : 'increase'
+  startStepRepeat(
+    () => {
+      if (isDisabled.value || attrs.readonly === true || attrs.readonly === '' || attrs.controls === false) return
+      triggerStep(button, direction)
+    },
+    { immediate: true },
+  )
 }
 const handleLoopClick = (event: MouseEvent) => {
   // detail 为 0 的辅助技术 / 程序触发点击没有前置 mousedown。
