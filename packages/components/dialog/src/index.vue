@@ -7,7 +7,7 @@
         modelValue: mergedProps.modelValue,
         bodyClass: drawerBodyClass,
         closeOnClickModal: true,
-        destroyOnClose: true,
+        destroyOnClose: mergedProps.destroyOnClose,
         draggable: !isMobile,
         ...$attrs,
         ...(isMobile ? { draggable: false } : {}),
@@ -70,7 +70,7 @@
           <div
             v-if="mergedProps.headerActions && !isDrawer"
             class="s-dialog__window-actions"
-            :class="{ 'is-without-close': attrs.showClose === false || attrs['show-close'] === false }"
+            :class="{ 'is-without-close': isCloseHidden }"
             @mousedown.stop
           >
             <button
@@ -98,7 +98,7 @@
                 class="s-dialog__window-button"
                 :title="isFullscreen ? '还原窗口' : '全屏'"
                 :aria-label="isFullscreen ? '还原窗口' : '全屏'"
-                @click="fullscreenOverride = !isFullscreen"
+                @click="toggleFullscreen"
               >
                 <SIcon
                   :icon="isFullscreen ? 'mdi:fullscreen-exit' : 'mdi:fullscreen'"
@@ -129,6 +129,7 @@
             v-if="mergedProps.showCancel"
             class="s-dialog__cancel-button"
             v-bind="cancelButtonAttrs"
+            :loading="cancelLoading || cancelButtonLoading"
             :type="cancelButtonType"
             :theme="dialogButtonTheme"
             @click="handleCancelClose"
@@ -137,10 +138,10 @@
           </s-button>
           <s-button
             v-if="mergedProps.showConfirm"
-            id="kdDialogConfirmBtn"
+            :id="confirmButtonId"
             class="s-dialog__confirm-button"
-            :loading="confirmLoading"
             v-bind="confirmButtonAttrs"
+            :loading="confirmLoading || confirmButtonLoading"
             :type="confirmButtonType"
             :theme="dialogButtonTheme"
             @click="confirmHandler"
@@ -153,10 +154,15 @@
   </div>
 </template>
 
+<script lang="ts">
+const openDialogStack: number[] = []
+let nextDialogId = 0
+</script>
+
 <script setup lang="ts">
 import { isSybzTheme } from '../../../utils/src/theme'
-import type { SDialogSize, SDialogTheme, SybzComponentTheme } from '../../../types/component-props'
-import { ref, computed, nextTick, watch, useAttrs, onBeforeUnmount, onMounted } from 'vue'
+import type { SDialogEmits, SDialogSize, SDialogTheme, SybzComponentTheme } from '../../../types/component-props'
+import { ref, computed, nextTick, watch, useAttrs, onBeforeUnmount, onMounted, getCurrentInstance, useId } from 'vue'
 import type { CSSProperties, Directive } from 'vue'
 import { getType, processWidth } from '@sybz-components/utils'
 import { resolveConfirmSemantic } from '@/utils/src/confirmSemantic'
@@ -173,10 +179,17 @@ defineOptions({
 })
 
 type DialogButtonAttrs = Partial<InstanceType<typeof SButton>['$props']> & Record<string, any>
-type DialogAction = ((...args: any[]) => any) | string
 
 const attrs = useAttrs()
-const emits = defineEmits(['update:modelValue'])
+const emits = defineEmits<SDialogEmits>()
+const instance = getCurrentInstance()
+const dialogInstanceId = ++nextDialogId
+const confirmButtonId = `s-dialog-confirm-${useId()}`
+function hasEventListener(name: string) {
+  const key = `on${name.charAt(0).toUpperCase()}${name.slice(1)}`
+  const listener = instance?.vnode.props?.[key]
+  return Array.isArray(listener) ? listener.some((item) => typeof item === 'function') : typeof listener === 'function'
+}
 function handleHeaderTextMouseDown(event: MouseEvent) {
   if (event.button !== 0 || !(event.target instanceof Node)) return
   if (event.target instanceof Element && event.target.closest('button, a, input, select, textarea, [role="button"]'))
@@ -223,12 +236,14 @@ interface DialogProps {
   theme?: SDialogTheme
   /** 尺寸：mini / small / default / large，默认 default；mini 的底部按钮默认使用 small。drawer 模式下传其他宽度值按抽屉宽度处理 */
   size?: SDialogSize | (string & {}) | number
-  cancel?: DialogAction
+  cancel?: (...args: any[]) => any
   cancelText?: string
   confirmText?: string
   showFooter?: boolean
   showCancel?: boolean
   showConfirm?: boolean
+  /** 关闭 Dialog 时销毁其中的内容；默认 true */
+  destroyOnClose?: boolean
   confirmAttrs?: DialogButtonAttrs
   cancelAttrs?: DialogButtonAttrs
   enableConfirm?: boolean
@@ -256,13 +271,14 @@ const props = withDefaults(defineProps<DialogProps>(), {
   height: undefined,
   theme: 'default', // 弹框样式: default, norm, norm16, simple, chenghua, shijingshan, sybz, gulou
   size: 'default',
-  cancel: '',
+  cancel: undefined,
   cancelText: '取消',
   confirmText: undefined,
   // 是否显示底部操作按钮 :footer="null"
   showFooter: undefined,
   showCancel: true,
   showConfirm: true,
+  destroyOnClose: true,
   confirmAttrs: () => ({}),
   cancelAttrs: () => ({}),
   enableConfirm: true,
@@ -276,6 +292,15 @@ const props = withDefaults(defineProps<DialogProps>(), {
   headerActions: false,
 })
 const mergedProps = useGlobalComponentConfig('dialog', props)
+function updateDialogStack(open: boolean) {
+  const index = openDialogStack.indexOf(dialogInstanceId)
+  if (open) {
+    if (index === -1) openDialogStack.push(dialogInstanceId)
+  } else if (index !== -1) {
+    openDialogStack.splice(index, 1)
+  }
+}
+watch(() => mergedProps.value.modelValue, updateDialogStack, { immediate: true })
 const { isMobile } = useMobile()
 const { style } = useStyleProps()
 // 默认插槽紧贴 Element Plus 的 body，内联样式可覆盖各主题的默认 padding。
@@ -336,10 +361,23 @@ const componentClass = computed(() => {
 })
 
 const isDrawer = computed(() => mergedProps.value.mode === 'drawer')
+const isCloseHidden = computed(() => attrs.showClose === false || attrs['show-close'] === false)
 const dialogTitle = computed(() => confirmSemantic.value.title)
 const dialogConfirmText = computed(() => confirmSemantic.value.confirmButtonText)
 const fullscreenOverride = ref<boolean>()
 const isFullscreen = computed(() => fullscreenOverride.value ?? (attrs.fullscreen === true || attrs.fullscreen === ''))
+watch(
+  () => attrs.fullscreen,
+  () => {
+    fullscreenOverride.value = undefined
+  },
+)
+function toggleFullscreen() {
+  if (isDrawer.value) return
+  const next = !isFullscreen.value
+  fullscreenOverride.value = next
+  emits('update:fullscreen', next)
+}
 const headerRef = ref<HTMLElement>()
 const isMinimized = ref(false)
 const minimizedStyle = ref<CSSProperties>()
@@ -398,12 +436,15 @@ function minimizeDialog() {
     transform: 'none',
   }
   isMinimized.value = true
+  emits('update:minimized', true)
   void nextTick(() => headerRef.value?.querySelector<HTMLButtonElement>('.s-dialog__window-button')?.focus())
 }
 function restoreDialog() {
   stopMinimizedDrag?.()
+  const wasMinimized = isMinimized.value
   isMinimized.value = false
   minimizedStyle.value = undefined
+  if (wasMinimized) emits('update:minimized', false)
   void nextTick(() => {
     const panel = headerRef.value?.closest<HTMLElement>('.el-dialog')
     if (panel) panel.style.transform = savedTransform
@@ -417,9 +458,11 @@ function restoreDialog() {
 }
 function resetHeaderState() {
   stopMinimizedDrag?.()
+  const wasMinimized = isMinimized.value
   isMinimized.value = false
   minimizedStyle.value = undefined
   fullscreenOverride.value = undefined
+  if (wasMinimized) emits('update:minimized', false)
   savedTransform = ''
   savedScroll = []
 }
@@ -469,6 +512,7 @@ const panelClass = computed(() => {
     's-dialog',
     isMinimized.value ? 's-dialog--minimized' : '',
     mergedProps.value.headerActions && !isDrawer.value ? 's-dialog--window-actions' : '',
+    isCloseHidden.value ? 's-dialog--without-close' : '',
     componentClass.value,
     attrs.class,
     mergedShowFooter.value ? 's-dialog--has-footer' : '',
@@ -561,6 +605,7 @@ const confirmButtonType = computed(() => {
   return getButtonType(mergedConfirmAttrs.value.type, confirmSemantic.value.confirmButtonType)
 })
 const confirmButtonLoading = computed(() => mergedConfirmAttrs.value.loading === true)
+const cancelButtonLoading = computed(() => mergedCancelAttrs.value.loading === true)
 
 const drawerBodyClass = computed(() => {
   return mergedProps.value.mode === 'drawer' && mergedProps.value.fillSlot ? 's-dialog__drawer-body--fill' : ''
@@ -573,25 +618,37 @@ const slotBoxClass = computed(() => {
   return mergedProps.value.fillSlot ? 'dialog_slot_box dialog_slot_box--fill' : 'dialog_slot_box'
 })
 const confirmLoading = ref(false)
-async function confirmHandler() {
+const cancelLoading = ref(false)
+async function confirmHandler(event?: Event) {
   if (mergedProps.value.confirm && getType(mergedProps.value.confirm) === 'function') {
     confirmLoading.value = true
     try {
       await Promise.resolve(mergedProps.value.confirm())
+    } catch (error) {
+      emits('error', error, 'confirm')
     } finally {
       confirmLoading.value = false
     }
-  } else if (typeof attrs.onConfirm === 'function') {
-    attrs.onConfirm()
+  } else if (hasEventListener('confirm')) {
+    emits('confirm', event)
   } else {
     handleClose()
   }
 }
-function handleCancelClose() {
-  if (typeof attrs.onCancel === 'function') {
-    attrs.onCancel()
+async function handleCancelClose(event?: Event) {
+  if (mergedProps.value.cancel && getType(mergedProps.value.cancel) === 'function') {
+    cancelLoading.value = true
+    try {
+      await Promise.resolve(mergedProps.value.cancel())
+    } catch (error) {
+      emits('error', error, 'cancel')
+    } finally {
+      cancelLoading.value = false
+    }
+  } else if (hasEventListener('cancel')) {
+    emits('cancel', event)
   } else {
-    emits('update:modelValue', false)
+    handleClose()
   }
 }
 
@@ -600,7 +657,8 @@ function handleClose() {
 }
 
 // 这些元素自身有回车行为(换行、按钮/链接激活), 回车时不再触发确认
-const ENTER_SELF_HANDLED_SELECTOR = 'textarea, button, a[href], input[type="submit"], input[type="button"]'
+const ENTER_SELF_HANDLED_SELECTOR =
+  'textarea, button, a[href], input[type="submit"], input[type="button"], [role="button"]'
 
 // 下拉框、日期面板、自动补全等弹层展开时, 回车用于选中选项, 不再触发确认
 function hasOpenPopper() {
@@ -612,27 +670,56 @@ function hasOpenPopper() {
 // 只有当弹框打开时, 且按的是回车键, 且回车没有被输入框、按钮、展开的弹层等占用时, 才走confirm
 // 用 keydown 而不是 keypress: 输入法组词状态(isComposing)在 keydown 上更可靠, 且能识别业务代码的 preventDefault
 function onkeydown(event: KeyboardEvent) {
-  if (isMinimized.value || mergedProps.value.modelValue !== true || event.code !== 'Enter') {
+  if (
+    isMinimized.value ||
+    mergedProps.value.modelValue !== true ||
+    event.code !== 'Enter' ||
+    event.repeat ||
+    openDialogStack[openDialogStack.length - 1] !== dialogInstanceId
+  ) {
     return
   }
-  if (!mergedProps.value.enableConfirm || confirmButtonLoading.value) {
+  if (
+    !mergedProps.value.enableConfirm ||
+    !mergedProps.value.showConfirm ||
+    !mergedShowFooter.value ||
+    confirmLoading.value ||
+    confirmButtonLoading.value ||
+    Boolean(mergedConfirmAttrs.value.disabled)
+  ) {
     return
   }
   // 输入法组词中的回车、已被业务代码阻止默认行为的回车不触发确认
   if (event.defaultPrevented || event.isComposing || event.keyCode === 229) {
     return
   }
-  const target = event.target instanceof HTMLElement ? event.target : null
-  if (target && (target.isContentEditable || target.closest(ENTER_SELF_HANDLED_SELECTOR))) {
+  const panel = headerRef.value?.closest<HTMLElement>('.el-dialog, .el-drawer')
+  if (!panel) return
+  const target = event.target
+  if (
+    target instanceof Node &&
+    target !== document.body &&
+    target !== document.documentElement &&
+    !panel.contains(target)
+  ) {
+    return
+  }
+  if (target instanceof HTMLElement && (target.isContentEditable || target.closest(ENTER_SELF_HANDLED_SELECTOR))) {
     return
   }
   if (hasOpenPopper()) {
     return
   }
-  confirmHandler()
+  confirmHandler(event)
 }
 
 const panelComponent = computed(() => (isDrawer.value ? 'el-drawer' : 'el-dialog'))
+
+defineExpose({
+  minimize: minimizeDialog,
+  restore: restoreDialog,
+  toggleFullscreen,
+})
 
 onMounted(() => {
   document.addEventListener('keydown', onkeydown)
@@ -640,6 +727,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   stopMinimizedDrag?.()
+  updateDialogStack(false)
   document.removeEventListener('keydown', onkeydown)
 })
 </script>
@@ -896,11 +984,11 @@ onBeforeUnmount(() => {
     }
   }
   :deep(.el-dialog__headerbtn) {
-    top: var(--s-dialog-close-inset, 4px);
+    top: 50%;
     right: var(--s-dialog-close-inset, 4px);
     width: var(--s-dialog-close-button-size, 45px);
     height: var(--s-dialog-close-button-size, 45px);
-    transform: none;
+    transform: translateY(-50%);
   }
   .s-dialog__target {
     display: inline-flex;
@@ -1184,11 +1272,11 @@ onBeforeUnmount(() => {
   }
 
   .el-dialog__headerbtn {
-    top: var(--s-dialog-close-inset, 4px);
+    top: 50%;
     right: var(--s-dialog-close-inset, 4px);
     width: var(--s-dialog-close-button-size, 45px);
     height: var(--s-dialog-close-button-size, 45px);
-    transform: none;
+    transform: translateY(-50%);
   }
 
   .el-dialog__headerbtn .el-dialog__close {
@@ -1264,6 +1352,14 @@ onBeforeUnmount(() => {
       var(--s-dialog-close-inset, 4px) + 8px
   );
 }
+.s-dialog__panel.s-dialog--without-close {
+  --s-dialog-header-right-padding: var(--s-dialog-header-padding-x, 16px);
+}
+.s-dialog__panel.s-dialog--window-actions.s-dialog--without-close {
+  --s-dialog-header-right-padding: calc(
+    2 * var(--s-dialog-window-button-size, 40px) + 2 * var(--s-dialog-close-inset, 4px) + 8px
+  );
+}
 .s-dialog__panel > .el-dialog__header {
   position: relative;
 }
@@ -1271,10 +1367,8 @@ onBeforeUnmount(() => {
   display: flex;
   gap: 4px;
   position: absolute;
-  top: calc(
-    var(--s-dialog-close-inset, 4px) +
-      (var(--s-dialog-close-button-size, 45px) - var(--s-dialog-window-button-size, 40px)) / 2
-  );
+  top: 50%;
+  transform: translateY(-50%);
   right: calc(var(--s-dialog-close-inset, 4px) + var(--s-dialog-close-button-size, 45px) + 4px);
   z-index: 1;
   &.is-without-close {

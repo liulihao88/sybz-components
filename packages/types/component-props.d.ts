@@ -393,6 +393,15 @@ export type SDialogVariant = 'default' | 'delete' | 'warning'
 export type SDialogTheme = SybzComponentTheme | 'norm' | 'norm16' | 'simple'
 export type SDialogHandler = string | ((...args: any[]) => any)
 
+export type SDialogEmits = {
+  'update:modelValue': [value: boolean]
+  confirm: [event?: Event]
+  cancel: [event?: Event]
+  error: [error: unknown, action: 'confirm' | 'cancel']
+  'update:fullscreen': [value: boolean]
+  'update:minimized': [value: boolean]
+}
+
 export interface SDialogSelfProps extends SHtmlStringProps {
   /** 标题栏更多操作，支持原位最小化 / 全屏；默认 false，仅 dialog 模式 */
   headerActions?: boolean
@@ -411,15 +420,19 @@ export interface SDialogSelfProps extends SHtmlStringProps {
   theme?: SDialogTheme
   /** 尺寸：mini / small / default / large，默认 default；mini 的底部按钮默认使用 small。drawer 模式下传其他宽度值按抽屉宽度处理 */
   size?: SDialogSize | (string & {}) | number
-  cancel?: SDialogHandler
+  /** 绑定取消按钮的方法；支持 Promise / thenable，执行期间取消按钮自动 loading */
+  cancel?: (...args: any[]) => any
   cancelText?: string
   confirmText?: string
   showFooter?: boolean
   showCancel?: boolean
   showConfirm?: boolean
+  /** 关闭 Dialog 时销毁其中的内容；默认 true */
+  destroyOnClose?: boolean
   confirmAttrs?: SybzRecord
   cancelAttrs?: SybzRecord
   enableConfirm?: boolean
+  /** 绑定确认按钮的方法；支持 Promise / thenable，执行期间确认按钮自动 loading */
   confirm?: (...args: any[]) => any
   /** 是否在内容区域显示加载状态 */
   loading?: boolean

@@ -144,23 +144,39 @@ dialog/height
 |        showCancel        | 是否显示取消按钮                                                                                                       | boolean <s-tip content="true\|false"></s-tip> | true      |
 |       showConfirm        | 是否显示确认按钮                                                                                                       | boolean                                       | true      |
 |       confirmAttrs       | 确认按钮的属性                                                                                                         | object                                        | {}        |
-|       cancleAttrs        | 取消按钮的属性                                                                                                         | object                                        | {}        |
-|     destroy-on-close     | 当关闭 Dialog 时，销毁其中的元素                                                                                       | boolean                                       | false     |
+|       cancelAttrs        | 取消按钮的属性                                                                                                         | object                                        | {}        |
+|     destroy-on-close     | 当关闭 Dialog 时，销毁其中的元素；s-dialog 默认 true                                                                   | boolean                                       | true      |
 |        fullscreen        | 是否为全屏Dialog                                                                                                       | boolean                                       | false     |
 |      maximizeHeight      | 是否尽量占满视口高度，上下各保留16px                                                                                   | boolean                                       | false     |
 |      enableConfirm       | 是否允许使用enter回车键执行confirm事件                                                                                 | boolean                                       | true      |
 |    closeOnClickModal     | 是否允许点击模态框关闭弹框                                                                                             | boolean                                       | true      |
-|         confirm          | 绑定确认按钮的方法, 与方法的区别是, 可以使用属性绑定异步事件而直接让确认按钮加载loading                                | Function                                      | -         |
+|         confirm          | 绑定确认按钮的方法；支持 Promise / thenable，执行期间确认按钮自动 loading                                              | Function                                      | -         |
+|          cancel          | 绑定取消按钮的方法；支持 Promise / thenable，执行期间取消按钮自动 loading                                              | Function                                      | -         |
 |         fillSlot         | 是否让默认slot内容区撑满dialog body高度, 并由slot内部自行处理滚动                                                      | boolean                                       | false     |
 
-回车确认（`enableConfirm` 默认 `true`）在以下场景不会触发，避免误确认：输入法组词中的回车；`textarea`、`contenteditable` 中用于换行的回车；按钮、链接等自身有回车行为的元素上按下回车；`s-select`、日期面板等弹层展开时的回车。业务代码在回车事件上调用 `preventDefault()` 后同样不会触发确认。
+回车确认（`enableConfirm` 默认 `true`）只由最顶层弹窗处理；焦点位于其他弹窗或页面控件时不会触发。以下场景也不会触发：输入法组词中的回车；`textarea`、`contenteditable` 中用于换行的回车；按钮、链接等自身有回车行为的元素上按下回车；`s-select`、日期面板等弹层展开时的回车；异步确认进行中、确认按钮禁用或隐藏时；按住回车产生的重复事件。业务代码在回车事件上调用 `preventDefault()` 后同样不会触发确认。
+
+### 事件
+
+|      事件名       | 说明                                               | 参数                                              |
+| :---------------: | -------------------------------------------------- | ------------------------------------------------- |
+|      confirm      | 点击确认按钮或按回车触发；未绑定 `:confirm` 时触发 | `(event?: Event)`                                 |
+|      cancel       | 点击取消按钮触发；未绑定 `:cancel` 时触发          | `(event?: Event)`                                 |
+|       error       | `:confirm` 或 `:cancel` 异步方法抛错时触发         | `(error: unknown, action: 'confirm' \| 'cancel')` |
+| update:fullscreen | 通过标题栏按钮切换全屏时触发                       | `(value: boolean)`                                |
+| update:minimized  | 最小化或恢复时触发                                 | `(value: boolean)`                                |
+
+使用 `:confirm` / `:cancel` 或监听 `confirm` / `cancel` 时，组件不会自动关闭，需要业务自行更新 `v-model`。
 
 ### 方法
 
-| 属性名  | 说明           | 类型     |
-| :-----: | -------------- | -------- |
-| cancel  | 取消按钮的方法 | Function |
-| confirm | 确认按钮的方法 | Function |
+|      方法名      | 说明                             |
+| :--------------: | -------------------------------- |
+|     minimize     | 最小化弹窗，仅 dialog 模式有效   |
+|     restore      | 恢复最小化弹窗                   |
+| toggleFullscreen | 切换全屏状态，仅 dialog 模式有效 |
+
+通过组件 ref 调用。
 
 ### Slots
 

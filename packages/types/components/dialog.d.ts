@@ -1,7 +1,7 @@
 import { ElDialog } from 'element-plus'
 import type { ElDrawer } from 'element-plus'
 import type {
-  SDialogHandler,
+  SDialogEmits,
   SDialogMode,
   SDialogSelfProps,
   SDialogSize,
@@ -17,7 +17,7 @@ type ElDrawerInstance = InstanceType<typeof ElDrawer>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/dialog/home.html | 查看文档}
  *
- * s-dialog 弹框组件，headerActions 默认 false，启用后在关闭按钮左侧平铺最小化和全屏按钮，可原位最小化（保留遮罩与正文状态）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；size 支持 mini / small / default / large，控制标题栏、正文和底部间距及按钮尺寸，mini 的底部按钮默认使用 small；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性；移动端顶部间距收紧、面板接近全屏宽并禁用拖拽。
+ * s-dialog 弹框组件，headerActions 默认 false，启用后在关闭按钮左侧平铺最小化和全屏按钮，可原位最小化（保留遮罩与正文状态）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；size 支持 mini / small / default / large，控制标题栏、正文和底部间距及按钮尺寸，mini 的底部按钮默认使用 small；关闭时默认销毁内容（destroyOnClose 默认 true）；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性；移动端顶部间距收紧、面板接近全屏宽并禁用拖拽。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Dialog/Drawer 的公开属性。
  */
@@ -45,15 +45,19 @@ export type SDialogComponent = {
       append?: string
       /** 尺寸：mini / small / default / large，默认 default；mini 的底部按钮默认使用 small。drawer 模式下传其他宽度值按抽屉宽度处理 */
       size?: SDialogSize | (string & {}) | number
-      cancel?: SDialogHandler
+      /** 绑定取消按钮的方法；支持 Promise / thenable，执行期间取消按钮自动 loading */
+      cancel?: (...args: any[]) => any
       cancelText?: string
       confirmText?: string
       showFooter?: boolean
       showCancel?: boolean
       showConfirm?: boolean
+      /** 关闭 Dialog 时销毁其中的内容；默认 true */
+      destroyOnClose?: boolean
       confirmAttrs?: SybzRecord
       cancelAttrs?: SybzRecord
       enableConfirm?: boolean
+      /** 绑定确认按钮的方法；支持 Promise / thenable，执行期间确认按钮自动 loading */
       confirm?: (...args: any[]) => any
       /** 是否在内容区域显示加载状态 */
       loading?: boolean
@@ -86,6 +90,7 @@ export type SDialogComponent = {
       | 'showFooter'
       | 'showCancel'
       | 'showConfirm'
+      | 'destroyOnClose'
       | 'confirmAttrs'
       | 'cancelAttrs'
       | 'enableConfirm'
@@ -119,6 +124,7 @@ export type SDialogComponent = {
         | 'showFooter'
         | 'showCancel'
         | 'showConfirm'
+        | 'destroyOnClose'
         | 'confirmAttrs'
         | 'cancelAttrs'
         | 'enableConfirm'
@@ -134,7 +140,9 @@ export type SDialogComponent = {
       SybzStyleProps &
       SybzDimensionProps<SDialogSelfProps> &
       SybzThemeProps<SDialogSelfProps>
-    $emit: ElDialogInstance['$emit']
+    $emit: ElDialogInstance['$emit'] &
+      ElDrawerInstance['$emit'] &
+      (<Event extends keyof SDialogEmits>(event: Event, ...args: SDialogEmits[Event]) => void)
     $slots: ElDialogInstance['$slots'] & {
       default?: () => any
       header?: () => any
@@ -144,6 +152,9 @@ export type SDialogComponent = {
       footer?: () => any
       target?: () => any
     }
+    minimize: () => void
+    restore: () => void
+    toggleFullscreen: () => void
   }
 }
 

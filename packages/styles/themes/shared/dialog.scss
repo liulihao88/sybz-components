@@ -71,7 +71,7 @@
     }
 
     .el-dialog__headerbtn {
-      top: var(--s-dialog-close-inset, 4px);
+      top: 50%;
       right: var(--s-dialog-close-inset, 4px);
       display: inline-flex;
       align-items: center;
@@ -82,7 +82,7 @@
       width: var(--s-dialog-close-button-size, 48px);
       height: var(--s-dialog-close-button-size, 48px);
       border-radius: var(--s-#{$prefix}-radius);
-      transform: none;
+      transform: translateY(-50%);
 
       .el-dialog__close {
         display: flex;
