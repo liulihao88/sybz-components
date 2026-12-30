@@ -16,7 +16,6 @@ import ChangelogContent from './components/ChangelogContent.vue'
 import ApiIntro from '../../shared/ApiIntro.vue'
 import ComponentQuickSidebar from '../../shared/ComponentQuickSidebar.vue'
 import DocBasicUsage from '../../shared/DocBasicUsage.vue'
-import RouteHistoryControls from '../../shared/RouteHistoryControls.vue'
 import DocRefreshButton from '../../shared/DocRefreshButton.vue'
 import ScrollPositionRestore from '../../shared/ScrollPositionRestore.vue'
 import OverviewDemo from '../../components/overview/OverviewDemo.vue'
@@ -45,7 +44,6 @@ export default {
       { key: refreshKey.value },
       {
         'nav-bar-title-before': () => h(Logo),
-        'nav-bar-content-before': () => h(RouteHistoryControls),
         'nav-bar-content-after': () => [h(DocRefreshButton, { onRefresh: () => refreshKey.value++ }), h(ThemeSelector)],
         'layout-bottom': () => [h(ComponentQuickSidebar), h(ScrollPositionRestore)],
       },

@@ -173,11 +173,13 @@ onMounted(() => {
 <style scoped>
 .route-history-controls {
   display: none;
-  order: -1;
-  flex: 0 0 auto;
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  z-index: 1;
   align-items: center;
   gap: 4px;
-  margin-left: 8px;
+  pointer-events: auto;
 }
 
 .route-history-controls__button {
@@ -233,17 +235,9 @@ onMounted(() => {
   stroke-linejoin: round;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .route-history-controls {
     display: flex;
-  }
-}
-</style>
-
-<style>
-@media (min-width: 768px) {
-  .VPNavBarSearch {
-    order: -2;
   }
 }
 </style>
