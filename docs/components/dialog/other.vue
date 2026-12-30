@@ -5,7 +5,9 @@ const visible = ref(false)
 const dialogProps = ref({
   dangerouslyUseHTMLString: true,
   append: '',
+  extra: '',
   subTitle: '',
+  footerLeft: '',
   bodyStyle: { padding: '' },
   size: 'default',
   headerGradient: false,
@@ -45,7 +47,7 @@ const dialogProps = ref({
         type="boolean"
         variant="button"
         size="small"
-        title="<s-tag mr='2'>dangerouslyUseHTMLString</s-tag> <s-tag type='info' mr='2'>解析标题标签</s-tag> <s-text type='primary'>true</s-text> / false"
+        title="<s-tag mr='2'>dangerouslyUseHTMLString</s-tag> <s-tag type='info' mr='2'>解析 HTML 标签</s-tag> <s-text type='primary'>true</s-text> / false"
       />
       <s-radio
         v-model="dialogProps.append"
@@ -53,6 +55,28 @@ const dialogProps = ref({
         variant="button"
         size="small"
         title="<s-tag mr='2'>append</s-tag> <s-tag type='info' mr='2'>标题追加</s-tag> <s-text type='primary'>空字符串</s-text> / 草稿 / 组件标签"
+      />
+      <s-radio
+        v-model="dialogProps.extra"
+        :options="[
+          { label: '无', value: '' },
+          { label: '标签', value: '<s-tag>extra</s-tag>' },
+          { label: '按钮', value: '<s-button>操作</s-button>' },
+        ]"
+        variant="button"
+        size="small"
+        title="<s-tag mr='2'>extra</s-tag> <s-tag type='info' mr='2'>标题栏右侧内容</s-tag> <s-text type='primary'>空字符串</s-text> / 标签 / 按钮"
+      />
+      <s-radio
+        v-model="dialogProps.footerLeft"
+        :options="[
+          { label: '无', value: '' },
+          { label: '标签', value: '<s-tag>footerLeft</s-tag>' },
+          { label: '按钮', value: '<s-button>辅助操作</s-button>' },
+        ]"
+        variant="button"
+        size="small"
+        title="<s-tag mr='2'>footerLeft</s-tag> <s-tag type='info' mr='2'>底栏左侧内容</s-tag> <s-text type='primary'>空字符串</s-text> / 标签 / 按钮"
       />
       <s-radio
         v-model="dialogProps.subTitle"

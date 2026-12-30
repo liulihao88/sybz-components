@@ -412,6 +412,8 @@ export interface SDialogSelfProps extends SHtmlStringProps {
   subTitle?: string
   /** 主标题追加内容，支持 HTML / 组件标签，默认空字符串；append 插槽优先 */
   append?: string
+  /** 标题栏右侧额外内容，位于关闭 / 窗口操作按钮左侧；支持 HTML / 组件标签，默认空字符串；extra 插槽优先 */
+  extra?: string
   width?: string | number | boolean
   w?: string | number | boolean
   /** 整个弹窗或抽屉的高度，数字按 px 处理 */
@@ -425,6 +427,8 @@ export interface SDialogSelfProps extends SHtmlStringProps {
   cancelText?: string
   confirmText?: string
   showFooter?: boolean
+  /** 底部左侧内容，保留默认取消 / 确认按钮；支持 HTML / 组件标签，默认空字符串；footerLeft 插槽优先 */
+  footerLeft?: string
   showCancel?: boolean
   showConfirm?: boolean
   /** 关闭 Dialog 时销毁其中的内容；默认 true */

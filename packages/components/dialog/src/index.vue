@@ -68,6 +68,16 @@
             </slot>
           </span>
           <div
+            v-if="$slots.extra || mergedProps.extra"
+            class="s-dialog__header-extra"
+            @mousedown="handleHeaderTextMouseDown"
+          >
+            <RichTextContent v-if="mergedProps.dangerouslyUseHTMLString" :theme="dialogButtonTheme">
+              <slot name="extra">{{ mergedProps.extra }}</slot>
+            </RichTextContent>
+            <slot v-else name="extra">{{ mergedProps.extra }}</slot>
+          </div>
+          <div
             v-if="mergedProps.headerActions && !isDrawer"
             class="s-dialog__window-actions"
             :class="{ 'is-without-close': isCloseHidden }"
@@ -125,6 +135,12 @@
       </div>
       <template v-if="mergedShowFooter" #footer>
         <slot name="footer">
+          <div v-if="$slots.footerLeft || mergedProps.footerLeft" class="s-dialog__footer-left">
+            <RichTextContent v-if="mergedProps.dangerouslyUseHTMLString" :theme="dialogButtonTheme">
+              <slot name="footerLeft">{{ mergedProps.footerLeft }}</slot>
+            </RichTextContent>
+            <slot v-else name="footerLeft">{{ mergedProps.footerLeft }}</slot>
+          </div>
           <s-button
             v-if="mergedProps.showCancel"
             class="s-dialog__cancel-button"
@@ -218,7 +234,7 @@ function handleHeaderTextMouseDown(event: MouseEvent) {
 interface DialogProps {
   /** 关闭按钮左侧平铺最小化 / 全屏操作；默认 false，仅 dialog 模式 */
   headerActions?: boolean
-  /** 标题区域解析 HTML 和已注册组件标签，默认 true */
+  /** 标题、extra 与 footerLeft 解析 HTML 和已注册组件标签，默认 true */
   dangerouslyUseHTMLString?: boolean
   modelValue?: boolean
   mode?: 'dialog' | 'drawer'
@@ -228,6 +244,8 @@ interface DialogProps {
   subTitle?: string
   /** 主标题追加内容，支持 HTML / 组件标签；append 插槽优先 */
   append?: string
+  /** 标题栏右侧额外内容，位于关闭 / 窗口操作按钮左侧；支持 HTML / 组件标签，extra 插槽优先 */
+  extra?: string
   width?: string | number | boolean
   w?: string | number | boolean
   /** 整个弹窗或抽屉的高度，数字按 px 处理 */
@@ -240,6 +258,8 @@ interface DialogProps {
   cancelText?: string
   confirmText?: string
   showFooter?: boolean
+  /** 底部左侧内容，保留默认取消 / 确认按钮；支持 HTML / 组件标签，footerLeft 插槽优先 */
+  footerLeft?: string
   showCancel?: boolean
   showConfirm?: boolean
   /** 关闭 Dialog 时销毁其中的内容；默认 true */
@@ -267,6 +287,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   dangerouslyUseHTMLString: true,
   subTitle: '',
   append: '',
+  extra: '',
   width: '',
   height: undefined,
   theme: 'default', // 弹框样式: default, norm, norm16, simple, chenghua, shijingshan, sybz, gulou
@@ -276,6 +297,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   confirmText: undefined,
   // 是否显示底部操作按钮 :footer="null"
   showFooter: undefined,
+  footerLeft: '',
   showCancel: true,
   showConfirm: true,
   destroyOnClose: true,
@@ -1165,6 +1187,33 @@ onBeforeUnmount(() => {
     overflow-wrap: anywhere;
     word-break: break-word;
     user-select: text;
+  }
+
+  .s-dialog__header-extra {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-width: 0;
+    user-select: text;
+  }
+
+  &.s-dialog__drawer .s-dialog__header-extra {
+    margin-right: 8px;
+  }
+
+  .s-dialog__footer-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-right: auto;
+  }
+
+  .el-drawer__footer .s-dialog__footer-left {
+    order: 1;
   }
 
   .s-dialog__header-title-row {

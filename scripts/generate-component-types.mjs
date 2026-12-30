@@ -420,7 +420,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       exportedComponentTypeName: 'SDialogComponent',
       tagName: 's-dialog',
       description:
-        's-dialog 弹框组件，headerActions 默认 false，启用后在关闭按钮左侧平铺最小化和全屏按钮，可原位最小化（保留遮罩与正文状态）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title 插槽优先，header 可替换整个标题区；size 支持 mini / small / default / large，控制标题栏、正文和底部间距及按钮尺寸，mini 的底部按钮默认使用 small；关闭时默认销毁内容（destroyOnClose 默认 true）；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性；移动端顶部间距收紧、面板接近全屏宽并禁用拖拽。',
+        's-dialog 弹框组件，headerActions 默认 false，启用后在关闭按钮左侧平铺最小化和全屏按钮，可原位最小化（保留遮罩与正文状态）或切换全屏；支持 Element Plus Dialog/Drawer 属性；title、append、subTitle、extra、footerLeft 统一支持 HTML / 已注册组件标签，dangerouslyUseHTMLString 默认 true，设为 false 显示纯文本，append / sub-title / extra / footerLeft 插槽优先，header 可替换整个标题区；extra 位于标题栏右侧、关闭 / 窗口操作按钮左侧，footerLeft 位于底部左侧并保留默认取消 / 确认按钮；size 支持 mini / small / default / large，控制标题栏、正文和底部间距及按钮尺寸，mini 的底部按钮默认使用 small；关闭时默认销毁内容（destroyOnClose 默认 true）；并支持 append、height、bodyStyle、loading、maximizeHeight 和 headerGradient（主题色渐变标题栏）等扩展属性；移动端顶部间距收紧、面板接近全屏宽并禁用拖拽。',
       publicPropsTypeName: 'SDialogPublicProps',
       useDefaultExportForGlobal: true,
       explicitComponentType: 'dialog',
@@ -428,7 +428,17 @@ const TYPED_COMPONENT_PROPS = new Map([
       emitsMember:
         'ElDialogInstance["$emit"] & ElDrawerInstance["$emit"] & (<Event extends keyof SDialogEmits>(event: Event, ...args: SDialogEmits[Event]) => void)',
       instanceMembers: ['minimize: () => void', 'restore: () => void', 'toggleFullscreen: () => void'],
-      slots: ['default', 'header', 'headerIcon', 'append', { name: "'sub-title'" }, 'footer', 'target'],
+      slots: [
+        'default',
+        'header',
+        'headerIcon',
+        'append',
+        'extra',
+        { name: "'sub-title'" },
+        'footerLeft',
+        'footer',
+        'target',
+      ],
       hoverProps: {
         sourcePath: componentPropsPath,
         interfaceName: 'SDialogSelfProps',

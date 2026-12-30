@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 const isShow = ref(false)
 const isSubTitleShow = ref(false)
+const isExtraShow = ref(false)
 </script>
 
 <template>
@@ -27,6 +28,16 @@ const isSubTitleShow = ref(false)
       <template #sub-title>
         <s-tag type="success">已完成</s-tag>
         可以查看详情
+      </template>
+      弹窗内容
+    </s-dialog>
+    <s-button @click="isExtraShow = true">显示 extra / footerLeft 插槽</s-button>
+    <s-dialog v-model="isExtraShow" title="extra / footerLeft 插槽" theme="shijingshan" header-actions>
+      <template #extra>
+        <s-button size="small" type="primary" theme="shijingshan">额外操作</s-button>
+      </template>
+      <template #footerLeft>
+        <s-button size="small" theme="shijingshan">辅助操作</s-button>
       </template>
       弹窗内容
     </s-dialog>

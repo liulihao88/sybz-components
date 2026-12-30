@@ -12,7 +12,7 @@
 
 <ApiIntro />
 
-:::test-demo **测试示例**：异步确认/取消、错误事件、嵌套回车与窗口状态事件。
+:::test-demo **测试示例**：异步确认/取消、错误事件、嵌套回车、窗口状态事件与 extra/footerLeft。
 dialog/local
 :::
 
@@ -52,7 +52,7 @@ dialog/theme
 
 ### 插槽
 
-:::demo `#sub-title` 自定义副标题，优先于默认值 `''` 的 `subTitle` 属性；`#header` 优先于整个默认标题区。
+:::demo 展示 header、sub-title、extra、footerLeft、footer 插槽。
 dialog/slot
 :::
 
@@ -126,13 +126,13 @@ dialog/height
 |          属性名          | 说明                                                                                                                   | 类型                                          | 默认值    |
 | :----------------------: | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | --------- |
 |      headerActions       | 关闭按钮左侧平铺最小化 / 全屏按钮；最小化保留遮罩和内容状态，仅 dialog 模式                                            | boolean                                       | false     |
-| dangerouslyUseHTMLString | title、append、subTitle 统一解析 HTML 和已注册组件标签；false 显示纯文本                                               | boolean                                       | true      |
+| dangerouslyUseHTMLString | title、append、subTitle、extra、footerLeft 统一解析 HTML 和已注册组件标签；false 显示纯文本                            | boolean                                       | true      |
 |          title           | 顶部title                                                                                                              | string                                        | 提示      |
 |         subTitle         | 顶部二级标题，显示在 title 下方，支持白名单 HTML 与已注册组件标签                                                      | string                                        | ''        |
 |          append          | 主标题追加内容，支持 HTML 与组件标签，样式与 `subTitle` 一致；同名插槽优先                                             | string                                        | ''        |
+|          extra           | 标题栏右侧额外内容，位于关闭 / 窗口操作按钮左侧；支持 HTML 与组件标签；extra 插槽优先                                  | string                                        | ''        |
 |          width           | 弹框宽度；当 `mode="drawer"` 时用于控制抽屉宽度                                                                        | string / number                               | ''        |
 |          height          | 整个弹窗或抽屉的高度，数字按 px 处理，内容超出时正文滚动                                                               | string / number                               | -         |
-|          theme           | 弹框样式，可选 `default` / `norm` / `norm16` / `simple` / `chenghua` / `shijingshan` / `sybz`                          | string                                        | `default` |
 |           mode           | 展示形态，可选 `dialog` / `drawer`                                                                                     | string                                        | `dialog`  |
 |           size           | 尺寸，可选 `mini` / `small` / `default` / `large`；控制标题栏、正文和底部间距及按钮尺寸，mini 的底部按钮默认使用 small | string                                        | `default` |
 |         loading          | 是否在内容区域显示加载状态                                                                                             | boolean                                       | `false`   |
@@ -145,6 +145,7 @@ dialog/height
 |       confirmText        | 确认按钮文本                                                                                                           | string                                        | 确认      |
 |          footer          | 是否显示底部操作按钮                                                                                                   | object                                        | -         |
 |        showFooter        | 是否显示底部操作按钮                                                                                                   | boolean                                       | true      |
+|        footerLeft        | 底部左侧内容，保留默认取消 / 确认按钮；支持 HTML 与组件标签；footerLeft 插槽优先                                       | string                                        | ''        |
 |        showCancel        | 是否显示取消按钮                                                                                                       | boolean <s-tip content="true\|false"></s-tip> | true      |
 |       showConfirm        | 是否显示确认按钮                                                                                                       | boolean                                       | true      |
 |       confirmAttrs       | 确认按钮的属性                                                                                                         | object                                        | {}        |
@@ -188,7 +189,9 @@ dialog/height
 | :--------: | ---------------------------------------------------------- |
 |   header   | 替换主标题和副标题，默认 icon 仍保留；使用后 append 不生效 |
 |   append   | 在主标题后追加内容，与标题同行，不影响副标题；无插槽参数   |
+|   extra    | 标题栏右侧内容，位于关闭 / 窗口操作按钮左侧；无插槽参数    |
 | headerIcon | 对话框标题左侧 icon 内容                                   |
 | sub-title  | 自定义副标题，优先于 `subTitle` 属性；`header` 插槽优先    |
-|   footer   | Dialog 按钮操作区的内容                                    |
+| footerLeft | 底部左侧内容，保留默认取消 / 确认按钮；无插槽参数          |
+|   footer   | 替换整个底部操作区，包括 footerLeft 与默认按钮             |
 |   target   | 删除场景中目标名称的自定义内容                             |

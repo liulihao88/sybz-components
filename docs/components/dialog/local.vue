@@ -3,6 +3,7 @@ import { ref } from 'vue'
 
 const visible = ref(false)
 const nestedVisible = ref(false)
+const drawerVisible = ref(false)
 const failConfirm = ref(false)
 const logs = ref<{ id: number; text: string }[]>([])
 let logId = 0
@@ -38,6 +39,7 @@ const handleError = (error: unknown, action: 'confirm' | 'cancel') => {
     <s-flex gap wrap>
       <s-button type="primary" @click="visible = true">打开测试弹窗</s-button>
       <s-button @click="nestedVisible = true">直接打开嵌套弹窗</s-button>
+      <s-button @click="drawerVisible = true">打开 drawer 测试</s-button>
     </s-flex>
     <div v-if="logs.length" class="dialog-test__log">
       <div v-for="(item, index) in logs" :key="`${index}-${item.id}`">{{ item.text }}</div>
@@ -45,6 +47,8 @@ const handleError = (error: unknown, action: 'confirm' | 'cancel') => {
     <s-dialog
       v-model="visible"
       title="s-dialog 测试"
+      extra="<s-tag type='success'>extra</s-tag>"
+      footer-left="<s-text>footerLeft</s-text>"
       header-actions
       :confirm="confirm"
       :cancel="cancel"
@@ -63,6 +67,15 @@ const handleError = (error: unknown, action: 'confirm' | 'cancel') => {
     </s-dialog>
     <s-dialog v-model="nestedVisible" title="嵌套弹窗" :show-footer="false">
       <s-text>当前为最顶层弹窗；按 Enter 不应触发下层弹窗的 confirm。</s-text>
+    </s-dialog>
+    <s-dialog
+      v-model="drawerVisible"
+      title="drawer 测试"
+      mode="drawer"
+      extra="<s-tag type='success'>extra</s-tag>"
+      footer-left="<s-text>footerLeft</s-text>"
+    >
+      <s-text>drawer 模式测试 extra 与 footerLeft。</s-text>
     </s-dialog>
   </div>
 </template>
