@@ -25,7 +25,9 @@
   }
 
   .s-dialog.s-#{$theme}-dialog.s-#{$theme}-dialog {
-    --s-dialog-close-button-size: var(--s-dialog-close-size, 40px);
+    // 主题标题栏默认高度为 56px（20px 字号 × 1.4 + 上下各 14px 内边距），
+    // 关闭按钮 48px 配合 4px inset 才能让上、下、右间距保持一致。
+    --s-dialog-close-button-size: var(--s-dialog-close-size, 48px);
 
     &.el-dialog,
     .el-dialog {
@@ -77,8 +79,8 @@
       padding: 0;
       line-height: 1;
       box-sizing: border-box;
-      width: var(--s-dialog-close-button-size, 40px);
-      height: var(--s-dialog-close-button-size, 40px);
+      width: var(--s-dialog-close-button-size, 48px);
+      height: var(--s-dialog-close-button-size, 48px);
       border-radius: var(--s-#{$prefix}-radius);
       transform: none;
 
