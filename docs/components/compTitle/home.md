@@ -30,13 +30,12 @@ compTitle/theme
 
 ### API
 
-|      属性名      | 说明                                                    | 类型                                            | 默认值    |
-| :--------------: | ------------------------------------------------------- | ----------------------------------------------- | --------- |
-|     `title`      | 标题文案，默认插槽优先；两者均为空时不渲染              | string                                          | `''`      |
-|    `required`    | 标题左侧显示红色必填星号                                | boolean                                         | `false`   |
-|      `type`      | 标题样式：`input` 输入框前缀，`label` 普通控件标签      | `input` / `label`                               | `input`   |
-| `compTitleStyle` | 标题容器样式，支持 `width` 并会经过 `processWidth` 处理 | object                                          | `{}`      |
-|     `theme`      | 主题样式                                                | `default` / `chenghua` / `shijingshan` / `sybz` | `default` |
+|      属性名      | 说明                                                             | 类型              | 默认值  |
+| :--------------: | ---------------------------------------------------------------- | ----------------- | ------- |
+|     `title`      | 标题文案，默认插槽优先；title、required 与默认插槽都为空时不渲染 | string            | `''`    |
+|    `required`    | 显示红色必填星号，title 为空时也显示                             | boolean           | `false` |
+|      `type`      | 标题样式：`input` 输入框前缀，`label` 普通控件标签               | `input` / `label` | `input` |
+| `compTitleStyle` | 标题容器样式，支持 `width` 并会经过 `processWidth` 处理          | object            | `{}`    |
 
 ### 透传属性
 

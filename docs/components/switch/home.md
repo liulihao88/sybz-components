@@ -16,7 +16,7 @@
 switch/base
 :::
 
-### 其他用法（title 默认 ''，required 默认 false，text 默认 ''，height 默认 ''）
+### other
 
 ::: other
 switch/other
@@ -39,7 +39,7 @@ switch/async
 |     属性名     | 说明                                                                                | 类型               | 默认值  |
 | :------------: | ----------------------------------------------------------------------------------- | ------------------ | ------- |
 |     title      | 开关左侧标题，与 `s-radio` 的标题样式一致                                           | string             | `''`    |
-|    required    | 标题左侧显示红色必填星号                                                            | boolean            | `false` |
+|    required    | 标题左侧显示红色必填星号，title 为空时也显示                                        | boolean            | `false` |
 | compTitleStyle | 标题文字的自定义样式                                                                | object             | `{}`    |
 |  active-text   | switch 打开时的文字描述；显式设置时优先于 `text`                                    | string             | ''      |
 | inactive-text  | switch 的状态为 off 时的文字描述；显式设置时优先于 `text`                           | string             | ''      |
