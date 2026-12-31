@@ -160,6 +160,7 @@ select/top-title
 |         `showAll`          | 多选时是否显示全选/反选                                                                                                          | boolean                              | `true`                  |
 |        `showPrefix`        | 是否显示前缀数量信息                                                                                                             | boolean                              | `false`                 |
 |        `showQuick`         | 是否显示上下快速切换按钮，仅由 showQuick 控制，空选项时仍显示；移动端默认 false                                                  | boolean                              | `true`                  |
+|     `emitChangeOnSame`     | 再次选择当前值时是否触发 `change` / `changeSelect`                                                                               | boolean                              | `false`                 |
 |           `size`           | 选择器尺寸，支持 `small` / `default` / `large`                                                                                   | string                               | `''`                    |
 |          `title`           | 左侧标题文案                                                                                                                     | string                               | `''`                    |
 |         `topTitle`         | 嵌在选择框上边框的标题，模板中写作 `top-title`                                                                                   | string                               | `''`                    |
@@ -189,12 +190,12 @@ select/top-title
 
 ### 事件
 
-|       事件名        | 说明                                                                                                       |
-| :-----------------: | ---------------------------------------------------------------------------------------------------------- |
-| `update:modelValue` | 选中值变化时触发                                                                                           |
-|      `change`       | 值变化时触发                                                                                               |
-|   `changeSelect`    | 组件内部切换选项时触发，参数为 `{ value, label, option, index }`；多选时各字段为数组，清空时为 `undefined` |
-|   `quick-select`    | 点击快速填充值时触发，参数为 `(value, option, index)`                                                      |
+|       事件名        | 说明                                                                                                                                                  |
+| :-----------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `update:modelValue` | 选中值变化时触发                                                                                                                                      |
+|      `change`       | 值变化时触发；`emitChangeOnSame` 开启时再次选择当前值也会触发                                                                                         |
+|   `changeSelect`    | 组件内部切换选项时触发，参数为 `{ value, label, option, index }`；多选时各字段为数组，清空时为 `undefined`；`emitChangeOnSame` 开启时同值选择也会触发 |
+|   `quick-select`    | 点击快速填充值时触发，参数为 `(value, option, index)`                                                                                                 |
 
 命名事件函数需要显式标注类型，TypeScript 无法从模板事件反向推断脚本区函数参数。组件库已导出 `SSelectChangeContext`：
 

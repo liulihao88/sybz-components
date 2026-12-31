@@ -113,6 +113,7 @@
                 :label="getOptionLabel(item, index)"
                 :value="getOptionValue(item)"
                 :disabled="getOptionDisabled(item, index)"
+                @click="handleOptionClick(item, index)"
               >
                 <slot :options="sOptions" :item="item" />
               </el-option>
@@ -226,6 +227,8 @@ interface SelectProps extends SFieldTipProps, SQuickFillProps {
   showPrefix?: boolean
   /** 是否显示上下快速切换按钮，默认 true；移动端未指定时默认 false，空选项时仍显示 */
   showQuick?: boolean
+  /** 再次选择当前值时是否触发 change / changeSelect，默认 false */
+  emitChangeOnSame?: boolean
   size?: string
   theme?: SybzComponentTheme
   title?: string
@@ -272,6 +275,7 @@ const props = withDefaults(defineProps<SelectProps>(), {
   showAll: true,
   showPrefix: false,
   showQuick: undefined,
+  emitChangeOnSame: false,
   size: '',
   theme: 'default',
   title: '',
@@ -885,6 +889,27 @@ function changeMulty(value: any[]) {
     }
   })
   emitChangeSelect(value, labels, options, indices)
+}
+// 选项已选中时 Element Plus 不会触发 change，显式开启时补发完整事件。
+function handleOptionClick(item: SelectOption, index: number) {
+  if (!mergedProps.value.emitChangeOnSame || parseDisabled.value) return
+  const value = getOptionValue(item)
+  if (!sameSelectValue(value, childSelectedValue.value)) return
+  hideSelectTooltip()
+  handleChange()
+  if (Array.isArray(value)) {
+    changeMulty(value)
+    return
+  }
+  const option = isSimple.value ? value : item
+  const label = isSimple.value ? value : handleLabel(item, index)
+  emitChangeSelect(value, label, option, index)
+}
+const sameSelectValue = (left: unknown, right: unknown): boolean => {
+  if (Array.isArray(left) && Array.isArray(right)) {
+    return left.length === right.length && left.every((item, index) => Object.is(item, right[index]))
+  }
+  return Object.is(left, right)
 }
 // changeSelect 额外返回当前值对应的 label、option 和 index。
 function changeHandler(value: any) {

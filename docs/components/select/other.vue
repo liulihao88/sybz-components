@@ -9,6 +9,9 @@ const singleValue = ref('北京')
 const multipleValue = ref<string[]>(['北京', '上海'])
 const requiredValue = ref('')
 const requiredSelectRef = ref()
+const sameValue = ref('北京')
+const emitChangeOnSame = ref(false)
+const sameChangeCount = ref(0)
 const options = ['北京', '上海', '广州']
 const requiredRules = [{ required: true, message: '请选择城市', trigger: ['blur', 'change'] }]
 
@@ -38,6 +41,7 @@ const validateRequiredSelect = () => {
       variant="button"
       size="small"
     />
+    <s-radio v-model="emitChangeOnSame" type="boolean" simple title="emitChangeOnSame" variant="button" size="small" />
     <s-select
       v-if="multiple"
       v-model="multipleValue"
@@ -72,6 +76,17 @@ const validateRequiredSelect = () => {
         title="城市"
       />
       <s-button size="small" @click="validateRequiredSelect">校验</s-button>
+    </s-flex>
+    <s-flex gap="small">
+      <s-select
+        v-model="sameValue"
+        simple
+        :options="options"
+        :emit-change-on-same="emitChangeOnSame"
+        title="重复选择"
+        @change="sameChangeCount++"
+      />
+      <span>change：{{ sameChangeCount }}</span>
     </s-flex>
   </s-flex>
   <s-select input-width="160" :quick-options="[1, 5, 10]" title="inputWidth：数字 / CSS 长度，默认自适应" />
