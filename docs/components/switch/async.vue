@@ -46,7 +46,7 @@ const beforeChange = async () => {
     {{ cc2 }}
 
     <s-title title="异步方法, 自带loading; 大于等于0.5可切换, 否则不可切换"></s-title>
-    <s-switch v-model="dd" :before-change="beforeChange" inactive-text="异步" active-text="异步"></s-switch>
+    <s-switch v-model="dd" :before-change="beforeChange" text="异步"></s-switch>
     {{ randomValue }} => {{ dd }}
   </div>
 </template>

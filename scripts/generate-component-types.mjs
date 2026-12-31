@@ -937,7 +937,8 @@ const TYPED_COMPONENT_PROPS = new Map([
       publicPropsTypeName: 'SSwitchPublicProps',
       useDefaultExportForGlobal: true,
       explicitComponentType: 'switch',
-      description: 's-switch 开关组件，title 使用 s-comp-title 的 label 样式显示左侧标题，required 显示必填星号。',
+      description:
+        's-switch 开关组件，title 使用 s-comp-title 的 label 样式显示左侧标题，required 显示必填星号；text 作为 active-text / inactive-text 的统一兜底，width / height（含 w / h 别名）控制开关轨道尺寸。',
       hoverProps: componentHoverProps('SSwitchSelfProps', ['SSwitchSelfProps', 'SybzComponentTheme', 'SybzRecord']),
     },
   ],
@@ -1142,7 +1143,7 @@ const SIZE_ALIAS_COMPONENTS = new Map([
   ['SPopconfirm', 'wh'],
   ['SSelect', 'wh'],
   ['SScroll', 'wh'],
-  ['SSwitch', 'w'],
+  ['SSwitch', 'wh'],
   ['STabs', 'wh'],
   ['STag', 'wh'],
   ['STitle', 'wh'],

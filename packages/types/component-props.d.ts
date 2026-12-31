@@ -1255,8 +1255,12 @@ export interface SSwitchSelfProps {
   compTitleStyle?: SybzRecord
   theme?: SybzComponentTheme
   beforeChange?: (...args: any[]) => any
+  /** 开关两侧文案的统一设置；显式设置 active-text / inactive-text 时优先 */
+  text?: string
   width?: string | number | boolean
   w?: string | number | boolean
+  height?: string | number | boolean
+  h?: string | number | boolean
 }
 
 export type SSwitchProps = SSwitchSelfProps & Partial<Omit<SwitchPropsPublic, keyof SSwitchSelfProps>>

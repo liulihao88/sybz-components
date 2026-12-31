@@ -476,13 +476,13 @@ declare module 'vue' {
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/switch/home.html | 查看文档}
      *
-     * s-switch 开关组件，title 使用 s-comp-title 的 label 样式显示左侧标题，required 显示必填星号。
+     * s-switch 开关组件，title 使用 s-comp-title 的 label 样式显示左侧标题，required 显示必填星号；text 作为 active-text / inactive-text 的统一兜底，width / height（含 w / h 别名）控制开关轨道尺寸。
      */
     SSwitch: (typeof import('./types/components/switch'))['default']
     /**
      * {@link https://liulihao88.github.io/sybz-components/components/switch/home.html | 查看文档}
      *
-     * s-switch 开关组件，title 使用 s-comp-title 的 label 样式显示左侧标题，required 显示必填星号。
+     * s-switch 开关组件，title 使用 s-comp-title 的 label 样式显示左侧标题，required 显示必填星号；text 作为 active-text / inactive-text 的统一兜底，width / height（含 w / h 别名）控制开关轨道尺寸。
      */
     's-switch': (typeof import('./types/components/switch'))['default']
     /**

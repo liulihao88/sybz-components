@@ -7,7 +7,7 @@ type ElSwitchInstance = InstanceType<typeof ElSwitch>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/switch/home.html | 查看文档}
  *
- * s-switch 开关组件，title 使用 s-comp-title 的 label 样式显示左侧标题，required 显示必填星号。
+ * s-switch 开关组件，title 使用 s-comp-title 的 label 样式显示左侧标题，required 显示必填星号；text 作为 active-text / inactive-text 的统一兜底，width / height（含 w / h 别名）控制开关轨道尺寸。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Switch 的公开属性。
  */
@@ -27,9 +27,11 @@ export type SSwitchComponent = {
       /** 标题文字的自定义样式 */
       compTitleStyle?: SybzRecord
       beforeChange?: (...args: any[]) => any
+      /** 开关两侧文案的统一设置；显式设置 active-text / inactive-text 时优先 */
+      text?: string
     } & Omit<
       ElSwitchInstance['$props'],
-      'title' | 'required' | 'compTitleStyle' | 'theme' | 'beforeChange' | 'width' | 'w'
+      'title' | 'required' | 'compTitleStyle' | 'theme' | 'beforeChange' | 'text' | 'width' | 'w' | 'height' | 'h'
     > &
       SybzStyleProps &
       SybzDimensionProps<SSwitchSelfProps> &
