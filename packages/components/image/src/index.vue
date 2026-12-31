@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { computed, ref, useAttrs, useSlots } from 'vue'
 import type { ImageInstance } from 'element-plus'
-import { Download, FullScreen, RefreshLeft, RefreshRight, ZoomIn, ZoomOut } from '@element-plus/icons-vue'
+import {
+  Download,
+  FullScreen,
+  RefreshLeft,
+  RefreshRight,
+  ScaleToOriginal,
+  ZoomIn,
+  ZoomOut,
+} from '@element-plus/icons-vue'
 import { $toast, processWidth } from '@sybz-components/utils'
 import useGlobalComponentConfig from '@/hooks/useGlobalComponentConfig'
 import { useStyleProps } from '@/hooks/useStyleProps'
@@ -42,9 +50,30 @@ const attrs = useAttrs()
 const slots = useSlots()
 const forwardedSlotNames = computed(() => Object.keys(slots).filter((name) => name !== 'toolbar'))
 const imageRef = ref<ImageInstance>()
+const previewMode = ref<'contain' | 'original'>('contain')
+const naturalSize = ref<{ width: number; height: number }>()
 const mergedProps = useGlobalComponentConfig('image', props)
 const { style } = useStyleProps()
 const isAbsoluteSource = (src: string) => /^(?:[a-z][a-z\d+.-]*:|\/\/|\/|#)/i.test(src)
+const callAttrsListeners = (listener: unknown, args: unknown[]) => {
+  if (Array.isArray(listener)) {
+    for (const item of listener) {
+      if (typeof item === 'function') item(...args)
+    }
+  } else if (typeof listener === 'function') {
+    listener(...args)
+  }
+}
+
+const syncPreviewMode = () => {
+  const size = naturalSize.value
+  if (!size?.width || !size.height) {
+    previewMode.value = 'contain'
+    return
+  }
+  const scale = Math.min(window.innerWidth / size.width, window.innerHeight / size.height)
+  previewMode.value = scale > 1 ? 'original' : 'contain'
+}
 
 const resolveSource = (src: string) => {
   if (!src || isAbsoluteSource(src)) return src
@@ -64,11 +93,24 @@ const imageAttrs = computed(() => {
     : mergedProps.value.preview && resolvedSrc
       ? [resolvedSrc]
       : []
+  const userOnLoad = attrs.onLoad
+  const userOnShow = attrs.onShow
 
   return {
     ...attrs,
     src: resolvedSrc,
     previewSrcList,
+    onLoad: (event: Event) => {
+      const image = event.target
+      if (image instanceof HTMLImageElement && image.naturalWidth && image.naturalHeight) {
+        naturalSize.value = { width: image.naturalWidth, height: image.naturalHeight }
+      }
+      callAttrsListeners(userOnLoad, [event])
+    },
+    onShow: (...args: unknown[]) => {
+      syncPreviewMode()
+      callAttrsListeners(userOnShow, args)
+    },
     style: [
       {
         width: mergedProps.value.width === undefined ? undefined : processWidth(mergedProps.value.width, true),
@@ -80,6 +122,51 @@ const imageAttrs = computed(() => {
 })
 
 const showPreview = () => imageRef.value?.showPreview()
+
+interface PreviewViewerToolbarScope {
+  reset: () => void
+  actions: (action: 'zoomIn' | 'zoomOut' | 'clockwise' | 'anticlockwise', options?: { zoomRate?: number }) => void
+}
+
+const getPreviewImage = (event: MouseEvent) => {
+  const button = event.currentTarget
+  if (!(button instanceof HTMLElement)) return
+  return button.closest('.el-image-viewer__wrapper')?.querySelector<HTMLImageElement>('.el-image-viewer__img')
+}
+
+const setPreviewMode = (event: MouseEvent, reset: () => void, contain: boolean) => {
+  const image = getPreviewImage(event)
+  if (!image) return
+  const isContain = image.style.maxWidth === '100%'
+  if (isContain === contain) {
+    reset()
+    reset()
+  } else {
+    reset()
+  }
+  return image
+}
+
+const fitPreview = (event: MouseEvent, scope: PreviewViewerToolbarScope) => {
+  const image = setPreviewMode(event, scope.reset, true)
+  if (!image || !image.naturalWidth || !image.naturalHeight) return
+  const canvas = image.closest('.el-image-viewer__canvas')
+  if (!(canvas instanceof HTMLElement)) return
+  const fitScale = Math.min(canvas.clientWidth / image.naturalWidth, canvas.clientHeight / image.naturalHeight)
+  if (fitScale > 1) scope.actions('zoomIn', { zoomRate: fitScale })
+}
+
+const togglePreviewMode = (event: MouseEvent, scope: PreviewViewerToolbarScope) => {
+  const image = getPreviewImage(event)
+  if (!image) return
+  if (previewMode.value === 'contain') {
+    setPreviewMode(event, scope.reset, false)
+    previewMode.value = 'original'
+  } else {
+    fitPreview(event, scope)
+    previewMode.value = 'contain'
+  }
+}
 
 const downloadPreviewImage = async (index: number) => {
   const url = imageAttrs.value.previewSrcList[index]
@@ -144,8 +231,14 @@ defineExpose({
       <template v-else>
         <el-icon title="缩小" @click="scope.actions('zoomOut')"><ZoomOut /></el-icon>
         <el-icon title="放大" @click="scope.actions('zoomIn')"><ZoomIn /></el-icon>
-        <i class="el-image-viewer__actions__divider" />
-        <el-icon title="切换适应模式" @click="scope.reset"><FullScreen /></el-icon>
+        <el-icon
+          :title="previewMode === 'contain' ? '原始大小' : '自适应屏幕'"
+          :aria-label="previewMode === 'contain' ? '原始大小' : '自适应屏幕'"
+          @click="togglePreviewMode($event, scope)"
+        >
+          <ScaleToOriginal v-if="previewMode === 'contain'" />
+          <FullScreen v-else />
+        </el-icon>
         <i class="el-image-viewer__actions__divider" />
         <el-icon title="逆时针旋转" @click="scope.actions('anticlockwise')"><RefreshLeft /></el-icon>
         <el-icon title="顺时针旋转" @click="scope.actions('clockwise')"><RefreshRight /></el-icon>

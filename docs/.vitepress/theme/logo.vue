@@ -16,7 +16,7 @@
 
   <div v-if="isDev && !isHome" class="code-toggle" tabindex="-1">
     <el-button type="primary" size="small" class="dev-md-copy" @click.stop.prevent="jumpUrl('md')">
-      <div class="visible-text">跳转home.md(仅本地)</div>
+      <div class="visible-text">跳home.md</div>
     </el-button>
     <el-button
       v-if="showPackagesButton"
@@ -25,7 +25,7 @@
       class="dev-package-copy"
       @click.stop.prevent="jumpUrl('packages')"
     >
-      <div class="visible-text">跳转packages(仅本地)</div>
+      <div class="visible-text">跳packages</div>
     </el-button>
     <el-button
       v-if="showLocalTestButton"
@@ -34,7 +34,7 @@
       class="dev-package-copy"
       @click.stop.prevent="jumpUrl('test/local')"
     >
-      <div class="visible-text">跳转测试页(仅本地)</div>
+      <div class="visible-text">跳测试页</div>
     </el-button>
   </div>
 </template>

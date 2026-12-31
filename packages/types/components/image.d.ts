@@ -7,7 +7,7 @@ type ElImageInstance = InstanceType<typeof ElImage>
 /**
  * {@link https://liulihao88.github.io/sybz-components/components/image/home.html | 查看文档}
  *
- * s-image 图片组件，完整兼容 Element Plus Image，并支持宽高、公共基础路径、源码资源解析、预览下载和自定义下载文件名。
+ * s-image 图片组件，完整兼容 Element Plus Image，并支持宽高、公共基础路径、源码资源解析、预览工具栏自适应屏幕/原始大小切换、预览下载和自定义下载文件名。
  *
  * 先提示 sybz 自身属性，再提示 Element Plus Image 的公开属性。
  */

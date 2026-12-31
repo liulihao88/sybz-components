@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 const downloadFileName = ref('题目插图.jpg')
+// 1kb.png
 </script>
 
 <template>
