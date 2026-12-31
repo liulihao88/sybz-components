@@ -457,7 +457,7 @@ export type SDialogProps = SDialogSelfProps & SDialogPanelProps
 export type SInputAttrs = Partial<InstanceType<typeof ElInput>['$props']> & SybzStyleProps & SybzRecord
 
 export interface SInputSelfProps extends SFieldTipProps, SFieldValidateProps {
-  /** 快速填充的候选值，支持基础值或 { label, value, disabled, icon, iconAttrs }；支持长按连续触发 */
+  /** 快速填充的候选值，支持基础值或 { label, value, disabled, icon, iconAttrs }；支持长按连续触发，禁用方向键切换，不显示键盘焦点框 */
   quickOptions?: SQuickFillValue[]
   /** 快速填充组位置，默认 left */
   quickPosition?: 'left' | 'right' | 'top' | 'bottom'
@@ -529,7 +529,7 @@ export type SQuickFillValue = string | number | SQuickFillOption
 export interface SQuickFillProps {
   /** 输入区宽度，不包含标题、说明和快捷选项；默认自适应 */
   inputWidth?: string | number
-  /** 快速填充的候选值，支持基础值或 { label, value, disabled, icon, iconAttrs }；支持长按连续触发 */
+  /** 快速填充的候选值，支持基础值或 { label, value, disabled, icon, iconAttrs }；支持长按连续触发，禁用方向键切换，不显示键盘焦点框 */
   quickOptions?: SQuickFillValue[]
   /** 快速填充组位置，默认 left */
   quickPosition?: 'left' | 'right' | 'top' | 'bottom'

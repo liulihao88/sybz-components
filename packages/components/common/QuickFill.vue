@@ -4,6 +4,7 @@
     class="s-quick-fill"
     @mousedown.capture="handleQuickMouseDown"
     @click.capture="handleQuickClick"
+    @keydown.capture="handleQuickKeydown"
   >
     <s-radio
       clearable
@@ -89,6 +90,13 @@ const handleQuickClick = (event: MouseEvent) => {
   suppressClick = false
 }
 
+const ARROW_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Left', 'Right', 'Up', 'Down'])
+const handleQuickKeydown = (event: KeyboardEvent) => {
+  if (!ARROW_KEYS.has(event.key)) return
+  event.preventDefault()
+  event.stopPropagation()
+}
+
 const handleUpdate = (value: any) => {
   emits('update:modelValue', value)
   const index = mergedProps.value.options.findIndex((option) => Object.is(option.value, value))
@@ -116,6 +124,44 @@ const handleUpdate = (value: any) => {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  // quickOptions 是连续操作按钮，不展示键盘方向键产生的选中焦点框。
+  :deep(.s-radio-box--button .el-radio-button__original-radio:focus-visible + .el-radio-button__inner) {
+    border-left: 0;
+    outline: var(--el-border);
+    outline-offset: 0;
+    z-index: auto;
+    border-radius: 0;
+  }
+
+  :deep(
+    .s-radio-box--button
+      .el-radio-button:first-child
+      .el-radio-button__original-radio:focus-visible
+      + .el-radio-button__inner
+  ) {
+    border-radius: var(--el-border-radius-base) 0 0 var(--el-border-radius-base);
+  }
+
+  :deep(
+    .s-radio-box--button
+      .el-radio-button:last-child
+      .el-radio-button__original-radio:focus-visible
+      + .el-radio-button__inner
+  ) {
+    border-radius: 0 var(--el-border-radius-base) var(--el-border-radius-base) 0;
+  }
+
+  :deep(
+    .s-radio-box--button
+      .el-radio-button:only-child
+      .el-radio-button__original-radio:focus-visible
+      + .el-radio-button__inner
+  ) {
+    outline: var(--el-border);
+    outline-offset: 0;
+    border-radius: var(--el-border-radius-base);
   }
 }
 </style>
