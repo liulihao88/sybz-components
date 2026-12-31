@@ -77,7 +77,7 @@ const CHART_COMPONENT_PATHS = new Set([
   'company/quotaPie',
 ])
 // 默认插件异步注册的重功能组件，需与 packages/index.ts 的 loader 保持一致。
-const ASYNC_DEFAULT_COMPONENT_PATHS = new Set(['markdown', 'json', 'doc', 'documentPreview', 'preview'])
+const ASYNC_DEFAULT_COMPONENT_PATHS = new Set(['markdown', 'json', 'doc', 'preview'])
 
 const componentHoverProps = (interfaceName, importTypeNames = [interfaceName], extraImportLines = []) => ({
   sourcePath: componentPropsPath,
@@ -126,19 +126,6 @@ const TYPED_COMPONENT_PROPS = new Map([
         interfaceName: 'DocProps',
         importTypeNames: ['DocEmits', 'DocExposed', 'DocProps'],
       },
-    },
-  ],
-  [
-    'SDocumentPreview',
-    {
-      importPath: componentPropsPath,
-      typeName: 'SDocumentPreviewProps',
-      exportedComponentTypeName: 'SDocumentPreviewComponent',
-      publicPropsTypeName: 'SDocumentPreviewPublicProps',
-      useDefaultExportForGlobal: true,
-      explicitComponentType: 'documentPreview',
-      description: '文档预览组件，支持 PDF 原生预览和浏览器端 Word 预览，并提供下载兜底。',
-      hoverProps: componentHoverProps('SDocumentPreviewSelfProps', ['SDocumentPreviewSelfProps']),
     },
   ],
   [
@@ -1143,7 +1130,6 @@ const SIZE_ALIAS_COMPONENTS = new Map([
   ['SDatePicker', 'wh'],
   ['SDescriptions', 'w'],
   ['SDialog', 'wh'],
-  ['SDocumentPreview', 'wh'],
   ['SPreview', 'wh'],
   ['SEmpty', 'wh'],
   ['SIcon', 'wh'],

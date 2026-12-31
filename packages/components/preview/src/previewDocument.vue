@@ -6,14 +6,14 @@ import { processWidth } from '@sybz-components/utils'
 import useSizeAliases from '@/hooks/useSizeAliases'
 import { useStyleProps } from '@/hooks/useStyleProps'
 
-defineOptions({ name: 'SDocumentPreview' })
+defineOptions({ name: 'SPreviewDocument' })
 
-type DocumentPreviewType = 'auto' | 'pdf' | 'word' | 'excel'
+type PreviewDocumentType = 'auto' | 'pdf' | 'word' | 'excel'
 
 const props = withDefaults(
   defineProps<{
     src: string
-    type?: DocumentPreviewType
+    type?: PreviewDocumentType
     height?: string | number | boolean
     h?: string | number | boolean
     width?: string | number | boolean
@@ -27,7 +27,7 @@ const { style } = useStyleProps()
 
 const failed = ref(false)
 const failureMessage = ref('当前环境无法在线预览，请下载文件后查看。')
-const detectedType = ref<DocumentPreviewType>()
+const detectedType = ref<PreviewDocumentType>()
 const wordRef = ref<HTMLElement>()
 const excelRef = ref<HTMLElement>()
 let xlsxModule: typeof import('xlsx') | undefined
@@ -39,7 +39,7 @@ const pathname = computed(() => {
   }
 })
 const ext = computed(() => pathname.value.split('.').pop()?.toLowerCase())
-const activeType = ref<DocumentPreviewType>(
+const activeType = ref<PreviewDocumentType>(
   props.type === 'pdf' && ['doc', 'docx'].includes(ext.value)
     ? 'word'
     : props.type === 'pdf' && ['xls', 'xlsx', 'xlsm'].includes(ext.value)
@@ -112,7 +112,7 @@ const renderExcel = async () => {
     const workbook = xlsxModule.read(await response.arrayBuffer(), { type: 'array', cellStyles: true })
     workbook.SheetNames.forEach((sheetName) => {
       const section = document.createElement('section')
-      section.className = 's-document-preview__sheet'
+      section.className = 's-preview-document__sheet'
       const title = document.createElement('h3')
       title.textContent = sheetName
       section.append(title)
@@ -122,7 +122,7 @@ const renderExcel = async () => {
         table.innerHTML = xlsxModule.utils.sheet_to_html(sheet)
         const htmlTable = table.querySelector('table')
         if (htmlTable) {
-          htmlTable.className = 's-document-preview__table'
+          htmlTable.className = 's-preview-document__table'
           sheet['!cols']?.forEach((column, index) => {
             if (column?.wch)
               htmlTable.querySelectorAll(`tr > :nth-child(${index + 1})`).forEach((cell) => {
@@ -159,7 +159,7 @@ const renderExcel = async () => {
       excelRef.value?.append(section)
     })
   } catch (error) {
-    console.error('[s-document-preview] Excel 文件预览失败', error)
+    console.error('[s-preview-document] Excel 文件预览失败', error)
     failed.value = true
   }
 }
@@ -204,19 +204,19 @@ const frameStyle = computed(() => ({
 </script>
 
 <template>
-  <div class="s-document-preview" :style="[frameStyle, style]">
-    <div v-if="isPdf && !failed" class="s-document-preview__canvas">
+  <div class="s-preview-document" :style="[frameStyle, style]">
+    <div v-if="isPdf && !failed" class="s-preview-document__canvas">
       <iframe :src="src" title="PDF 预览" frameborder="0" @error="activeType = 'word'" />
     </div>
-    <div v-else-if="isWord && !failed" ref="wordRef" class="s-document-preview__word" />
-    <div v-else-if="isExcel && !failed" ref="excelRef" class="s-document-preview__excel" />
-    <div v-else class="s-document-preview__fallback">
+    <div v-else-if="isWord && !failed" ref="wordRef" class="s-preview-document__word" />
+    <div v-else-if="isExcel && !failed" ref="excelRef" class="s-preview-document__excel" />
+    <div v-else class="s-preview-document__fallback">
       <div>
         <slot name="fallback">{{ failed ? failureMessage : '当前环境无法在线预览，请下载文件后查看。' }}</slot>
       </div>
       <a
         v-if="download"
-        class="s-document-preview__download"
+        class="s-preview-document__download"
         :href="src"
         target="_blank"
         rel="noopener noreferrer"
@@ -230,60 +230,60 @@ const frameStyle = computed(() => ({
 </template>
 
 <style scoped>
-.s-document-preview {
+.s-preview-document {
   overflow: auto;
   min-height: 120px;
 }
-.s-document-preview iframe {
+.s-preview-document iframe {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
 }
-.s-document-preview__canvas {
+.s-preview-document__canvas {
   height: 100%;
 }
-.s-document-preview__word {
+.s-preview-document__word {
   min-height: 100%;
   padding: 24px;
   background: #f5f6f8;
 }
-.s-document-preview__excel {
+.s-preview-document__excel {
   min-height: 100%;
   padding: 16px;
   overflow: auto;
 }
-.s-document-preview__sheet + .s-document-preview__sheet {
+.s-preview-document__sheet + .s-preview-document__sheet {
   margin-top: 24px;
 }
-.s-document-preview__sheet h3 {
+.s-preview-document__sheet h3 {
   margin: 0 0 8px;
   font-size: 14px;
 }
-.s-document-preview__excel :deep(table) {
+.s-preview-document__excel :deep(table) {
   border-collapse: collapse;
   font-size: 13px;
   background: #fff;
 }
-.s-document-preview__excel :deep(td),
-.s-document-preview__excel :deep(th) {
+.s-preview-document__excel :deep(td),
+.s-preview-document__excel :deep(th) {
   min-width: 80px;
   padding: 6px 8px;
   border: 1px solid var(--el-border-color-light);
   white-space: pre-wrap;
 }
-.s-document-preview__excel :deep(td:empty),
-.s-document-preview__excel :deep(th:empty) {
+.s-preview-document__excel :deep(td:empty),
+.s-preview-document__excel :deep(th:empty) {
   min-width: 24px;
 }
-.s-document-preview__word :deep(.docx-wrapper) {
+.s-preview-document__word :deep(.docx-wrapper) {
   padding: 0;
   background: transparent;
 }
-.s-document-preview__word :deep(.docx p span) {
+.s-preview-document__word :deep(.docx p span) {
   line-height: 1.35;
 }
-.s-document-preview__fallback {
+.s-preview-document__fallback {
   display: flex;
   height: 100%;
   min-height: 120px;
@@ -294,7 +294,7 @@ const frameStyle = computed(() => ({
   text-align: center;
   color: var(--el-text-color-secondary);
 }
-.s-document-preview__download {
+.s-preview-document__download {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -309,8 +309,8 @@ const frameStyle = computed(() => ({
   text-decoration: none;
   cursor: pointer;
 }
-.s-document-preview__download:hover,
-.s-document-preview__download:focus-visible {
+.s-preview-document__download:hover,
+.s-preview-document__download:focus-visible {
   border-color: var(--el-color-primary-light-3);
   background: var(--el-color-primary-light-3);
   color: #fff;

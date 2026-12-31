@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
-import SDocumentPreview from '@/components/documentPreview/src/index.vue'
 import { useStyleProps } from '@/hooks/useStyleProps'
+import SPreviewDocument from './previewDocument.vue'
 import type { PreviewOfficeType, PreviewOnlyofficeConfig } from './types'
 
 const SOnlyoffice = defineAsyncComponent(() => import('@/components/onlyoffice/src/index.vue'))
@@ -45,5 +45,5 @@ watch([() => props.src, () => props.type, () => props.onlyoffice], () => {
     :style="style"
     @error="onlyofficeFailed = true"
   />
-  <s-document-preview v-else :src="src" :type="fallbackType" :download="false" :style="style" />
+  <s-preview-document v-else :src="src" :type="fallbackType" :download="false" :style="style" />
 </template>

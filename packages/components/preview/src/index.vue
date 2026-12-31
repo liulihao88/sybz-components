@@ -4,10 +4,10 @@ import { processWidth } from '@sybz-components/utils'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import useSizeAliases from '@/hooks/useSizeAliases'
 import SDialog from '@/components/dialog/src/index.vue'
-import SDocumentPreview from '@/components/documentPreview/src/index.vue'
 import SMarkdown from '@/components/markdown/src/index.vue'
 import type { MarkdownExposed } from '@/components/markdown/src/types'
 import SPreviewWord from './wordPreview.vue'
+import SPreviewDocument from './previewDocument.vue'
 import type { PreviewOfficeType, PreviewProps, PreviewType } from './types'
 
 const props = withDefaults(defineProps<PreviewProps>(), {
@@ -146,7 +146,7 @@ const isOfficePreview = computed(() => ['word', 'excel', 'ppt'].includes(resolve
 const officeType = computed<PreviewOfficeType>(() =>
   isOfficePreview.value ? (resolvedType.value as PreviewOfficeType) : 'word',
 )
-const documentPreviewType = computed<'auto' | 'pdf' | 'word' | 'excel'>(() => {
+const previewDocumentType = computed<'auto' | 'pdf' | 'word' | 'excel'>(() => {
   const type = resolvedType.value
   return type === 'word' || type === 'excel' || type === 'pdf' || type === 'auto' ? type : 'auto'
 })
@@ -239,7 +239,7 @@ async function openInNewTab() {
     tab.document.body.replaceChildren(mountPoint)
     // A new browser tab needs its own Vue application.
     // eslint-disable-next-line vue/one-component-per-file
-    const app = createApp(SDocumentPreview, {
+    const app = createApp(SPreviewDocument, {
       src,
       type: type === 'ppt' ? 'auto' : type,
       height: '100vh',
@@ -457,9 +457,9 @@ onBeforeUnmount(() => {
           :onlyoffice="onlyoffice"
           h="100%"
         />
-        <s-document-preview v-else :src="src" :type="documentPreviewType" h="100%" :download="false">
+        <s-preview-document v-else :src="src" :type="previewDocumentType" h="100%" :download="false">
           <template #fallback>当前环境无法在线预览，请下载文件后查看。</template>
-        </s-document-preview>
+        </s-preview-document>
       </template>
     </div>
   </s-dialog>
@@ -499,9 +499,9 @@ onBeforeUnmount(() => {
         :onlyoffice="onlyoffice"
         h="100%"
       />
-      <s-document-preview v-else :src="src" :type="documentPreviewType" h="100%" :download="false">
+      <s-preview-document v-else :src="src" :type="previewDocumentType" h="100%" :download="false">
         <template #fallback>当前环境无法在线预览，请下载文件后查看。</template>
-      </s-document-preview>
+      </s-preview-document>
     </template>
   </div>
 </template>

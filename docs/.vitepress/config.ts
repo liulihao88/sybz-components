@@ -475,10 +475,6 @@ export default defineConfig({
               link: '/components/preview/home.md',
             },
             {
-              text: sybzMark('documentPreview文档预览'),
-              link: '/components/documentPreview/home.md',
-            },
-            {
               text: 's-onlyoffice',
               link: '/components/doc/home.md',
             },

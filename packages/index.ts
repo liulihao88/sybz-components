@@ -38,7 +38,6 @@ const componentsWithoutCharts = import.meta.glob<InstallableComponent>(
     '!./components/company/quotaPie/index.ts',
     '!./components/markdown/index.ts',
     '!./components/json/index.ts',
-    '!./components/documentPreview/index.ts',
     '!./components/onlyoffice/index.ts',
     '!./components/preview/index.ts',
   ],
@@ -52,7 +51,6 @@ const componentsWithoutCharts = import.meta.glob<InstallableComponent>(
 const asyncComponentLoaders = import.meta.glob<{ default: InstallableComponent }>([
   './components/markdown/index.ts',
   './components/json/index.ts',
-  './components/documentPreview/index.ts',
   './components/onlyoffice/index.ts',
   './components/preview/index.ts',
 ])
@@ -61,7 +59,6 @@ const asyncComponents = Object.fromEntries(
   [
     ['./components/markdown/index.ts', 'SMarkdown'],
     ['./components/json/index.ts', 'SJson'],
-    ['./components/documentPreview/index.ts', 'SDocumentPreview'],
     ['./components/onlyoffice/index.ts', 'SOnlyoffice'],
     ['./components/preview/index.ts', 'SPreview'],
   ].map(([path, name]) => {

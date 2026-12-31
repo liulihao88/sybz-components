@@ -1442,16 +1442,6 @@ export interface SMenuSelfProps {
 }
 export type SMenuProps = SMenuSelfProps & Partial<Omit<MenuProps, keyof SMenuSelfProps>>
 
-export interface SDocumentPreviewSelfProps {
-  src: string
-  type?: 'auto' | 'pdf' | 'word' | 'excel'
-  height?: string | number | boolean
-  h?: string | number | boolean
-  width?: string | number | boolean
-  w?: string | number | boolean
-  download?: boolean
-}
-
 export interface STabsSelfProps {
   modelValue?: string | number | boolean | null
   options?: any[]

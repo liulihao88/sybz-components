@@ -168,7 +168,7 @@ module.exports = {
 }
 ```
 
-> 说明：`color-mix()` 使用 CSS 变量、`:where()`、`:has()`、`:focus-visible` 本身、`@scope`、`@property`、`@container`、flex `gap`、`aspect-ratio`、`clamp()` 等能力无法在不改变语义的前提下降级，Chrome 60 中会按浏览器默认行为忽略或降级展示；`markdown`（mermaid/katex）、`json`（codemirror）、`documentPreview`/`preview` 等可选重组件依赖现代浏览器能力，建议在现代浏览器使用。Chrome 60 不支持原生 ESM，请通过构建工具打包引用；UMD 单文件会包含全部可选重组件，不建议在 Chrome 60 直接加载。`echarts` 为外部依赖，使用图表组件时需宿主项目同时按 Chrome 60 目标构建 `echarts`。
+> 说明：`color-mix()` 使用 CSS 变量、`:where()`、`:has()`、`:focus-visible` 本身、`@scope`、`@property`、`@container`、flex `gap`、`aspect-ratio`、`clamp()` 等能力无法在不改变语义的前提下降级，Chrome 60 中会按浏览器默认行为忽略或降级展示；`markdown`（mermaid/katex）、`json`（codemirror）、`preview` 等可选重组件依赖现代浏览器能力，建议在现代浏览器使用。Chrome 60 不支持原生 ESM，请通过构建工具打包引用；UMD 单文件会包含全部可选重组件，不建议在 Chrome 60 直接加载。`echarts` 为外部依赖，使用图表组件时需宿主项目同时按 Chrome 60 目标构建 `echarts`。
 
 ## 更新组件库
 

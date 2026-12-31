@@ -18,7 +18,7 @@ const distDir = resolve(root, dirFlagIndex > -1 ? process.argv[dirFlagIndex + 1]
 
 const MAX_REPORT = 60
 const UMD_FILE = 'sybz-components-umd.js'
-const HEAVY_COMPONENT_RE = /^components[/\\](markdown|json|documentPreview|preview)\.js$/
+const HEAVY_COMPONENT_RE = /^components[/\\](markdown|json|preview)\.js$/
 const MAIN_ENTRY = 'sybz-components-es.js'
 
 const CLASS_FEATURES = new Set([
