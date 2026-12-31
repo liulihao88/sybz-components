@@ -1,0 +1,5 @@
+{
+  "name": "文件预览",
+  "types": ["image", "audio", "video", "json"],
+  "enabled": true
+}

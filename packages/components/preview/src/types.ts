@@ -1,5 +1,16 @@
 export type PreviewOfficeType = 'word' | 'excel' | 'ppt'
-export type PreviewType = 'auto' | 'txt' | 'csv' | 'tsv' | 'pdf' | 'md' | PreviewOfficeType
+export type PreviewType =
+  | 'auto'
+  | 'txt'
+  | 'csv'
+  | 'tsv'
+  | 'pdf'
+  | 'md'
+  | PreviewOfficeType
+  | 'image'
+  | 'audio'
+  | 'video'
+  | 'json'
 
 export interface PreviewOnlyofficeConfig {
   /** OnlyOffice Document Server 地址，默认 http://localhost:38080 */

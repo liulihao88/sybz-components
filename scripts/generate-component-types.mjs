@@ -135,7 +135,7 @@ const TYPED_COMPONENT_PROPS = new Map([
       typeName: 'PreviewProps',
       tagName: 's-preview',
       description:
-        's-preview 文件预览组件，支持 TXT、CSV、TSV、PDF、Word、Excel、PPT，以及基于 s-markdown 的 Markdown 预览；容器内及弹窗中的 Word、Excel、PPT 预览优先尝试只读 OnlyOffice，不可用时自动回退浏览器端预览（PPT 无法在浏览器端预览时显示无法预览提示）；OnlyOffice 插件与 AI 工具默认关闭，可通过 onlyoffice.plugins / onlyoffice.ai 开启；新标签页中的 Word / Excel 使用浏览器端预览，PPT 使用下载兜底；Markdown 弹窗和新标签页默认启用编辑器的仅预览视图，工具栏仍可切换原始代码；弹窗标题栏使用统一图标操作并提供悬停提示；打开新标签页时立即关闭原弹窗，并转发额外属性给 s-dialog。',
+        's-preview 文件预览组件，支持 TXT、CSV、TSV、JSON、PDF、图片、音频、视频、Word、Excel、PPT，以及基于 s-markdown 的 Markdown 预览；容器内及弹窗中的 Word、Excel、PPT 预览优先尝试只读 OnlyOffice，不可用时自动回退浏览器端预览（PPT 无法在浏览器端预览时显示无法预览提示）；OnlyOffice 插件与 AI 工具默认关闭，可通过 onlyoffice.plugins / onlyoffice.ai 开启；新标签页中的 Word / Excel 使用浏览器端预览，PPT 使用下载兜底，图片、音频、视频直接打开原文件，JSON 显示格式化文本；Markdown 弹窗和新标签页默认启用编辑器的仅预览视图，工具栏仍可切换原始代码；弹窗标题栏使用统一图标操作并提供悬停提示；打开新标签页时立即关闭原弹窗，并转发额外属性给 s-dialog。',
       slots: ['default', 'fallback'],
       instanceMembers: ['open: () => void', 'close: () => void'],
       hoverProps: {

@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { computed, createApp, h, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, createApp, defineAsyncComponent, h, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { processWidth } from '@sybz-components/utils'
 import { useStyleProps } from '@/hooks/useStyleProps'
 import useSizeAliases from '@/hooks/useSizeAliases'
 import SDialog from '@/components/dialog/src/index.vue'
+import SImage from '@/components/image/src/index.vue'
+import type { JsonData } from '@/components/json/src/types'
 import SMarkdown from '@/components/markdown/src/index.vue'
 import type { MarkdownExposed } from '@/components/markdown/src/types'
 import SPreviewWord from './wordPreview.vue'
 import SPreviewDocument from './previewDocument.vue'
 import type { PreviewOfficeType, PreviewProps, PreviewType } from './types'
+
+const SJson = defineAsyncComponent(() => import('@/components/json/src/index.vue'))
 
 const props = withDefaults(defineProps<PreviewProps>(), {
   type: 'auto',
@@ -36,6 +40,10 @@ watch(dialogMarkdownRef, (markdown) => markdown?.togglePreviewOnly(true), { flus
 let controller: AbortController | undefined
 const textLimit = 2 * 1024 * 1024
 const tableRowLimit = 1000
+const textPreviewTypes = ['txt', 'md', 'csv', 'tsv', 'json']
+const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg', 'ico', 'avif']
+const audioExtensions = ['mp3', 'wav', 'ogg', 'oga', 'm4a', 'aac', 'flac']
+const videoExtensions = ['mp4', 'webm', 'ogv', 'mov', 'm4v']
 function parseDelimited(text: string, separator: string) {
   const rows: string[][] = []
   let row: string[] = []
@@ -95,9 +103,31 @@ const extension = computed(() => {
         'txt',
         'csv',
         'tsv',
+        'json',
         'md',
         'markdown',
         'pdf',
+        'jpg',
+        'jpeg',
+        'png',
+        'gif',
+        'webp',
+        'bmp',
+        'svg',
+        'ico',
+        'avif',
+        'mp3',
+        'wav',
+        'ogg',
+        'oga',
+        'm4a',
+        'aac',
+        'flac',
+        'mp4',
+        'webm',
+        'ogv',
+        'mov',
+        'm4v',
         'doc',
         'docx',
         'xls',
@@ -128,6 +158,10 @@ const resolvedType = computed<PreviewType>(() => {
   if (extension.value === 'tsv') return 'tsv'
   if (['md', 'markdown'].includes(extension.value)) return 'md'
   if (extension.value === 'pdf') return 'pdf'
+  if (imageExtensions.includes(extension.value)) return 'image'
+  if (audioExtensions.includes(extension.value)) return 'audio'
+  if (videoExtensions.includes(extension.value)) return 'video'
+  if (extension.value === 'json') return 'json'
   if (['doc', 'docx'].includes(extension.value)) return 'word'
   if (['xls', 'xlsx', 'xlsm'].includes(extension.value)) return 'excel'
   if (['ppt', 'pptx', 'odp'].includes(extension.value)) return 'ppt'
@@ -136,11 +170,24 @@ const resolvedType = computed<PreviewType>(() => {
   if (type.includes('markdown')) return 'md'
   if (type.includes('tab-separated-values')) return 'tsv'
   if (type.includes('csv')) return 'csv'
+  if (type.includes('json')) return 'json'
+  if (type.startsWith('image/')) return 'image'
+  if (type.startsWith('audio/')) return 'audio'
+  if (type.startsWith('video/')) return 'video'
   if (type.startsWith('text/')) return 'txt'
   if (type.includes('spreadsheet') || type.includes('excel')) return 'excel'
   if (type.includes('presentation') || type.includes('powerpoint')) return 'ppt'
   if (type.includes('word') || type.includes('officedocument.wordprocessingml')) return 'word'
   return 'auto'
+})
+const isDirectOpen = computed(() => ['pdf', 'image', 'audio', 'video'].includes(resolvedType.value))
+const jsonPreview = computed<{ valid: boolean; data?: JsonData }>(() => {
+  if (resolvedType.value !== 'json') return { valid: false }
+  try {
+    return { valid: true, data: JSON.parse(content.value.replace(/^\uFEFF/, '')) as JsonData }
+  } catch {
+    return { valid: false }
+  }
 })
 const isOfficePreview = computed(() => ['word', 'excel', 'ppt'].includes(resolvedType.value))
 const officeType = computed<PreviewOfficeType>(() =>
@@ -173,7 +220,7 @@ async function load() {
         if (signal.aborted) return
       }
     }
-    if (['txt', 'md', 'csv', 'tsv'].includes(resolvedType.value)) {
+    if (textPreviewTypes.includes(resolvedType.value)) {
       const response = await fetch(props.src, { signal })
       if (!response.ok) throw new Error(`文件加载失败（${response.status}）`)
       if (Number(response.headers.get('content-length')) > textLimit) throw new Error('文件较大，请下载后查看')
@@ -201,7 +248,7 @@ function dismissForNewTab() {
   newTabOpened.value = true
 }
 async function openInNewTab() {
-  if (resolvedType.value === 'pdf') {
+  if (isDirectOpen.value) {
     if (props.src) {
       close()
       window.setTimeout(() => {
@@ -217,7 +264,7 @@ async function openInNewTab() {
   const loadedContent = content.value
   const isLoading = loading.value
   const preview =
-    type === 'md' || type === 'word' || type === 'excel' || type === 'ppt'
+    type === 'md' || type === 'word' || type === 'excel' || type === 'ppt' || type === 'json'
       ? undefined
       : (dialogPreviewRef.value?.cloneNode(true) as HTMLElement | undefined)
   tab.opener = null
@@ -250,7 +297,7 @@ async function openInNewTab() {
     return
   }
   let tabContent = loadedContent
-  if (isLoading && ['md', 'txt', 'csv', 'tsv'].includes(type)) {
+  if (isLoading && textPreviewTypes.includes(type)) {
     try {
       const response = await fetch(src)
       if (!response.ok) throw new Error(`文件加载失败（${response.status}）`)
@@ -296,6 +343,18 @@ async function openInNewTab() {
     })
     app.mount(mountPoint)
     tab.addEventListener('pagehide', () => app.unmount(), { once: true })
+    return
+  }
+  if (type === 'json') {
+    const text = tab.document.createElement('pre')
+    text.style.cssText =
+      'margin: 0; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;'
+    try {
+      text.textContent = JSON.stringify(JSON.parse(tabContent), null, 2)
+    } catch {
+      text.textContent = tabContent
+    }
+    tab.document.body.replaceChildren(text)
     return
   }
   if (isLoading && type === 'txt') {
@@ -396,12 +455,12 @@ onBeforeUnmount(() => {
             />
           </button>
           <component
-            :is="resolvedType === 'pdf' ? 'a' : 'button'"
+            :is="isDirectOpen ? 'a' : 'button'"
             class="s-preview__action"
-            :href="resolvedType === 'pdf' ? src : undefined"
-            :target="resolvedType === 'pdf' ? '_blank' : undefined"
-            :rel="resolvedType === 'pdf' ? 'noopener noreferrer' : undefined"
-            :type="resolvedType === 'pdf' ? undefined : 'button'"
+            :href="isDirectOpen ? src : undefined"
+            :target="isDirectOpen ? '_blank' : undefined"
+            :rel="isDirectOpen ? 'noopener noreferrer' : undefined"
+            :type="isDirectOpen ? undefined : 'button'"
             aria-label="在新标签页打开"
             @click="openInNewTab"
           >
@@ -412,7 +471,7 @@ onBeforeUnmount(() => {
     </template>
     <div ref="dialogPreviewRef" class="s-preview s-preview--dialog" :style="[dialogFrameStyle, style]">
       <button
-        v-if="fullscreenActive && resolvedType === 'pdf'"
+        v-if="fullscreenActive"
         class="s-preview__action s-preview__exit-fullscreen"
         type="button"
         aria-label="退出全屏"
@@ -449,6 +508,50 @@ onBeforeUnmount(() => {
           h
           breaks
         />
+        <template v-else-if="resolvedType === 'json'">
+          <s-json
+            v-if="jsonPreview.valid"
+            class="s-preview__json"
+            :model-value="jsonPreview.data"
+            disabled
+            :show-status="false"
+            h="100%"
+            :min-height="0"
+          />
+          <pre v-else class="s-preview__text">{{ content }}</pre>
+        </template>
+        <s-image
+          v-else-if="resolvedType === 'image'"
+          class="s-preview__image"
+          :src="src"
+          :alt="displayName"
+          fit="contain"
+          preview
+          preview-teleported
+          :download="false"
+          w="100%"
+          h="100%"
+          @error="error = '图片加载失败，请下载后查看。'"
+        />
+        <div v-else-if="resolvedType === 'audio'" class="s-preview__media">
+          <audio
+            class="s-preview__audio"
+            :src="src"
+            controls
+            preload="metadata"
+            @error="error = '音频加载失败，请下载后查看。'"
+          />
+        </div>
+        <div v-else-if="resolvedType === 'video'" class="s-preview__media">
+          <video
+            class="s-preview__video"
+            :src="src"
+            controls
+            preload="metadata"
+            playsinline
+            @error="error = '视频加载失败，请下载后查看。'"
+          />
+        </div>
         <s-preview-word
           v-else-if="isOfficePreview"
           :src="src"
@@ -491,6 +594,50 @@ onBeforeUnmount(() => {
         :allow-html="false"
         breaks
       />
+      <template v-else-if="resolvedType === 'json'">
+        <s-json
+          v-if="jsonPreview.valid"
+          class="s-preview__json"
+          :model-value="jsonPreview.data"
+          disabled
+          :show-status="false"
+          h="100%"
+          :min-height="0"
+        />
+        <pre v-else class="s-preview__text">{{ content }}</pre>
+      </template>
+      <s-image
+        v-else-if="resolvedType === 'image'"
+        class="s-preview__image"
+        :src="src"
+        :alt="displayName"
+        fit="contain"
+        preview
+        preview-teleported
+        :download="false"
+        w="100%"
+        h="100%"
+        @error="error = '图片加载失败，请下载后查看。'"
+      />
+      <div v-else-if="resolvedType === 'audio'" class="s-preview__media">
+        <audio
+          class="s-preview__audio"
+          :src="src"
+          controls
+          preload="metadata"
+          @error="error = '音频加载失败，请下载后查看。'"
+        />
+      </div>
+      <div v-else-if="resolvedType === 'video'" class="s-preview__media">
+        <video
+          class="s-preview__video"
+          :src="src"
+          controls
+          preload="metadata"
+          playsinline
+          @error="error = '视频加载失败，请下载后查看。'"
+        />
+      </div>
       <s-preview-word
         v-else-if="isOfficePreview"
         :src="src"
@@ -611,5 +758,29 @@ onBeforeUnmount(() => {
 }
 .s-preview__markdown {
   overflow-wrap: anywhere;
+}
+.s-preview__json {
+  --el-disabled-bg-color: var(--el-bg-color);
+  --el-disabled-border-color: var(--el-border-color);
+}
+.s-preview__image {
+  display: block;
+}
+.s-preview__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+}
+.s-preview__audio {
+  width: 100%;
+  max-width: 520px;
+}
+.s-preview__video {
+  max-width: 100%;
+  max-height: 100%;
 }
 </style>

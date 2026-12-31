@@ -15,6 +15,10 @@ const files: Record<string, string> = {
   md: '/sybz-components/img/语文一年级上册_单元课时知识点目录.md',
   csv: '/sybz-components/img/语文一年级上册_单元课时知识点目录.csv',
   tsv: '/sybz-components/img/语文一年级上册_单元课时知识点目录.tsv',
+  image: '/sybz-components/img/hero.jpg',
+  audio: '/sybz-components/img/preview-audio.m4a',
+  video: '/sybz-components/img/preview-video.mp4',
+  json: '/sybz-components/img/preview.json',
 }
 const src = computed(() => files[format.value])
 </script>
@@ -22,8 +26,13 @@ const src = computed(() => files[format.value])
 <template>
   <s-flex direction="column" gap="16">
     <s-flex align="center" gap="16">
-      <span>type：auto / txt / csv / tsv / pdf / md / word / excel / ppt；默认 auto</span>
-      <s-radio v-model="format" :options="['txt', 'csv', 'tsv', 'pdf', 'md', 'word', 'excel', 'ppt']" />
+      <span>
+        type：auto / txt / csv / tsv / pdf / md / word / excel / ppt / image / audio / video / json；默认 auto
+      </span>
+      <s-radio
+        v-model="format"
+        :options="['txt', 'csv', 'tsv', 'pdf', 'md', 'word', 'excel', 'ppt', 'image', 'audio', 'video', 'json']"
+      />
     </s-flex>
     <s-flex align="center" gap="16">
       <span>mode：inline / dialog；默认 inline</span>
