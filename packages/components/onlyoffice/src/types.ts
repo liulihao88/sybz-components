@@ -7,6 +7,10 @@ export interface DocProps {
   name?: string
   /** 是否允许编辑，默认 true */
   editable?: boolean
+  /** 是否启用 OnlyOffice 插件，默认 false */
+  plugins?: boolean
+  /** 是否启用 OnlyOffice AI 工具，默认 false */
+  ai?: boolean
   width?: string | number | boolean
   w?: string | number | boolean
   height?: string | number | boolean

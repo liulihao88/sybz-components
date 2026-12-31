@@ -1,4 +1,5 @@
-export type PreviewType = 'auto' | 'txt' | 'csv' | 'tsv' | 'pdf' | 'md' | 'word' | 'excel'
+export type PreviewOfficeType = 'word' | 'excel' | 'ppt'
+export type PreviewType = 'auto' | 'txt' | 'csv' | 'tsv' | 'pdf' | 'md' | PreviewOfficeType
 
 export interface PreviewOnlyofficeConfig {
   /** OnlyOffice Document Server 地址，默认 http://localhost:38080 */
@@ -11,6 +12,10 @@ export interface PreviewOnlyofficeConfig {
   serverHost?: string
   /** 编辑器语言，默认 zh-CN */
   lang?: string
+  /** 是否启用 OnlyOffice 插件，默认 false */
+  plugins?: boolean
+  /** 是否启用 OnlyOffice AI 工具，默认 false */
+  ai?: boolean
 }
 
 export interface PreviewProps {
@@ -30,7 +35,7 @@ export interface PreviewProps {
   fullscreen?: boolean
   /** 禁用弹窗触发按钮，默认 false */
   disabled?: boolean
-  /** 容器内及弹窗中的 Word 预览优先使用 OnlyOffice（只读），加载失败时回退；传 false 禁用，传对象配置 Document Server；默认 true */
+  /** 容器内及弹窗中的 Word / Excel / PPT 预览优先使用 OnlyOffice（只读），加载失败时回退；传 false 禁用，传对象配置 Document Server；默认 true */
   onlyoffice?: boolean | PreviewOnlyofficeConfig
   width?: string | number | boolean
   w?: string | number | boolean

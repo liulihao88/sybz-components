@@ -8,7 +8,7 @@ import SDocumentPreview from '@/components/documentPreview/src/index.vue'
 import SMarkdown from '@/components/markdown/src/index.vue'
 import type { MarkdownExposed } from '@/components/markdown/src/types'
 import SPreviewWord from './wordPreview.vue'
-import type { PreviewProps, PreviewType } from './types'
+import type { PreviewOfficeType, PreviewProps, PreviewType } from './types'
 
 const props = withDefaults(defineProps<PreviewProps>(), {
   type: 'auto',
@@ -89,7 +89,25 @@ const extension = computed(() => {
       .split('.')
       .pop()
       ?.toLowerCase()
-    if (ext && ['txt', 'csv', 'tsv', 'md', 'markdown', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'xlsm'].includes(ext))
+    if (
+      ext &&
+      [
+        'txt',
+        'csv',
+        'tsv',
+        'md',
+        'markdown',
+        'pdf',
+        'doc',
+        'docx',
+        'xls',
+        'xlsx',
+        'xlsm',
+        'ppt',
+        'pptx',
+        'odp',
+      ].includes(ext)
+    )
       return ext
   }
   return ''
@@ -112,6 +130,7 @@ const resolvedType = computed<PreviewType>(() => {
   if (extension.value === 'pdf') return 'pdf'
   if (['doc', 'docx'].includes(extension.value)) return 'word'
   if (['xls', 'xlsx', 'xlsm'].includes(extension.value)) return 'excel'
+  if (['ppt', 'pptx', 'odp'].includes(extension.value)) return 'ppt'
   const type = contentType.value
   if (type.includes('pdf')) return 'pdf'
   if (type.includes('markdown')) return 'md'
@@ -119,8 +138,17 @@ const resolvedType = computed<PreviewType>(() => {
   if (type.includes('csv')) return 'csv'
   if (type.startsWith('text/')) return 'txt'
   if (type.includes('spreadsheet') || type.includes('excel')) return 'excel'
+  if (type.includes('presentation') || type.includes('powerpoint')) return 'ppt'
   if (type.includes('word') || type.includes('officedocument.wordprocessingml')) return 'word'
   return 'auto'
+})
+const isOfficePreview = computed(() => ['word', 'excel', 'ppt'].includes(resolvedType.value))
+const officeType = computed<PreviewOfficeType>(() =>
+  isOfficePreview.value ? (resolvedType.value as PreviewOfficeType) : 'word',
+)
+const documentPreviewType = computed<'auto' | 'pdf' | 'word' | 'excel'>(() => {
+  const type = resolvedType.value
+  return type === 'word' || type === 'excel' || type === 'pdf' || type === 'auto' ? type : 'auto'
 })
 const frameStyle = computed(() => ({
   width: processWidth(sizeProps.value.width, true),
@@ -189,7 +217,7 @@ async function openInNewTab() {
   const loadedContent = content.value
   const isLoading = loading.value
   const preview =
-    type === 'md' || type === 'word' || type === 'excel'
+    type === 'md' || type === 'word' || type === 'excel' || type === 'ppt'
       ? undefined
       : (dialogPreviewRef.value?.cloneNode(true) as HTMLElement | undefined)
   tab.opener = null
@@ -206,12 +234,17 @@ async function openInNewTab() {
   tab.document.body.className = document.body.className
   tab.document.body.style.cssText = 'margin: 0; min-height: 100vh;'
   dismissForNewTab()
-  if (type === 'word' || type === 'excel') {
+  if (type === 'word' || type === 'excel' || type === 'ppt') {
     const mountPoint = tab.document.createElement('div')
     tab.document.body.replaceChildren(mountPoint)
     // A new browser tab needs its own Vue application.
     // eslint-disable-next-line vue/one-component-per-file
-    const app = createApp(SDocumentPreview, { src, type, height: '100vh', download: false })
+    const app = createApp(SDocumentPreview, {
+      src,
+      type: type === 'ppt' ? 'auto' : type,
+      height: '100vh',
+      download: type === 'ppt',
+    })
     app.mount(mountPoint)
     tab.addEventListener('pagehide', () => app.unmount(), { once: true })
     return
@@ -417,13 +450,14 @@ onBeforeUnmount(() => {
           breaks
         />
         <s-preview-word
-          v-else-if="resolvedType === 'word'"
+          v-else-if="isOfficePreview"
           :src="src"
           :name="displayName"
+          :type="officeType"
           :onlyoffice="onlyoffice"
           h="100%"
         />
-        <s-document-preview v-else :src="src" :type="resolvedType" h="100%" :download="false">
+        <s-document-preview v-else :src="src" :type="documentPreviewType" h="100%" :download="false">
           <template #fallback>当前环境无法在线预览，请下载文件后查看。</template>
         </s-document-preview>
       </template>
@@ -458,13 +492,14 @@ onBeforeUnmount(() => {
         breaks
       />
       <s-preview-word
-        v-else-if="resolvedType === 'word'"
+        v-else-if="isOfficePreview"
         :src="src"
         :name="displayName"
+        :type="officeType"
         :onlyoffice="onlyoffice"
         h="100%"
       />
-      <s-document-preview v-else :src="src" :type="resolvedType" h="100%" :download="false">
+      <s-document-preview v-else :src="src" :type="documentPreviewType" h="100%" :download="false">
         <template #fallback>当前环境无法在线预览，请下载文件后查看。</template>
       </s-document-preview>
     </template>

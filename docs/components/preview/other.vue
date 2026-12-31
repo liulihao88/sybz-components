@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { previewOnlyofficeConfig } from './onlyofficeConfig'
 
 const format = ref('pdf')
 const mode = ref('inline')
@@ -9,6 +10,7 @@ const files: Record<string, string> = {
   pdf: '/sybz-components/img/发票 (1).pdf',
   word: '/sybz-components/img/物业管理服务项目招标文件（[350105]FJCC[GK]202500220260104004）.docx',
   excel: '/sybz-components/img/test.xlsx',
+  ppt: '/sybz-components/img/test.pptx',
   txt: 'data:text/plain;charset=utf-8,%E8%BF%99%E6%98%AF%20TXT%20%E6%96%87%E4%BB%B6%E9%A2%84%E8%A7%88',
   md: '/sybz-components/img/语文一年级上册_单元课时知识点目录.md',
   csv: '/sybz-components/img/语文一年级上册_单元课时知识点目录.csv',
@@ -20,8 +22,8 @@ const src = computed(() => files[format.value])
 <template>
   <s-flex direction="column" gap="16">
     <s-flex align="center" gap="16">
-      <span>type：auto / txt / csv / tsv / pdf / md / word / excel；默认 auto</span>
-      <s-radio v-model="format" :options="['txt', 'csv', 'tsv', 'pdf', 'md', 'word', 'excel']" />
+      <span>type：auto / txt / csv / tsv / pdf / md / word / excel / ppt；默认 auto</span>
+      <s-radio v-model="format" :options="['txt', 'csv', 'tsv', 'pdf', 'md', 'word', 'excel', 'ppt']" />
     </s-flex>
     <s-flex align="center" gap="16">
       <span>mode：inline / dialog；默认 inline</span>
@@ -35,7 +37,15 @@ const src = computed(() => files[format.value])
       <span>fullscreen：true / false；默认 true</span>
       <s-radio v-model="fullscreen" :options="[true, false]" />
     </s-flex>
-    <s-preview :src="src" :type="format" :mode="mode" :download="download" :fullscreen="fullscreen" h="420">
+    <s-preview
+      :src="src"
+      :type="format"
+      :mode="mode"
+      :download="download"
+      :fullscreen="fullscreen"
+      :onlyoffice="previewOnlyofficeConfig"
+      h="420"
+    >
       <s-button>打开预览</s-button>
     </s-preview>
   </s-flex>

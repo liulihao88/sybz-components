@@ -1,6 +1,6 @@
 # onlyoffice Office 编辑组件
 
-`s-onlyoffice` 通过本地 OnlyOffice Document Server 渲染和编辑 Office 文件，使用 OnlyOffice 完整编辑器界面。需要本地启动 Document Server 和回调服务；`src` 中的 localhost 会被替换成 Document Server 可访问的宿主机地址。可通过组件实例调用 `getBlob()`、`getText()` 等方法读写内容。
+`s-onlyoffice` 通过本地 OnlyOffice Document Server 渲染和编辑 Office 文件，默认隐藏插件与 AI 工具，可通过 `plugins`、`ai` 属性开启。需要本地启动 Document Server 和回调服务；`src` 中的 localhost 会被替换成 Document Server 可访问的宿主机地址。可通过组件实例调用 `getBlob()`、`getText()` 等方法读写内容。
 
 ## Hidden Title {.md-hidden}
 
@@ -12,7 +12,7 @@
 
 ### 基础用法（editable 默认 true、height 默认 700px、width 默认 100%）
 
-:::demo 本地启动 OnlyOffice 后，直接使用完整的 OnlyOffice 编辑器。
+:::demo 本地启动 OnlyOffice 后，直接使用 OnlyOffice 编辑器。
 doc/base
 :::
 
@@ -46,6 +46,8 @@ doc/xlsx
 | `file`              | 本地 Office 文件 文件，优先于 src    | File                     | 未设置                   |
 | `name`              | 下载文件名                           | string                   | 原文件名                 |
 | `editable`          | 是否允许编辑                         | boolean                  | `true`                   |
+| `plugins`           | 是否启用 OnlyOffice 插件             | boolean                  | `false`                  |
+| `ai`                | 是否启用 OnlyOffice AI 工具          | boolean                  | `false`                  |
 | `width` / `w`       | 宽度                                 | CSS 长度 / 数字 / 布尔值 | `100%`                   |
 | `height` / `h`      | 高度                                 | CSS 长度 / 数字 / 布尔值 | `700px`                  |
 | `documentServerUrl` | Document Server 地址                 | string                   | `http://localhost:38080` |

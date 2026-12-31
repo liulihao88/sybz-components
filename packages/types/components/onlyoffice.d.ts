@@ -2,7 +2,7 @@ import type { DocEmits, DocExposed, DocProps } from '../../components/onlyoffice
 import type { SybzDimensionProps, SybzStyleProps } from '../component-props'
 
 /**
- * s-onlyoffice 基于本地 OnlyOffice Document Server 的 Office 编辑组件，直接使用 OnlyOffice 完整编辑器；可通过实例方法下载、生成 Blob、读取文本。
+ * s-onlyoffice 基于本地 OnlyOffice Document Server 的 Office 编辑组件，默认隐藏插件与 AI 工具，可通过 plugins / ai 属性开启；可通过实例方法下载、生成 Blob、读取文本。
  *
  * 先提示 sybz 自身属性。
  */
@@ -18,6 +18,10 @@ export type SOnlyofficeComponent = {
       name?: string
       /** 是否允许编辑，默认 true */
       editable?: boolean
+      /** 是否启用 OnlyOffice 插件，默认 false */
+      plugins?: boolean
+      /** 是否启用 OnlyOffice AI 工具，默认 false */
+      ai?: boolean
       /** OnlyOffice Document Server 地址，默认 http://localhost:38080 */
       documentServerUrl?: string
       /** 与 Document Server 的 JWT_SECRET 一致；不传 token 时用于浏览器端签发 */
